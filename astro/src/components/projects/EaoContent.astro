@@ -88,7 +88,7 @@ const projectName="Enterprise AI Office";
 
 </div></div></section>
 
-<section class="cta"><div class="wrap"><div class="kicker">{t.div_kicker_203}</div><h2>{t.h2_div_wrap_204}</h2><div class="actions"><a class="btn primary" href="#departments">{t.a_btn_primary_205}</a><a class="btn" href="#" role="button" onclick="window.alert(&#x27;暂未开源&#x27;); return false;">{t.a_btn_206}</a></div></div></section>
+<section class="cta"><div class="wrap"><div class="kicker">{t.div_kicker_203}</div><h2>{t.h2_div_wrap_204}</h2><div class="actions"><a class="btn primary" href="#departments">{t.a_btn_primary_205}</a><a class="btn" href="https://github.com/licat233/Enterprise-AI-Office">{t.a_btn_206}</a></div></div></section>
 </main><footer><div class="wrap foot"><span>EAO · Enterprise AI Office</span><span>{t.span_div_wrap_foot_207}</span> · <a href={t.a_div_wrap_foot_href_208}>{t.a_div_wrap_foot_209}</a></div></footer>
 <script is:inline set:html={"\n(function(){\n  const images=document.querySelectorAll('img[data-src]');\n  const loadImage=(img)=>{\n    if(!img.dataset.src)return;\n    img.addEventListener('load',()=>img.classList.add('is-loaded'),{once:true});\n    img.src=img.dataset.src;\n    img.removeAttribute('data-src');\n  };\n  if(!('IntersectionObserver' in window)){\n    images.forEach(loadImage);\n    return;\n  }\n  const observer=new IntersectionObserver((entries,obs)=>{\n    entries.forEach(entry=>{\n      if(!entry.isIntersecting)return;\n      loadImage(entry.target);\n      obs.unobserve(entry.target);\n    });\n  },{rootMargin:'300px 0px'});\n  images.forEach(img=>observer.observe(img));\n})();\n"}></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer is:inline></script>
