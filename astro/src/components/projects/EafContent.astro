@@ -1,7 +1,9 @@
 ---
 import { localeUrl, localizedPath, type Lang } from '../../lib/site';
+import GlassSurface from '../GlassSurface.astro';
+import SiteFooter from '../SiteFooter.astro';
 import copy from '../../i18n/eaf.json';
-interface Props {lang:Lang}
+interface Props {lang: Lang}
 const {lang}=Astro.props;
 const t=copy[lang];
 const archive=localizedPath(lang,'eao');
@@ -10,35 +12,98 @@ const archive=localizedPath(lang,'eao');
   <main class="eaf-wrap" id="content">
     <section class="eaf-hero" aria-labelledby="eaf-title">
       <div class="eaf-hero-copy">
-        <p class="eaf-eyebrow"><img src="/assets/eaf.svg" alt="" width="40" height="40" />{t.eyebrow}</p>
-        <h1 id="eaf-title">Enterprise AI Foundation<span>{t.subtitle}</span></h1>
+        <p class="eaf-eyebrow"><img src="/assets/eaf.svg" width="36" height="36" alt="" />{t.eyebrow}</p>
+        <h1 id="eaf-title"><span class="eaf-wordmark">EAF<span>.</span></span><span class="eaf-name">{t.name}</span></h1>
+        <p class="eaf-subtitle">{t.subtitle}</p>
         <p class="eaf-lead">{t.lead}</p>
-        <div class="eaf-actions"><a class="eaf-button primary" href="#architecture">{t.architectureLink}<span aria-hidden="true">↓</span></a><a class="eaf-button" href="#status">{t.statusLink}</a></div>
+        <div class="eaf-actions">
+          <GlassSurface as="a" class="eaf-button eaf-button-primary" href="#architecture"><span>{t.architectureLink}</span><span aria-hidden="true">↓</span></GlassSurface>
+          <a class="eaf-link" href="#status">{t.statusLink}<span aria-hidden="true">↘</span></a>
+        </div>
         <p class="eaf-status"><span aria-hidden="true"></span>{t.status}</p>
       </div>
-      <figure class="eaf-diagram" aria-labelledby="eaf-diagram-title">
-        <div class="eaf-diagram-head"><span id="eaf-diagram-title">{t.diagramLabel}</span><span class="eaf-diagram-indicator" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="eaf-node client"><strong>{t.client}</strong><small>{t.clientDetail}</small></div>
-        <div class="eaf-wire" aria-hidden="true"></div>
-        <div class="eaf-boundary">
-          <div class="eaf-boundary-title"><strong>{t.boundary}</strong><small>{t.boundaryDetail}</small></div>
-          <div class="eaf-branch" aria-hidden="true"></div>
-          <div class="eaf-paths">
-            <div class="eaf-path"><span>{t.filePath}</span><div class="eaf-node resource"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="24" height="9" rx="2"/><rect x="4" y="18" width="24" height="9" rx="2"/><path d="M8 9.5h2M8 22.5h2M14 9.5h10M14 22.5h10"/></svg><strong>{t.nas}</strong><small>{t.nasDetail}</small></div></div>
-            <div class="eaf-path"><span>{t.knowledgePath}</span><div class="eaf-node resource"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 5 22 5 22 0V8M5 16c0 5 22 5 22 0"/></svg><strong>{t.knowledge}</strong><small>{t.knowledgeDetail}</small></div></div>
-          </div>
-        </div>
-        <figcaption>{t.caption}</figcaption>
+      <figure class="eaf-hero-art">
+        <svg class="eaf-foundation-art" viewBox="0 0 600 540" aria-hidden="true">
+          <defs>
+            <linearGradient id="eaf-plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ffff" stop-opacity=".84"/><stop offset=".53" stop-color="#91c8d3" stop-opacity=".32"/><stop offset="1" stop-color="#81b5ba" stop-opacity=".7"/></linearGradient>
+            <linearGradient id="eaf-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#c8e8e8"/><stop offset="1" stop-color="#659aa2"/></linearGradient>
+            <linearGradient id="eaf-side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7bbac4" stop-opacity=".65"/><stop offset="1" stop-color="#4b8592" stop-opacity=".28"/></linearGradient>
+            <linearGradient id="eaf-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#a5d7d2" stop-opacity=".45"/></linearGradient>
+            <radialGradient id="eaf-floor"><stop stop-color="#467981" stop-opacity=".26"/><stop offset="1" stop-color="#467981" stop-opacity="0"/></radialGradient>
+            <filter id="eaf-soft"><feGaussianBlur stdDeviation="14"/></filter>
+          </defs>
+          <ellipse cx="300" cy="455" rx="258" ry="74" fill="url(#eaf-floor)" filter="url(#eaf-soft)"/>
+          <g fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"><path d="M55 387 300 251 545 387 300 523Z"/><path d="M105 415 350 279M155 443 400 307M205 471 450 335M255 499 500 363M105 359 350 495M155 331 400 467M205 303 450 439M255 275 500 411"/></g>
+          <g id="eaf-art-base">
+            <path d="M75 356 300 232 525 356 300 480Z" fill="url(#eaf-plate)" stroke="url(#eaf-edge)" stroke-width="2"/>
+            <path d="M75 356 300 480 525 356V374L300 499 75 374Z" fill="url(#eaf-side)" stroke="url(#eaf-edge)" stroke-width="1.5"/>
+            <path d="M92 356 300 241 508 356 300 471Z" fill="none" stroke="#fff" stroke-opacity=".8"/>
+            <path d="M146 356 300 271 454 356 300 441Z" fill="none" stroke="currentColor" stroke-opacity=".24" stroke-width="1.5"/>
+          </g>
+          <g id="eaf-art-mid">
+            <path d="M96 268 300 155 504 268 300 381Z" fill="url(#eaf-plate)" stroke="url(#eaf-edge)" stroke-width="2"/>
+            <path d="M96 268 300 381 504 268V283L300 397 96 283Z" fill="url(#eaf-side)" stroke="url(#eaf-edge)" stroke-width="1.5"/>
+            <path d="M112 268 300 164 488 268 300 372Z" fill="none" stroke="#fff" stroke-opacity=".8"/>
+            <path d="M167 267 300 193 433 267 300 341Z" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+            <path d="M235 267 300 230 365 267 300 304Z" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-opacity=".5"/>
+          </g>
+          <g id="eaf-art-top">
+            <path d="M118 179 300 78 482 179 300 280Z" fill="url(#eaf-top)" stroke="url(#eaf-edge)" stroke-width="2"/>
+            <path d="M118 179 300 280 482 179V194L300 296 118 194Z" fill="url(#eaf-side)" stroke="url(#eaf-edge)" stroke-width="1.5"/>
+            <path d="M134 179 300 87 466 179 300 271Z" fill="none" stroke="#fff" stroke-opacity=".9"/>
+            <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="m300 134 66 37-66 37-66-37z"/><path d="m234 183 66 37 66-37"/><path d="m234 195 66 37 66-37"/></g>
+          </g>
+          <g id="eaf-art-tethers" fill="none" stroke="currentColor" stroke-opacity=".47" stroke-width="1.5" stroke-dasharray="3 7"><path d="M75 356 118 179M525 356 482 179M300 480V280"/></g>
+        </svg>
+        <figcaption><span>EAF / 01</span><span>{t.heroCaption}</span></figcaption>
       </figure>
     </section>
-    <div class="eaf-facts" aria-label={lang==='zh'?'架构特点':'Architecture characteristics'}>{t.quickFacts.map(([n,label])=><div><strong>{n}</strong><span>{label}</span></div>)}</div>
-    <section class="eaf-section" aria-labelledby="eaf-principles-title"><p class="eaf-kicker">01 / PRINCIPLES</p><h2 id="eaf-principles-title">{t.whyTitle}</h2><p class="eaf-intro">{t.whyIntro}</p><div class="eaf-grid">{t.principles.map(([h,p],i)=><article class="eaf-card"><span class="eaf-index">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
-    <section class="eaf-section" id="architecture"><p class="eaf-kicker">02 / CAPABILITIES</p><h2>{t.architectureTitle}</h2><p class="eaf-intro">{t.architectureIntro}</p><div class="eaf-two">{t.channels.map(([h,p],i)=><article class="eaf-card eaf-channel"><span class="eaf-index">{i===0?'01 / SOURCE FILES':'02 / KNOWLEDGE'}</span><h3>{h}</h3><p>{p}</p><ul class="eaf-ops">{t.channelOps[i].map(op=><li>{op}</li>)}</ul></article>)}</div><h3 class="eaf-flow-title">{t.flowTitle}</h3><ol class="eaf-flow">{t.flow.map(([h,p],i)=><li><span class="eaf-index">0{i+1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol></section>
-    <section class="eaf-section" id="capabilities"><p class="eaf-kicker">03 / USE CASES</p><h2>{t.useTitle}</h2><p class="eaf-intro">{t.useIntro}</p><div class="eaf-grid">{t.uses.map(([h,p],i)=><article class="eaf-card eaf-use"><span class="eaf-index">0{i+1}</span><h3>{h}</h3><p>{p}</p><ol>{t.useSteps[i].map(step=><li>{step}</li>)}</ol></article>)}</div></section>
-    <section class="eaf-section" id="security"><p class="eaf-kicker">04 / SECURITY</p><h2>{t.securityTitle}</h2><p class="eaf-intro">{t.securityIntro}</p><div class="eaf-two">{t.security.map(([h,p],i)=><article class="eaf-card eaf-security"><span class="eaf-index">0{i+1}</span><div><h3>{h}</h3><p>{p}</p></div></article>)}</div></section>
-    <section class="eaf-section" id="status"><p class="eaf-kicker">05 / DEVELOPMENT STATUS</p><h2>{t.progressTitle}</h2><p class="eaf-intro">{t.progressIntro}</p><div class="eaf-two"><article class="eaf-card eaf-verified"><h3>{t.verifiedTitle}</h3><ul class="eaf-checklist">{t.verified.map(item=><li>{item}</li>)}</ul></article><article class="eaf-card eaf-roadmap"><h3>{t.nextTitle}</h3><ul class="eaf-checklist">{t.next.map(item=><li>{item}</li>)}</ul></article></div></section>
-    <section class="eaf-section" id="faq"><p class="eaf-kicker">06 / FAQ</p><h2>{t.faqTitle}</h2><div class="eaf-faq">{t.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
-    <section class="eaf-closing"><h2>{t.closingTitle}</h2><p>{t.closingText}</p><a class="eaf-button primary" href={localeUrl(lang,'projects')}>{t.allProjects}<span aria-hidden="true">↗</span></a></section>
+    <section class="eaf-manifesto eaf-section" aria-labelledby="eaf-principles-title">
+      <div class="eaf-section-label"><span>01</span><span>{lang==='zh'?'项目理念':'THE FOUNDATION'}</span></div>
+      <div><h2 id="eaf-principles-title">{t.whyTitle}</h2><p class="eaf-intro">{t.whyIntro}</p></div>
+      <div class="eaf-principles">{t.principles.map(([h,p],i)=><article><span class="eaf-small-index">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div>
+    </section>
+    <section class="eaf-section eaf-resources" id="architecture">
+      <div class="eaf-section-label"><span>02</span><span>{lang==='zh'?'核心能力':'CAPABILITIES'}</span></div>
+      <h2>{t.architectureTitle}</h2><p class="eaf-intro">{t.architectureIntro}</p>
+      <div class="eaf-resource-stage">
+        <figure class="eaf-diagram" aria-label={t.diagramLabel}>
+          <svg viewBox="0 0 620 320" class="eaf-resource-art" aria-hidden="true">
+            <defs><linearGradient id="eaf-wire-ink"><stop stop-color="#6aabb5"/><stop offset="1" stop-color="#7abda6"/></linearGradient></defs>
+            <g class="eaf-wire-group" fill="none" stroke="url(#eaf-wire-ink)" stroke-width="2.4" stroke-linecap="round">
+              <path class="eaf-resource-wire" d="M310 104V157C310 180 174 152 174 208"/>
+              <path class="eaf-resource-wire" d="M310 104V157C310 180 446 152 446 208"/>
+            </g>
+            <g class="eaf-visual-hub"><rect x="246" y="20" width="128" height="84" rx="25" fill="var(--eaf-visual-fill)" stroke="var(--eaf-visual-rim)" stroke-width="1.5"/><g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="m310 37 31 17-31 17-31-17z"/><path d="m279 62 31 17 31-17m-62 9 31 17 31-17"/></g></g>
+            <g class="eaf-visual-file"><rect x="103" y="208" width="142" height="88" rx="23" fill="var(--eaf-visual-fill)" stroke="var(--eaf-visual-rim)" stroke-width="1.5"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M146 233h20l8 8h28v31h-56z"/><path d="M146 241h56"/></g></g>
+            <g class="eaf-visual-knowledge"><rect x="375" y="208" width="142" height="88" rx="23" fill="var(--eaf-visual-fill)" stroke="var(--eaf-visual-rim)" stroke-width="1.5"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M423 233h19q11 0 11 10v29q-9-6-19-6h-11zm46 0h-16v39q9-6 19-6h6v-33z"/></g></g>
+          </svg>
+          <figcaption>{t.caption}</figcaption>
+        </figure>
+        <div class="eaf-channel-grid">{t.channels.map(([h,p],i)=><GlassSurface as="article" class="eaf-glass eaf-channel"><div class="eaf-glass-content"><span class="eaf-small-index">0{i+1} / {i===0?'FILES':'KNOWLEDGE'}</span><h3>{h}</h3><p>{p}</p></div></GlassSurface>)}</div>
+      </div>
+      <div class="eaf-workflow"><h3>{t.flowTitle}</h3><ol>{t.flow.map(([h,p],i)=><li><span>0{i+1}</span><strong>{h}</strong><small>{p}</small></li>)}</ol></div>
+    </section>
+    <section class="eaf-section" id="capabilities">
+      <div class="eaf-section-label"><span>03</span><span>{lang==='zh'?'实际应用':'IN PRACTICE'}</span></div>
+      <h2>{t.useTitle}</h2><p class="eaf-intro">{t.useIntro}</p>
+      <div class="eaf-use-list">{t.uses.map(([h,p],i)=><article class="eaf-use"><span class="eaf-use-number">0{i+1}</span><div><h3>{h}</h3><p>{p}</p></div><ol aria-label={h}>{t.useSteps[i].map(s=><li>{s}</li>)}</ol></article>)}</div>
+    </section>
+    <section class="eaf-section eaf-security-section" id="security">
+      <div class="eaf-section-label"><span>04</span><span>{lang==='zh'?'权限与治理':'GOVERNANCE'}</span></div>
+      <div class="eaf-security-heading"><h2>{t.securityTitle}</h2><p class="eaf-intro">{t.securityIntro}</p></div>
+      <div class="eaf-security-list">{t.security.map(([h,p],i)=><article class="eaf-security"><span class="eaf-small-index">0{i+1}</span><div><h3>{h}</h3><p>{p}</p></div></article>)}</div>
+    </section>
+    <section class="eaf-section" id="status">
+      <div class="eaf-section-label"><span>05</span><span>STATUS</span></div><h2>{t.progressTitle}</h2><p class="eaf-intro">{t.progressIntro}</p>
+      <div class="eaf-status-grid"><article class="eaf-verified"><h3>{t.verifiedTitle}</h3><ul>{t.verified.map(item=><li>{item}</li>)}</ul></article><article class="eaf-roadmap"><h3>{t.nextTitle}</h3><ul>{t.next.map(item=><li>{item}</li>)}</ul></article></div>
+    </section>
+    <section class="eaf-section" id="faq"><div class="eaf-section-label"><span>06</span><span>FAQ</span></div><h2>{t.faqTitle}</h2><div class="eaf-faq">{t.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+    <section class="eaf-closing"><img src="/assets/eaf.svg" alt="" width="54" height="54"/><h2>{t.closingTitle}</h2><p>{t.closingText}</p><div class="eaf-actions"><GlassSurface as="a" class="eaf-button" href={localeUrl(lang,'projects')}><span>{t.allProjects}</span><span aria-hidden="true">↗</span></GlassSurface><a class="eaf-link" href={archive}>{t.archive}</a></div></section>
   </main>
-  <footer class="eaf-wrap eaf-footer"><span>{t.footer}</span><a href={archive}>{t.archive}</a></footer>
+  <SiteFooter {lang}/>
 </div>
+<script is:inline defer src="/assets/vendor/gsap/3.15.0/gsap.min.js"></script>
+<script is:inline defer src="/assets/vendor/gsap/3.15.0/ScrollTrigger.min.js"></script>
+<script is:inline defer src="/assets/vendor/gsap/3.15.0/DrawSVGPlugin.min.js"></script>
+<script is:inline defer src="/assets/eaf-motion.js?v=20261129-editorial1"></script>
