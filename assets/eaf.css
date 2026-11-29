@@ -1,8 +1,9 @@
 /* EAF editorial design — one shared environment, existing GlassSurface optics. */
 body.eaf-page{--eaf-ink:#0b1820;--eaf-secondary:#344b54;--eaf-muted:#47616b;--eaf-accent:#166b70;--eaf-line:rgba(31,70,78,.19);--eaf-visual-fill:#e4f0f0;--eaf-visual-rim:#77a5aa;--eaf-env:#edf3f4;--eaf-optic-rim:rgba(255,255,255,.88);--eaf-optic-tint:rgba(248,253,253,.15);--eaf-shadow:rgba(28,68,78,.14);background:var(--eaf-env);color:var(--eaf-ink);isolation:isolate}
 :root[data-theme=dark] body.eaf-page{--eaf-ink:#f2f7f8;--eaf-secondary:#d0e0e3;--eaf-muted:#b2c8ce;--eaf-accent:#98dcd5;--eaf-line:rgba(210,239,239,.22);--eaf-visual-fill:#25424a;--eaf-visual-rim:#65949a;--eaf-env:#14252d;--eaf-optic-rim:rgba(209,242,241,.39);--eaf-optic-tint:rgba(19,45,50,.12);--eaf-shadow:rgba(0,0,0,.28)}
-body.eaf-page::before{position:fixed;inset:0;width:100%;height:100lvh;opacity:1;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 76% 88% at 90% 15%,#b9d9d8 0%,transparent 79%),radial-gradient(ellipse 55% 74% at 4% 90%,#e5dfd5 0%,transparent 83%),linear-gradient(137deg,#f7f9fa 0%,#edf3f4 65%,#d8e8e9 100%)}
-:root[data-theme=dark] body.eaf-page::before{background:radial-gradient(ellipse 70% 88% at 90% 12%,#294b52 0%,transparent 82%),radial-gradient(ellipse 60% 75% at 5% 90%,#343b40 0%,transparent 86%),linear-gradient(138deg,#131d25,#1a3039 66%,#13232d)}
+body.eaf-page{background:radial-gradient(ellipse 76% 88% at 90% 15%,#b9d9d8 0%,transparent 79%),radial-gradient(ellipse 55% 74% at 4% 90%,#e5dfd5 0%,transparent 83%),linear-gradient(137deg,#f7f9fa 0%,#edf3f4 65%,#d8e8e9 100%);background-attachment:fixed}
+body.eaf-page::before{content:none}
+:root[data-theme=dark] body.eaf-page{background:radial-gradient(ellipse 70% 88% at 90% 12%,#294b52 0%,transparent 82%),radial-gradient(ellipse 60% 75% at 5% 90%,#343b40 0%,transparent 86%),linear-gradient(138deg,#131d25,#1a3039 66%,#13232d);background-attachment:fixed}
 body.eaf-page .seo-breadcrumbs{width:min(1200px,calc(100% - 48px));margin:0 auto;padding-top:112px;color:var(--eaf-muted);position:relative;z-index:1}
 body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-content{font-family:var(--apple-font-family,system-ui,sans-serif);font-size:16px;line-height:1.65;color:var(--eaf-ink)}
@@ -70,3 +71,8 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-foundation-art #eaf-art-top>g{stroke:#21666b}
 
 .eaf-content h2{text-wrap:balance}
+
+@media(max-width:760px){body.eaf-page,:root[data-theme=dark] body.eaf-page{background-attachment:scroll}}
+
+/* Keep every semantic region above the page backdrop, including wrapped main/footer. */
+body.eaf-page > .eaf-content,body.eaf-page > .seo-breadcrumbs{position:relative;z-index:1}
