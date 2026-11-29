@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 for(const locale of ['zh','en'] as const){
  const route=locale==='en'?'/en/eaf/':'/eaf/';
- test('EAF '+locale+' editorial glass, motion and responsive layout',async({page})=>{
+ test('EAF '+locale+' editorial glass, motion and responsive layout',async({page},testInfo)=>{
    const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
    for(const [width,height] of [[1440,900],[1280,720],[820,1180],[390,844],[375,667],[360,740]]){
      await page.setViewportSize({width,height});await page.goto(route);
@@ -23,7 +23,7 @@ for(const locale of ['zh','en'] as const){
      await expect(glass.locator(':scope > .lg-glass-specular')).toHaveCount(1);
      await expect(glass).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
    }
-   await page.setViewportSize({width:1440,height:900});await page.goto(route);
+   await page.setViewportSize(testInfo.project.name==='mobile-chromium'?{width:390,height:844}:{width:1440,height:900});await page.goto(route);
    await page.waitForFunction(()=>!!(window as any).ScrollTrigger?.getById('eaf-resource-structure'));
    await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';(window as any).ScrollTrigger.refresh()});
    const before=await page.evaluate(()=>document.documentElement.scrollHeight);
@@ -67,11 +67,11 @@ test('EAF visual review captures',async({page},testInfo)=>{
   await page.waitForFunction(()=>!!(window as any).ScrollTrigger?.getById('eaf-resource-structure'));
   await page.evaluate(()=> (window as any).ScrollTrigger.refresh());
   for(const [id,name] of [['eaf-hero-assembly','hero'],['eaf-resource-structure','resource']]){
-    for(const progress of [0,.2,.45,.7,1,.45,0]){
+    for(const [index,progress] of [0,.2,.45,.7,1,.45,0].entries()){
       const y=await page.evaluate(({id,progress})=>{const t=(window as any).ScrollTrigger.getById(id);const y=Math.max(0,Math.round(t.start+(t.end-t.start)*progress));window.scrollTo(0,y);return y},{id,progress});
       await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=2,y);
       await page.evaluate(()=> (window as any).ScrollTrigger.update());
-      await page.screenshot({path:testInfo.outputPath('eaf-review-motion-'+name+'-'+Math.round(progress*100)+'.png')});
+      await page.screenshot({path:testInfo.outputPath('eaf-review-motion-'+name+'-'+(index>4?'reverse-':'forward-')+Math.round(progress*100)+'.png')});
     }
   }
 });

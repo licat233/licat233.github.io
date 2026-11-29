@@ -68,3 +68,5 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 
 /* The emblem is painted on the pale top plate, including dark mode. */
 .eaf-foundation-art #eaf-art-top>g{stroke:#21666b}
+
+.eaf-content h2{text-wrap:balance}

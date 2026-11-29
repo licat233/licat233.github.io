@@ -30,6 +30,7 @@
       ;
     // Persistent icons originate centrally and separate into complementary roles.
     // All actual resource descriptions remain ordinary static DOM below.
+    gsap.set(wires,{drawSVG:'0%'});
     const resourceTl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
       id:'eaf-resource-structure',trigger:stage,start:()=>innerWidth<=860?'top 52%':'top 49%',end:()=>innerWidth<=860?'top 24%':'top 12%',scrub:true,invalidateOnRefresh:true
     }});
@@ -37,7 +38,7 @@
       .fromTo(file,{x:80,y:-45,scale:.78,transformOrigin:'50% 50%'},{x:0,y:0,scale:1,duration:1.35},'separate')
       .fromTo(knowledge,{x:-80,y:-45,scale:.78,transformOrigin:'50% 50%'},{x:0,y:0,scale:1,duration:1},'separate')
       .fromTo(hub,{y:34,scale:.86,transformOrigin:'50% 50%'},{y:0,scale:1,duration:.8},'separate')
-      .fromTo(wires,{drawSVG:'0%'},{drawSVG:'100%',duration:.75,stagger:.09},'separate+=.60')
+      .to(wires,{drawSVG:'100%',duration:.6,stagger:.08},'separate+=1.05')
       ;
     return()=>{heroTl.scrollTrigger?.kill();resourceTl.scrollTrigger?.kill();};
   });
