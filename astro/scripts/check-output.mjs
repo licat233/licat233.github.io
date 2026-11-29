@@ -73,9 +73,18 @@ for (const slug of projectSlugs) {
   assert(html.includes('hreflang="en" href="https://licat.xyz/en/'+slug+'/"'),'English alternate missing '+filename);
   assert(html.includes('hreflang="x-default" href="https://licat.xyz/'+slug+'/"'),'Default alternate missing '+filename);
   assert(html.includes('class="site-context"'),'Shared project context missing '+filename);
-  for(const key of primaryKeys){
-   const url='/'+prefix+(key==='home'?'':key+'/');
-   assert(html.includes('href="'+url+'"'),'Project navigation missing '+url+' '+filename);
+  if (slug === 'eao') {
+   assert((html.match(/<nav\b/g)||[]).length === 1, 'EAO must have exactly one chapter nav '+filename);
+   assert(html.includes('class="site-context" role="navigation"') && !html.includes('site-context__links'), 'EAO must use breadcrumb-only context '+filename);
+   for(const key of ['home','projects']){
+    const url='/'+prefix+(key==='home'?'':key+'/');
+    assert(html.includes('href="'+url+'"'),'EAO breadcrumb missing '+url+' '+filename);
+   }
+  } else {
+   for(const key of primaryKeys){
+    const url='/'+prefix+(key==='home'?'':key+'/');
+    assert(html.includes('href="'+url+'"'),'Project navigation missing '+url+' '+filename);
+   }
   }
  }
 }

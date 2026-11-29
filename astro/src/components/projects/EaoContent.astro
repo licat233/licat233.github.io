@@ -1,6 +1,5 @@
 ---
 import { localizedPath, localeUrl, type Lang } from '../../lib/site';
-import ProjectSiteContext from './ProjectSiteContext.astro';
 import copy from '../../i18n/projects/eao.json';
 interface Props {lang:Lang}
 const {lang}=Astro.props;
@@ -17,7 +16,13 @@ const projectName="Enterprise AI Office";
 <div class="lang-switch" role="group" aria-label={t.div_lang_switch_aria_label_7}>{lang === 'en' && <><span class="lang-current" lang="en" aria-current="page">EN</span></>}<a class="lang" lang={t.a_lang_lang_8} hreflang={t.a_lang_hreflang_9} href={localizedPath(lang === 'zh' ? 'en' : 'zh', 'eao')}>{t.a_lang_10}</a>{lang === 'zh' && <><span class="lang-current" lang="zh-CN" aria-current="page">中文</span></>}</div>
 </div>
 </div></nav>
-<ProjectSiteContext {lang} name={projectName} />
+<div class="site-context" role="navigation" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑导航'}>
+  <div class="site-context__path">
+    <a href={localeUrl(lang,'home')}>Licat</a><span aria-hidden="true">›</span>
+    <a href={localeUrl(lang,'projects')}>{lang === 'en' ? 'Projects' : '项目'}</a><span aria-hidden="true">›</span>
+    <strong aria-current="page">{projectName}</strong>
+  </div>
+</div>
 <main>
 <header class="hero"><div class="wrap"><div class="hero-grid"><div><h1>{t.h1_div_div_hero_grid_11}<span>{t.span_h1_div_div_hero_grid_12}</span></h1><p class="lead">{t.p_lead_13}</p><div class="actions"><a class="btn primary" href="#work">{t.a_btn_primary_14}</a><a class="btn" href="#departments">{t.a_btn_15}</a></div></div>
 <div class="hero-visual hero-visual--devices"><img class="hero-devices-image" src={t.img_hero_devices_image_src_16} alt={t.img_hero_devices_image_alt_17} width="1448" height="1086" decoding="async" fetchpriority="high" /></div>
@@ -95,3 +100,26 @@ const projectName="Enterprise AI Office";
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer is:inline></script>
 <script src="/eao/assets/eao-scroll-motion.js?v=perf-20261012" defer is:inline></script>
 <script src="/eao/assets/eao-redesign.js?v=original-20261008" is:inline></script>
+
+<style is:global>
+  /* EAO owns one floating chapter navigation. Keep it in normal flow so
+     the retirement notice and breadcrumb cannot start underneath it. */
+  body.eao-v2 { overflow-x: clip; }
+  body.eao-v2 > nav.eao-optical-surface {
+    position: sticky;
+    margin: .75rem auto 0;
+  }
+  body.eao-v2 > .site-context {
+    width: min(var(--eao-max, 1180px), calc(100% - 2rem));
+    margin: 1rem auto 0;
+    padding: 0 .25rem;
+    color: var(--eao-muted);
+    font-size: .8125rem;
+    line-height: 1.6;
+  }
+  body.eao-v2 > .site-context .site-context__path { gap: .25rem .5rem; }
+  body.eao-v2 > .site-context a:hover { text-decoration: underline; }
+  body.eao-v2 > .site-context a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  body.eao-v2 > .site-context [aria-current="page"] { color: var(--eao-ink); }
+  body.eao-v2 > main > .hero { padding-top: clamp(2rem, 5vw, 4rem); }
+</style>
