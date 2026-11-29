@@ -1,8 +1,8 @@
 /* EAF: one scenic environment, neutral optical material, open editorial content. */
-body.eaf-page{--eaf-ink:#101e25;--eaf-secondary:#20353d;--eaf-muted:#314850;--eaf-accent:#15565b;--eaf-line:rgb(25 55 62 / .19);--eaf-env:#edf3f4;--eaf-rim:rgb(255 255 255 / .87);--eaf-tint:rgb(250 253 255 / .12);--eaf-frost:blur(2.35px) saturate(125%) brightness(1.015);--eaf-shadow:rgb(20 48 58 / .16);background:var(--eaf-env);color:var(--eaf-ink);isolation:isolate}
+body.eaf-page{--eaf-ink:#101e25;--eaf-secondary:#20353d;--eaf-muted:#263b43;--eaf-accent:#15565b;--eaf-line:rgb(25 55 62 / .19);--eaf-env:#edf3f4;--eaf-rim:rgb(255 255 255 / .87);--eaf-tint:rgb(250 253 255 / .12);--eaf-frost:blur(2.35px) saturate(125%) brightness(1.015);--eaf-shadow:rgb(20 48 58 / .16);background:var(--eaf-env);color:var(--eaf-ink);isolation:isolate}
 :root[data-theme=dark] body.eaf-page{--eaf-ink:#f5f8fa;--eaf-secondary:#e0ebef;--eaf-muted:#d3e2e7;--eaf-accent:#b1e0db;--eaf-line:rgb(226 239 244 / .24);--eaf-env:#14252d;--eaf-rim:rgb(231 244 251 / .4);--eaf-tint:rgb(8 24 32 / .11);--eaf-frost:blur(2.1px) saturate(127%);--eaf-shadow:rgb(0 0 0 / .25);background:var(--eaf-env)}
 /* Dedicated fixed scenery is always behind the semantic content. No section fills. */
-body.eaf-page::before{content:"";position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:1;filter:none;background:linear-gradient(110deg,rgb(244 248 249 / .85),rgb(232 242 244 / .58)),url("/assets/licat-hero.webp") 58% center/cover no-repeat}
+body.eaf-page::before{content:"";position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:1;filter:none;background:linear-gradient(110deg,rgb(244 248 249 / .85),rgb(232 242 244 / .66)),url("/assets/licat-hero.webp") 58% center/cover no-repeat}
 :root[data-theme=dark] body.eaf-page::before{background:linear-gradient(110deg,rgb(10 22 29 / .90),rgb(12 30 38 / .76)),url("/assets/licat-hero.webp") 58% center/cover no-repeat;opacity:1;filter:none}
 body.eaf-page > .eaf-content,body.eaf-page > .seo-breadcrumbs{position:relative;z-index:1}
 body.eaf-page .seo-breadcrumbs{width:min(1200px,calc(100% - 48px));margin:0 auto;padding-top:112px;color:var(--eaf-muted)}
@@ -15,7 +15,7 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-wordmark{display:block;font-size:clamp(100px,13vw,180px);line-height:.88;letter-spacing:-.075em;font-weight:780;margin-left:-.035em}
 .eaf-name{display:block;font-size:clamp(24px,3vw,43px);line-height:1.12;margin-top:24px;letter-spacing:-.04em}
 .eaf-subtitle{font-weight:650;font-size:clamp(20px,2vw,28px);margin:20px 0 12px;letter-spacing:-.025em}
-.eaf-lead,.eaf-intro{font-size:clamp(17px,1.5vw,20px);line-height:1.75;color:var(--eaf-secondary);max-width:660px;margin:0}
+.eaf-lead,.eaf-intro{font-size:clamp(17px,1.5vw,20px);line-height:1.75;color:var(--eaf-secondary);max-width:660px;margin:0;text-wrap:pretty}
 .eaf-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px;align-items:center}
 .eaf-status{font-size:13px;color:var(--eaf-muted);margin:0}
 .eaf-content :is(.eaf-glass,.eaf-button).liquid-demo{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--eaf-rim);background:transparent;color:var(--eaf-ink);box-shadow:0 16px 36px var(--eaf-shadow),inset 0 1px 0 var(--eaf-rim)}
@@ -30,8 +30,8 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-button:hover{color:var(--eaf-accent)}.eaf-button:active{transform:scale(.98)}
 .eaf-hero-art,.eaf-diagram{margin:0;text-align:center;min-width:0}
 .eaf-sculpture{position:relative;height:clamp(325px,40vw,480px);overflow:clip;isolation:auto}
-.eaf-content .eaf-plate.liquid-demo{position:absolute;width:61%;aspect-ratio:1.19;left:19.5%;top:50%;border-radius:clamp(30px,5vw,62px);transform-origin:50% 50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 18px 40px var(--eaf-shadow),inset 0 1px 0 var(--eaf-rim)}
-.eaf-plate-base{transform:translate(-15%,0%) rotate(-12deg);z-index:1}
+.eaf-content .eaf-plate.liquid-demo{position:absolute;width:52%;aspect-ratio:1.19;left:24%;top:50%;border-radius:clamp(30px,5vw,62px);transform-origin:50% 50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 18px 40px var(--eaf-shadow),inset 0 1px 0 var(--eaf-rim)}
+.eaf-plate-base{transform:translate(-15%,-12%) rotate(-12deg);z-index:1}
 .eaf-plate-middle{transform:translate(15%,-48%) rotate(10deg);z-index:2}
 .eaf-plate-top{transform:translate(0,-95%) rotate(-4deg);z-index:3}
 .eaf-plate-mark{width:55%;color:var(--eaf-accent);display:grid;place-items:center;pointer-events:none}

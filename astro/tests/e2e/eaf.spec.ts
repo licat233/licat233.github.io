@@ -7,6 +7,10 @@ for(const locale of ['zh','en'] as const){
      await page.setViewportSize({width,height});await page.goto(route);
      await expect(page.locator('main h1')).toHaveCount(1);
      await expect(page.locator('.site-header')).toHaveCount(1);
+     await page.emulateMedia({reducedMotion:'reduce'});
+     const crop=await page.locator('.eaf-sculpture').evaluate(el=>{const a=el.getBoundingClientRect();return [...el.querySelectorAll('.eaf-plate')].map(p=>{const b=p.getBoundingClientRect();return Math.max(a.top-b.top,b.bottom-a.bottom,a.left-b.left,b.right-a.right)})});
+     expect(Math.max(...crop)).toBeLessThanOrEqual(2);
+     await page.emulateMedia({reducedMotion:'no-preference'});
      await expect(page.locator('.eaf-lenses .eaf-glass')).toHaveCount(2);
      await expect(page.locator('#security .eaf-security')).toHaveCount(4);
      await expect(page.locator('#status .eaf-verified')).toBeVisible();
