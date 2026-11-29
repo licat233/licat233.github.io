@@ -7,7 +7,7 @@ for(const locale of ['zh','en'] as const){
      await page.setViewportSize({width,height});await page.goto(route);
      await expect(page.locator('main h1')).toHaveCount(1);
      await expect(page.locator('.site-header')).toHaveCount(1);
-     await expect(page.locator('.eaf-channel-grid .eaf-glass')).toHaveCount(2);
+     await expect(page.locator('.eaf-lenses .eaf-glass')).toHaveCount(2);
      await expect(page.locator('#security .eaf-security')).toHaveCount(4);
      await expect(page.locator('#status .eaf-verified')).toBeVisible();
      await expect(page.locator('#faq details')).toHaveCount(5);
@@ -32,15 +32,15 @@ for(const locale of ['zh','en'] as const){
      const expected=await page.evaluate(progress=>{const st=(window as any).ScrollTrigger.getById('eaf-resource-structure');const y=Math.round(st.start+(st.end-st.start)*progress);window.scrollTo(0,y);return y},progress);
      await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=2,expected);
      await page.evaluate(()=> (window as any).ScrollTrigger.update());
-     samples.push(await page.evaluate(()=>Number((window as any).gsap.getProperty(document.querySelector('.eaf-visual-file'),'x'))));
+     samples.push(await page.evaluate(()=>Number((window as any).gsap.getProperty(document.querySelector('.eaf-visual-file'),'xPercent'))));
    }
-   expect(samples[0]-samples[4]).toBeGreaterThan(60);
+   expect(samples[0]-samples[4]).toBeGreaterThan(35);
    expect(samples[2]).toBeGreaterThan(samples[4]+5);
    expect(Math.abs(samples[2]-samples[5])).toBeLessThan(4);
    expect(Math.abs(samples[0]-samples[6])).toBeLessThan(4);
    expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(before);
    await page.emulateMedia({reducedMotion:'reduce'});await page.reload();
-   await expect(page.locator('.eaf-glass-content').first()).toBeVisible();expect(await page.evaluate(()=>!(window as any).ScrollTrigger?.getById('eaf-resource-structure'))).toBe(true);
+   await expect(page.locator('.eaf-lead')).toBeVisible();expect(await page.evaluate(()=>!(window as any).ScrollTrigger?.getById('eaf-resource-structure'))).toBe(true);
    expect(errors).toEqual([]);
  });
 }
@@ -99,3 +99,14 @@ for(const lang of ['zh','en']){
   }
  });
 }
+
+test('EAF uses neutral full-rim glass and no decorative numerical UI',async({page})=>{
+ await page.goto('/eaf/');
+ await expect(page.locator('.eaf-facts,.eaf-small-index,.eaf-section-label,.eaf-use-number,.eaf-card')).toHaveCount(0);
+ for(const theme of ['light','dark']){
+  await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+  const styles=await page.locator('.eaf-content main .liquid-demo').evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);const filter=getComputedStyle(el.querySelector('.lg-glass-filter')!);return {colors:[s.borderTopColor,s.borderRightColor,s.borderBottomColor,s.borderLeftColor],widths:[s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth],blur:filter.backdropFilter,background:s.backgroundColor}}));
+  for(const s of styles){expect(new Set(s.colors).size).toBe(1);expect(new Set(s.widths).size).toBe(1);expect(s.blur).toContain('blur(');expect(s.background).toBe('rgba(0, 0, 0, 0)')}
+  expect(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage)).toContain('licat-hero');
+ }
+});

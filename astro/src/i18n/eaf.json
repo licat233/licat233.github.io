@@ -2,32 +2,17 @@
   "zh": {
     "title": "EAF — 企业 AI 基础设施",
     "description": "Enterprise AI Foundation（EAF）是独立于 AI 模型和 Agent 的企业 AI 基础设施，为授权范围内的企业文件访问、知识检索与业务协作提供支持。",
-    "eyebrow": "LICAT / PROJECT 01",
     "name": "Enterprise AI Foundation",
     "subtitle": "企业自己的 AI 基础设施",
-    "lead": "企业已有的文件、知识与权限体系，不必随着 AI 平台一起更换。EAF 让 AI 在企业授权范围内使用这些资源。",
+    "lead": "让 AI 使用企业自己的文件和知识。保留现有资源与授权体系，不必为更换 AI 平台重新建设数据底座。",
     "architectureLink": "了解 EAF",
     "statusLink": "开发进展",
     "status": "持续开发 · 参考部署已验证",
-    "heroCaption": "企业资源长期保留，AI 应用可以演进。",
+    "heroCaption": "企业资源与 AI 应用的关系示意",
     "whyTitle": "AI 可以换，企业的数据不必搬。",
-    "whyIntro": "EAF 不做另一个聊天平台，也不重复开发 Agent。它只解决企业资源如何被 AI 使用的问题。",
-    "principles": [
-      [
-        "企业文件",
-        "原始资料保留在企业自己的存储系统中。"
-      ],
-      [
-        "企业知识",
-        "可检索的知识辅助查找信息，并与原始资料相互核对。"
-      ],
-      [
-        "授权访问",
-        "AI 按企业授权范围开展工作；部门间的强制隔离仍在验收。"
-      ]
-    ],
-    "architectureTitle": "两种资源，一套底座。",
-    "architectureIntro": "查找知识时使用知识库，核对原始资料时回到文件；需要交付成果时，在获授权的范围内保存。",
+    "whyIntro": "EAF 不做另一个聊天平台，也不重复开发 Agent。它专注于企业资源如何被 AI 使用。",
+    "architectureTitle": "文件与知识，互为补充。",
+    "architectureIntro": "从知识中发现线索，回到原始文件核对信息，在授权范围内保存工作成果。",
     "channels": [
       [
         "原始文件",
@@ -39,25 +24,7 @@
       ]
     ],
     "diagramLabel": "企业资源能力示意",
-    "diagramHub": "企业 AI 基础设施",
-    "diagramFiles": "原始文件",
-    "diagramKnowledge": "企业知识",
     "caption": "能力关系示意，不代表内部实现架构。",
-    "flowTitle": "从资料到成果",
-    "flow": [
-      [
-        "查找",
-        "定位相关资料"
-      ],
-      [
-        "核对",
-        "核验原始信息"
-      ],
-      [
-        "交付",
-        "保存业务成果"
-      ]
-    ],
     "useTitle": "让 AI 参与实际工作。",
     "useIntro": "以下为参考部署支持的典型业务流程。",
     "uses": [
@@ -153,38 +120,22 @@
     ],
     "allProjects": "返回项目列表",
     "archive": "EAO 历史项目",
-    "closingTitle": "让 AI 使用企业自己的资料。",
-    "closingText": "Enterprise AI Foundation · 闭源开发中"
+    "closingTitle": "企业的数据，企业自己掌握。"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
     "description": "Enterprise AI Foundation (EAF) is model- and agent-independent enterprise infrastructure supporting authorized file access, knowledge retrieval and business collaboration.",
-    "eyebrow": "LICAT / PROJECT 01",
     "name": "Enterprise AI Foundation",
     "subtitle": "Your enterprise AI foundation",
-    "lead": "Your existing files, knowledge and access policies shouldn't have to change with your AI platform. EAF gives authorized AI clients access to those resources.",
+    "lead": "Let AI work with your own files and knowledge. Keep existing resources and access policies without rebuilding your data foundation every time you change AI platforms.",
     "architectureLink": "Explore EAF",
     "statusLink": "Development status",
     "status": "Active development · Reference deployment validated",
-    "heroCaption": "Enterprise resources endure. AI applications evolve.",
+    "heroCaption": "Conceptual relationship between enterprise resources and AI applications",
     "whyTitle": "Change the AI, not your data.",
-    "whyIntro": "EAF isn't another chat platform or agent runtime. Its focus is how AI can use enterprise resources.",
-    "principles": [
-      [
-        "Enterprise files",
-        "Original materials remain in the enterprise's own storage."
-      ],
-      [
-        "Enterprise knowledge",
-        "Searchable knowledge helps find information and verify it against source materials."
-      ],
-      [
-        "Authorized access",
-        "AI works within authorized scopes; enforceable cross-department isolation remains under validation."
-      ]
-    ],
-    "architectureTitle": "Two resources. One foundation.",
-    "architectureIntro": "Search knowledge to find information, return to source files to verify it, and save deliverables within authorized scopes.",
+    "whyIntro": "EAF isn't another chat platform or agent runtime. It focuses on how AI can use enterprise resources.",
+    "architectureTitle": "Files and knowledge, together.",
+    "architectureIntro": "Discover relevant knowledge, verify against original files, and save work within authorized scopes.",
     "channels": [
       [
         "Source files",
@@ -196,25 +147,7 @@
       ]
     ],
     "diagramLabel": "Enterprise resource capabilities",
-    "diagramHub": "Enterprise AI foundation",
-    "diagramFiles": "Source files",
-    "diagramKnowledge": "Knowledge",
     "caption": "Conceptual capability diagram; not the internal implementation.",
-    "flowTitle": "From materials to deliverables",
-    "flow": [
-      [
-        "Find",
-        "Locate relevant material"
-      ],
-      [
-        "Verify",
-        "Check original information"
-      ],
-      [
-        "Deliver",
-        "Save business outputs"
-      ]
-    ],
     "useTitle": "AI in everyday work.",
     "useIntro": "Illustrative workflows supported by the reference deployment.",
     "uses": [
@@ -310,7 +243,6 @@
     ],
     "allProjects": "Back to projects",
     "archive": "Historical EAO project",
-    "closingTitle": "Make AI work with your own data.",
-    "closingText": "Enterprise AI Foundation · Closed-source development"
+    "closingTitle": "Keep enterprise data in your hands."
   }
 }
