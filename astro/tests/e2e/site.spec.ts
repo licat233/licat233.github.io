@@ -369,10 +369,10 @@ test('project and Skill pages load with correct site hierarchy',async ({page})=>
  await page.goto('/projects/');
  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/projects/');
  await expect(page.locator('.site-section-card')).toHaveCount(8);
- await page.locator('.site-section-card[href="/eao/"]').click();
- await expect(page).toHaveURL(/\/eao\/$/);
- await expect(page.locator('.site-context')).toContainText('Enterprise AI Office');
- await expect(page.locator('.site-context a[href="/projects/"]').first()).toBeVisible();
+ await page.locator('.site-section-card[href="/eaf/"]').click();
+ await expect(page).toHaveURL(/\/eaf\/$/);
+ await expect(page.locator('.seo-breadcrumbs')).toContainText('Enterprise AI Foundation');
+ await expect(page.locator('.site-header a[href="/projects/"]').first()).toBeVisible();
  await page.goto('/skills/');
  await expect(page.locator('.site-section-card')).toHaveCount(await discoveredSkillCountPromise);
 });
@@ -384,7 +384,7 @@ test('critical local links and assets return no HTTP errors', async ({page}) => 
      failures.push(response.status() + ' ' + response.url());
  });
  for (const route of ['/', '/en/', '/projects/', '/skills/', '/blog/', '/en/blog/',
-                      '/prompts/', '/en/prompts/', '/eao/', '/toolscout/en/']) {
+                      '/prompts/', '/en/prompts/', '/eaf/', '/en/eaf/', '/eao/', '/toolscout/en/']) {
    await page.goto(route, {waitUntil:'domcontentloaded'});
    await expect(page.locator('main').first()).toBeAttached();
    await page.waitForTimeout(120);
@@ -532,7 +532,7 @@ test('shared GlassSurface keeps link, button, nav, and footer semantics',async (
    await expect(page.locator('header.site-header.liquid-demo nav')).toBeVisible();
    await expect(page.locator('button.theme-toggle.liquid-demo')).toHaveCount(1);
    await expect(page.locator('.site-header a.github-cta.liquid-demo')).toHaveAttribute('href','https://github.com/licat233');
-   await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/eao/en/':'/eao/');
+   await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/en/eaf/':'/eaf/');
    await expect(page.locator('footer.site-footer.liquid-demo')).toHaveCount(1);
    await expect(page.locator('#projects a.project.liquid-demo')).toHaveCount(8);
    await expect(page.locator('#skills article.skill-card.liquid-demo')).toHaveCount(await discoveredSkillCountPromise);
@@ -588,7 +588,7 @@ test('AI toolkit links real published sources in both languages and preserves gl
    await expect(cards.nth(0)).toHaveAttribute('href',en?'/en/skills/':'/skills/');
    await expect(cards.nth(1)).toHaveAttribute('href',en?'/en/prompts/':'/prompts/');
    await expect(cards.nth(2)).toHaveAttribute('href',en?'/toolscout/en/':'/toolscout/zh/');
-   await expect(cards.nth(3)).toHaveAttribute('href',en?'/eao/en/':'/eao/');
+   await expect(cards.nth(3)).toHaveAttribute('href',en?'/en/eaf/':'/eaf/');
    await expect(cards.nth(4)).toHaveAttribute('href',en?'/armor-memory/':'/armor-memory/zh/');
    await expect(page.locator('.site-header .lang a').filter({hasText:en?'中':'EN'}))
      .toHaveAttribute('href',en?'/ai/':'/en/ai/');

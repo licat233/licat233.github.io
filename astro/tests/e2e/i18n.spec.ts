@@ -62,3 +62,16 @@ test('featured and directory project links retain the language of their entry pa
     }
   }
 });
+
+test('EAF native locale routes use one shared layout and reciprocal alternatives', async ({page,request}) => {
+  for(const [route,lang,other] of [['/eaf/','zh-CN','/en/eaf/'],['/en/eaf/','en','/eaf/']]){
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://licat.xyz'+route);
+    await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href','https://licat.xyz/eaf/');
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href','https://licat.xyz/en/eaf/');
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('.site-header .lang a[data-locale="'+(lang==='en'?'zh':'en')+'"]')).toHaveAttribute('href',other);
+  }
+  expect((await request.get('/eaf/en/')).status()).toBe(404);
+});

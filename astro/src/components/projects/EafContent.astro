@@ -1,0 +1,21 @@
+---
+import { localeUrl, type Lang } from '../../lib/site';
+import copy from '../../i18n/eaf.json';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const archive=lang==='en'?'/eao/en/':'/eao/';
+---
+<div class="eaf-content">
+<main class="wrap" id="content">
+  <section class="hero"><div><div class="eyebrow"><img src="/assets/eaf.svg" alt="" width="36" height="36" /> ENTERPRISE AI FOUNDATION / ACTIVE PROJECT</div><h1>Enterprise AI Foundation<span>{t.subtitle}</span></h1><p class="lead">{t.lead}</p><div class="actions"><a class="button" href="#architecture">{t.architectureLink}</a><a class="button secondary" href="#status">{t.statusLink}</a></div><p class="status">{t.status}</p></div>
+    <figure class="diagram"><div class="diagram-label">{t.diagramLabel}</div><div class="node">{t.client}<small>{t.clientDetail}</small></div><div class="connector" aria-hidden="true">↓</div><div class="node foundation">{t.access}<small>Remote Desktop Commander</small></div><div class="connector" aria-hidden="true">↙ &nbsp;&nbsp;&nbsp;&nbsp; ↘</div><div class="split"><div class="node">{t.nas}<small>{t.nasDetail}</small></div><div class="node">{t.knowledge}<small>{t.knowledgeDetail}</small></div></div><figcaption>{t.caption}</figcaption></figure>
+  </section>
+  <section class="section"><div class="kicker">01 / PRINCIPLES</div><h2>{t.whyTitle}</h2><p class="section-intro">{t.whyIntro}</p><div class="grid">{t.principles.map(([h,p],i)=><article class="tile"><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
+  <section class="section" id="architecture"><div class="kicker">02 / ARCHITECTURE</div><h2>{t.architectureTitle}</h2><p class="section-intro">{t.architectureIntro}</p><div class="two">{t.channels.map(([h,p],i)=><article class="tile"><span class="num">{i===0?'01 / SOURCE':'02 / KNOWLEDGE'}</span><h3>{h}</h3><p>{p}</p></article>)}</div><h3 style="margin-top:30px">{t.flowTitle}</h3><div class="flow">{t.flow.map(([h,p],i)=><div><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>)}</div><div class="tags"><span>NAS / SMB</span><span>WeKnora</span><span>Remote Desktop Commander</span><span>Python</span></div></section>
+  <section class="section" id="capabilities"><div class="kicker">03 / USE CASES</div><h2>{t.useTitle}</h2><p class="section-intro">{t.useIntro}</p><div class="grid">{t.uses.map(([h,p],i)=><article class="tile"><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
+  <section class="section" id="status"><div class="kicker">04 / DEVELOPMENT STATUS</div><h2>{t.progressTitle}</h2><p class="section-intro">{t.progressIntro}</p><div class="two"><article class="tile"><h3>{t.verifiedTitle}</h3><ul class="facts">{t.verified.map(item=><li>{item}</li>)}</ul></article><article class="tile"><h3>{t.nextTitle}</h3><ul class="facts">{t.next.map(item=><li>{item}</li>)}</ul></article></div></section>
+  <section class="section faq"><div class="kicker">05 / FAQ</div><h2>{t.faqTitle}</h2>{t.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
+</main>
+<footer class="wrap footer"><span>{t.footer}</span><span><a href={localeUrl(lang,'projects')}>{t.allProjects}</a> · <a href={archive}>{t.archive}</a></span></footer>
+</div>

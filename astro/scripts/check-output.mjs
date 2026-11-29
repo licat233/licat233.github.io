@@ -63,7 +63,6 @@ for(const [filename,lang,active] of core){
  }
 }
 const independent=[
- 'eaf/index.html','eaf/en/index.html',
  'eao/index.html','eao/en/index.html','eao/zh/index.html',
  'toolscout/zh/index.html','toolscout/en/index.html',
  ...['ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81'].flatMap(x=>[x+'/index.html',x+'/zh/index.html'])
@@ -73,7 +72,7 @@ for(const filename of independent){
  assert(html.length>500,'Missing independent project '+filename);
  assert(!/\{%\s*include /.test(html),'Project Liquid not expanded '+filename);
  assert(html.includes('class="site-context"'),'Project site context missing '+filename);
- const language=/^(eao|eaf)\//.test(filename) ? (filename.includes('/en/')?'en':'zh')
+ const language=filename.startsWith('eao/') ? (filename.includes('/en/')?'en':'zh')
    : filename.startsWith('toolscout/') ? (filename.startsWith('toolscout/en/')?'en':'zh')
    : (filename.includes('/zh/')?'zh':'en');
  for(const key of primaryKeys){
@@ -131,16 +130,20 @@ assert(sitemapIndex.includes('<loc>https://licat.xyz/sitemap-0.xml</loc>'),
   'Official Sitemap Index must reference sitemap-0.xml');
 assert(!/<xhtml:link\b/.test(sitemap),
   'Sitemap should not duplicate hreflang declarations already present in page HTML');
-for(const [route,lang,other] of [['eaf/index.html','zh-CN','/eaf/en/'],['eaf/en/index.html','en','/eaf/']]){
+for(const [route,lang,other] of [['eaf/index.html','zh-CN','/en/eaf/'],['en/eaf/index.html','en','/eaf/']]){
  const html=await read(route);
  const url='https://licat.xyz/'+route.replace(/index\.html$/,'');
  assert(html.includes('lang="'+lang+'"') && html.includes('rel="canonical" href="'+url+'"'),'EAF locale/canonical mismatch '+route);
  assert(html.includes('href="'+other+'"') && sitemap.includes(url),'EAF locale link or sitemap missing '+route);
+ assert(html.includes('hreflang="en" href="https://licat.xyz/en/eaf/"') && html.includes('hreflang="zh-CN" href="https://licat.xyz/eaf/"'),'EAF reciprocal hreflang missing '+route);
+ assert(html.includes('class="seo-breadcrumbs"') && html.includes('/assets/eaf.css'),'EAF must use native shared layout '+route);
 }
 for(const route of ['index.html','en/index.html','projects/index.html','en/projects/index.html','ai/index.html','en/ai/index.html']){
  const html=await read(route);
- assert(html.includes('href="'+(route.startsWith('en/')?'/eaf/en/':'/eaf/')+'"'),'EAF project entrance missing '+route);
+ assert(html.includes('href="'+(route.startsWith('en/')?'/en/eaf/':'/eaf/')+'"'),'EAF project entrance missing '+route);
 }
+assert(!sitemap.includes('https://licat.xyz/eaf/en/'),'Unpublished nonstandard EAF route must not enter sitemap');
+try{await stat(path.join(root,'eaf/en/index.html'));throw Error('Nonstandard EAF locale output must not exist')}catch(error){if(error?.code!=='ENOENT')throw error}
 const promptCatalogue = JSON.parse(await readFile(new URL('../src/data/prompts.json', import.meta.url), 'utf8'));
 assert(promptCatalogue.length === 18, 'Expected 18 unique prompt pages including both original and V2.0 DetailFlow prompts');
 const promptSlugs = promptCatalogue.map(item => item.slug);
@@ -289,16 +292,16 @@ for(const dir of ['en','de','fr']){
  catch(error){if(error?.code!=='ENOENT')throw error}
 }
 for(const page of ['index.astro','ai/index.astro','blog/index.astro','blog/[slug].astro',
-                   'projects/index.astro','skills/index.astro','resources/index.astro','prompts/index.astro','prompts/[id].astro']){
+                   'projects/index.astro','eaf/index.astro','skills/index.astro','resources/index.astro','prompts/index.astro','prompts/[id].astro']){
  const sourceFile=await source('src/pages/[...locale]/'+page);
  assert(sourceFile.includes('localePaths'),'Route must come from shared locale data: '+page);
 }
 const englishHome=await read('en/index.html');
-assert(englishHome.includes('href="/eao/en/"'),
- 'English homepage links to Chinese EAO project page');
+assert(englishHome.includes('href="/en/eaf/"'),
+ 'English homepage links to wrong EAF locale');
 const englishProjects=await read('en/projects/index.html');
-assert(englishProjects.includes('href="/eao/en/"'),
- 'English projects page links to Chinese EAO project page');
+assert(englishProjects.includes('href="/en/eaf/"'),
+ 'English projects page links to wrong EAF locale');
 assert((await source('src/components/home/FeaturedProjects.astro')).includes('getProjects()'),
  'Featured cards must use the same projects collection as the Projects category');
 assert((await source('src/components/home/HomeSkills.astro')).includes('getSkills()'),

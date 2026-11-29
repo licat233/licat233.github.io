@@ -11,7 +11,7 @@ await rm(publicDir,{recursive:true,force:true});
 await mkdir(publicDir,{recursive:true});
 // The repository groups standalone sites in public-sites/, but their published
 // URL paths remain unchanged (e.g. public-sites/eao/ -> /eao/).
-const publicSites=['eaf','eao','toolscout','ai-writing-audit','armor-memory',
+const publicSites=['eao','toolscout','ai-writing-audit','armor-memory',
  'disable-macos-auto-updates','greenram','opencore-h81',
  'lottery-calculate','demo','previews'];
 const sections=['assets','prompts','en/prompts/content','skills'];
@@ -186,7 +186,7 @@ function addSocialPreview(html) {
  addName('twitter:image', defaultSocialImage);
  return html.replace(/<\/head>/i, additions.join('\n')+'\n</head>');
 }
-const microsites=['eaf','eao','toolscout','ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81','lottery-calculate'];
+const microsites=['eao','toolscout','ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81','lottery-calculate'];
 for(const dir of microsites){
  const pending=[path.join(publicDir,dir)];
  while(pending.length){
@@ -204,7 +204,7 @@ for(const dir of microsites){
    if(dir==='eao' && ['index.html','zh/index.html','en/index.html'].includes(landing)) {
      const english=landing==='en/index.html';
      const archiveNotice=english?'EAO is retired. This page is preserved as a historical project record.':'EAO 已停止维护，本页仅保留为历史项目记录。';
-     const current=english?'/eaf/en/':'/eaf/';
+     const current=english?'/en/eaf/':'/eaf/';
      html=html.replace(/<body\\b[^>]*>/i, match=>match+'<aside style="position:relative;z-index:30;padding:12px 20px;background:#10263a;color:#fff;text-align:center;font:14px/1.5 system-ui">'+archiveNotice+' <a style="color:#a7f3d0;text-decoration:underline" href="'+current+'">'+(english?'Explore the current EAF project':'查看当前 EAF 项目')+'</a></aside>');
    }
    if(['index.html','zh/index.html','en/index.html'].includes(landing) &&
