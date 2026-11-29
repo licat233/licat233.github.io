@@ -1,0 +1,68 @@
+---
+import { localizedPath, localeUrl, type Lang } from '../../lib/site';
+import ProjectSiteContext from './ProjectSiteContext.astro';
+import copy from '../../i18n/projects/greenram.json';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const projectName="GreenRAM";
+---
+
+<header class="project-nav">
+  <div class="nav-row">
+    <a class="brand" href={localeUrl(lang, 'home')}>
+      <img src="/assets/licat-logo.svg" alt="" />
+      <span class="brand-text"><strong>LICAT</strong><small>{t.small_span_brand_text_1}</small></span>
+    </a>
+    <div class="nav-links"><a href="#highlights" class="is-active">{t.a_is_active_2}</a><a href="#details">{t.a_div_nav_links_3}</a><a href="#use">{t.a_div_nav_links_4}</a><a href="#notes">{t.a_div_nav_links_5}</a></div>
+    <div class="nav-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+<svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.2v2.2M12 19.6v2.2M4.1 4.1l1.6 1.6M18.3 18.3l1.6 1.6M2.2 12h2.2M19.6 12h2.2M4.1 19.9l1.6-1.6M18.3 5.7l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.2 8.2 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+</button>
+      <a class="lang-btn" href={localizedPath(lang === 'zh' ? 'en' : 'zh', 'greenram')}>{t.a_lang_btn_6}</a>
+      <a class="repo-btn" href="https://github.com/licat233/greenram" target="_blank" rel="noreferrer"><span>GitHub</span><b>↗</b></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<ProjectSiteContext {lang} name={projectName} />
+<section class="hero" data-ghost="RAM / PRESSURE">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">PRODUCT · SWIFT · MACOS</p>
+      <h1>{t.h1_div_div_shell_hero_grid_7}<em>{t.em_h1_div_div_shell_hero_grid_8}</em></h1>
+      <p class="lede">{t.p_lede_9}</p>
+      <div class="actions">
+        <a class="btn primary" href="#highlights">{t.a_btn_primary_10}</a>
+        <a class="btn" href="https://github.com/licat233/greenram" target="_blank" rel="noreferrer">{t.a_btn_11}</a>
+      </div>
+      <div class="meta-row"><span>Swift</span><span>macOS 13+</span><span>Universal 2</span><span>{t.span_div_meta_row_12}</span></div>
+    </div>
+    <div class="visual"><div class="visual-inner"><div class="app-shot"><figure><img src="https://raw.githubusercontent.com/licat233/greenram/main/docs/screenshots/menu.png" alt={t.img_figure_div_app_shot_alt_13} /></figure><figure><img src="https://raw.githubusercontent.com/licat233/greenram/main/docs/screenshots/settings.png" alt={t.img_figure_div_app_shot_alt_14} /></figure></div></div></div>
+  </div>
+</section>
+<section class="section" id="highlights"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_15}</p><h2>{t.h2_div_div_section_head_16}</h2></div><p class="section-note">{t.p_section_note_17}</p></div><div class="cards">
+<article class="card"><b class="num">01</b><h3>{t.h3_article_card_18}</h3><p>{t.p_article_card_19}</p></article>
+<article class="card"><b class="num">02</b><h3>{t.h3_article_card_20}</h3><p>{t.p_article_card_21}</p></article>
+<article class="card"><b class="num">03</b><h3>{t.h3_article_card_22}</h3><p>{t.p_article_card_23}</p></article>
+</div></div></section>
+<section class="section" id="details"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_24}</p><h2>{t.h2_div_div_section_head_25}</h2></div><p class="section-note">{t.p_section_note_26}</p></div><div class="table">
+<div class="table-row"><b>{t.b_div_table_row_27}</b><span>{t.span_div_table_row_28}</span></div>
+<div class="table-row"><b>{t.b_div_table_row_29}</b><span>{t.span_div_table_row_30}</span></div>
+<div class="table-row"><b>{t.b_div_table_row_31}</b><span>{t.span_div_table_row_32}</span></div>
+</div></div></section>
+<section class="section" id="use"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_33}</p><h2>{t.h2_div_div_section_head_34}</h2></div><p class="section-note">{t.p_section_note_35}</p></div>
+<pre class="code"><span class="accent">swift build</span> -c release
+
+<span class="accent">swift run</span> GreenRAM</pre>
+<div class="note">{t.div_note_36}</div></div></section>
+<section class="section" id="notes"><div class="shell"><div class="callout"><h3>{t.h3_div_callout_37}</h3><p>{t.p_div_callout_38}</p></div></div></section>
+</main>
+
+<footer class="footer"><div class="shell footer-row">
+  <span>{t.span_div_shell_footer_row_39}</span>
+  <div><a href={localeUrl(lang, 'home')}>{t.a_div_div_shell_footer_row_40}</a> · <a href="https://github.com/licat233/greenram" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div></footer>
+<script src="/assets/project-page.js" is:inline></script>

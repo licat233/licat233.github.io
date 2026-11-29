@@ -1,0 +1,79 @@
+---
+import { localizedPath, localeUrl, type Lang } from '../../lib/site';
+import ProjectSiteContext from './ProjectSiteContext.astro';
+import copy from '../../i18n/projects/ai-writing-audit.json';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const projectName="ai-writing-audit";
+---
+
+<header class="project-nav">
+  <div class="nav-row">
+    <a class="brand" href={localeUrl(lang, 'home')}>
+      <img src="/assets/licat-logo.svg" alt="" />
+      <span class="brand-text"><strong>LICAT</strong><small>{t.small_span_brand_text_1}</small></span>
+    </a>
+    <div class="nav-links"><a href="#highlights" class="is-active">{t.a_is_active_2}</a><a href="#details">{t.a_div_nav_links_3}</a><a href="#use">{t.a_div_nav_links_4}</a><a href="#notes">{t.a_div_nav_links_5}</a></div>
+    <div class="nav-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+<svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.2v2.2M12 19.6v2.2M4.1 4.1l1.6 1.6M18.3 18.3l1.6 1.6M2.2 12h2.2M19.6 12h2.2M4.1 19.9l1.6-1.6M18.3 5.7l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.2 8.2 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+</button>
+      <a class="lang-btn" href={localizedPath(lang === 'zh' ? 'en' : 'zh', 'ai-writing-audit')}>{t.a_lang_btn_6}</a>
+      <a class="repo-btn" href="https://github.com/licat233/ai-writing-audit" target="_blank" rel="noreferrer"><span>GitHub</span><b>↗</b></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<ProjectSiteContext {lang} name={projectName} />
+<section class="hero" data-ghost="WRITE / AUDIT">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">ACTIVE SKILL · PYTHON · MIT</p>
+      <h1>{t.h1_div_div_shell_hero_grid_7}<em>{t.em_h1_div_div_shell_hero_grid_8}</em></h1>
+      <p class="lede">{t.p_lede_9}</p>
+      <div class="actions">
+        <a class="btn primary" href="#highlights">{t.a_btn_primary_10}</a>
+        <a class="btn" href="https://github.com/licat233/ai-writing-audit" target="_blank" rel="noreferrer">{t.a_btn_11}</a>
+      </div>
+      <div class="meta-row"><span>Python 3.9+</span><span>MIT</span><span>Codex · Claude Code · Hermes</span><span>v0.4.0</span></div>
+    </div>
+    <div class="visual"><div class="visual-inner"><div class="flow">
+<div class="score-card"><div><strong>{t.strong_div_div_score_card_12}</strong><small>{t.small_div_div_score_card_13}</small></div><span class="score-pill">detect</span></div>
+<div class="flow-arrow">↓</div>
+<div class="score-card"><div><strong>{t.strong_div_div_score_card_14}</strong><small>{t.small_div_div_score_card_15}</small></div><span class="score-pill">risk</span></div>
+<div class="flow-arrow">↓</div>
+<div class="score-card"><div><strong>{t.strong_div_div_score_card_16}</strong><small>{t.small_div_div_score_card_17}</small></div><span class="score-pill">repair</span></div>
+<div class="flow-arrow">↓</div>
+<div class="score-card"><div><strong>{t.strong_div_div_score_card_18}</strong><small>{t.small_div_div_score_card_19}</small></div><span class="score-pill">verify</span></div>
+</div></div></div>
+  </div>
+</section>
+<section class="section" id="highlights"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_20}</p><h2>{t.h2_div_div_section_head_21}</h2></div><p class="section-note">{t.p_section_note_22}</p></div><div class="cards">
+<article class="card"><b class="num">01</b><h3>{t.h3_article_card_23}</h3><p>{t.p_article_card_24}</p></article>
+<article class="card"><b class="num">02</b><h3>{t.h3_article_card_25}</h3><p>{t.p_article_card_26}</p></article>
+<article class="card"><b class="num">03</b><h3>{t.h3_article_card_27}</h3><p>{t.p_article_card_28}</p></article>
+</div></div></section>
+<section class="section" id="details"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_29}</p><h2>{t.h2_div_div_section_head_30}</h2></div><p class="section-note">{t.p_section_note_31}</p></div><div class="table">
+<div class="table-row"><b>avoid-ai-writing</b><span>{t.span_div_table_row_32}</span></div>
+<div class="table-row"><b>humanizer</b><span>{t.span_div_table_row_33}</span></div>
+<div class="table-row"><b>no-ai-slop</b><span>{t.span_div_table_row_34}</span></div>
+<div class="table-row"><b>Native layer</b><span>{t.span_div_table_row_35}</span></div>
+</div></div></section>
+<section class="section" id="use"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_36}</p><h2>{t.h2_div_div_section_head_37}</h2></div><p class="section-note">{t.p_section_note_38}</p></div>
+<pre class="code"><span class="accent">python3</span> scripts/audit.py article.md \
+  --mode detect \
+  --language auto \
+  --profile general \
+  --format markdown</pre>
+<div class="note">{t.div_note_39}</div></div></section>
+<section class="section" id="notes"><div class="shell"><div class="callout"><h3>{t.h3_div_callout_40}</h3><p>{t.p_div_callout_41}</p></div></div></section>
+</main>
+
+<footer class="footer"><div class="shell footer-row">
+  <span>{t.span_div_shell_footer_row_42}</span>
+  <div><a href={localeUrl(lang, 'home')}>{t.a_div_div_shell_footer_row_43}</a> · <a href="https://github.com/licat233/ai-writing-audit" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div></footer>
+<script src="/assets/project-page.js" is:inline></script>

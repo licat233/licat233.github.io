@@ -11,9 +11,7 @@ await rm(publicDir,{recursive:true,force:true});
 await mkdir(publicDir,{recursive:true});
 // The repository groups standalone sites in public-sites/, but their published
 // URL paths remain unchanged (e.g. public-sites/eao/ -> /eao/).
-const publicSites=['eao','toolscout','ai-writing-audit','armor-memory',
- 'disable-macos-auto-updates','greenram','opencore-h81',
- 'lottery-calculate','demo','previews'];
+const publicSites=['eao','lottery-calculate','demo','previews'];
 const sections=['assets','prompts','en/prompts/content','skills'];
 for(const dir of [...sections,...publicSites]){
  const dest=path.join(publicDir,dir);
@@ -186,7 +184,7 @@ function addSocialPreview(html) {
  addName('twitter:image', defaultSocialImage);
  return html.replace(/<\/head>/i, additions.join('\n')+'\n</head>');
 }
-const microsites=['eao','toolscout','ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81','lottery-calculate'];
+const microsites=['eao'];
 for(const dir of microsites){
  const pending=[path.join(publicDir,dir)];
  while(pending.length){
@@ -201,12 +199,6 @@ for(const dir of microsites){
    html=html.replace(/\{%\s*include site-context\.html\s+lang=['"]([^'"]+)['"]\s+project=['"]([^'"]+)['"]\s*%\}/g,(_m,lang,project)=>siteContext(lang,project,html));
    if(/\{%\s*include /.test(html))throw Error('Unresolved legacy Liquid include: '+p);
    const landing=path.relative(path.join(publicDir,dir),p).replaceAll(path.sep,'/');
-   if(dir==='eao' && ['index.html','zh/index.html','en/index.html'].includes(landing)) {
-     const english=landing==='en/index.html';
-     const archiveNotice=english?'EAO is retired. This page is preserved as a historical project record.':'EAO 已停止维护，本页仅保留为历史项目记录。';
-     const current=english?'/en/eaf/':'/eaf/';
-     html=html.replace(/<body\\b[^>]*>/i, match=>match+'<aside style="position:relative;z-index:30;padding:12px 20px;background:#10263a;color:#fff;text-align:center;font:14px/1.5 system-ui">'+archiveNotice+' <a style="color:#a7f3d0;text-decoration:underline" href="'+current+'">'+(english?'Explore the current EAF project':'查看当前 EAF 项目')+'</a></aside>');
-   }
    if(['index.html','zh/index.html','en/index.html'].includes(landing) &&
       !/<meta\b[^>]*name=['\"]robots['\"][^>]*content=['\"][^'\"]*noindex/i.test(html)) {
      html=addAnalytics(html);
@@ -216,6 +208,21 @@ for(const dir of microsites){
    await writeFile(p,html);
   }
  }
+}
+// Historical aliases only; never index or advertise these paths. Delayed refresh
+// is not a permanent HTTP redirect. Indexing/traffic evidence is not available.
+const projectAliases = {
+  'eao/zh':'/eao/', 'eao/en':'/en/eao/',
+  'toolscout/zh':'/toolscout/', 'toolscout/en':'/en/toolscout/',
+  ...Object.fromEntries(['ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81'].map(slug=>[slug+'/zh','/'+slug+'/'])),
+};
+for (const [alias,target] of Object.entries(projectAliases)) {
+  const dir=path.join(publicDir,alias);
+  await mkdir(dir,{recursive:true});
+  const en=target.startsWith('/en/');
+  const title=en?'Project page moved':'项目页面已更新';
+  const label=en?'Open the project':'打开项目页面';
+  await writeFile(path.join(dir,'index.html'),`<!doctype html><html lang="${en?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="5;url=${target}"><link rel="canonical" href="https://licat.xyz${target}"><title>${title}</title></head><body><main><h1>${title}</h1><p><a href="${target}">${label}</a></p></main></body></html>`);
 }
 await writeFile(path.join(publicDir,'robots.txt'),
   'User-agent: *\nAllow: /\n\nSitemap: https://licat.xyz/sitemap-index.xml\n', 'utf8');

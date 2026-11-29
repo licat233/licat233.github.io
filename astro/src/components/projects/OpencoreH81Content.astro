@@ -1,0 +1,70 @@
+---
+import { localizedPath, localeUrl, type Lang } from '../../lib/site';
+import ProjectSiteContext from './ProjectSiteContext.astro';
+import copy from '../../i18n/projects/opencore-h81.json';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const projectName="OpenCore · Haswell H81";
+---
+
+<header class="project-nav">
+  <div class="nav-row">
+    <a class="brand" href={localeUrl(lang, 'home')}>
+      <img src="/assets/licat-logo.svg" alt="" />
+      <span class="brand-text"><strong>LICAT</strong><small>OpenCore · Haswell H81</small></span>
+    </a>
+    <div class="nav-links"><a href="#highlights" class="is-active">{t.a_is_active_1}</a><a href="#details">{t.a_div_nav_links_2}</a><a href="#use">{t.a_div_nav_links_3}</a><a href="#notes">{t.a_div_nav_links_4}</a></div>
+    <div class="nav-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+<svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2.2v2.2M12 19.6v2.2M4.1 4.1l1.6 1.6M18.3 18.3l1.6 1.6M2.2 12h2.2M19.6 12h2.2M4.1 19.9l1.6-1.6M18.3 5.7l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+<svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.2 8.2 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+</button>
+      <a class="lang-btn" href={localizedPath(lang === 'zh' ? 'en' : 'zh', 'opencore-h81')}>{t.a_lang_btn_5}</a>
+      <a class="repo-btn" href="https://github.com/licat233/EFI-OpenCore-i3-i5-haswell-cpu-h81-alc662-HD4600" target="_blank" rel="noreferrer"><span>GitHub</span><b>↗</b></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<ProjectSiteContext {lang} name={projectName} />
+<section class="hero" data-ghost="EFI / H81">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">OPENCORE · HASWELL · H81</p>
+      <h1>{t.h1_div_div_shell_hero_grid_6}<em>{t.em_h1_div_div_shell_hero_grid_7}</em></h1>
+      <p class="lede">{t.p_lede_8}</p>
+      <div class="actions">
+        <a class="btn primary" href="#highlights">{t.a_btn_primary_9}</a>
+        <a class="btn" href="https://github.com/licat233/EFI-OpenCore-i3-i5-haswell-cpu-h81-alc662-HD4600" target="_blank" rel="noreferrer">{t.a_btn_10}</a>
+      </div>
+      <div class="meta-row"><span>Shell</span><span>★ 26 · Fork 5</span><span>{t.span_div_meta_row_11}</span><span>Last push · 2023-02-02</span></div>
+    </div>
+    <div class="visual"><div class="visual-inner"><div class="terminal"><span class="dim">{t.span_dim_12}</span><br /><strong>Haswell i3 / i5</strong><br />{t.div_terminal_13}<br />HD4400 → HD4600<br />{t.div_terminal_14}<br /><br /><span class="dim">{t.span_dim_15}</span><br /><span class="accent">OpenCore 0.6.9</span> · High Sierra → Big Sur<br /><span class="accent">OpenCore 0.8.1</span> · Monterey<br /><br /><span class="ok">{t.span_ok_16}</span><br /><span class="ok">{t.span_ok_17}</span><br /><span class="warn">{t.span_warn_18}</span></div></div></div>
+  </div>
+</section>
+<section class="section" id="highlights"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_19}</p><h2>{t.h2_div_div_section_head_20}</h2></div><p class="section-note">{t.p_section_note_21}</p></div><div class="cards">
+<article class="card"><b class="num">01</b><h3>{t.h3_article_card_22}</h3><p>{t.p_article_card_23}</p></article>
+<article class="card"><b class="num">02</b><h3>{t.h3_article_card_24}</h3><p>{t.p_article_card_25}</p></article>
+<article class="card"><b class="num">03</b><h3>{t.h3_article_card_26}</h3><p>{t.p_article_card_27}</p></article>
+</div></div></section>
+<section class="section" id="details"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_28}</p><h2>{t.h2_div_div_section_head_29}</h2></div><p class="section-note">{t.p_section_note_30}</p></div><div class="table">
+<div class="table-row"><b>CPU</b><span>{t.span_div_table_row_31}</span></div>
+<div class="table-row"><b>{t.b_div_table_row_32}</b><span>Intel HD4600 + NVIDIA Quadro K600</span></div>
+<div class="table-row"><b>{t.b_div_table_row_33}</b><span>{t.span_div_table_row_34}</span></div>
+<div class="table-row"><b>{t.b_div_table_row_35}</b><span>16 GB DDR3 1600 MHz</span></div>
+<div class="table-row"><b>{t.b_div_table_row_36}</b><span>BCM94360CD / Fenvi T919</span></div>
+<div class="table-row"><b>{t.b_div_table_row_37}</b><span>ALC662</span></div>
+</div></div></section>
+<section class="section" id="use"><div class="shell"><div class="section-head"><div><p class="kicker">{t.p_kicker_38}</p><h2>{t.h2_div_div_section_head_39}</h2></div><p class="section-note">{t.p_section_note_40}</p></div><div class="cards">
+<article class="card wide"><h3>{t.h3_article_card_wide_41}</h3><p>{t.p_article_card_wide_42}</p></article>
+<article class="card wide"><h3>{t.h3_article_card_wide_43}</h3><p>{t.p_article_card_wide_44}</p></article>
+</div><div class="note">{t.div_note_45}</div></div></section>
+<section class="section" id="notes"><div class="shell"><div class="callout"><h3>{t.h3_div_callout_46}</h3><p>{t.p_div_callout_47}</p></div></div></section>
+</main>
+
+<footer class="footer"><div class="shell footer-row">
+  <span>{t.span_div_shell_footer_row_48}</span>
+  <div><a href={localeUrl(lang, 'home')}>{t.a_div_div_shell_footer_row_49}</a> · <a href="https://github.com/licat233/EFI-OpenCore-i3-i5-haswell-cpu-h81-alc662-HD4600" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div></footer>
+<script src="/assets/project-page.js" is:inline></script>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import Content from '../../../components/projects/DisableMacosAutoUpdatesContent.astro';
+import copy from '../../../i18n/projects/disable-macos-auto-updates.json';
+export function getStaticPaths() { return localePaths(); }
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const canonical=localizedPath(lang,'disable-macos-auto-updates');
+const zhHref=localizedPath('zh','disable-macos-auto-updates');
+const enHref=localizedPath('en','disable-macos-auto-updates');
+---
+<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="updates" pageClass="" breadcrumbTitle="disable-macos-auto-updates" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+  <Content {lang} />
+</BaseLayout>

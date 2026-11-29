@@ -4,6 +4,11 @@ import { localeUrl, type Lang, type NavKey } from '../lib/site';
 import { dictionary } from '../lib/translation';
 interface Props {
   lang: Lang;
+  /** Preserve established project-local navigation while sharing global locale/SEO. */
+  projectNavigation?: boolean;
+  projectIdentity?: string;
+  projectThemeColor?: string;
+  projectFavicon?: string;
   active: NavKey;
   title: string;
   breadcrumbTitle?: string;
@@ -47,6 +52,7 @@ const isSectionIndex = canonical === localeUrl(lang,active);
 const breadcrumbItems = active === 'home' ? [] : [
   {name:lang === 'en' ? 'Home' : '首页',url:localeUrl(lang,'home')},
   ...(['skills','prompts'].includes(active) ? [{name:labels.ai,url:localeUrl(lang,'ai')}] : []),
+  ...(active === 'projects' && !isSectionIndex ? [{name:labels.projects,url:localeUrl(lang,'projects')}] : []),
   ...(active === 'blog' && !isSectionIndex ? [{name:labels.blog,url:localeUrl(lang,'blog')}] : []),
   ...(active === 'prompts' && !isSectionIndex ? [{name:labels.prompts,url:localeUrl(lang,'prompts')}] : []),
   {name:isSectionIndex ? labels[active] : (breadcrumbTitle || title.replace(/ — Licat Prompts$/, '')),url:canonical},
@@ -57,6 +63,7 @@ const breadcrumbSchema = breadcrumbItems.length ? JSON.stringify({
     '@type':'ListItem',position:index+1,name:item.name,item:origin+item.url,
   })),
 }).replace(/</g,'\\u003c') : null;
+const { projectNavigation = false, projectIdentity, projectThemeColor, projectFavicon } = Astro.props;
 const fullTitle = exactTitle ? title : `${title} · Licat`;
 const resolvedSocialTitle = Astro.props.socialTitle ?? fullTitle;
 const resolvedSocialDescription = Astro.props.socialDescription ?? description;
@@ -85,7 +92,7 @@ if (Astro.currentLocale !== lang) {
 }
 ---
 <!doctype html>
-<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
+<html lang={lang === 'en' ? 'en' : 'zh-CN'} data-project={projectIdentity || undefined}>
 <head>
   <!-- Google Tag Manager -->
   <script is:inline>
@@ -99,8 +106,7 @@ if (Astro.currentLocale !== lang) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f2f7fa" media="(prefers-color-scheme:light)" />
-  <meta name="theme-color" content="#111416" media="(prefers-color-scheme:dark)" />
+  {projectThemeColor ? <meta name="theme-color" content={projectThemeColor} id={projectFavicon === "/eao/eao-logo.svg" ? "eao-theme-color" : undefined} /> : <><meta name="theme-color" content="#f2f7fa" media="(prefers-color-scheme:light)" /><meta name="theme-color" content="#111416" media="(prefers-color-scheme:dark)" /></>}
   <meta name="description" content={description} />
   <meta name="author" content="Licat" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -124,7 +130,7 @@ if (Astro.currentLocale !== lang) {
   {alternateZh && <link rel="alternate" hreflang="zh-CN" href={origin + alternateZh} />}
   {alternateEn && <link rel="alternate" hreflang="en" href={origin + alternateEn} />}
   <link rel="alternate" hreflang="x-default" href={origin + (alternateZh || canonical)} />
-  <link rel="icon" href="/assets/licat-logo.svg" type="image/svg+xml" />
+  <link rel="icon" href={projectFavicon || "/assets/licat-logo.svg"} type={projectFavicon?.endsWith(".ico") ? "image/x-icon" : "image/svg+xml"} />
   <link rel="alternate icon" href="/favicon.ico" />
   <script is:inline>(()=>{try{const t=localStorage.getItem('licat-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(_){document.documentElement.dataset.theme='light'}})();</script>
   {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-mobile.webp" media="(max-width: 760px)" fetchpriority="high" />}
@@ -152,8 +158,8 @@ if (Astro.currentLocale !== lang) {
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W68HGFLR" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <SiteHeader {lang} {active} {zhHref} {enHref} />
-  {breadcrumbItems.length > 0 && (
+  {!projectNavigation && <SiteHeader {lang} {active} {zhHref} {enHref} />}
+  {!projectNavigation && breadcrumbItems.length > 0 && (
     <nav class="seo-breadcrumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑导航'}>
       <ol>
         {breadcrumbItems.map((item,index) => (

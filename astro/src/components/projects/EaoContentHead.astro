@@ -1,0 +1,10 @@
+---
+import { localizedPath, localeUrl, type Lang } from '../../lib/site';
+import ProjectSiteContext from './ProjectSiteContext.astro';
+import copy from '../../i18n/projects/eao.json';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const projectName="Enterprise AI Office";
+---
+<script is:inline set:html={"\n(()=>{try{const saved=localStorage.getItem(\"eao-theme\");const dark=window.matchMedia(\"(prefers-color-scheme: dark)\").matches;document.documentElement.dataset.theme=(saved===\"light\"||saved===\"dark\")?saved:(dark?\"dark\":\"light\")}catch(_){document.documentElement.dataset.theme=\"light\"}})();\n"}></script><link rel="stylesheet" href="/assets/eao-legacy.css" /><link rel="stylesheet" href="/assets/vendor/open-props/open-props-core-1.7.23.min.css" /><link rel="stylesheet" href="/eao/assets/eao-redesign.css?v=visual-restore-20261012" /><link rel="stylesheet" href="/eao/assets/eao-scroll-motion.css?v=demo-motion-20261010" /><link rel="stylesheet" href="/eao/assets/eao-glass-material.css?v=visual-restore-20261012" /><link rel="stylesheet" href="/eao/assets/eao-org-diagram.css?v=visual-restore-20261012" /><link rel="stylesheet" href="/eao/assets/eao-method-diagram.css?v=visual-restore-20261012" /><link rel="stylesheet" href="/eao/assets/eao-glass-controls.css?v=nonbg-glass-20261010" /><link rel="stylesheet" href="/eao/assets/eao-unified-background.css?v=page-wide-bg-20261010" /><link rel="stylesheet" href="/assets/site-context.css?v=20261027-ia1" />

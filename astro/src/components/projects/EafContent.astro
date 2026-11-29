@@ -1,10 +1,10 @@
 ---
-import { localeUrl, type Lang } from '../../lib/site';
+import { localizedPath, localeUrl, type Lang } from '../../lib/site';
 import copy from '../../i18n/eaf.json';
 interface Props {lang:Lang}
 const {lang}=Astro.props;
 const t=copy[lang];
-const archive=lang==='en'?'/eao/en/':'/eao/';
+const archive=localizedPath(lang,'eao');
 ---
 <div class="eaf-content">
 <main class="wrap" id="content">

@@ -16,7 +16,7 @@ const views: Array<{ route: string; name: string; selectors: string[] }> = [
  {route:'/en/prompts/',name:'prompts-en',selectors:['.site-header','.hero h1','#filters','#prompt-grid']},
  {route:'/prompts/?p=agent-efficient-execution-v3',name:'prompt-detail',selectors:['.site-header','#detail-title','#prompt-article']},
  {route:'/eao/',name:'eao',selectors:['.site-context']},
- {route:'/toolscout/en/',name:'toolscout',selectors:['.site-context']},
+ {route:'/en/toolscout/',name:'toolscout',selectors:['.site-context']},
 ];
 type Measure = {exists:boolean;visible?:boolean;top?:number;left?:number;width?:number;height?:number;size?:string;weight?:string;color?:string};
 async function inspect(page:import('@playwright/test').Page, selectors:string[]){
