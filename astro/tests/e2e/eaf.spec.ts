@@ -4,13 +4,11 @@ for(const locale of ['zh','en'] as const){
  test('EAF '+locale+' editorial glass, motion and responsive layout',async({page},testInfo)=>{
    const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
    for(const [width,height] of [[1440,900],[1280,720],[820,1180],[390,844],[375,667],[360,740]]){
-     await page.setViewportSize({width,height});await page.goto(route);
+     await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width,height});await page.goto(route);
      await expect(page.locator('main h1')).toHaveCount(1);
      await expect(page.locator('.site-header')).toHaveCount(1);
-     await page.emulateMedia({reducedMotion:'reduce'});
      const crop=await page.locator('.eaf-sculpture').evaluate(el=>{const a=el.getBoundingClientRect();return [...el.querySelectorAll('.eaf-plate')].map(p=>{const b=p.getBoundingClientRect();return Math.max(a.top-b.top,b.bottom-a.bottom,a.left-b.left,b.right-a.right)})});
      expect(Math.max(...crop)).toBeLessThanOrEqual(2);
-     await page.emulateMedia({reducedMotion:'no-preference'});
      await expect(page.locator('.eaf-lenses .eaf-glass')).toHaveCount(2);
      await expect(page.locator('#security .eaf-security')).toHaveCount(4);
      await expect(page.locator('#status .eaf-verified')).toBeVisible();
@@ -27,10 +25,13 @@ for(const locale of ['zh','en'] as const){
      await expect(glass.locator(':scope > .lg-glass-specular')).toHaveCount(1);
      await expect(glass).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
    }
+   await page.emulateMedia({reducedMotion:'no-preference'});
    await page.setViewportSize(testInfo.project.name==='mobile-chromium'?{width:390,height:844}:{width:1440,height:900});await page.goto(route);
    await page.waitForFunction(()=>!!(window as any).ScrollTrigger?.getById('eaf-resource-structure'));
    await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';(window as any).ScrollTrigger.refresh()});
    const before=await page.evaluate(()=>document.documentElement.scrollHeight);
+   const heroBounds=await page.evaluate(async()=>{const st=(window as any).ScrollTrigger.getById('eaf-hero-assembly');const result=[];for(const progress of [0,.2,.45,.7,1,.45,0]){window.scrollTo(0,Math.max(0,Math.round(st.start+(st.end-st.start)*progress)));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));(window as any).ScrollTrigger.update();const el=document.querySelector('.eaf-sculpture')!;const a=el.getBoundingClientRect();result.push(Math.max(...[...el.querySelectorAll('.eaf-plate')].map(p=>{const b=p.getBoundingClientRect();return Math.max(a.top-b.top,b.bottom-a.bottom,a.left-b.left,b.right-a.right)})))}return result});
+   expect(Math.max(...heroBounds)).toBeLessThanOrEqual(2);
    const samples:number[]=[];
    for(const progress of [0,.2,.45,.7,1,.45,0]){
      const expected=await page.evaluate(progress=>{const st=(window as any).ScrollTrigger.getById('eaf-resource-structure');const y=Math.round(st.start+(st.end-st.start)*progress);window.scrollTo(0,y);return y},progress);

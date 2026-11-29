@@ -30,7 +30,7 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-button:hover{color:var(--eaf-accent)}.eaf-button:active{transform:scale(.98)}
 .eaf-hero-art,.eaf-diagram{margin:0;text-align:center;min-width:0}
 .eaf-sculpture{position:relative;height:clamp(325px,40vw,480px);overflow:clip;isolation:auto}
-.eaf-content .eaf-plate.liquid-demo{position:absolute;width:52%;aspect-ratio:1.19;left:24%;top:50%;border-radius:clamp(30px,5vw,62px);transform-origin:50% 50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 18px 40px var(--eaf-shadow),inset 0 1px 0 var(--eaf-rim)}
+.eaf-content .eaf-plate.liquid-demo{position:absolute;width:min(52%,250px);aspect-ratio:1.19;left:max(24%,calc(50% - 125px));top:50%;border-radius:clamp(30px,5vw,62px);transform-origin:50% 50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 18px 40px var(--eaf-shadow),inset 0 1px 0 var(--eaf-rim)}
 .eaf-plate-base{transform:translate(-15%,-12%) rotate(-12deg);z-index:1}
 .eaf-plate-middle{transform:translate(15%,-48%) rotate(10deg);z-index:2}
 .eaf-plate-top{transform:translate(0,-95%) rotate(-4deg);z-index:3}
