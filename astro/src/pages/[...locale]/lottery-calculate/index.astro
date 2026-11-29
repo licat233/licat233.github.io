@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localeUrl, localizedPath, type Lang } from '../../../lib/site';
+export function getStaticPaths() { return localePaths().filter(({props})=>props.lang==='zh'); }
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const canonical=localizedPath(lang,'lottery-calculate');
+const title="彩票资金分配与赔率计算器 · Licat";
+const description="这是一个彩票资金分配与赔率计算器。输入两种或三种竞猜结果的赔率和总资金预算后，工具会计算不同结果下的资金分配、可能的兑奖金额及收益情况，方便比较方案。计算结果取决于输入赔率和预算，仅用于辅助计算，不代表中奖保证或投资建议。";
+---
+<BaseLayout {lang} active="projects" {title} {description} {canonical} exactTitle projectNavigation projectThemeColor="#000000" projectFavicon="/lottery-calculate/favicon.ico" breadcrumbTitle="彩票资金分配与赔率计算器" alternateEn={null} styles={['/lottery-calculate/static/css/main.d30b5dee.css']} includeSiteNavScript={false} includeLensFilter={false}>
+  <script slot="head" is:inline defer src="/lottery-calculate/static/js/main.974eb048.js"></script>
+  <style is:global>
+    .calculator-about { box-sizing:border-box; max-width:600px; margin:0 auto; padding:28px 18px 48px; color:#303941; font-size:14px; line-height:1.7; }
+    .calculator-about h1 { font-size:22px; line-height:1.4; margin:0 0 12px; }
+    .calculator-about a { color:#0969a5; }
+  </style>
+
+  <noscript><p>此计算工具需要启用 JavaScript 才能交互使用。</p></noscript>
+  <nav aria-label="面包屑导航" style="max-width:600px;margin:16px auto 0;padding:0 18px;font-size:13px;color:#546574"><a href={localeUrl(lang,"home")} style="color:inherit">首页</a> › <a href={localeUrl(lang,"projects")} style="color:inherit">项目</a> › <span aria-current="page">彩票资金分配与赔率计算器</span></nav>
+  <div id="root"></div>
+  <section class="calculator-about" aria-labelledby="calculator-about-title">
+    <h1 id="calculator-about-title">彩票资金分配与赔率计算器</h1>
+    <p>输入两种或三种竞猜结果的赔率和资金预算，查看不同结果下的资金分配、兑奖金额与收益计算。这是一个用于比较输入条件和计算结果的网页工具。</p>
+    <p><a href={localeUrl(lang,"projects")}>返回 Licat 项目列表</a></p>
+  </section>
+
+</BaseLayout>

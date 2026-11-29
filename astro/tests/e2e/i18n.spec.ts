@@ -51,7 +51,7 @@ test('featured and directory project links retain the language of their entry pa
       .evaluateAll(elements => elements.map(element => element.getAttribute('href')).filter((href): href is string => Boolean(href)));
     expect(links.length, 'No project links on ' + route).toBeGreaterThan(0);
     for (const href of new Set(links)) {
-      // Lottery calculator is a single, language-neutral legacy application.
+      // Lottery calculator is a Chinese-only application.
       if (href === '/lottery-calculate/') continue;
       expect(href.startsWith('/'), 'External/unknown project link on ' + route).toBe(true);
       const response = await request.get(href);
@@ -61,4 +61,57 @@ test('featured and directory project links retain the language of their entry pa
       expect(actual, 'Wrong project language ' + route + ' -> ' + href).toBe(expected);
     }
   }
+});
+
+test('EAF native locale routes use one shared layout and reciprocal alternatives', async ({page,request}) => {
+  for(const [route,lang,other] of [['/eaf/','zh-CN','/en/eaf/'],['/en/eaf/','en','/eaf/']]){
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveAttribute('lang',lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://licat.xyz'+route);
+    await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href','https://licat.xyz/eaf/');
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href','https://licat.xyz/en/eaf/');
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('.site-header .lang a[data-locale="'+(lang==='en'?'zh':'en')+'"]')).toHaveAttribute('href',other);
+  }
+  expect((await request.get('/eaf/en/')).status()).toBe(404);
+});
+
+for (const slug of ["ai-writing-audit", "armor-memory", "disable-macos-auto-updates", "greenram", "opencore-h81", "toolscout", "eao"]) {
+ test('Native project locale routes: '+slug, async ({page,request}) => {
+  for (const [prefix,lang] of [['','zh-CN'],['en/','en']]) {
+   const route='/'+prefix+slug+'/';
+   await page.goto(route,{waitUntil:'domcontentloaded'});
+   await expect(page.locator('html')).toHaveAttribute('lang',lang);
+   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://licat.xyz'+route);
+   await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href','https://licat.xyz/'+slug+'/');
+   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href','https://licat.xyz/en/'+slug+'/');
+   await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href','https://licat.xyz/'+slug+'/');
+   await expect(page.locator('main h1')).toHaveCount(1);
+   await expect(page.locator('.site-context')).toBeVisible();
+   const other=(prefix?'':'en/')+slug+'/';
+   const href='/'+other;
+   await expect(page.locator('.lang-btn[href="'+href+'"], .lang-switch a[href="'+href+'"], .lang-toggle a[href="'+href+'"]')).toHaveCount(1);
+  }
+ });
+}
+
+test('legacy project aliases are non-indexable and do not use HTTP 301', async ({request})=>{
+ for (const slug of ['eao','toolscout','ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81']) {
+  for (const suffix of (['eao','toolscout'].includes(slug)?['zh','en']:['zh'])) {
+   const response=await request.get('/'+slug+'/'+suffix+'/',{maxRedirects:0});
+   expect(response.status()).toBe(200);
+   const html=await response.text();
+   expect(html).toContain('content="noindex,follow"');
+   expect(html).toContain('https://licat.xyz/'+(suffix==='en'?'en/':'')+slug+'/');
+  }
+ }
+ expect((await request.get('/en/lottery-calculate/')).status()).toBe(404);
+});
+
+test('Chinese-only calculator shell renders its existing application without fake alternates', async ({page})=>{
+ await page.goto('/lottery-calculate/',{waitUntil:'domcontentloaded'});
+ await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
+ await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://licat.xyz/lottery-calculate/');
+ await expect(page.locator('link[hreflang="en"]')).toHaveCount(0);
+ await expect(page.locator('#root')).not.toBeEmpty();
 });

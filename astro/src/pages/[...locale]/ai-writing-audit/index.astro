@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import Content from '../../../components/projects/AiWritingAuditContent.astro';
+import copy from '../../../i18n/projects/ai-writing-audit.json';
+export function getStaticPaths() { return localePaths(); }
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const canonical=localizedPath(lang,'ai-writing-audit');
+const zhHref=localizedPath('zh','ai-writing-audit');
+const enHref=localizedPath('en','ai-writing-audit');
+---
+<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="writing" pageClass="" breadcrumbTitle="ai-writing-audit" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+  <Content {lang} />
+</BaseLayout>

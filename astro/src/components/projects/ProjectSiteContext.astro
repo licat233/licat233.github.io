@@ -1,0 +1,11 @@
+---
+import { localeUrl, primaryNav, type Lang } from '../../lib/site';
+import { dictionary } from '../../lib/translation';
+interface Props {lang: Lang; name: string}
+const {lang,name}=Astro.props;
+const labels=dictionary(lang).navigation;
+---
+<nav class="site-context" aria-label={lang==='en'?'Site navigation and project location':'全站导航与项目位置'}>
+  <div class="site-context__path"><a href={localeUrl(lang,'home')}>Licat</a><span aria-hidden="true">›</span><a href={localeUrl(lang,'projects')}>{labels.projects}</a><span aria-hidden="true">›</span><strong aria-current="page">{name}</strong></div>
+  <div class="site-context__links">{primaryNav.map(link=><a href={localeUrl(lang,link.key)} class:list={{'is-section':link.key==='projects'}}>{labels[link.key]}</a>)}</div>
+</nav>

@@ -1305,6 +1305,8 @@ html[lang="zh-CN"] .hero-title {
   .project,
   .principle { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--apple-glass-bg-thick); }
   .project:nth-child(n) { grid-column:1; min-height:17.1875rem; }
+  /* Preserve the Chinese flagship card's visual hierarchy across CJK font fallbacks. */
+  html[lang="zh-CN"] #projects .project:first-child { min-height:18.25rem; }
   .timeline { grid-template-columns:1fr; gap:0; }
   .timeline::before { top:1.0625rem; bottom:1.875rem; left:1.0625rem; right:auto; width:1px; height:auto; }
   .phase { padding:0 0 2.375rem 3.625rem; }

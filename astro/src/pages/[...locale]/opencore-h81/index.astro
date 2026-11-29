@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import Content from '../../../components/projects/OpencoreH81Content.astro';
+import copy from '../../../i18n/projects/opencore-h81.json';
+export function getStaticPaths() { return localePaths(); }
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const canonical=localizedPath(lang,'opencore-h81');
+const zhHref=localizedPath('zh','opencore-h81');
+const enHref=localizedPath('en','opencore-h81');
+---
+<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="opencore" pageClass="" breadcrumbTitle="OpenCore · Haswell H81" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+  <Content {lang} />
+</BaseLayout>

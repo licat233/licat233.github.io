@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import Content from '../../../components/projects/EaoContent.astro';
+import ProjectHead from '../../../components/projects/EaoContentHead.astro';
+import copy from '../../../i18n/projects/eao.json';
+export function getStaticPaths() { return localePaths(); }
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const canonical=localizedPath(lang,'eao');
+const zhHref=localizedPath('zh','eao');
+const enHref=localizedPath('en','eao');
+---
+<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectThemeColor="#f7f9f8" projectFavicon="/eao/eao-logo.svg" projectIdentity="" pageClass="eao-v2" breadcrumbTitle="Enterprise AI Office" styles={[]} includeSiteNavScript={false} includeLensFilter={false}>
+  <ProjectHead slot="head" {lang} />
+  <Content {lang} />
+</BaseLayout>

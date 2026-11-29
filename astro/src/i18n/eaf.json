@@ -1,0 +1,386 @@
+{
+  "zh": {
+    "title": "EAF — 企业 AI 基础设施",
+    "description": "Enterprise AI Foundation（EAF）是独立于 AI 模型和 Agent 的企业 AI 基础设施，为授权范围内的企业文件访问、知识检索与业务协作提供支持。",
+    "subtitle": "让企业掌握自己的 AI 基础设施",
+    "lead": "让 AI 使用企业自己的文件与知识，而不必将企业数据绑定到某个模型或 Agent 平台。EAF 专注于可维护的企业资源访问与受控业务协作。",
+    "architectureLink": "了解核心能力",
+    "statusLink": "查看项目进展",
+    "status": "核心访问链路已在参考部署中验证",
+    "diagramLabel": "EAF / 能力概览",
+    "client": "获授权的 AI 客户端",
+    "clientDetail": "参考客户端已验证，其他客户端待验证",
+    "access": "受控资源访问",
+    "nas": "企业原始文件",
+    "nasDetail": "权威资料 · 授权读写",
+    "knowledge": "企业知识库",
+    "knowledgeDetail": "知识发现 · 语义检索",
+    "caption": "此图展示 EAF 的逻辑能力关系，不代表物理部署或内部实现架构。",
+    "whyTitle": "AI 不断演进，企业底座始终稳固。",
+    "whyIntro": "以企业自己的数据和业务资源为基础，让 AI 能力持续演进，同时保持企业资源的可管理性。",
+    "principles": [
+      [
+        "AI 客户端独立",
+        "将企业资源与具体 AI 模型和应用平台解耦。"
+      ],
+      [
+        "企业数据持续积累",
+        "保留原始文件和可检索知识，支持日常工作与长期维护。"
+      ],
+      [
+        "受控业务协作",
+        "支持按企业授权范围开展业务任务，并持续验证多部门访问隔离。"
+      ]
+    ],
+    "architectureTitle": "原始文件与企业知识，互为补充",
+    "architectureIntro": "企业资源是 EAF 的核心。AI 可以根据业务任务使用原始文件或知识检索，在授权范围内开展工作。",
+    "channels": [
+      [
+        "原始文件访问",
+        "在授权范围内查找、读取及维护企业原始文件，保留企业自己的权威资料。"
+      ],
+      [
+        "企业知识检索",
+        "查找相关知识，辅助回答业务问题，并支持核对原始资料。"
+      ]
+    ],
+    "flowTitle": "从企业资料到业务成果",
+    "flow": [
+      [
+        "查找资料",
+        "定位与任务相关的企业资料。"
+      ],
+      [
+        "核对信息",
+        "使用可检索知识和原始文件核对事实。"
+      ],
+      [
+        "交付成果",
+        "在授权范围内整理和保存业务成果。"
+      ]
+    ],
+    "useTitle": "从真实资料到可交付的业务成果",
+    "useIntro": "以下是参考部署所支持的典型业务工作方式。",
+    "uses": [
+      [
+        "销售：核对产品规格",
+        "定位相关产品资料，核对原始规格书后准备客户回复。"
+      ],
+      [
+        "采购：整理业务文件",
+        "读取授权范围内的供应商资料，汇总对比信息并保存分析成果。"
+      ],
+      [
+        "运营：维护企业知识",
+        "整理适合共享的业务知识，并验证相关信息可被检索。"
+      ]
+    ],
+    "progressTitle": "从参考部署走向可复用基础设施",
+    "progressIntro": "以下为截至 2026 年 11 月 27 日已记录的参考部署验证结果，不代表实时服务状态或全面生产验收。",
+    "verifiedTitle": "已通过参考部署验证",
+    "verified": [
+      "参考 AI 客户端连接企业文件与知识服务",
+      "授权范围内的文件读取、创建、修改、移动及软删除",
+      "语义检索、知识读取与维护",
+      "合成文本、PDF、图像知识检索测试",
+      "参考部署重启后资源访问恢复"
+    ],
+    "nextTitle": "原型与后续开发",
+    "next": [
+      "企业资源发现与检索效率",
+      "多部门访问隔离的全面验收",
+      "知识质量及来源治理",
+      "可复用部署与更多 AI 客户端适配"
+    ],
+    "faqTitle": "常见问题",
+    "faq": [
+      [
+        "EAF 是 AI Agent 或聊天软件吗？",
+        "不是。EAF 专注于企业资源访问基础设施，由获授权的 AI 客户端负责推理及任务处理。"
+      ],
+      [
+        "可以更换 AI 客户端吗？",
+        "这是架构目标。参考客户端已完成验证，其他客户端需要分别进行适配与验收。"
+      ],
+      [
+        "知识库是否替代原始文件？",
+        "不会。企业原始文件仍是权威资料，知识库辅助信息发现与检索。"
+      ],
+      [
+        "企业文件是否完全不会离开本地？",
+        "资源可由企业自托管，但获授权的云端 AI 客户端可能接收任务所需内容。应依企业数据政策选择授权范围。"
+      ],
+      [
+        "可以下载安装吗？",
+        "项目仍在持续开发，尚未提供公开安装包。"
+      ]
+    ],
+    "footer": "Enterprise AI Foundation · EAF",
+    "allProjects": "所有项目",
+    "archive": "EAO 历史项目",
+    "eyebrow": "企业 AI 基础设施 · 持续开发",
+    "boundary": "Enterprise AI Foundation",
+    "boundaryDetail": "企业资源访问与业务协作",
+    "filePath": "01 / 直接文件访问",
+    "knowledgePath": "02 / 知识访问",
+    "quickFacts": [
+      [
+        "02",
+        "互补资源能力"
+      ],
+      [
+        "01",
+        "企业资源底座"
+      ],
+      [
+        "0",
+        "新增自研 Agent 运行时"
+      ]
+    ],
+    "channelOps": [
+      [
+        "列目录",
+        "搜索",
+        "读写文件",
+        "移动与归档"
+      ],
+      [
+        "语义检索",
+        "读取证据",
+        "导入资料",
+        "维护知识文档"
+      ]
+    ],
+    "useSteps": [
+      [
+        "定位型号",
+        "核对资料",
+        "准备回复"
+      ],
+      [
+        "查找资料",
+        "整理对比",
+        "保存成果"
+      ],
+      [
+        "筛选资料",
+        "维护知识",
+        "检索验证"
+      ]
+    ],
+    "securityTitle": "面向企业的受控资源访问",
+    "securityIntro": "EAF 注重企业资源的授权访问、数据治理与多部门协作；跨部门隔离能力仍须完成全面验收。",
+    "security": [
+      [
+        "授权范围内访问",
+        "支持 AI 在企业授权范围内使用业务资料。"
+      ],
+      [
+        "部门级协作",
+        "面向不同部门的资源访问需求，支持持续验证权限边界。"
+      ],
+      [
+        "受控业务操作",
+        "支持授权范围内的文件与知识维护。"
+      ],
+      [
+        "企业知识治理",
+        "关注资料适用范围、来源及共享边界。"
+      ]
+    ],
+    "closingTitle": "让 AI 服务于企业自己的数据。",
+    "closingText": "以企业资源为基础，支持可持续演进的 AI 应用与受控业务协作。"
+  },
+  "en": {
+    "title": "EAF — Enterprise AI Foundation",
+    "description": "Enterprise AI Foundation (EAF) is model- and agent-independent enterprise infrastructure supporting authorized file access, knowledge retrieval and business collaboration.",
+    "subtitle": "Own your enterprise AI infrastructure",
+    "lead": "Give AI access to your enterprise files and knowledge without tying your data to a single model or agent platform. EAF focuses on maintainable enterprise resource access and governed business collaboration.",
+    "architectureLink": "Explore capabilities",
+    "statusLink": "View project status",
+    "status": "Core access paths validated in a reference deployment",
+    "diagramLabel": "EAF / CAPABILITY OVERVIEW",
+    "client": "Authorized AI clients",
+    "clientDetail": "Reference client validated; others pending validation",
+    "access": "Governed resource access",
+    "nas": "Enterprise source files",
+    "nasDetail": "Authoritative materials · Authorized access",
+    "knowledge": "Enterprise knowledge base",
+    "knowledgeDetail": "Knowledge discovery · Semantic search",
+    "caption": "This conceptual diagram describes EAF capabilities, not its physical deployment or internal implementation.",
+    "whyTitle": "AI evolves. Your foundation remains.",
+    "whyIntro": "Build on your own enterprise data and business resources so AI capabilities can evolve while those resources remain manageable.",
+    "principles": [
+      [
+        "AI client independence",
+        "Decouple enterprise resources from individual AI models and application platforms."
+      ],
+      [
+        "Durable enterprise data",
+        "Retain source files and searchable knowledge to support daily work and long-term maintenance."
+      ],
+      [
+        "Governed collaboration",
+        "Support business tasks within authorized scopes, with continued validation of cross-department access isolation."
+      ]
+    ],
+    "architectureTitle": "Source files and enterprise knowledge, working together",
+    "architectureIntro": "Enterprise resources are central to EAF. AI can use source files or knowledge retrieval as appropriate for a task, within authorized scopes.",
+    "channels": [
+      [
+        "Source-file access",
+        "Find, read and maintain enterprise source files within authorized scopes while retaining authoritative materials."
+      ],
+      [
+        "Enterprise knowledge retrieval",
+        "Discover relevant knowledge to assist business questions and verify source materials."
+      ]
+    ],
+    "flowTitle": "From enterprise materials to business deliverables",
+    "flow": [
+      [
+        "Find materials",
+        "Locate enterprise information relevant to the task."
+      ],
+      [
+        "Verify information",
+        "Check facts using searchable knowledge and source files."
+      ],
+      [
+        "Deliver results",
+        "Organize and save business outputs within authorized scopes."
+      ]
+    ],
+    "useTitle": "From real source materials to business deliverables",
+    "useIntro": "These are illustrative business workflows supported by the reference deployment.",
+    "uses": [
+      [
+        "Sales: verify product specifications",
+        "Locate product information and verify original specifications before preparing a customer reply."
+      ],
+      [
+        "Procurement: organize business files",
+        "Read authorized supplier materials, compile comparisons and save the analysis."
+      ],
+      [
+        "Operations: maintain enterprise knowledge",
+        "Maintain knowledge suitable for sharing and verify that relevant information can be retrieved."
+      ]
+    ],
+    "progressTitle": "From reference deployment to reusable infrastructure",
+    "progressIntro": "The following reflects reference deployment evidence recorded on November 27, 2026, not live service health or comprehensive production acceptance.",
+    "verifiedTitle": "Validated in the reference deployment",
+    "verified": [
+      "Reference AI client connected to enterprise files and knowledge services",
+      "Authorized file reading, creation, editing, moving and soft deletion",
+      "Semantic search, knowledge reading and maintenance",
+      "Synthetic text, PDF and image knowledge retrieval tests",
+      "Resource access restored after a reference deployment reboot"
+    ],
+    "nextTitle": "Prototypes and further development",
+    "next": [
+      "Enterprise resource discovery and retrieval efficiency",
+      "Comprehensive cross-department access isolation acceptance",
+      "Knowledge quality and provenance governance",
+      "Reusable deployment and additional AI client integrations"
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      [
+        "Is EAF an AI agent or chat application?",
+        "No. EAF focuses on enterprise resource access infrastructure; authorized AI clients handle reasoning and tasks."
+      ],
+      [
+        "Can I switch AI clients?",
+        "That is an architectural goal. The reference client has been validated; other clients require separate integration and acceptance."
+      ],
+      [
+        "Does the knowledge base replace source files?",
+        "No. Enterprise source files remain authoritative, while knowledge supports discovery and retrieval."
+      ],
+      [
+        "Does enterprise data always stay on premises?",
+        "Resources can be self-hosted, but authorized cloud AI clients may receive content required for a task. Access should follow the organization's data policies."
+      ],
+      [
+        "Can I download and install EAF?",
+        "The project remains under active development. Public installation packages are not yet available."
+      ]
+    ],
+    "footer": "Enterprise AI Foundation · EAF",
+    "allProjects": "All projects",
+    "archive": "Historical EAO project",
+    "eyebrow": "ENTERPRISE AI INFRASTRUCTURE · ACTIVE DEVELOPMENT",
+    "boundary": "Enterprise AI Foundation",
+    "boundaryDetail": "Enterprise resource access and business collaboration",
+    "filePath": "01 / DIRECT FILE ACCESS",
+    "knowledgePath": "02 / KNOWLEDGE ACCESS",
+    "quickFacts": [
+      [
+        "02",
+        "Complementary resource capabilities"
+      ],
+      [
+        "01",
+        "Enterprise resource foundation"
+      ],
+      [
+        "0",
+        "New custom agent runtimes"
+      ]
+    ],
+    "channelOps": [
+      [
+        "List directories",
+        "Search",
+        "Read and write files",
+        "Move and archive"
+      ],
+      [
+        "Semantic search",
+        "Read evidence",
+        "Ingest materials",
+        "Maintain knowledge documents"
+      ]
+    ],
+    "useSteps": [
+      [
+        "Find model",
+        "Verify materials",
+        "Prepare reply"
+      ],
+      [
+        "Find materials",
+        "Compare information",
+        "Save output"
+      ],
+      [
+        "Select materials",
+        "Maintain knowledge",
+        "Verify retrieval"
+      ]
+    ],
+    "securityTitle": "Governed enterprise resource access",
+    "securityIntro": "EAF focuses on authorized access, data governance and departmental collaboration. Comprehensive cross-department isolation acceptance remains pending.",
+    "security": [
+      [
+        "Authorized access",
+        "Support AI use of business materials within enterprise-authorized scopes."
+      ],
+      [
+        "Departmental collaboration",
+        "Address distinct departmental resource needs and continue validating access boundaries."
+      ],
+      [
+        "Governed operations",
+        "Support file and knowledge maintenance within authorized scopes."
+      ],
+      [
+        "Enterprise knowledge governance",
+        "Respect the suitability, provenance and sharing scope of enterprise information."
+      ]
+    ],
+    "closingTitle": "Make AI work with your enterprise data.",
+    "closingText": "Build on enterprise resources to support evolving AI applications and governed business collaboration."
+  }
+}

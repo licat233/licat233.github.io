@@ -14,8 +14,8 @@ const discoveredSkillCountPromise=(async ()=>{
 
 test('homepage surfaces the latest blog articles in the active language', async ({page}) => {
  const locales = [
-  {route:'/',article:'/blog/product-seo-naming-guidelines/',archive:'/blog/',title:'产品 SEO 命名实战指南'},
-  {route:'/en/',article:'/en/blog/product-seo-naming-guidelines/',archive:'/en/blog/',title:'Product SEO Naming Guide'},
+  {route:'/',article:'/blog/directory-submission-guide/',archive:'/blog/',title:'网站目录提交指南'},
+  {route:'/en/',article:'/en/blog/directory-submission-guide/',archive:'/en/blog/',title:'Directory Submission Sites: A Practical SEO Guide'},
  ];
  for (const locale of locales) {
   await page.goto(locale.route);
@@ -369,10 +369,10 @@ test('project and Skill pages load with correct site hierarchy',async ({page})=>
  await page.goto('/projects/');
  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/projects/');
  await expect(page.locator('.site-section-card')).toHaveCount(8);
- await page.locator('.site-section-card[href="/eao/"]').click();
- await expect(page).toHaveURL(/\/eao\/$/);
- await expect(page.locator('.site-context')).toContainText('Enterprise AI Office');
- await expect(page.locator('.site-context a[href="/projects/"]').first()).toBeVisible();
+ await page.locator('.site-section-card[href="/eaf/"]').click();
+ await expect(page).toHaveURL(/\/eaf\/$/);
+ await expect(page.locator('.seo-breadcrumbs')).toContainText('Enterprise AI Foundation');
+ await expect(page.locator('.site-header a[href="/projects/"]').first()).toBeVisible();
  await page.goto('/skills/');
  await expect(page.locator('.site-section-card')).toHaveCount(await discoveredSkillCountPromise);
 });
@@ -384,7 +384,7 @@ test('critical local links and assets return no HTTP errors', async ({page}) => 
      failures.push(response.status() + ' ' + response.url());
  });
  for (const route of ['/', '/en/', '/projects/', '/skills/', '/blog/', '/en/blog/',
-                      '/prompts/', '/en/prompts/', '/eao/', '/toolscout/en/']) {
+                      '/prompts/', '/en/prompts/', '/eaf/', '/en/eaf/', '/eao/', '/en/toolscout/']) {
    await page.goto(route, {waitUntil:'domcontentloaded'});
    await expect(page.locator('main').first()).toBeAttached();
    await page.waitForTimeout(120);
@@ -409,7 +409,7 @@ test('prompt copy and cross-language sharing preserve the selected prompt', asyn
 });
 
 test('homepage project and Skill previews share one bilingual data structure',async ({page})=>{
- const expected=['Enterprise AI Office','OpenCore · Haswell H81','ToolScout',
+ const expected=['Enterprise AI Foundation','OpenCore · Haswell H81','ToolScout',
  'ai-writing-audit','armor-memory','lottery-calculate','GreenRAM','disable-macos-auto-updates'];
  for(const url of ['/','/en/']){
    await page.goto(url);
@@ -532,7 +532,7 @@ test('shared GlassSurface keeps link, button, nav, and footer semantics',async (
    await expect(page.locator('header.site-header.liquid-demo nav')).toBeVisible();
    await expect(page.locator('button.theme-toggle.liquid-demo')).toHaveCount(1);
    await expect(page.locator('.site-header a.github-cta.liquid-demo')).toHaveAttribute('href','https://github.com/licat233');
-   await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/eao/en/':'/eao/');
+   await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/en/eaf/':'/eaf/');
    await expect(page.locator('footer.site-footer.liquid-demo')).toHaveCount(1);
    await expect(page.locator('#projects a.project.liquid-demo')).toHaveCount(8);
    await expect(page.locator('#skills article.skill-card.liquid-demo')).toHaveCount(await discoveredSkillCountPromise);
@@ -587,9 +587,9 @@ test('AI toolkit links real published sources in both languages and preserves gl
    const en=route.startsWith('/en/');
    await expect(cards.nth(0)).toHaveAttribute('href',en?'/en/skills/':'/skills/');
    await expect(cards.nth(1)).toHaveAttribute('href',en?'/en/prompts/':'/prompts/');
-   await expect(cards.nth(2)).toHaveAttribute('href',en?'/toolscout/en/':'/toolscout/zh/');
-   await expect(cards.nth(3)).toHaveAttribute('href',en?'/eao/en/':'/eao/');
-   await expect(cards.nth(4)).toHaveAttribute('href',en?'/armor-memory/':'/armor-memory/zh/');
+   await expect(cards.nth(2)).toHaveAttribute('href',en?'/en/toolscout/':'/toolscout/');
+   await expect(cards.nth(3)).toHaveAttribute('href',en?'/en/eaf/':'/eaf/');
+   await expect(cards.nth(4)).toHaveAttribute('href',en?'/en/armor-memory/':'/armor-memory/');
    await expect(page.locator('.site-header .lang a').filter({hasText:en?'中':'EN'}))
      .toHaveAttribute('href',en?'/ai/':'/en/ai/');
  }

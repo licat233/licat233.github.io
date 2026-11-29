@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import GlassSurface from '../components/GlassSurface.astro';
-import { localeUrl, type Lang } from '../lib/site';
+import { localeUrl, localizedPath, type Lang } from '../lib/site';
 import { dictionary } from '../lib/translation';
 
 interface Props { lang: Lang }
@@ -12,9 +12,9 @@ const description=t.description;
 const cards=[
  {key:'skills',name:'Agent Skills',href:localeUrl(lang,'skills')},
  {key:'prompts',name:'Prompts',href:localeUrl(lang,'prompts')},
- {key:'toolscout',name:'MCP · ToolScout',href:lang==='zh'?'/toolscout/zh/':'/toolscout/en/'},
- {key:'eao',name:'Agents · Enterprise AI Office',href:lang==='zh'?'/eao/':'/eao/en/'},
- {key:'memory',name:'Memory · armor-memory',href:lang==='zh'?'/armor-memory/zh/':'/armor-memory/'}
+ {key:'toolscout',name:'MCP · ToolScout',href:localizedPath(lang,'toolscout')},
+ {key:'eaf',name:'Infrastructure · Enterprise AI Foundation',href:localizedPath(lang,'eaf')},
+ {key:'memory',name:'Memory · armor-memory',href:localizedPath(lang,'armor-memory')}
 ] as const;
 const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1'];
 ---

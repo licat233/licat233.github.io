@@ -14,6 +14,21 @@
 - [Blog](https://licat.xyz/blog/): Chinese tutorials and technical writing.
 - [Blog (English)](https://licat.xyz/en/blog/): English-language tutorials.
 
+## Enterprise AI Foundation
+
+- [EAF (中文)](https://licat.xyz/eaf/): 企业 AI 基础设施的定位、能力与项目进展。
+- [EAF (English)](https://licat.xyz/en/eaf/): Model-independent enterprise AI infrastructure, capabilities and development status.
+
+## Other projects
+
+- [ai-writing-audit (中文)](https://licat.xyz/ai-writing-audit/) · [English](https://licat.xyz/en/ai-writing-audit/)
+- [armor-memory (中文)](https://licat.xyz/armor-memory/) · [English](https://licat.xyz/en/armor-memory/)
+- [disable-macos-auto-updates (中文)](https://licat.xyz/disable-macos-auto-updates/) · [English](https://licat.xyz/en/disable-macos-auto-updates/)
+- [greenram (中文)](https://licat.xyz/greenram/) · [English](https://licat.xyz/en/greenram/)
+- [opencore-h81 (中文)](https://licat.xyz/opencore-h81/) · [English](https://licat.xyz/en/opencore-h81/)
+- [toolscout (中文)](https://licat.xyz/toolscout/) · [English](https://licat.xyz/en/toolscout/)
+- [eao (中文)](https://licat.xyz/eao/) · [English](https://licat.xyz/en/eao/)
+
 ## SEO/GEO and analytics guides
 
 - [Directory Submission Guide (中文)](https://licat.xyz/blog/directory-submission-guide/): Chinese guide to 32 web directories and discovery platforms, submission examples, selection criteria and SEO/GEO measurement.

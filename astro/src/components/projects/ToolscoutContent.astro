@@ -1,0 +1,47 @@
+---
+import { localizedPath, localeUrl, type Lang } from '../../lib/site';
+import ProjectSiteContext from './ProjectSiteContext.astro';
+import copy from '../../i18n/projects/toolscout.json';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const t=copy[lang];
+const projectName="ToolScout";
+---
+
+<header><nav class="shell" aria-label="Primary navigation"><a class="brand" href={localeUrl(lang, 'home')}><img src="/assets/licat-logo.svg" alt="" /><span>LICAT<i>/</i>233</span></a><div class="nav-right"><a class="nav-link desktop" href="#why">{t.a_nav_link_desktop_1}</a><a class="nav-link desktop" href="#install">{t.a_nav_link_desktop_2}</a><a class="nav-link" href="https://github.com/licat233/toolscout" target="_blank" rel="noreferrer">GitHub ↗</a><div class="lang-toggle" aria-label="Language"><a href={localizedPath("zh","toolscout")} aria-current={t.a_div_lang_toggle_aria_current_3}>中</a><a href={localizedPath("en","toolscout")} aria-current={t.a_div_lang_toggle_aria_current_4}>EN</a></div></div></nav></header>
+<ProjectSiteContext {lang} name={projectName} />
+<main><div class="shell">
+  <section class="hero">
+    <div><p class="eyebrow">Rust CLI · MCP Server · Agent Skill</p><h1>ToolScout <em>{t.em_h1_div_section_hero_5}</em></h1><p class="lead">{t.p_lead_6}</p><div class="hero-actions"><a class="button primary" href="#install">{t.a_button_primary_7}</a><a class="button" href="#architecture">{t.a_button_8}</a><a class="button" href="https://github.com/licat233/toolscout/releases/tag/v1.0.1" target="_blank" rel="noreferrer">{t.a_button_9}</a></div></div>
+    <aside class="terminal"><div class="terminal-top"><i></i><i></i><i></i></div><pre><span class="dim">{t.span_dim_10}</span>
+<b>toolscout advise</b> \
+  --task 'extract text from a docx file' \
+  --intent avoid_custom_code \
+  --category document \
+  --json
+
+<span class="dim">{t.span_dim_11}</span></pre></aside>
+  </section>
+
+  <section id="why"><div class="section-head"><div class="section-index">01 / Why</div><h2>{t.h2_div_section_head_12}</h2></div><div class="cards"><div class="card"><b>pre-code gate</b><h3>{t.h3_div_card_13}</h3><p>{t.p_div_card_14}</p></div><div class="card"><b>tool first</b><h3>{t.h3_div_card_15}</h3><p>{t.p_div_card_16}</p></div><div class="card"><b>memory last</b><h3>{t.h3_div_card_17}</h3><p>{t.p_div_card_18}</p></div></div></section>
+
+  <section id="architecture"><div class="section-head"><div class="section-index">02 / Architecture</div><h2>{t.h2_div_section_head_19}</h2></div><div class="split"><div class="panel"><h3>{t.h3_div_panel_20}</h3><ul><li><strong>{t.strong_li_ul_div_panel_21}</strong>{t.li_ul_div_panel_22}</li><li><strong>{t.strong_li_ul_div_panel_23}</strong>{t.li_ul_div_panel_24}</li><li><strong>{t.strong_li_ul_div_panel_25}</strong>{t.li_ul_div_panel_26}<code>~/.config/toolscout/tool-memory</code>{t.li_ul_div_panel_27}</li></ul></div><div class="panel"><h3>{t.h3_div_panel_28}</h3><ul><li>{t.li_ul_div_panel_29}</li><li>{t.li_ul_div_panel_30}</li><li>{t.li_ul_div_panel_31}</li><li>{t.li_ul_div_panel_32}</li><li>{t.li_ul_div_panel_33}</li></ul></div></div></section>
+
+  <section><div class="section-head"><div class="section-index">03 / Flow</div><h2>{t.h2_div_section_head_34}</h2></div><div class="flow"><img src="https://raw.githubusercontent.com/licat233/toolscout/main/assets/toolscout-flow.svg" alt="ToolScout workflow and architecture diagram" /></div></section>
+
+  <section><div class="section-head"><div class="section-index">04 / Decisions</div><h2>{t.h2_div_section_head_35}</h2></div><div class="steps"><div class="step"><b>01</b><div><h3>use_existing_tool</h3><p>{t.p_div_div_step_36}</p></div></div><div class="step"><b>02</b><div><h3>verify_recalled_recipe</h3><p>{t.p_div_div_step_37}</p></div></div><div class="step"><b>03</b><div><h3>tool_known_but_missing</h3><p>{t.p_div_div_step_38}</p></div></div><div class="step"><b>04</b><div><h3>write_code_allowed</h3><p>{t.p_div_div_step_39}</p></div></div></div></section>
+
+  <section id="install"><div class="section-head"><div class="section-index">05 / Install</div><h2>{t.h2_div_section_head_40}</h2></div><pre class="code">curl -sL https://github.com/licat233/toolscout/releases/download/v1.0.1/toolscout-universal-apple-darwin.tar.gz | tar xz
+mv toolscout-universal /usr/local/bin/toolscout
+
+toolscout memory init --json
+toolscout doctor
+
+toolscout advise --task 'extract text from a docx file' --intent avoid_custom_code --category document --json</pre></section>
+
+  <section><div class="section-head"><div class="section-index">06 / Agents</div><h2>{t.h2_div_section_head_41}</h2></div><div class="notice"><strong>{t.strong_div_notice_42}</strong>{t.div_notice_43}</div></section>
+
+  <div class="closing"><div><div class="section-index">GitHub</div><h2>{t.h2_div_div_closing_44}</h2><p>{t.p_div_div_closing_45}</p></div><a class="button primary" href="https://github.com/licat233/toolscout" target="_blank" rel="noreferrer">{t.a_button_primary_46}</a></div>
+</div></main>
+<footer><div class="shell footer-row"><span>© <span id="year"></span> Licat / ToolScout</span><span>{t.span_div_shell_footer_row_47}</span> · <a href={t.a_div_shell_footer_row_href_48}>{t.a_div_shell_footer_row_49}</a></div></footer>
+<script is:inline set:html={"document.getElementById('year').textContent=new Date().getFullYear();"}></script>

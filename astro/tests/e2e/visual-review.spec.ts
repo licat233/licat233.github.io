@@ -16,7 +16,7 @@ test('capture Astro release candidate visuals for manual Jekyll comparison',asyn
   {url:'/prompts/',name:'prompts-zh'},
   {url:'/prompts/agent-efficient-execution/',name:'prompts-detail-zh'},
   {url:'/eao/',name:'eao-zh'},
-  {url:'/toolscout/en/',name:'toolscout-en'},
+  {url:'/en/toolscout/',name:'toolscout-en'},
  ];
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const item of pages){

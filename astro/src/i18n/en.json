@@ -181,8 +181,8 @@
       "skills": "Reusable design, interaction and engineering procedures, with original SKILL.md source files.",
       "prompts": "Curated prompts that can be searched, read, shared and copied.",
       "toolscout": "A published Rust CLI / MCP tool experiment for tool discovery before writing custom code.",
-      "eao": "A practical AI office project connecting agents, knowledge retrieval, permissions and workflows.",
-      "memory": "An earlier shared-memory architecture experiment, retained as history rather than the current EAO design."
+      "eaf": "Model- and agent-independent enterprise AI infrastructure for governed access to source files and knowledge.",
+      "memory": "An earlier shared-memory architecture experiment, retained as history rather than the current EAF design."
     }
   },
   "resources": {
