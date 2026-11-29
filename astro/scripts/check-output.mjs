@@ -63,6 +63,7 @@ for(const [filename,lang,active] of core){
  }
 }
 const independent=[
+ 'eaf/index.html','eaf/en/index.html',
  'eao/index.html','eao/en/index.html','eao/zh/index.html',
  'toolscout/zh/index.html','toolscout/en/index.html',
  ...['ai-writing-audit','armor-memory','disable-macos-auto-updates','greenram','opencore-h81'].flatMap(x=>[x+'/index.html',x+'/zh/index.html'])
@@ -72,7 +73,7 @@ for(const filename of independent){
  assert(html.length>500,'Missing independent project '+filename);
  assert(!/\{%\s*include /.test(html),'Project Liquid not expanded '+filename);
  assert(html.includes('class="site-context"'),'Project site context missing '+filename);
- const language=filename.startsWith('eao/') ? (filename.startsWith('eao/en/')?'en':'zh')
+ const language=/^(eao|eaf)\//.test(filename) ? (filename.includes('/en/')?'en':'zh')
    : filename.startsWith('toolscout/') ? (filename.startsWith('toolscout/en/')?'en':'zh')
    : (filename.includes('/zh/')?'zh':'en');
  for(const key of primaryKeys){
@@ -130,6 +131,16 @@ assert(sitemapIndex.includes('<loc>https://licat.xyz/sitemap-0.xml</loc>'),
   'Official Sitemap Index must reference sitemap-0.xml');
 assert(!/<xhtml:link\b/.test(sitemap),
   'Sitemap should not duplicate hreflang declarations already present in page HTML');
+for(const [route,lang,other] of [['eaf/index.html','zh-CN','/eaf/en/'],['eaf/en/index.html','en','/eaf/']]){
+ const html=await read(route);
+ const url='https://licat.xyz/'+route.replace(/index\.html$/,'');
+ assert(html.includes('lang="'+lang+'"') && html.includes('rel="canonical" href="'+url+'"'),'EAF locale/canonical mismatch '+route);
+ assert(html.includes('href="'+other+'"') && sitemap.includes(url),'EAF locale link or sitemap missing '+route);
+}
+for(const route of ['index.html','en/index.html','projects/index.html','en/projects/index.html','ai/index.html','en/ai/index.html']){
+ const html=await read(route);
+ assert(html.includes('href="'+(route.startsWith('en/')?'/eaf/en/':'/eaf/')+'"'),'EAF project entrance missing '+route);
+}
 const promptCatalogue = JSON.parse(await readFile(new URL('../src/data/prompts.json', import.meta.url), 'utf8'));
 assert(promptCatalogue.length === 18, 'Expected 18 unique prompt pages including both original and V2.0 DetailFlow prompts');
 const promptSlugs = promptCatalogue.map(item => item.slug);

@@ -14,6 +14,11 @@
 - [Blog](https://licat.xyz/blog/): Chinese tutorials and technical writing.
 - [Blog (English)](https://licat.xyz/en/blog/): English-language tutorials.
 
+## Enterprise AI Foundation
+
+- [EAF (中文)](https://licat.xyz/eaf/): 企业 AI 基础设施的架构、能力与项目进展。
+- [EAF (English)](https://licat.xyz/eaf/en/): Model-independent enterprise AI infrastructure, architecture and development status.
+
 ## SEO/GEO and analytics guides
 
 - [Directory Submission Guide (中文)](https://licat.xyz/blog/directory-submission-guide/): Chinese guide to 32 web directories and discovery platforms, submission examples, selection criteria and SEO/GEO measurement.
