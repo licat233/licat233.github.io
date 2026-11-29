@@ -1,138 +1,136 @@
 {
   "zh": {
     "title": "EAF — 企业 AI 基础设施",
-    "description": "Enterprise AI Foundation（EAF）是模型与 Agent 无关的企业 AI 基础设施，通过受控连接访问 NAS 原始文件与 WeKnora 知识库。",
+    "description": "Enterprise AI Foundation（EAF）是独立于 AI 模型和 Agent 的企业 AI 基础设施，为授权范围内的企业文件访问、知识检索与业务协作提供支持。",
     "subtitle": "让企业掌握自己的 AI 基础设施",
-    "lead": "让 AI 使用企业自己的文件与知识，而不必把企业数据绑定到某个模型或 Agent 平台。EAF 复用现有 NAS、知识库和远程访问能力，建立可维护、可替换、受权限约束的企业 AI 底座。",
-    "architectureLink": "探索架构",
+    "lead": "让 AI 使用企业自己的文件与知识，而不必将企业数据绑定到某个模型或 Agent 平台。EAF 专注于可维护的企业资源访问与受控业务协作。",
+    "architectureLink": "了解核心能力",
     "statusLink": "查看项目进展",
     "status": "核心访问链路已在参考部署中验证",
-    "diagramLabel": "EAF / 参考架构",
-    "client": "AI 客户端",
-    "clientDetail": "ChatGPT 已验证；其他客户端待验证",
-    "access": "受控访问通道",
-    "nas": "NAS 原始文件",
-    "nasDetail": "权威数据源 · 原有权限",
-    "knowledge": "WeKnora 知识库",
-    "knowledgeDetail": "语义检索 · 证据 · 索引",
-    "caption": "实线表示两条独立访问路径；虚线表示显式入库流程。NAS 保留原始文件，知识库维护派生索引，不存在自动双向同步。",
-    "whyTitle": "把 AI 客户端与企业数据解耦",
-    "whyIntro": "企业需要的是能够长期使用的基础设施，而不是每次更换 AI 平台都重新搭建一套办公系统。",
+    "diagramLabel": "EAF / 能力概览",
+    "client": "获授权的 AI 客户端",
+    "clientDetail": "参考客户端已验证，其他客户端待验证",
+    "access": "受控资源访问",
+    "nas": "企业原始文件",
+    "nasDetail": "权威资料 · 授权读写",
+    "knowledge": "企业知识库",
+    "knowledgeDetail": "知识发现 · 语义检索",
+    "caption": "此图展示 EAF 的逻辑能力关系，不代表物理部署或内部实现架构。",
+    "whyTitle": "AI 不断演进，企业底座始终稳固。",
+    "whyIntro": "以企业自己的数据和业务资源为基础，让 AI 能力持续演进，同时保持企业资源的可管理性。",
     "principles": [
       [
-        "模型与 Agent 独立",
-        "由 AI 客户端负责推理和任务编排。企业资料及访问契约独立维护，未来可验证接入新的客户端。"
+        "AI 客户端独立",
+        "将企业资源与具体 AI 模型和应用平台解耦。"
       ],
       [
-        "优先复用成熟组件",
-        "以现有存储、知识引擎和远程访问为基础，仅补充必要的轻量适配，不重复建设聊天、模型和检索平台。"
+        "企业数据持续积累",
+        "保留原始文件和可检索知识，支持日常工作与长期维护。"
       ],
       [
-        "权限由资源系统管理",
-        "NAS 权限继续由原有系统管理，知识库使用独立的授权范围。EAF 不另建一套文件权限系统。"
+        "受控业务协作",
+        "支持按企业授权范围开展业务任务，并持续验证多部门访问隔离。"
       ]
     ],
-    "architectureTitle": "两条通道，一个企业资源底座",
-    "architectureIntro": "EAF 不是模型服务、员工聊天界面，也不是通用 Agent 框架。它连接原始文件与可检索知识，让 AI 在不同任务中选择正确的数据来源。",
+    "architectureTitle": "原始文件与企业知识，互为补充",
+    "architectureIntro": "企业资源是 EAF 的核心。AI 可以根据业务任务使用原始文件或知识检索，在授权范围内开展工作。",
     "channels": [
       [
-        "原始文件通道",
-        "直接浏览、搜索、读取和维护授权范围内的企业文件。NAS 是原始资料的权威来源。"
+        "原始文件访问",
+        "在授权范围内查找、读取及维护企业原始文件，保留企业自己的权威资料。"
       ],
       [
-        "知识检索通道",
-        "通过受限的知识适配器搜索、读取和维护 WeKnora 文档，并返回可追溯的检索证据。"
+        "企业知识检索",
+        "查找相关知识，辅助回答业务问题，并支持核对原始资料。"
       ]
     ],
-    "flowTitle": "知识来自文件，但不替代文件",
+    "flowTitle": "从企业资料到业务成果",
     "flow": [
       [
-        "筛选资料",
-        "确定资料的共享范围与来源，排除不适合共享的敏感内容。"
+        "查找资料",
+        "定位与任务相关的企业资料。"
       ],
       [
-        "显式入库",
-        "通过受控适配器导入资料，由知识引擎解析、分块、索引。"
+        "核对信息",
+        "使用可检索知识和原始文件核对事实。"
       ],
       [
-        "检索并回溯",
-        "AI 从检索证据定位资料，必要时回到 NAS 原件核实内容与版本。"
+        "交付成果",
+        "在授权范围内整理和保存业务成果。"
       ]
     ],
     "useTitle": "从真实资料到可交付的业务成果",
-    "useIntro": "以下是参考架构支持的典型工作方式，并非模拟的实时产品界面。",
+    "useIntro": "以下是参考部署所支持的典型业务工作方式。",
     "uses": [
       [
         "销售：核对产品规格",
-        "通过知识检索定位型号，到 NAS 读取原始规格书，核对参数后准备客户回复。"
+        "定位相关产品资料，核对原始规格书后准备客户回复。"
       ],
       [
         "采购：整理业务文件",
-        "在授权目录内读取供应商资料，汇总对比信息，将分析结果保存到指定位置。"
+        "读取授权范围内的供应商资料，汇总对比信息并保存分析成果。"
       ],
       [
         "运营：维护企业知识",
-        "筛选有效资料，执行入库并检索验证；更新知识文档时保留必要的来源记录。"
+        "整理适合共享的业务知识，并验证相关信息可被检索。"
       ]
     ],
     "progressTitle": "从参考部署走向可复用基础设施",
-    "progressIntro": "以下状态基于 2026 年 11 月 27 日记录的参考部署验证，不代表实时服务状态或面向所有企业的通用部署验收。",
+    "progressIntro": "以下为截至 2026 年 11 月 27 日已记录的参考部署验证结果，不代表实时服务状态或全面生产验收。",
     "verifiedTitle": "已通过参考部署验证",
     "verified": [
-      "ChatGPT 经远程访问通道连接 NAS 与知识服务",
-      "授权范围内的文件创建、读取、修改、移动与软删除",
-      "WeKnora 语义检索、文档读取和知识文档 CRUD",
-      "合成文本、PDF、图像入库及合成图像 OCR 检索",
-      "无需图形桌面登录的 SMB 重启恢复"
+      "参考 AI 客户端连接企业文件与知识服务",
+      "授权范围内的文件读取、创建、修改、移动及软删除",
+      "语义检索、知识读取与维护",
+      "合成文本、PDF、图像知识检索测试",
+      "参考部署重启后资源访问恢复"
     ],
     "nextTitle": "原型与后续开发",
     "next": [
-      "文件目录 FTS5 检索：隔离原型已验证，非通用生产验收",
-      "共享知识的来源追踪与权限范围核对",
-      "真实业务扫描件 OCR 质量及知识覆盖率验证",
-      "通用自托管安装、跨客户端接入及跨组织部署验证"
+      "企业资源发现与检索效率",
+      "多部门访问隔离的全面验收",
+      "知识质量及来源治理",
+      "可复用部署与更多 AI 客户端适配"
     ],
     "faqTitle": "常见问题",
     "faq": [
       [
         "EAF 是 AI Agent 或聊天软件吗？",
-        "不是。EAF 提供企业资源访问能力，推理与任务编排由获授权的 AI 客户端承担。"
+        "不是。EAF 专注于企业资源访问基础设施，由获授权的 AI 客户端负责推理及任务处理。"
       ],
       [
         "可以更换 AI 客户端吗？",
-        "这是 EAF 的架构目标。ChatGPT 的参考路径已经验证，其他客户端须分别验证连接方式、权限和操作能力。"
+        "这是架构目标。参考客户端已完成验证，其他客户端需要分别进行适配与验收。"
       ],
       [
-        "知识库是否替代 NAS？",
-        "不会。NAS 保存权威原始文件，WeKnora 负责解析、索引与语义检索。知识记录与 NAS 文件不自动双向同步。"
+        "知识库是否替代原始文件？",
+        "不会。企业原始文件仍是权威资料，知识库辅助信息发现与检索。"
       ],
       [
         "企业文件是否完全不会离开本地？",
-        "EAF 可自托管资源系统，但获授权的云端 AI 客户端可能接收任务所需的文件内容或检索结果。企业应依照自身数据政策选择客户端和授权范围。"
+        "资源可由企业自托管，但获授权的云端 AI 客户端可能接收任务所需内容。应依企业数据政策选择授权范围。"
       ],
       [
         "可以下载安装吗？",
-        "参考部署已验证核心访问链路；通用安装器和公开分发尚未完成，目前不提供公共下载。"
+        "项目仍在持续开发，尚未提供公开安装包。"
       ]
     ],
     "footer": "Enterprise AI Foundation · EAF",
     "allProjects": "所有项目",
     "archive": "EAO 历史项目",
     "eyebrow": "企业 AI 基础设施 · 持续开发",
-    "boundary": "EAF · 企业资源访问层",
-    "boundaryDetail": "继承原有权限，复用现有基础设施",
+    "boundary": "Enterprise AI Foundation",
+    "boundaryDetail": "企业资源访问与业务协作",
     "filePath": "01 / 直接文件访问",
     "knowledgePath": "02 / 知识访问",
-    "adapter": "受限知识 API 适配器",
-    "ingestion": "明确授权的资料入库 · SMB / 解析与索引",
     "quickFacts": [
       [
         "02",
-        "独立资源通道"
+        "互补资源能力"
       ],
       [
         "01",
-        "权威原始文件来源"
+        "企业资源底座"
       ],
       [
         "0",
@@ -156,177 +154,175 @@
     "useSteps": [
       [
         "定位型号",
-        "读取原件",
-        "核对并输出"
+        "核对资料",
+        "准备回复"
       ],
       [
-        "读取资料",
+        "查找资料",
         "整理对比",
         "保存成果"
       ],
       [
-        "筛选来源",
-        "解析与索引",
-        "检索验收"
+        "筛选资料",
+        "维护知识",
+        "检索验证"
       ]
     ],
-    "securityTitle": "权限留在数据源，访问遵循边界",
-    "securityIntro": "EAF 的目标是使 AI 能工作，而不是赋予它对企业资源的无限访问权。",
+    "securityTitle": "面向企业的受控资源访问",
+    "securityIntro": "EAF 注重企业资源的授权访问、数据治理与多部门协作；跨部门隔离能力仍须完成全面验收。",
     "security": [
       [
-        "原生文件权限",
-        "继承 NAS / SMB 现有授权，不以提示词代替文件系统权限。"
+        "授权范围内访问",
+        "支持 AI 在企业授权范围内使用业务资料。"
       ],
       [
-        "独立知识授权",
-        "使用限定范围的检索与入库凭据，避免向 AI 暴露知识系统的管理权限。"
+        "部门级协作",
+        "面向不同部门的资源访问需求，支持持续验证权限边界。"
       ],
       [
-        "可追溯的修改",
-        "优先可恢复的文件删除方式；不可逆操作需要明确目标和授权，知识修改保留审计元数据。"
+        "受控业务操作",
+        "支持授权范围内的文件与知识维护。"
       ],
       [
-        "共享知识筛选",
-        "只有适合共享的资料才进入共享知识库；索引副本不会自动继承之后的 NAS ACL 变更。"
+        "企业知识治理",
+        "关注资料适用范围、来源及共享边界。"
       ]
     ],
-    "closingTitle": "让企业 AI 建立在自己的数据之上。",
-    "closingText": "以原始文件为权威来源，以可检索知识辅助判断，以受控访问连接 AI。EAF 的重点始终是可持续维护的基础设施。"
+    "closingTitle": "让 AI 服务于企业自己的数据。",
+    "closingText": "以企业资源为基础，支持可持续演进的 AI 应用与受控业务协作。"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
-    "description": "Enterprise AI Foundation (EAF) is model- and agent-independent enterprise AI infrastructure for governed access to NAS source files and WeKnora knowledge.",
+    "description": "Enterprise AI Foundation (EAF) is model- and agent-independent enterprise infrastructure supporting authorized file access, knowledge retrieval and business collaboration.",
     "subtitle": "Own your enterprise AI infrastructure",
-    "lead": "Give AI access to your enterprise files and knowledge without tying your data to a single model or agent platform. EAF reuses existing NAS storage, knowledge engines and remote access to build a maintainable, replaceable, permission-bounded foundation.",
-    "architectureLink": "Explore architecture",
+    "lead": "Give AI access to your enterprise files and knowledge without tying your data to a single model or agent platform. EAF focuses on maintainable enterprise resource access and governed business collaboration.",
+    "architectureLink": "Explore capabilities",
     "statusLink": "View project status",
     "status": "Core access paths validated in a reference deployment",
-    "diagramLabel": "EAF / REFERENCE ARCHITECTURE",
-    "client": "AI clients",
-    "clientDetail": "ChatGPT validated; other clients pending validation",
-    "access": "Governed access channel",
-    "nas": "NAS source files",
-    "nasDetail": "Source of truth · Existing permissions",
-    "knowledge": "WeKnora knowledge base",
-    "knowledgeDetail": "Semantic retrieval · Evidence · Index",
-    "caption": "Solid lines represent the two independent access paths; the dashed line represents explicit ingestion. NAS retains originals, while the knowledge base maintains derived indexes. There is no automatic bidirectional synchronization.",
-    "whyTitle": "Decouple AI clients from enterprise data",
-    "whyIntro": "Enterprises need durable infrastructure, not an entirely new office system every time they change AI platforms.",
+    "diagramLabel": "EAF / CAPABILITY OVERVIEW",
+    "client": "Authorized AI clients",
+    "clientDetail": "Reference client validated; others pending validation",
+    "access": "Governed resource access",
+    "nas": "Enterprise source files",
+    "nasDetail": "Authoritative materials · Authorized access",
+    "knowledge": "Enterprise knowledge base",
+    "knowledgeDetail": "Knowledge discovery · Semantic search",
+    "caption": "This conceptual diagram describes EAF capabilities, not its physical deployment or internal implementation.",
+    "whyTitle": "AI evolves. Your foundation remains.",
+    "whyIntro": "Build on your own enterprise data and business resources so AI capabilities can evolve while those resources remain manageable.",
     "principles": [
       [
-        "Model and agent independence",
-        "AI clients handle reasoning and task orchestration. Enterprise resources and access contracts are maintained independently; additional clients require validation."
+        "AI client independence",
+        "Decouple enterprise resources from individual AI models and application platforms."
       ],
       [
-        "Reuse established components",
-        "Build on existing storage, knowledge engines and remote access, adding thin adapters only where necessary instead of rebuilding chat, models or retrieval."
+        "Durable enterprise data",
+        "Retain source files and searchable knowledge to support daily work and long-term maintenance."
       ],
       [
-        "Permissions stay with resource systems",
-        "NAS retains its existing permission system, while knowledge access has its own authorization scope. EAF does not introduce a second file-permission system."
+        "Governed collaboration",
+        "Support business tasks within authorized scopes, with continued validation of cross-department access isolation."
       ]
     ],
-    "architectureTitle": "Two paths, one enterprise resource foundation",
-    "architectureIntro": "EAF is not a model service, employee chat interface or generic agent framework. It connects source files and searchable knowledge so AI can choose the right source for each task.",
+    "architectureTitle": "Source files and enterprise knowledge, working together",
+    "architectureIntro": "Enterprise resources are central to EAF. AI can use source files or knowledge retrieval as appropriate for a task, within authorized scopes.",
     "channels": [
       [
         "Source-file access",
-        "Browse, search, read and maintain enterprise files within the authorized scope. NAS remains the authority for originals."
+        "Find, read and maintain enterprise source files within authorized scopes while retaining authoritative materials."
       ],
       [
-        "Knowledge access",
-        "Search, read and maintain WeKnora documents through a scoped adapter, with traceable retrieval evidence."
+        "Enterprise knowledge retrieval",
+        "Discover relevant knowledge to assist business questions and verify source materials."
       ]
     ],
-    "flowTitle": "Knowledge derives from files, but does not replace them",
+    "flowTitle": "From enterprise materials to business deliverables",
     "flow": [
       [
-        "Select materials",
-        "Confirm sharing scope and provenance; exclude sensitive content unsuitable for shared access."
+        "Find materials",
+        "Locate enterprise information relevant to the task."
       ],
       [
-        "Ingest explicitly",
-        "Import approved materials through a governed adapter; the knowledge engine parses, chunks and indexes them."
+        "Verify information",
+        "Check facts using searchable knowledge and source files."
       ],
       [
-        "Retrieve and trace",
-        "Use retrieval evidence to locate relevant material, returning to NAS originals to verify content and versions when needed."
+        "Deliver results",
+        "Organize and save business outputs within authorized scopes."
       ]
     ],
     "useTitle": "From real source materials to business deliverables",
-    "useIntro": "These are illustrative workflows supported by the reference architecture, not simulated live product screens.",
+    "useIntro": "These are illustrative business workflows supported by the reference deployment.",
     "uses": [
       [
         "Sales: verify product specifications",
-        "Find a product model in the knowledge base, inspect the original NAS specification sheet and verify details before preparing a customer reply."
+        "Locate product information and verify original specifications before preparing a customer reply."
       ],
       [
         "Procurement: organize business files",
-        "Read supplier documents in authorized folders, compile comparisons and save the analysis in the intended location."
+        "Read authorized supplier materials, compile comparisons and save the analysis."
       ],
       [
         "Operations: maintain enterprise knowledge",
-        "Select valid sources, ingest and verify retrieval, and preserve essential provenance when updating knowledge documents."
+        "Maintain knowledge suitable for sharing and verify that relevant information can be retrieved."
       ]
     ],
     "progressTitle": "From reference deployment to reusable infrastructure",
-    "progressIntro": "The status below reflects reference deployment evidence recorded on November 27, 2026, not live service health or generic deployment acceptance across organizations.",
+    "progressIntro": "The following reflects reference deployment evidence recorded on November 27, 2026, not live service health or comprehensive production acceptance.",
     "verifiedTitle": "Validated in the reference deployment",
     "verified": [
-      "ChatGPT connects to NAS and knowledge services through remote access",
-      "Authorized file creation, reading, editing, moving and soft deletion",
-      "WeKnora semantic search, document reading and knowledge CRUD",
-      "Synthetic text, PDF and image ingestion, plus synthetic image OCR retrieval",
-      "SMB mount recovery after reboot without desktop login"
+      "Reference AI client connected to enterprise files and knowledge services",
+      "Authorized file reading, creation, editing, moving and soft deletion",
+      "Semantic search, knowledge reading and maintenance",
+      "Synthetic text, PDF and image knowledge retrieval tests",
+      "Resource access restored after a reference deployment reboot"
     ],
     "nextTitle": "Prototypes and further development",
     "next": [
-      "FTS5 file catalog search: isolated prototype validated, not generic production acceptance",
-      "Shared-knowledge provenance and authorization-scope verification",
-      "OCR quality on real business scans and knowledge coverage validation",
-      "Reusable self-hosted installation, cross-client access and cross-organization deployment"
+      "Enterprise resource discovery and retrieval efficiency",
+      "Comprehensive cross-department access isolation acceptance",
+      "Knowledge quality and provenance governance",
+      "Reusable deployment and additional AI client integrations"
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
       [
         "Is EAF an AI agent or chat application?",
-        "No. EAF provides enterprise resource access; authorized AI clients handle reasoning and task orchestration."
+        "No. EAF focuses on enterprise resource access infrastructure; authorized AI clients handle reasoning and tasks."
       ],
       [
         "Can I switch AI clients?",
-        "That is an architectural goal. The ChatGPT reference path is validated; other clients require separate validation of connectivity, authorization and operations."
+        "That is an architectural goal. The reference client has been validated; other clients require separate integration and acceptance."
       ],
       [
-        "Does the knowledge base replace NAS?",
-        "No. NAS retains authoritative originals; WeKnora handles parsing, indexing and semantic retrieval. Knowledge records and NAS files do not synchronize bidirectionally by default."
+        "Does the knowledge base replace source files?",
+        "No. Enterprise source files remain authoritative, while knowledge supports discovery and retrieval."
       ],
       [
         "Does enterprise data always stay on premises?",
-        "EAF can self-host resource systems, but authorized cloud AI clients may receive file content or retrieval results needed for a task. Organizations should choose clients and scopes according to their data policies."
+        "Resources can be self-hosted, but authorized cloud AI clients may receive content required for a task. Access should follow the organization's data policies."
       ],
       [
         "Can I download and install EAF?",
-        "The reference deployment validates core access paths. A generic installer and public distribution are not yet complete, so no public download is offered."
+        "The project remains under active development. Public installation packages are not yet available."
       ]
     ],
     "footer": "Enterprise AI Foundation · EAF",
     "allProjects": "All projects",
     "archive": "Historical EAO project",
     "eyebrow": "ENTERPRISE AI INFRASTRUCTURE · ACTIVE DEVELOPMENT",
-    "boundary": "EAF · Enterprise resource access layer",
-    "boundaryDetail": "Inherit existing permissions and reuse infrastructure",
+    "boundary": "Enterprise AI Foundation",
+    "boundaryDetail": "Enterprise resource access and business collaboration",
     "filePath": "01 / DIRECT FILE ACCESS",
     "knowledgePath": "02 / KNOWLEDGE ACCESS",
-    "adapter": "Scoped knowledge API adapter",
-    "ingestion": "Explicitly authorized ingestion · SMB / parsing and indexing",
     "quickFacts": [
       [
         "02",
-        "Independent resource paths"
+        "Complementary resource capabilities"
       ],
       [
         "01",
-        "Authoritative source-file store"
+        "Enterprise resource foundation"
       ],
       [
         "0",
@@ -350,41 +346,41 @@
     "useSteps": [
       [
         "Find model",
-        "Inspect original",
-        "Verify and deliver"
+        "Verify materials",
+        "Prepare reply"
       ],
       [
-        "Read materials",
+        "Find materials",
         "Compare information",
         "Save output"
       ],
       [
-        "Select sources",
-        "Parse and index",
-        "Validate retrieval"
+        "Select materials",
+        "Maintain knowledge",
+        "Verify retrieval"
       ]
     ],
-    "securityTitle": "Permissions at the source, access within boundaries",
-    "securityIntro": "EAF aims to enable useful AI work, not to give AI unrestricted access to enterprise resources.",
+    "securityTitle": "Governed enterprise resource access",
+    "securityIntro": "EAF focuses on authorized access, data governance and departmental collaboration. Comprehensive cross-department isolation acceptance remains pending.",
     "security": [
       [
-        "Native file permissions",
-        "Inherit existing NAS / SMB authorization rather than substituting prompts for filesystem permissions."
+        "Authorized access",
+        "Support AI use of business materials within enterprise-authorized scopes."
       ],
       [
-        "Separate knowledge authorization",
-        "Use scoped retrieval and ingestion credentials instead of exposing knowledge-system administration to AI."
+        "Departmental collaboration",
+        "Address distinct departmental resource needs and continue validating access boundaries."
       ],
       [
-        "Traceable changes",
-        "Prefer recoverable file removal; irreversible operations require an explicit target and approval, and knowledge mutations retain audit metadata."
+        "Governed operations",
+        "Support file and knowledge maintenance within authorized scopes."
       ],
       [
-        "Curated shared knowledge",
-        "Only materials suitable for sharing enter shared knowledge. Indexed copies do not automatically inherit later NAS ACL changes."
+        "Enterprise knowledge governance",
+        "Respect the suitability, provenance and sharing scope of enterprise information."
       ]
     ],
-    "closingTitle": "Build enterprise AI on your own data.",
-    "closingText": "Keep source files authoritative, use searchable knowledge as evidence, and connect AI through governed access. EAF remains focused on infrastructure that can be maintained over time."
+    "closingTitle": "Make AI work with your enterprise data.",
+    "closingText": "Build on enterprise resources to support evolving AI applications and governed business collaboration."
   }
 }
