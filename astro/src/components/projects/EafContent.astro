@@ -6,6 +6,12 @@ import copy from '../../i18n/eaf.json';
 interface Props {lang:Lang}
 const {lang}=Astro.props;
 const t=copy[lang];
+// Open, unboxed pictograms of business actions; labels remain accessible HTML.
+const workflowIcons=[
+ ['M9 5h19l7 7v24H9zM28 5v8h7M15 20h14M15 26h10','M6 8h23v28H6zM12 15h11M12 21h8M26 29l4 4 8-10','M5 9h34v25H5zM5 10l17 13 17-13'],
+ ['M5 12h14l5 6h15v19H5zM5 18h34','M8 6h28v31H8zM15 12v19M22 12v19M29 12v19M8 18h28M8 25h28','M10 6h21l6 6v25H10zM31 6v7h6M16 29l5-7 6 4 5-10'],
+ ['M8 5h28v33H8zM14 13h16M14 20h16M14 27h10','M22 12C15 7 9 7 4 9v25c7-2 12-1 18 3 6-4 11-5 18-3V9c-5-2-11-2-18 3zm0 0v25','M28 27l10 10M30 18a12 12 0 1 1-24 0 12 12 0 0 1 24 0zM12 18l5 5 7-10']
+];
 ---
 <div class="eaf-content">
   <main class="eaf-wrap" id="content">
@@ -30,6 +36,14 @@ const t=copy[lang];
     <section class="eaf-section eaf-manifesto" aria-labelledby="eaf-principles-title">
       <h2 id="eaf-principles-title">{t.whyTitle}</h2>
       <p class="eaf-intro">{t.whyIntro}</p>
+      <figure class="eaf-foundation-figure">
+        <figcaption class="eaf-figure-label">{t.clientLayer}</figcaption>
+        <div class="eaf-client-names" aria-label={t.clientLayer}><span>ChatGPT</span><span>Claude</span><span>Gemini</span></div>
+        <svg class="eaf-foundation-connect" viewBox="0 0 480 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M80 4v24q0 12 12 12h136q12 0 12 12v16"/><path d="M240 4v64"/><path d="M400 4v24q0 12-12 12H252q-12 0-12 12v16"/></g></svg>
+        <img class="eaf-foundation-symbol" src="/assets/eaf.svg?v=foundation-v1" alt="" width="216" height="216" loading="lazy"/>
+        <p class="eaf-foundation-label">{t.foundationLayer}</p>
+        <p class="eaf-visual-note">{t.clientNote}</p>
+      </figure>
     </section>
     <section class="eaf-section eaf-resources" id="architecture">
       <h2>{t.architectureTitle}</h2>
@@ -71,10 +85,23 @@ const t=copy[lang];
     </section>
     <section class="eaf-section eaf-work" id="capabilities">
       <h2>{t.useTitle}</h2><p class="eaf-intro">{t.useIntro}</p>
-      <div class="eaf-use-list">{t.uses.map(([h,p],i)=><article class="eaf-use"><h3>{h}</h3><div><p>{p}</p><ol aria-label={h}>{t.useSteps[i].map(s=><li>{s}</li>)}</ol></div></article>)}</div>
+      <div class="eaf-use-list">{t.uses.map(([h,p],i)=><article class="eaf-use"><h3>{h}</h3><div><p>{p}</p><ol class="eaf-workflow-visual" aria-label={h}>{t.useSteps[i].map((s,j)=><li><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={workflowIcons[i][j]}/></svg><span>{s}</span></li>)}</ol></div></article>)}</div>
     </section>
     <section class="eaf-section eaf-security-section" id="security">
-      <div class="eaf-security-heading"><h2>{t.securityTitle}</h2><p class="eaf-intro">{t.securityIntro}</p></div>
+      <div class="eaf-security-heading"><h2>{t.securityTitle}</h2><p class="eaf-intro">{t.securityIntro}</p>
+        <figure class="eaf-scope-figure">
+          <svg viewBox="0 0 340 224" class="eaf-scope-svg" role="img" aria-labelledby="eaf-scope-title eaf-scope-desc">
+            <title id="eaf-scope-title">{t.securityGraphicLabel}</title><desc id="eaf-scope-desc">{t.securityGraphicNote}</desc>
+            <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="12" y="48" width="205" height="156" rx="24" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <path d="M114 10v34m-5-5 5 5 5-5" stroke-width="1.5"/>
+              <g stroke-width="1.8"><path d="M49 108h21l7 7h25v31H49zM49 115h53"/><path d="M159 112q-14-8-26-5v37q14-3 26 5 12-8 26-5v-37q-12-3-26 5zm0 0v37"/>
+              <path d="M262 112h15l5 6h22v29h-42zM262 118h42" stroke-opacity=".65"/><path d="M266 99l34 58" stroke-width="1.7"/></g>
+            </g>
+            <g fill="currentColor" text-anchor="middle" font-size="12.5" font-weight="600"><text x="114" y="12">{t.securityActor}</text><text x="114" y="77">{t.securityAllowed}</text><text x="280" y="178">{t.securityRestricted}</text></g>
+          </svg>
+          <figcaption>{t.securityGraphicNote}</figcaption>
+        </figure></div>
       <div class="eaf-security-list">{t.security.map(([h,p])=><article class="eaf-security"><h3>{h}</h3><p>{p}</p></article>)}</div>
     </section>
     <section class="eaf-section" id="faq"><h2>{t.faqTitle}</h2><div class="eaf-faq">{t.faq.map(([q,a])=><details><summary>{q}<span aria-hidden="true"></span></summary><p>{a}</p></details>)}</div></section>

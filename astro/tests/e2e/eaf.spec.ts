@@ -15,6 +15,10 @@ for(const locale of ['zh','en'] as const){
      const diagram=await page.locator('.eaf-architecture-svg').evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('text')].every(n=>{const b=n.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1&&b.top>=box.top-1&&b.bottom<=box.bottom+1})});
      expect(diagram).toBe(true);
      await expect(page.locator('#security .eaf-security')).toHaveCount(4);
+     await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveCount(3);
+     await expect(page.locator('.eaf-foundation-symbol')).toBeVisible();
+     await expect(page.locator('.eaf-workflow-visual svg')).toHaveCount(9);
+     await expect(page.locator('.eaf-scope-svg[role="img"]')).toHaveCount(1);
      await expect(page.locator('#status, a[href="#status"], .eaf-status, .eaf-status-grid')).toHaveCount(0);
      await expect(page.locator('#faq details')).toHaveCount(5);
      const dims=await page.evaluate(()=>{const n=document.querySelector('.site-header')!.getBoundingClientRect();const b=document.querySelector('.seo-breadcrumbs li')!.getBoundingClientRect();return {width:document.documentElement.scrollWidth,nav:n.bottom,crumb:b.top}});
@@ -125,7 +129,7 @@ test('Public EAF logical diagram contains no implementation details',async({page
   await page.goto(lang==='en'?'/en/eaf/':'/eaf/');
   const diagram=page.locator('.eaf-architecture-svg');
   await expect(diagram).toBeVisible();
-  expect(await diagram.evaluate(el=>el.outerHTML)).not.toMatch(/Shared Project|SMB|Remote Desktop Commander|WeKnora|ACL|OAuth|knowledge\.py|mount path|鉴权流程|凭据/i);
+  expect(await page.locator('main').evaluate(el=>el.outerHTML)).not.toMatch(/Shared Project|SMB|Remote Desktop Commander|WeKnora|ACL|OAuth|knowledge\.py|mount path|鉴权流程|凭据/i);
   await expect(page.locator('#status, a[href="#status"]')).toHaveCount(0);
  }
 });
