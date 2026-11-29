@@ -1,30 +1,30 @@
 {
   "zh": {
-    "title": "EAF — 企业 AI 基础设施",
-    "description": "Enterprise AI Foundation（EAF）是独立于 AI 模型和 Agent 的企业 AI 基础设施，为授权范围内的企业文件访问、知识检索与业务协作提供支持。",
+    "title": "EAF — 企业 AI 办公底座",
+    "description": "Enterprise AI Foundation（EAF）是独立于 AI 模型与 Agent 的企业 AI 办公底座，提供企业知识、资料管理与授权访问能力。",
     "name": "Enterprise AI Foundation",
-    "subtitle": "企业自己的 AI 基础设施",
-    "lead": "让 AI 使用企业自己的文件和知识。保留现有资源与授权体系，不必为更换 AI 平台重新建设数据底座。",
+    "subtitle": "企业 AI 办公的底座",
+    "lead": "EAF 将企业知识、资料管理与权限体系同 AI 应用分离。企业保留自己的资源，上层 AI 应用可以独立演进。",
     "architectureLink": "了解 EAF",
-    "heroCaption": "企业资源与 AI 应用的关系示意",
-    "whyTitle": "AI 可以换，企业的数据不必搬。",
-    "whyIntro": "EAF 不做另一个聊天平台，也不重复开发 Agent。它专注于企业资源如何被 AI 使用。",
-    "architectureTitle": "文件与知识，互为补充。",
-    "architectureIntro": "从知识中发现线索，回到原始文件核对信息，在授权范围内保存工作成果。",
+    "heroCaption": "稳定的企业底座，承托不断演进的 AI 应用。",
+    "whyTitle": "AI 可以换，企业底座不必重建。",
+    "whyIntro": "ChatGPT、Claude、Gemini 等 AI 应用各有所长。EAF 不重复建设 AI Agent 或聊天平台，而是让企业的知识、资料与授权体系独立于这些应用，成为长期积累的基础设施。目前已验证 ChatGPT 参考接入，其他客户端需要单独适配与验证。",
+    "architectureTitle": "企业知识与资料，共同支撑 AI 办公。",
+    "architectureIntro": "AI 可以检索企业知识、核对原始资料，并在授权范围内维护文件和保存工作成果。知识检索与原始文件管理互为补充，企业原有权限体系仍然有效。",
     "channels": [
       [
-        "原始文件",
-        "查找、读取、整理和维护企业原始文件。"
+        "企业资料管理",
+        "在授权范围内查找、读取、创建、修改和整理原始文件。保留原件作为业务事实的权威依据。"
       ],
       [
-        "企业知识",
-        "检索相关资料，核对来源，维护适合共享的知识。"
+        "企业知识管理",
+        "将适合共享的资料整理为可检索知识，支持语义检索、来源核对及知识维护。"
       ]
     ],
     "diagramLabel": "EAF 逻辑架构",
     "caption": "逻辑架构示意，仅展示能力关系。",
-    "useTitle": "让 AI 参与实际工作。",
-    "useIntro": "以下为参考部署支持的典型业务流程。",
+    "useTitle": "从查找资料到交付工作成果。",
+    "useIntro": "企业 AI 办公不仅是问答，也包括依据真实资料完成业务任务。以下是参考部署支持的典型工作方式。",
     "uses": [
       [
         "销售",
@@ -56,53 +56,53 @@
         "检索验证"
       ]
     ],
-    "securityTitle": "企业权限，仍由企业掌握。",
-    "securityIntro": "EAF 的目标不是扩大 AI 的访问范围，而是在授权边界内让它真正参与工作。",
+    "securityTitle": "企业资源与权限，仍由企业掌握。",
+    "securityIntro": "EAF 复用企业已有的资源授权体系，让 AI 在明确的授权范围内工作，而不是为 AI 建立不受约束的访问入口。",
     "security": [
       [
-        "资源授权",
-        "按企业已有的授权范围使用文件和知识。"
+        "权限管理",
+        "企业决定哪些资源可以访问，以及允许进行哪些操作。"
       ],
       [
         "部门协作",
-        "面向各部门的业务需求；跨部门强制隔离尚未完成全面验收。"
+        "支持不同部门的授权工作范围；跨部门强制隔离仍需完成全面验收。"
       ],
       [
-        "业务操作",
-        "已验证授权范围内的文件与知识维护。"
+        "资料维护",
+        "已验证授权范围内的文件及知识维护能力。"
       ],
       [
         "知识治理",
-        "共享资料需要符合企业的数据使用政策。"
+        "共享知识须符合企业数据使用政策；敏感资料不应进入不适合共享的知识范围。"
       ]
     ],
     "faqTitle": "关于 EAF",
     "faq": [
       [
-        "EAF 是 AI Agent 或聊天软件吗？",
-        "不是。EAF 专注于企业资源访问基础设施，由获授权的 AI 客户端负责推理及任务处理。"
+        "EAF 与 AI Agent 有什么区别？",
+        "EAF 是企业资源基础设施，不提供独立的 AI Agent 或聊天平台。推理与任务编排由 AI 应用承担，企业知识、资料与访问权限由企业侧管理。"
       ],
       [
-        "可以更换 AI 客户端吗？",
-        "这是架构目标。参考客户端已完成验证，其他客户端需要分别进行适配与验收。"
+        "EAF 是否绑定 ChatGPT？",
+        "架构不绑定某个 AI 模型或 Agent。ChatGPT 参考接入已验证；Claude、Gemini 等其他客户端须分别适配并验证连接、权限及操作能力。"
       ],
       [
-        "知识库是否替代原始文件？",
-        "不会。企业原始文件仍是权威资料，知识库辅助信息发现与检索。"
+        "知识库是否替代企业原始资料？",
+        "不会。原始文件是权威资料，企业知识库辅助信息发现、语义检索与来源核对。"
       ],
       [
-        "企业文件是否完全不会离开本地？",
-        "资源可由企业自托管，但获授权的云端 AI 客户端可能接收任务所需内容。应依企业数据政策选择授权范围。"
+        "企业资料是否始终留在本地？",
+        "企业可以自托管资源，但获授权的云端 AI 应用可能接收任务所需资料或检索结果。应按照企业数据政策配置访问范围。"
       ],
       [
-        "可以下载安装吗？",
-        "项目仍在持续开发，尚未提供公开安装包。"
+        "EAF 是开源项目吗？",
+        "不是。EAF 采用闭源开发，公开主页仅介绍项目定位、功能与应用场景。"
       ]
     ],
     "allProjects": "返回项目列表",
     "archive": "EAO 历史项目",
-    "closingTitle": "企业的数据，企业自己掌握。",
-    "diagramDescription": "企业原始文件与企业知识是互补资源。EAF 支持 AI 客户端在授权范围内使用这些资源，形成供人工复核的业务成果。",
+    "closingTitle": "AI 持续演进，企业底座长期保留。",
+    "diagramDescription": "EAF 为获授权的 AI 客户端提供企业文件与知识访问能力，支持形成业务成果并按需要进行人工复核。此图只表达功能关系，不代表内部实现。",
     "diagramFiles": "原始文件",
     "diagramKnowledge": "企业知识",
     "diagramAccess": "授权访问",
@@ -112,30 +112,30 @@
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
-    "description": "Enterprise AI Foundation (EAF) is model- and agent-independent enterprise infrastructure supporting authorized file access, knowledge retrieval and business collaboration.",
+    "description": "EAF is model- and agent-independent infrastructure for AI-powered work, providing enterprise knowledge, file management and governed resource access.",
     "name": "Enterprise AI Foundation",
-    "subtitle": "Your enterprise AI foundation",
-    "lead": "Let AI work with your own files and knowledge. Keep existing resources and access policies without rebuilding your data foundation every time you change AI platforms.",
+    "subtitle": "The foundation for enterprise AI-powered work",
+    "lead": "EAF separates enterprise knowledge, file management and access policies from AI applications. Enterprises retain their resources while AI applications evolve independently.",
     "architectureLink": "Explore EAF",
-    "heroCaption": "Conceptual relationship between enterprise resources and AI applications",
-    "whyTitle": "Change the AI, not your data.",
-    "whyIntro": "EAF isn't another chat platform or agent runtime. It focuses on how AI can use enterprise resources.",
-    "architectureTitle": "Files and knowledge, together.",
-    "architectureIntro": "Discover relevant knowledge, verify against original files, and save work within authorized scopes.",
+    "heroCaption": "A stable enterprise foundation for evolving AI applications.",
+    "whyTitle": "Change the AI, not the foundation.",
+    "whyIntro": "ChatGPT, Claude and Gemini each have their strengths. EAF does not rebuild agent runtimes or chat platforms. It keeps enterprise knowledge, files and access policies independent of those applications as durable infrastructure. The ChatGPT reference integration has been validated; other clients require separate integration and verification.",
+    "architectureTitle": "Enterprise knowledge and files, working together.",
+    "architectureIntro": "AI can retrieve enterprise knowledge, verify original materials, maintain files and save outputs within authorized scopes. Knowledge retrieval and source-file management complement each other while existing enterprise permissions remain in effect.",
     "channels": [
       [
-        "Source files",
-        "Find, read, organize and maintain enterprise source files."
+        "Enterprise file management",
+        "Find, read, create, edit and organize source files within authorized scopes. Keep originals as the authoritative business records."
       ],
       [
-        "Enterprise knowledge",
-        "Retrieve relevant material, check sources and maintain knowledge suitable for sharing."
+        "Enterprise knowledge management",
+        "Organize materials suitable for sharing into searchable knowledge, supporting semantic retrieval, source verification and maintenance."
       ]
     ],
     "diagramLabel": "EAF logical architecture",
     "caption": "Conceptual architecture showing capability relationships only.",
-    "useTitle": "AI in everyday work.",
-    "useIntro": "Illustrative workflows supported by the reference deployment.",
+    "useTitle": "From finding information to delivering work.",
+    "useIntro": "Enterprise AI-powered work goes beyond questions and answers: it involves completing tasks using real business materials. These are illustrative workflows supported by the reference deployment.",
     "uses": [
       [
         "Sales",
@@ -167,53 +167,53 @@
         "Verify retrieval"
       ]
     ],
-    "securityTitle": "Enterprise permissions stay with the enterprise.",
-    "securityIntro": "EAF aims to enable useful work within authorized boundaries, not to expand AI's access indiscriminately.",
+    "securityTitle": "Enterprise resources and permissions stay under enterprise control.",
+    "securityIntro": "EAF reuses existing resource authorization so AI can work within defined access scopes rather than gaining unrestricted access.",
     "security": [
       [
-        "Resource authorization",
-        "Use files and knowledge within existing enterprise-authorized scopes."
+        "Permission management",
+        "The enterprise determines which resources may be accessed and which operations are permitted."
       ],
       [
         "Departmental collaboration",
-        "Support departmental workflows; enforced cross-department isolation is not fully accepted."
+        "Support authorized departmental workflows; comprehensive acceptance of enforced cross-department isolation remains outstanding."
       ],
       [
-        "Business operations",
+        "Resource maintenance",
         "File and knowledge maintenance within authorized scopes has been validated."
       ],
       [
         "Knowledge governance",
-        "Shared materials must follow enterprise data-use policies."
+        "Shared knowledge must comply with enterprise data-use policies; sensitive materials must stay outside inappropriate sharing scopes."
       ]
     ],
     "faqTitle": "About EAF",
     "faq": [
       [
-        "Is EAF an AI agent or chat application?",
-        "No. EAF focuses on enterprise resource access infrastructure; authorized AI clients handle reasoning and tasks."
+        "How is EAF different from an AI agent?",
+        "EAF provides enterprise resource infrastructure, not an independent agent runtime or chat platform. AI applications handle reasoning and orchestration; enterprise knowledge, files and access permissions are managed on the enterprise side."
       ],
       [
-        "Can I switch AI clients?",
-        "That is an architectural goal. The reference client has been validated; other clients require separate integration and acceptance."
+        "Is EAF tied to ChatGPT?",
+        "The architecture is not tied to a particular AI model or agent. The ChatGPT reference integration is validated; Claude, Gemini and other clients require separate integration and verification of connectivity, permissions and operations."
       ],
       [
-        "Does the knowledge base replace source files?",
-        "No. Enterprise source files remain authoritative, while knowledge supports discovery and retrieval."
+        "Does a knowledge base replace original enterprise files?",
+        "No. Source files remain authoritative. The knowledge base supports discovery, semantic retrieval and source verification."
       ],
       [
         "Does enterprise data always stay on premises?",
-        "Resources can be self-hosted, but authorized cloud AI clients may receive content required for a task. Access should follow the organization's data policies."
+        "Enterprises can self-host their resources, but authorized cloud AI applications may receive materials or retrieval results required for a task. Configure access according to enterprise data policies."
       ],
       [
-        "Can I download and install EAF?",
-        "The project remains under active development. Public installation packages are not yet available."
+        "Is EAF open source?",
+        "No. EAF is developed as a closed-source project. The public homepage describes its purpose, capabilities and use cases."
       ]
     ],
     "allProjects": "Back to projects",
     "archive": "Historical EAO project",
-    "closingTitle": "Keep enterprise data in your hands.",
-    "diagramDescription": "Source files and enterprise knowledge are complementary resources. EAF supports authorized access by AI clients to produce business outputs for human review.",
+    "closingTitle": "AI evolves. The enterprise foundation remains.",
+    "diagramDescription": "EAF provides authorized AI clients with access to enterprise files and knowledge, supporting business outputs and human review where needed. This is a capability diagram, not an implementation architecture.",
     "diagramFiles": "Source files",
     "diagramKnowledge": "Knowledge",
     "diagramAccess": "Authorized access",
