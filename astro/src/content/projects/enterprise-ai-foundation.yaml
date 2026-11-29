@@ -5,7 +5,7 @@ featured_zh_url: "/eaf/"
 featured_en_url: "/en/eaf/"
 featured_zh_description: "旗舰项目。连接 AI 客户端与授权企业文件、知识库，不绑定模型或 Agent。"
 featured_en_description: "My current flagship: model- and agent-independent enterprise infrastructure connecting authorized AI clients to source files and knowledge."
-featured_tags: ["Enterprise AI", "NAS", "RAG"]
+featured_tags: ["Enterprise AI", "Data Governance", "Knowledge"]
 featured_meta: ["Self-hosted", "Active development"]
 zh_url: "/eaf/"
 en_url: "/en/eaf/"

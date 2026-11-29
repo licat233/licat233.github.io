@@ -16,8 +16,8 @@
 
 ## Enterprise AI Foundation
 
-- [EAF (中文)](https://licat.xyz/eaf/): 企业 AI 基础设施的架构、能力与项目进展。
-- [EAF (English)](https://licat.xyz/en/eaf/): Model-independent enterprise AI infrastructure, architecture and development status.
+- [EAF (中文)](https://licat.xyz/eaf/): 企业 AI 基础设施的定位、能力与项目进展。
+- [EAF (English)](https://licat.xyz/en/eaf/): Model-independent enterprise AI infrastructure, capabilities and development status.
 
 ## Other projects
 
