@@ -16,9 +16,7 @@ const t=copy[lang];
         <p class="eaf-lead">{t.lead}</p>
         <div class="eaf-actions">
           <GlassSurface as="a" class="eaf-button" href="#architecture"><span class="eaf-glass-content">{t.architectureLink}<span aria-hidden="true">↓</span></span></GlassSurface>
-          <GlassSurface as="a" class="eaf-button" href="#status"><span class="eaf-glass-content">{t.statusLink}<span aria-hidden="true">↘</span></span></GlassSurface>
         </div>
-        <p class="eaf-status">{t.status}</p>
       </div>
       <figure class="eaf-hero-art">
         <div class="eaf-sculpture" aria-hidden="true">
@@ -54,10 +52,6 @@ const t=copy[lang];
     <section class="eaf-section eaf-security-section" id="security">
       <div class="eaf-security-heading"><h2>{t.securityTitle}</h2><p class="eaf-intro">{t.securityIntro}</p></div>
       <div class="eaf-security-list">{t.security.map(([h,p])=><article class="eaf-security"><h3>{h}</h3><p>{p}</p></article>)}</div>
-    </section>
-    <section class="eaf-section" id="status">
-      <h2>{t.progressTitle}</h2><p class="eaf-intro">{t.progressIntro}</p>
-      <div class="eaf-status-grid"><article class="eaf-verified"><h3>{t.verifiedTitle}</h3><ul>{t.verified.map(item=><li>{item}</li>)}</ul></article><article class="eaf-roadmap"><h3>{t.nextTitle}</h3><ul>{t.next.map(item=><li>{item}</li>)}</ul></article></div>
     </section>
     <section class="eaf-section" id="faq"><h2>{t.faqTitle}</h2><div class="eaf-faq">{t.faq.map(([q,a])=><details><summary>{q}<span aria-hidden="true"></span></summary><p>{a}</p></details>)}</div></section>
     <section class="eaf-closing"><img src="/assets/eaf.svg" alt="" width="56" height="56"/><h2>{t.closingTitle}</h2><div class="eaf-actions"><GlassSurface as="a" class="eaf-button" href={localeUrl(lang,'projects')}><span class="eaf-glass-content">{t.allProjects}<span aria-hidden="true">↗</span></span></GlassSurface><GlassSurface as="a" class="eaf-button" href={localizedPath(lang,'eao')}><span class="eaf-glass-content">{t.archive}<span aria-hidden="true">↗</span></span></GlassSurface></div></section>

@@ -11,7 +11,7 @@ for(const locale of ['zh','en'] as const){
      expect(Math.max(...crop)).toBeLessThanOrEqual(2);
      await expect(page.locator('.eaf-lenses .eaf-glass')).toHaveCount(2);
      await expect(page.locator('#security .eaf-security')).toHaveCount(4);
-     await expect(page.locator('#status .eaf-verified')).toBeVisible();
+     await expect(page.locator('#status, a[href="#status"], .eaf-status, .eaf-status-grid')).toHaveCount(0);
      await expect(page.locator('#faq details')).toHaveCount(5);
      const dims=await page.evaluate(()=>{const n=document.querySelector('.site-header')!.getBoundingClientRect();const b=document.querySelector('.seo-breadcrumbs li')!.getBoundingClientRect();return {width:document.documentElement.scrollWidth,nav:n.bottom,crumb:b.top}});
      expect(dims.width).toBeLessThanOrEqual(width+1);expect(dims.crumb).toBeGreaterThanOrEqual(dims.nav-1);

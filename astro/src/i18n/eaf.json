@@ -6,8 +6,6 @@
     "subtitle": "企业自己的 AI 基础设施",
     "lead": "让 AI 使用企业自己的文件和知识。保留现有资源与授权体系，不必为更换 AI 平台重新建设数据底座。",
     "architectureLink": "了解 EAF",
-    "statusLink": "开发进展",
-    "status": "持续开发 · 参考部署已验证",
     "heroCaption": "企业资源与 AI 应用的关系示意",
     "whyTitle": "AI 可以换，企业的数据不必搬。",
     "whyIntro": "EAF 不做另一个聊天平台，也不重复开发 Agent。它专注于企业资源如何被 AI 使用。",
@@ -78,23 +76,6 @@
         "共享资料需要符合企业的数据使用政策。"
       ]
     ],
-    "progressTitle": "开发进展",
-    "progressIntro": "参考部署验证记录 · 2026.11.27；并非面向所有组织的生产验收。",
-    "verifiedTitle": "已验证",
-    "verified": [
-      "参考 AI 客户端连接企业文件与知识服务",
-      "授权范围内的文件读取、创建、修改、移动及软删除",
-      "语义检索、知识读取与维护",
-      "合成文本、PDF、图像知识检索测试",
-      "参考部署重启后资源访问恢复"
-    ],
-    "nextTitle": "下一阶段",
-    "next": [
-      "企业资源发现与检索效率",
-      "多部门访问隔离的全面验收",
-      "知识质量及来源治理",
-      "可复用部署与更多 AI 客户端适配"
-    ],
     "faqTitle": "关于 EAF",
     "faq": [
       [
@@ -129,8 +110,6 @@
     "subtitle": "Your enterprise AI foundation",
     "lead": "Let AI work with your own files and knowledge. Keep existing resources and access policies without rebuilding your data foundation every time you change AI platforms.",
     "architectureLink": "Explore EAF",
-    "statusLink": "Development status",
-    "status": "Active development · Reference deployment validated",
     "heroCaption": "Conceptual relationship between enterprise resources and AI applications",
     "whyTitle": "Change the AI, not your data.",
     "whyIntro": "EAF isn't another chat platform or agent runtime. It focuses on how AI can use enterprise resources.",
@@ -200,23 +179,6 @@
         "Knowledge governance",
         "Shared materials must follow enterprise data-use policies."
       ]
-    ],
-    "progressTitle": "Development status",
-    "progressIntro": "Reference deployment evidence · Nov 27, 2026; not generic production acceptance.",
-    "verifiedTitle": "Validated",
-    "verified": [
-      "Reference AI client connected to enterprise files and knowledge services",
-      "Authorized file reading, creation, editing, moving and soft deletion",
-      "Semantic search, knowledge reading and maintenance",
-      "Synthetic text, PDF and image knowledge retrieval tests",
-      "Resource access restored after a reference deployment reboot"
-    ],
-    "nextTitle": "Next steps",
-    "next": [
-      "Enterprise resource discovery and retrieval efficiency",
-      "Comprehensive cross-department access isolation acceptance",
-      "Knowledge quality and provenance governance",
-      "Reusable deployment and additional AI client integrations"
     ],
     "faqTitle": "About EAF",
     "faq": [
