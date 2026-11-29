@@ -6,7 +6,6 @@ const {lang}=Astro.props;
 const t=copy[lang];
 const projectName="Enterprise AI Office";
 ---
-<aside style="position:relative;z-index:30;padding:12px 20px;background:#10263a;color:#fff;text-align:center;font:14px/1.5 system-ui">{lang === "en" ? "EAO is retired. This page is preserved as a historical project record." : "EAO 已停止维护，本页仅保留为历史项目记录。"} <a style="color:#a7f3d0;text-decoration:underline" href={localizedPath(lang,"eaf")}>{lang === "en" ? "Explore the current EAF project" : "查看当前 EAF 项目"}</a></aside>
 
 <nav class="eao-optical-surface"><span class="eao-optical-filter" aria-hidden="true"></span><span class="eao-optical-overlay" aria-hidden="true"></span><span class="eao-optical-specular" aria-hidden="true"></span><div class="navin">
 <a class="brand" href="#"><img class="brand-logo" src="/eao/eao-logo.svg" alt="EAO logo" />Enterprise AI Office</a>
