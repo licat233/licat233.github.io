@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#10263a"/><g fill="none" stroke="#a7f3d0" stroke-width="3.5" stroke-linejoin="round"><path d="m32 12 19 11-19 11L13 23z"/><path d="m13 32 19 11 19-11M13 41l19 11 19-11"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">EAF Foundation Mark</title>
+<desc id="desc">Three centered geometric layers resting on a broad, substantial foundation.</desc>
+<defs>
+  <linearGradient id="top" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#f5fcff"/><stop offset=".48" stop-color="#c6e4ef"/><stop offset="1" stop-color="#84b6ca"/></linearGradient>
+  <linearGradient id="left" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#b6d9e8"/><stop offset=".55" stop-color="#719fb5"/><stop offset="1" stop-color="#507c95"/></linearGradient>
+  <linearGradient id="right" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#739fb5"/><stop offset=".55" stop-color="#47758f"/><stop offset="1" stop-color="#a6cfdf"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e9f8fc"/><stop offset="1" stop-color="#b0d9e8"/></linearGradient>
+</defs>
+<g opacity="0.96">
+  <g id="layer-1" stroke-linejoin="round">
+    <path d="M128 172.705 Q123.410 172.705 118.820 170.410 L29.180 125.590 Q24.590 123.295 24.590 121 L24.590 158 Q24.590 160.295 29.180 162.590 L118.820 207.410 Q123.410 209.705 128 209.705 Z" fill="url(#left)" stroke="#7199ad" stroke-width=".65"/>
+    <path d="M231.410 121 Q231.410 123.295 226.820 125.590 L137.180 170.410 Q132.590 172.705 128 172.705 L128 209.705 Q132.590 209.705 137.180 207.410 L226.820 162.590 Q231.410 160.295 231.410 158 Z" fill="url(#right)" stroke="#7199ad" stroke-width=".65"/>
+    <path d="M118.820 71.590 Q128 67 137.180 71.590 L226.820 116.410 Q236 121 226.820 125.590 L137.180 170.410 Q128 175 118.820 170.410 L29.180 125.590 Q20 121 29.180 116.410 Z" fill="url(#top)" stroke="url(#rim)" stroke-width="1.2"/>
+  </g>
+  <g id="layer-2" stroke-linejoin="round">
+    <path d="M128 126.150 Q124.300 126.150 120.600 124.300 L61.400 94.700 Q57.700 92.850 57.700 91 L57.700 121 Q57.700 122.850 61.400 124.700 L120.600 154.300 Q124.300 156.150 128 156.150 Z" fill="url(#left)" stroke="#7199ad" stroke-width=".65"/>
+    <path d="M198.300 91 Q198.300 92.850 194.600 94.700 L135.400 124.300 Q131.700 126.150 128 126.150 L128 156.150 Q131.700 156.150 135.400 154.300 L194.600 124.700 Q198.300 122.850 198.300 121 Z" fill="url(#right)" stroke="#7199ad" stroke-width=".65"/>
+    <path d="M120.600 57.700 Q128 54 135.400 57.700 L194.600 87.300 Q202 91 194.600 94.700 L135.400 124.300 Q128 128 120.600 124.300 L61.400 94.700 Q54 91 61.400 87.300 Z" fill="url(#top)" stroke="url(#rim)" stroke-width="1.2"/>
+  </g>
+  <g id="layer-3" stroke-linejoin="round">
+    <path d="M128 88.037 Q125.075 88.037 122.150 86.575 L88.850 69.925 Q85.925 68.463 85.925 67 L85.925 91 Q85.925 92.463 88.850 93.925 L122.150 110.575 Q125.075 112.037 128 112.037 Z" fill="url(#left)" stroke="#7199ad" stroke-width=".65"/>
+    <path d="M170.075 67 Q170.075 68.463 167.150 69.925 L133.850 86.575 Q130.925 88.037 128 88.037 L128 112.037 Q130.925 112.037 133.850 110.575 L167.150 93.925 Q170.075 92.463 170.075 91 Z" fill="url(#right)" stroke="#7199ad" stroke-width=".65"/>
+    <path d="M122.150 47.425 Q128 44.500 133.850 47.425 L167.150 64.075 Q173 67 167.150 69.925 L133.850 86.575 Q128 89.500 122.150 86.575 L88.850 69.925 Q83 67 88.850 64.075 Z" fill="url(#top)" stroke="url(#rim)" stroke-width="1.2"/>
+  </g>
+</g>
+</svg>
