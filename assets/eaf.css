@@ -84,3 +84,10 @@ html[data-theme=dark] .eaf-content{--eaf-paper:#18232f;--eaf-bg:#121c27;--eaf-in
 @media(max-width:840px){.eaf-hero{grid-template-columns:1fr;gap:24px}.eaf-diagram{max-width:600px}.eaf-facts>div{flex-direction:column;align-items:flex-start;gap:5px}.eaf-grid{grid-template-columns:1fr}.eaf-flow{grid-template-columns:1fr}.eaf-section{scroll-margin-top:80px}}
 @media(max-width:560px){.eaf-wrap{width:calc(100% - 32px)}.eaf-two{grid-template-columns:1fr}.eaf-hero{padding:36px 0 26px}.eaf-facts{gap:9px}.eaf-facts span{font-size:11px}.eaf-diagram{padding:14px}.eaf-node.resource{padding:9px 5px}.eaf-paths{gap:7px}.eaf-node strong{font-size:13px}.eaf-node small{font-size:10px}.eaf-boundary{padding:12px 8px 9px}.eaf-branch{width:48%}}
 @media(prefers-reduced-motion:reduce){.eaf-button{transition:none}.eaf-button:hover{transform:none}}
+
+/* The shared background is body::before, while EAF wraps main and footer. */
+body.eaf-page{isolation:isolate}
+body.eaf-page::before{z-index:-1;pointer-events:none}
+
+/* Keep every semantic region above the page backdrop, including wrapped main/footer. */
+body.eaf-page > .eaf-content,body.eaf-page > .seo-breadcrumbs{position:relative;z-index:1}

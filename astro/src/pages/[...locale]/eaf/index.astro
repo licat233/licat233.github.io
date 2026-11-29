@@ -13,7 +13,7 @@ const enHref=localizedPath('en','eaf');
 const canonical=localizedPath(lang,'eaf');
 const schema=JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:t.title,description:t.description,url:'https://licat.xyz'+canonical,inLanguage:lang==='zh'?'zh-CN':'en',about:{'@type':'Thing',name:'Enterprise AI Foundation',alternateName:'EAF',description:t.description}});
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} breadcrumbTitle="Enterprise AI Foundation" pageClass="eaf-page" styles={['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1','/assets/eaf.css']}>
+<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} breadcrumbTitle="Enterprise AI Foundation" pageClass="eaf-page" styles={['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1','/assets/eaf.css?v=20261129-background-fix1']}>
   <script slot="head" type="application/ld+json" set:html={schema}></script>
   <EafContent {lang} />
 </BaseLayout>
