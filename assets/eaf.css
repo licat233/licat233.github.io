@@ -100,3 +100,5 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-scope-svg{width:100%;height:auto;display:block;color:var(--eaf-accent)}
 .eaf-scope-figure figcaption{margin-top:8px}
 @media(max-width:760px){.eaf-foundation-figure{margin-top:32px}.eaf-client-names{font-size:clamp(17px,5vw,24px)}.eaf-resource-stage{grid-template-columns:1fr;gap:25px}.eaf-channel-grid{gap:20px}.eaf-use{grid-template-columns:1fr;gap:10px;padding:26px 0}.eaf-use ol.eaf-workflow-visual{margin-top:18px}.eaf-scope-figure{margin-inline:auto}}
+
+.eaf-channel-grid .eaf-channel h3{font-size:clamp(23px,2.6vw,32px)}

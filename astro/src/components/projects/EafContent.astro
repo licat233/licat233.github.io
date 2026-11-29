@@ -1,5 +1,5 @@
 ---
-import { localeUrl, localizedPath, type Lang } from '../../lib/site';
+import { localeUrl, type Lang } from '../../lib/site';
 import GlassSurface from '../GlassSurface.astro';
 import SiteFooter from '../SiteFooter.astro';
 import copy from '../../i18n/eaf.json';
@@ -105,7 +105,7 @@ const workflowIcons=[
       <div class="eaf-security-list">{t.security.map(([h,p])=><article class="eaf-security"><h3>{h}</h3><p>{p}</p></article>)}</div>
     </section>
     <section class="eaf-section" id="faq"><h2>{t.faqTitle}</h2><div class="eaf-faq">{t.faq.map(([q,a])=><details><summary>{q}<span aria-hidden="true"></span></summary><p>{a}</p></details>)}</div></section>
-    <section class="eaf-closing"><img src="/assets/eaf.svg?v=foundation-v1" alt="" width="56" height="56"/><h2>{t.closingTitle}</h2><div class="eaf-actions"><GlassSurface as="a" class="eaf-button" href={localeUrl(lang,'projects')}><span class="eaf-glass-content">{t.allProjects}<span aria-hidden="true">↗</span></span></GlassSurface><GlassSurface as="a" class="eaf-button" href={localizedPath(lang,'eao')}><span class="eaf-glass-content">{t.archive}<span aria-hidden="true">↗</span></span></GlassSurface></div></section>
+    <section class="eaf-closing"><img src="/assets/eaf.svg?v=foundation-v1" alt="" width="56" height="56"/><h2>{t.closingTitle}</h2><div class="eaf-actions"><GlassSurface as="a" class="eaf-button" href={localeUrl(lang,'projects')}><span class="eaf-glass-content">{t.allProjects}<span aria-hidden="true">↗</span></span></GlassSurface></div></section>
   </main>
   <SiteFooter {lang}/>
 </div>

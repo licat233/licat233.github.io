@@ -14,7 +14,10 @@ for(const locale of ['zh','en'] as const){
      await expect(page.locator('.eaf-architecture-svg')).toHaveAccessibleName(locale==='zh'?/EAF 逻辑架构/:/EAF logical architecture/);
      const diagram=await page.locator('.eaf-architecture-svg').evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('text')].every(n=>{const b=n.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1&&b.top>=box.top-1&&b.bottom<=box.bottom+1})});
      expect(diagram).toBe(true);
-     await expect(page.locator('#security .eaf-security')).toHaveCount(4);
+     await expect(page.locator('#security .eaf-security')).toHaveCount(3);
+     await expect(page.locator('.eaf-channel-grid .eaf-channel')).toHaveCount(3);
+     await expect(page.locator('main a[href*="/eao"]')).toHaveCount(0);
+     await expect(page.locator('main')).not.toContainText(/EAO|历史项目|Historical EAO project|尚待验收|仍需全面验收|comprehensive acceptance|reference deployment|参考部署/i);
      await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveCount(3);
      await expect(page.locator('.eaf-foundation-symbol')).toBeVisible();
      await expect(page.locator('.eaf-workflow-visual svg')).toHaveCount(9);
