@@ -7,15 +7,41 @@ const t=copy[lang];
 const archive=lang==='en'?'/eao/en/':'/eao/';
 ---
 <div class="eaf-content">
-<main class="wrap" id="content">
-  <section class="hero"><div><div class="eyebrow"><img src="/assets/eaf.svg" alt="" width="36" height="36" /> ENTERPRISE AI FOUNDATION / ACTIVE PROJECT</div><h1>Enterprise AI Foundation<span>{t.subtitle}</span></h1><p class="lead">{t.lead}</p><div class="actions"><a class="button" href="#architecture">{t.architectureLink}</a><a class="button secondary" href="#status">{t.statusLink}</a></div><p class="status">{t.status}</p></div>
-    <figure class="diagram"><div class="diagram-label">{t.diagramLabel}</div><div class="node">{t.client}<small>{t.clientDetail}</small></div><div class="connector" aria-hidden="true">↓</div><div class="node foundation">{t.access}<small>Remote Desktop Commander</small></div><div class="connector" aria-hidden="true">↙ &nbsp;&nbsp;&nbsp;&nbsp; ↘</div><div class="split"><div class="node">{t.nas}<small>{t.nasDetail}</small></div><div class="node">{t.knowledge}<small>{t.knowledgeDetail}</small></div></div><figcaption>{t.caption}</figcaption></figure>
-  </section>
-  <section class="section"><div class="kicker">01 / PRINCIPLES</div><h2>{t.whyTitle}</h2><p class="section-intro">{t.whyIntro}</p><div class="grid">{t.principles.map(([h,p],i)=><article class="tile"><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
-  <section class="section" id="architecture"><div class="kicker">02 / ARCHITECTURE</div><h2>{t.architectureTitle}</h2><p class="section-intro">{t.architectureIntro}</p><div class="two">{t.channels.map(([h,p],i)=><article class="tile"><span class="num">{i===0?'01 / SOURCE':'02 / KNOWLEDGE'}</span><h3>{h}</h3><p>{p}</p></article>)}</div><h3 style="margin-top:30px">{t.flowTitle}</h3><div class="flow">{t.flow.map(([h,p],i)=><div><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>)}</div><div class="tags"><span>NAS / SMB</span><span>WeKnora</span><span>Remote Desktop Commander</span><span>Python</span></div></section>
-  <section class="section" id="capabilities"><div class="kicker">03 / USE CASES</div><h2>{t.useTitle}</h2><p class="section-intro">{t.useIntro}</p><div class="grid">{t.uses.map(([h,p],i)=><article class="tile"><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
-  <section class="section" id="status"><div class="kicker">04 / DEVELOPMENT STATUS</div><h2>{t.progressTitle}</h2><p class="section-intro">{t.progressIntro}</p><div class="two"><article class="tile"><h3>{t.verifiedTitle}</h3><ul class="facts">{t.verified.map(item=><li>{item}</li>)}</ul></article><article class="tile"><h3>{t.nextTitle}</h3><ul class="facts">{t.next.map(item=><li>{item}</li>)}</ul></article></div></section>
-  <section class="section faq"><div class="kicker">05 / FAQ</div><h2>{t.faqTitle}</h2>{t.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
-</main>
-<footer class="wrap footer"><span>{t.footer}</span><span><a href={localeUrl(lang,'projects')}>{t.allProjects}</a> · <a href={archive}>{t.archive}</a></span></footer>
+  <main class="eaf-wrap" id="content">
+    <section class="eaf-hero" aria-labelledby="eaf-title">
+      <div class="eaf-hero-copy">
+        <p class="eaf-eyebrow"><img src="/assets/eaf.svg" alt="" width="40" height="40" />{t.eyebrow}</p>
+        <h1 id="eaf-title">Enterprise AI Foundation<span>{t.subtitle}</span></h1>
+        <p class="eaf-lead">{t.lead}</p>
+        <div class="eaf-actions"><a class="eaf-button primary" href="#architecture">{t.architectureLink}<span aria-hidden="true">↓</span></a><a class="eaf-button" href="#status">{t.statusLink}</a></div>
+        <p class="eaf-status"><span aria-hidden="true"></span>{t.status}</p>
+      </div>
+      <figure class="eaf-diagram" aria-labelledby="eaf-diagram-title">
+        <div class="eaf-diagram-head"><span id="eaf-diagram-title">{t.diagramLabel}</span><span class="eaf-diagram-indicator" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="eaf-node client"><strong>{t.client}</strong><small>{t.clientDetail}</small></div>
+        <div class="eaf-wire" aria-hidden="true"></div>
+        <div class="eaf-node transport"><strong>{t.access}</strong><small>Remote Desktop Commander</small></div>
+        <div class="eaf-wire" aria-hidden="true"></div>
+        <div class="eaf-boundary">
+          <div class="eaf-boundary-title"><strong>{t.boundary}</strong><small>{t.boundaryDetail}</small></div>
+          <div class="eaf-branch" aria-hidden="true"></div>
+          <div class="eaf-paths">
+            <div class="eaf-path"><span>{t.filePath}</span><div class="eaf-node resource"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="24" height="9" rx="2"/><rect x="4" y="18" width="24" height="9" rx="2"/><path d="M8 9.5h2M8 22.5h2M14 9.5h10M14 22.5h10"/></svg><strong>{t.nas}</strong><small>{t.nasDetail}</small></div></div>
+            <div class="eaf-path"><span>{t.knowledgePath}</span><div class="eaf-node resource"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 5 22 5 22 0V8M5 16c0 5 22 5 22 0"/></svg><strong>{t.knowledge}</strong><small>{t.adapter}</small><small>{t.knowledgeDetail}</small></div></div>
+          </div>
+          <div class="eaf-ingestion"><span aria-hidden="true">⇢</span>{t.ingestion}</div>
+        </div>
+        <figcaption>{t.caption}</figcaption>
+      </figure>
+    </section>
+    <div class="eaf-facts" aria-label={lang==='zh'?'架构特点':'Architecture characteristics'}>{t.quickFacts.map(([n,label])=><div><strong>{n}</strong><span>{label}</span></div>)}</div>
+    <section class="eaf-section" aria-labelledby="eaf-principles-title"><p class="eaf-kicker">01 / PRINCIPLES</p><h2 id="eaf-principles-title">{t.whyTitle}</h2><p class="eaf-intro">{t.whyIntro}</p><div class="eaf-grid">{t.principles.map(([h,p],i)=><article class="eaf-card"><span class="eaf-index">0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
+    <section class="eaf-section" id="architecture"><p class="eaf-kicker">02 / ARCHITECTURE</p><h2>{t.architectureTitle}</h2><p class="eaf-intro">{t.architectureIntro}</p><div class="eaf-two">{t.channels.map(([h,p],i)=><article class="eaf-card eaf-channel"><span class="eaf-index">{i===0?'01 / SOURCE FILES':'02 / KNOWLEDGE'}</span><h3>{h}</h3><p>{p}</p><ul class="eaf-ops">{t.channelOps[i].map(op=><li>{op}</li>)}</ul></article>)}</div><h3 class="eaf-flow-title">{t.flowTitle}</h3><ol class="eaf-flow">{t.flow.map(([h,p],i)=><li><span class="eaf-index">0{i+1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol><div class="eaf-tech"><span>NAS / SMB</span><span>WeKnora</span><span>Remote Desktop Commander</span><span>Python</span></div></section>
+    <section class="eaf-section" id="capabilities"><p class="eaf-kicker">03 / USE CASES</p><h2>{t.useTitle}</h2><p class="eaf-intro">{t.useIntro}</p><div class="eaf-grid">{t.uses.map(([h,p],i)=><article class="eaf-card eaf-use"><span class="eaf-index">0{i+1}</span><h3>{h}</h3><p>{p}</p><ol>{t.useSteps[i].map(step=><li>{step}</li>)}</ol></article>)}</div></section>
+    <section class="eaf-section" id="security"><p class="eaf-kicker">04 / SECURITY</p><h2>{t.securityTitle}</h2><p class="eaf-intro">{t.securityIntro}</p><div class="eaf-two">{t.security.map(([h,p],i)=><article class="eaf-card eaf-security"><span class="eaf-index">0{i+1}</span><div><h3>{h}</h3><p>{p}</p></div></article>)}</div></section>
+    <section class="eaf-section" id="status"><p class="eaf-kicker">05 / DEVELOPMENT STATUS</p><h2>{t.progressTitle}</h2><p class="eaf-intro">{t.progressIntro}</p><div class="eaf-two"><article class="eaf-card eaf-verified"><h3>{t.verifiedTitle}</h3><ul class="eaf-checklist">{t.verified.map(item=><li>{item}</li>)}</ul></article><article class="eaf-card eaf-roadmap"><h3>{t.nextTitle}</h3><ul class="eaf-checklist">{t.next.map(item=><li>{item}</li>)}</ul></article></div></section>
+    <section class="eaf-section" id="faq"><p class="eaf-kicker">06 / FAQ</p><h2>{t.faqTitle}</h2><div class="eaf-faq">{t.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+    <section class="eaf-closing"><h2>{t.closingTitle}</h2><p>{t.closingText}</p><a class="eaf-button primary" href={localeUrl(lang,'projects')}>{t.allProjects}<span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="eaf-wrap eaf-footer"><span>{t.footer}</span><a href={archive}>{t.archive}</a></footer>
 </div>
