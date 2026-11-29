@@ -4,39 +4,43 @@
     "description": "Enterprise AI Foundation（EAF）是独立于 AI 模型与 Agent 的企业 AI 办公底座，提供企业知识、资料管理与授权访问能力。",
     "name": "Enterprise AI Foundation",
     "subtitle": "企业 AI 办公的底座",
-    "lead": "EAF 将企业知识、资料管理与权限体系同 AI 应用分离。企业保留自己的资源，上层 AI 应用可以独立演进。",
-    "architectureLink": "了解 EAF",
-    "heroCaption": "稳定的企业底座，承托不断演进的 AI 应用。",
+    "lead": "为 AI 提供企业知识、原始资料与受控的资源访问能力。企业掌握资源，AI 专注于完成工作。",
+    "architectureLink": "了解核心能力",
+    "heroCaption": "知识 · 资料 · 权限",
     "whyTitle": "AI 可以换，企业底座不必重建。",
-    "whyIntro": "ChatGPT、Claude、Gemini 等 AI 应用各有所长。EAF 不重复建设 AI Agent 或聊天平台，而是让企业的知识、资料与授权体系独立于这些应用，成为长期积累的基础设施。目前已验证 ChatGPT 参考接入，其他客户端需要单独适配与验证。",
-    "architectureTitle": "企业知识与资料，共同支撑 AI 办公。",
-    "architectureIntro": "AI 可以检索企业知识、核对原始资料，并在授权范围内维护文件和保存工作成果。知识检索与原始文件管理互为补充，企业原有权限体系仍然有效。",
+    "whyIntro": "EAF 不提供独立的 AI Agent 或聊天平台，而是让企业资源独立于 AI 应用。",
+    "architectureTitle": "支撑企业 AI 办公的三大能力。",
+    "architectureIntro": "以企业原始资料为依据，通过知识检索发现信息，在授权范围内完成工作。",
     "channels": [
       [
         "企业资料管理",
-        "在授权范围内查找、读取、创建、修改和整理原始文件。保留原件作为业务事实的权威依据。"
+        "在授权范围内查找、读取、创建、修改及整理原始文件。"
       ],
       [
         "企业知识管理",
-        "将适合共享的资料整理为可检索知识，支持语义检索、来源核对及知识维护。"
+        "语义检索、来源核对与共享知识维护。"
+      ],
+      [
+        "企业权限管理",
+        "由企业决定 AI 可访问的资源和允许的操作。"
       ]
     ],
     "diagramLabel": "EAF 逻辑架构",
-    "caption": "逻辑架构示意，仅展示能力关系。",
-    "useTitle": "从查找资料到交付工作成果。",
-    "useIntro": "企业 AI 办公不仅是问答，也包括依据真实资料完成业务任务。以下是参考部署支持的典型工作方式。",
+    "caption": "企业资源与 AI 办公的能力关系示意。",
+    "useTitle": "从资料到工作成果。",
+    "useIntro": "以真实企业资料为依据，完成日常业务任务。",
     "uses": [
       [
         "销售",
-        "核对产品规格，准备客户回复。"
+        "根据原始产品资料准备客户回复。"
       ],
       [
         "采购",
-        "整理授权范围内的供应商资料，形成比较结果。"
+        "整理授权供应商资料，形成比较结果。"
       ],
       [
         "运营",
-        "维护可共享的企业知识，检查相关资料能否被检索。"
+        "维护适合共享的企业知识。"
       ]
     ],
     "useSteps": [
@@ -56,24 +60,20 @@
         "检索验证"
       ]
     ],
-    "securityTitle": "企业资源与权限，仍由企业掌握。",
-    "securityIntro": "EAF 复用企业已有的资源授权体系，让 AI 在明确的授权范围内工作，而不是为 AI 建立不受约束的访问入口。",
+    "securityTitle": "授权范围，由企业决定。",
+    "securityIntro": "AI 只能在明确的授权范围内使用企业资源。",
     "security": [
       [
-        "权限管理",
-        "企业决定哪些资源可以访问，以及允许进行哪些操作。"
+        "资源访问",
+        "按照企业设置的访问范围使用资料与知识。"
       ],
       [
-        "部门协作",
-        "支持不同部门的授权工作范围；跨部门强制隔离仍需完成全面验收。"
+        "操作权限",
+        "仅执行企业授权的读取、创建或修改等操作。"
       ],
       [
-        "资料维护",
-        "已验证授权范围内的文件及知识维护能力。"
-      ],
-      [
-        "知识治理",
-        "共享知识须符合企业数据使用政策；敏感资料不应进入不适合共享的知识范围。"
+        "知识共享",
+        "依据企业数据政策决定哪些资料适合共享。"
       ]
     ],
     "faqTitle": "关于 EAF",
@@ -100,46 +100,57 @@
       ]
     ],
     "allProjects": "返回项目列表",
-    "archive": "EAO 历史项目",
     "closingTitle": "AI 持续演进，企业底座长期保留。",
-    "diagramDescription": "EAF 为获授权的 AI 客户端提供企业文件与知识访问能力，支持形成业务成果并按需要进行人工复核。此图只表达功能关系，不代表内部实现。",
+    "diagramDescription": "企业原始文件与企业知识是互补资源。EAF 为 AI 客户端提供授权访问能力，支持形成业务成果并按需进行人工复核。",
     "diagramFiles": "原始文件",
     "diagramKnowledge": "企业知识",
     "diagramAccess": "授权访问",
     "diagramClient": "AI 客户端",
     "diagramOutput": "业务成果",
-    "diagramReview": "人工复核"
+    "diagramReview": "人工复核",
+    "clientLayer": "AI 应用示例",
+    "foundationLayer": "企业 AI 办公底座",
+    "clientNote": "架构示意。不同 AI 客户端须分别适配与验证。",
+    "securityGraphicLabel": "企业授权范围示意",
+    "securityAllowed": "授权范围",
+    "securityRestricted": "范围之外",
+    "securityActor": "AI 应用",
+    "securityGraphicNote": "授权边界示意。"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
     "description": "EAF is model- and agent-independent infrastructure for AI-powered work, providing enterprise knowledge, file management and governed resource access.",
     "name": "Enterprise AI Foundation",
     "subtitle": "The foundation for enterprise AI-powered work",
-    "lead": "EAF separates enterprise knowledge, file management and access policies from AI applications. Enterprises retain their resources while AI applications evolve independently.",
-    "architectureLink": "Explore EAF",
-    "heroCaption": "A stable enterprise foundation for evolving AI applications.",
+    "lead": "Give AI access to enterprise knowledge and source files within defined permissions. The enterprise controls its resources; AI focuses on the work.",
+    "architectureLink": "Explore core capabilities",
+    "heroCaption": "Knowledge · Files · Permissions",
     "whyTitle": "Change the AI, not the foundation.",
-    "whyIntro": "ChatGPT, Claude and Gemini each have their strengths. EAF does not rebuild agent runtimes or chat platforms. It keeps enterprise knowledge, files and access policies independent of those applications as durable infrastructure. The ChatGPT reference integration has been validated; other clients require separate integration and verification.",
-    "architectureTitle": "Enterprise knowledge and files, working together.",
-    "architectureIntro": "AI can retrieve enterprise knowledge, verify original materials, maintain files and save outputs within authorized scopes. Knowledge retrieval and source-file management complement each other while existing enterprise permissions remain in effect.",
+    "whyIntro": "EAF is not an agent runtime or chat platform. It keeps enterprise resources independent of AI applications.",
+    "architectureTitle": "Three core capabilities for enterprise AI work.",
+    "architectureIntro": "Use source files as authoritative records, discover information through knowledge retrieval and work within authorized scopes.",
     "channels": [
       [
         "Enterprise file management",
-        "Find, read, create, edit and organize source files within authorized scopes. Keep originals as the authoritative business records."
+        "Find, read, create, edit and organize source files within authorized scopes."
       ],
       [
         "Enterprise knowledge management",
-        "Organize materials suitable for sharing into searchable knowledge, supporting semantic retrieval, source verification and maintenance."
+        "Semantic retrieval, source verification and shared knowledge maintenance."
+      ],
+      [
+        "Enterprise permission management",
+        "The enterprise determines which resources AI may access and which operations are permitted."
       ]
     ],
     "diagramLabel": "EAF logical architecture",
-    "caption": "Conceptual architecture showing capability relationships only.",
-    "useTitle": "From finding information to delivering work.",
-    "useIntro": "Enterprise AI-powered work goes beyond questions and answers: it involves completing tasks using real business materials. These are illustrative workflows supported by the reference deployment.",
+    "caption": "Illustrative relationship between enterprise resources and AI-powered work.",
+    "useTitle": "From materials to deliverables.",
+    "useIntro": "Complete everyday business tasks using real enterprise materials.",
     "uses": [
       [
         "Sales",
-        "Verify product specifications and prepare customer replies."
+        "Prepare customer replies using original product materials."
       ],
       [
         "Procurement",
@@ -147,7 +158,7 @@
       ],
       [
         "Operations",
-        "Maintain shareable knowledge and check that relevant material is retrievable."
+        "Maintain knowledge suitable for sharing."
       ]
     ],
     "useSteps": [
@@ -167,24 +178,20 @@
         "Verify retrieval"
       ]
     ],
-    "securityTitle": "Enterprise resources and permissions stay under enterprise control.",
-    "securityIntro": "EAF reuses existing resource authorization so AI can work within defined access scopes rather than gaining unrestricted access.",
+    "securityTitle": "The enterprise defines the access boundary.",
+    "securityIntro": "AI uses enterprise resources only within defined access scopes.",
     "security": [
       [
-        "Permission management",
-        "The enterprise determines which resources may be accessed and which operations are permitted."
+        "Resource access",
+        "Use files and knowledge within enterprise-defined access scopes."
       ],
       [
-        "Departmental collaboration",
-        "Support authorized departmental workflows; comprehensive acceptance of enforced cross-department isolation remains outstanding."
+        "Operation permissions",
+        "Perform only authorized operations, such as reading, creating or editing files."
       ],
       [
-        "Resource maintenance",
-        "File and knowledge maintenance within authorized scopes has been validated."
-      ],
-      [
-        "Knowledge governance",
-        "Shared knowledge must comply with enterprise data-use policies; sensitive materials must stay outside inappropriate sharing scopes."
+        "Knowledge sharing",
+        "Follow enterprise data policies to determine which materials can be shared."
       ]
     ],
     "faqTitle": "About EAF",
@@ -211,14 +218,21 @@
       ]
     ],
     "allProjects": "Back to projects",
-    "archive": "Historical EAO project",
     "closingTitle": "AI evolves. The enterprise foundation remains.",
-    "diagramDescription": "EAF provides authorized AI clients with access to enterprise files and knowledge, supporting business outputs and human review where needed. This is a capability diagram, not an implementation architecture.",
+    "diagramDescription": "Source files and enterprise knowledge are complementary resources. EAF provides authorized resource access to AI clients, supporting business outputs and human review where needed.",
     "diagramFiles": "Source files",
     "diagramKnowledge": "Knowledge",
     "diagramAccess": "Authorized access",
     "diagramClient": "AI client",
     "diagramOutput": "Business output",
-    "diagramReview": "Human review"
+    "diagramReview": "Human review",
+    "clientLayer": "Examples of AI applications",
+    "foundationLayer": "Enterprise AI work foundation",
+    "clientNote": "Conceptual illustration. Each AI client requires integration and verification.",
+    "securityGraphicLabel": "Illustrative enterprise authorization scope",
+    "securityAllowed": "Authorized scope",
+    "securityRestricted": "Outside scope",
+    "securityActor": "AI application",
+    "securityGraphicNote": "Illustrative authorization boundary."
   }
 }
