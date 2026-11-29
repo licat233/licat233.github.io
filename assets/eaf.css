@@ -61,3 +61,7 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-filter{backdrop-filter:none;-webkit-backdrop-filter:none}.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-overlay{background:var(--eaf-env)}}
 @media(forced-colors:active){.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-filter,.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-overlay,.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-specular{display:none}.eaf-glass.liquid-demo,.eaf-button.liquid-demo{border:1px solid CanvasText;background:Canvas;color:CanvasText;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.eaf-content *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Shared navigation switches to two rows above the phone breakpoint. */
+@media(max-width:1024px){body.eaf-page .seo-breadcrumbs{padding-top:146px}.eaf-section{scroll-margin-top:146px}}
+@media(max-width:760px){.eaf-hero{gap:14px;padding-top:24px}.eaf-eyebrow{margin-bottom:15px}.eaf-wordmark{font-size:clamp(88px,25vw,145px)}.eaf-name{margin-top:15px}.eaf-actions{margin-top:18px;margin-bottom:10px}.eaf-subtitle{margin-top:12px;margin-bottom:8px}.eaf-hero-art{margin-top:-10px}.eaf-foundation-art{max-height:340px}}
