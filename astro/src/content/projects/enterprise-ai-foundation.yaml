@@ -3,11 +3,11 @@ order: 1
 featured_rank: 1
 featured_zh_url: "/eaf/"
 featured_en_url: "/en/eaf/"
-featured_zh_description: "旗舰项目。连接 AI 客户端与授权企业文件、知识库，不绑定模型或 Agent。"
-featured_en_description: "My current flagship: model- and agent-independent enterprise infrastructure connecting authorized AI clients to source files and knowledge."
+featured_zh_description: "企业 AI 办公底座，提供知识、资料管理与授权访问能力，不绑定模型或 Agent。"
+featured_en_description: "A model- and agent-independent foundation for enterprise AI-powered work, knowledge, files and governed access."
 featured_tags: ["Enterprise AI", "Data Governance", "Knowledge"]
 featured_meta: ["Self-hosted", "Active development"]
 zh_url: "/eaf/"
 en_url: "/en/eaf/"
-zh_description: "企业 AI 基础设施：让获授权的 AI 客户端访问企业文件、知识与工具。"
-en_description: "Enterprise AI infrastructure for governed access to source files, knowledge and tools."
+zh_description: "企业 AI 办公底座：企业知识、资料管理与授权访问。"
+en_description: "Enterprise AI infrastructure for knowledge, file management and governed resource access."
