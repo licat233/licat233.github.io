@@ -21,24 +21,24 @@
     // Keep the graphic visible: substantial motion, no fade/visibility gate.
     // Upper and middle layers descend towards the stable base as one assembly.
     const heroTl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
-      id:'eaf-hero-assembly',trigger:hero,start:'top 20%',end:'bottom 35%',scrub:true,invalidateOnRefresh:true
+      id:'eaf-hero-assembly',trigger:hero.querySelector('.eaf-hero-art'),start:()=>innerWidth<=860?'top 55%':'top 24%',end:()=>innerWidth<=860?'top 20%':'bottom 30%',scrub:true,invalidateOnRefresh:true
     }});
     heroTl.addLabel('assemble',0)
       .to(top,{y:98,duration:1},'assemble')
       .to(mid,{y:43,duration:1},'assemble')
       .to(tethers,{opacity:0,duration:.25},'assemble')
-      .to({}, {duration:.2});
+      ;
     // Persistent icons originate centrally and separate into complementary roles.
     // All actual resource descriptions remain ordinary static DOM below.
     const resourceTl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
-      id:'eaf-resource-structure',trigger:stage,start:'top 88%',end:'top 30%',scrub:true,invalidateOnRefresh:true
+      id:'eaf-resource-structure',trigger:stage,start:()=>innerWidth<=860?'top 52%':'top 49%',end:()=>innerWidth<=860?'top 24%':'top 12%',scrub:true,invalidateOnRefresh:true
     }});
     resourceTl.addLabel('separate',0)
-      .fromTo(file,{x:112,y:-36,scale:.78,transformOrigin:'50% 50%'},{x:0,y:0,scale:1,duration:1},'separate')
-      .fromTo(knowledge,{x:-112,y:-36,scale:.78,transformOrigin:'50% 50%'},{x:0,y:0,scale:1,duration:1},'separate')
+      .fromTo(file,{x:80,y:-45,scale:.78,transformOrigin:'50% 50%'},{x:0,y:0,scale:1,duration:1.35},'separate')
+      .fromTo(knowledge,{x:-80,y:-45,scale:.78,transformOrigin:'50% 50%'},{x:0,y:0,scale:1,duration:1},'separate')
       .fromTo(hub,{y:34,scale:.86,transformOrigin:'50% 50%'},{y:0,scale:1,duration:.8},'separate')
-      .fromTo(wires,{drawSVG:'0%'},{drawSVG:'100%',duration:.75,stagger:.09},'separate+=.48')
-      .to({}, {duration:.2});
+      .fromTo(wires,{drawSVG:'0%'},{drawSVG:'100%',duration:.75,stagger:.09},'separate+=.60')
+      ;
     return()=>{heroTl.scrollTrigger?.kill();resourceTl.scrollTrigger?.kill();};
   });
   addEventListener('pagehide',()=>mm.revert(),{once:true});

@@ -25,10 +25,53 @@ for(const locale of ['zh','en'] as const){
    }
    await page.setViewportSize({width:1440,height:900});await page.goto(route);
    await page.waitForFunction(()=>!!(window as any).ScrollTrigger?.getById('eaf-resource-structure'));
-   const states=await page.evaluate(async()=>{const st=(window as any).ScrollTrigger.getById('eaf-resource-structure');const node=document.querySelector('.eaf-visual-file')!;const before=document.documentElement.scrollHeight;const samples=[];for(const p of [0,.2,.45,.7,1,.45,0]){window.scrollTo({top:Math.max(0,st.start+(st.end-st.start)*p),behavior:'instant' as ScrollBehavior});await new Promise(r=>setTimeout(r,90));samples.push(node.getAttribute('transform'));}return {samples,before,after:document.documentElement.scrollHeight}});
-   expect(new Set(states.samples).size).toBeGreaterThanOrEqual(4);expect(states.before).toBe(states.after);
+   await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';(window as any).ScrollTrigger.refresh()});
+   const before=await page.evaluate(()=>document.documentElement.scrollHeight);
+   const samples:number[]=[];
+   for(const progress of [0,.2,.45,.7,1,.45,0]){
+     const expected=await page.evaluate(progress=>{const st=(window as any).ScrollTrigger.getById('eaf-resource-structure');const y=Math.round(st.start+(st.end-st.start)*progress);window.scrollTo(0,y);return y},progress);
+     await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=2,expected);
+     await page.evaluate(()=> (window as any).ScrollTrigger.update());
+     samples.push(await page.evaluate(()=>Number((window as any).gsap.getProperty(document.querySelector('.eaf-visual-file'),'x'))));
+   }
+   expect(samples[0]-samples[4]).toBeGreaterThan(60);
+   expect(samples[2]).toBeGreaterThan(samples[4]+5);
+   expect(Math.abs(samples[2]-samples[5])).toBeLessThan(4);
+   expect(Math.abs(samples[0]-samples[6])).toBeLessThan(4);
+   expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(before);
    await page.emulateMedia({reducedMotion:'reduce'});await page.reload();
    await expect(page.locator('.eaf-glass-content').first()).toBeVisible();expect(await page.evaluate(()=>!(window as any).ScrollTrigger?.getById('eaf-resource-structure'))).toBe(true);
    expect(errors).toEqual([]);
  });
 }
+
+test('EAF visual review captures',async({page},testInfo)=>{
+  test.skip(testInfo.project.name!=='desktop-chromium','Capture each visual once');
+  test.setTimeout(90000);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const lang of ['zh','en']){
+    const route=lang==='en'?'/en/eaf/':'/eaf/';
+    for(const [width,height,view] of [[1440,900,'desktop'],[390,844,'mobile']] as const){
+      await page.setViewportSize({width,height});
+      await page.goto(route);
+      for(const theme of ['light','dark']){
+        await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;window.scrollTo({top:0,behavior:'instant' as ScrollBehavior})},theme);
+        await page.screenshot({path:testInfo.outputPath('eaf-review-'+lang+'-'+view+'-'+theme+'.png'),fullPage:true,animations:'disabled'});
+      }
+    }
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/eaf/');
+  await page.evaluate(()=>{document.documentElement.dataset.theme='light';document.documentElement.style.scrollBehavior='auto'});
+  await page.waitForFunction(()=>!!(window as any).ScrollTrigger?.getById('eaf-resource-structure'));
+  await page.evaluate(()=> (window as any).ScrollTrigger.refresh());
+  for(const [id,name] of [['eaf-hero-assembly','hero'],['eaf-resource-structure','resource']]){
+    for(const progress of [0,.2,.45,.7,1,.45,0]){
+      const y=await page.evaluate(({id,progress})=>{const t=(window as any).ScrollTrigger.getById(id);const y=Math.max(0,Math.round(t.start+(t.end-t.start)*progress));window.scrollTo(0,y);return y},{id,progress});
+      await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=2,y);
+      await page.evaluate(()=> (window as any).ScrollTrigger.update());
+      await page.screenshot({path:testInfo.outputPath('eaf-review-motion-'+name+'-'+Math.round(progress*100)+'.png')});
+    }
+  }
+});

@@ -65,3 +65,6 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 /* Shared navigation switches to two rows above the phone breakpoint. */
 @media(max-width:1024px){body.eaf-page .seo-breadcrumbs{padding-top:146px}.eaf-section{scroll-margin-top:146px}}
 @media(max-width:760px){.eaf-hero{gap:14px;padding-top:24px}.eaf-eyebrow{margin-bottom:15px}.eaf-wordmark{font-size:clamp(88px,25vw,145px)}.eaf-name{margin-top:15px}.eaf-actions{margin-top:18px;margin-bottom:10px}.eaf-subtitle{margin-top:12px;margin-bottom:8px}.eaf-hero-art{margin-top:-10px}.eaf-foundation-art{max-height:340px}}
+
+/* The emblem is painted on the pale top plate, including dark mode. */
+.eaf-foundation-art #eaf-art-top>g{stroke:#21666b}

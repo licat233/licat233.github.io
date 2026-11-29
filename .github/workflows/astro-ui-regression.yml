@@ -29,6 +29,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Verify desktop/mobile styles and interactions
         run: npx playwright test --grep-invert "compare live Jekyll"
+      - name: Attach EAF visual review screenshots
+        if: success() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eaf-visual-review
+          path: astro/test-results/**/eaf-review-*.png
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Attach browser traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
