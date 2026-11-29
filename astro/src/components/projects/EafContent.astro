@@ -35,11 +35,35 @@ const t=copy[lang];
       <h2>{t.architectureTitle}</h2>
       <p class="eaf-intro">{t.architectureIntro}</p>
       <div class="eaf-resource-stage">
-        <figure class="eaf-diagram" aria-label={t.diagramLabel}>
-          <div class="eaf-lenses" aria-hidden="true">
-            <GlassSurface class="eaf-glass eaf-lens eaf-visual-file"><div class="eaf-glass-content eaf-lens-mark"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 30h27l9 10h30v36H17zM17 40h66M30 53h40M30 63h26"/></svg></div></GlassSurface>
-            <GlassSurface class="eaf-glass eaf-lens eaf-visual-knowledge"><div class="eaf-glass-content eaf-lens-mark"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 27c-10-8-22-9-34-6v49c13-3 24-1 34 7 10-8 21-10 34-7V21c-12-3-24-2-34 6zm0 0v50M26 36h12m-12 12h12m24-12h12m-12 12h12"/></svg></div></GlassSurface>
-          </div>
+        <figure class="eaf-diagram">
+          <svg class="eaf-architecture-svg" viewBox="0 0 420 378" role="img" aria-labelledby="eaf-architecture-title eaf-architecture-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="eaf-architecture-title">{t.diagramLabel}</title>
+            <desc id="eaf-architecture-desc">{t.diagramDescription}</desc>
+            <g class="eaf-architecture-links" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path class="eaf-architecture-branch" d="M100 85V99Q100 112 114 112H196Q210 112 210 126V134"/>
+              <path class="eaf-architecture-branch" d="M320 85V99Q320 112 306 112H224Q210 112 210 126V134"/>
+              <path d="M210 183V208M206 204L210 208L214 204M210 247V270M206 266L210 270L214 266M210 309V332M206 328L210 332L214 328"/>
+            </g>
+            <g class="eaf-visual-file">
+              <g class="eaf-architecture-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M79 18H97L104 25H121V52H79ZM79 25H121M89 36H112M89 43H105"/>
+              </g>
+              <text x="100" y="72" class="eaf-architecture-label">{t.diagramFiles}</text>
+            </g>
+            <g class="eaf-visual-knowledge">
+              <g class="eaf-architecture-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M320 25Q308 16 298 20V49Q308 45 320 54Q332 45 342 49V20Q332 16 320 25ZM320 25V54M305 30H313M305 37H313M327 30H335M327 37H335"/>
+              </g>
+              <text x="320" y="72" class="eaf-architecture-label">{t.diagramKnowledge}</text>
+            </g>
+            <g class="eaf-architecture-center">
+              <text x="210" y="153" class="eaf-architecture-name">EAF</text>
+              <text x="210" y="174" class="eaf-architecture-label">{t.diagramAccess}</text>
+            </g>
+            <text x="210" y="232" class="eaf-architecture-label">{t.diagramClient}</text>
+            <text x="210" y="294" class="eaf-architecture-label">{t.diagramOutput}</text>
+            <text x="210" y="356" class="eaf-architecture-label">{t.diagramReview}</text>
+          </svg>
           <figcaption>{t.caption}</figcaption>
         </figure>
         <div class="eaf-channel-grid">{t.channels.map(([h,p])=><article class="eaf-channel"><h3>{h}</h3><p>{p}</p></article>)}</div>
@@ -60,4 +84,5 @@ const t=copy[lang];
 </div>
 <script is:inline defer src="/assets/vendor/gsap/3.15.0/gsap.min.js"></script>
 <script is:inline defer src="/assets/vendor/gsap/3.15.0/ScrollTrigger.min.js"></script>
-<script is:inline defer src="/assets/eaf-motion.js?v=20261129-glass4"></script>
+<script is:inline defer src="/assets/vendor/gsap/3.15.0/DrawSVGPlugin.min.js"></script>
+<script is:inline defer src="/assets/eaf-motion.js?v=20261129-architecture1"></script>

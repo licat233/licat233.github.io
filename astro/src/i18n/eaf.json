@@ -21,8 +21,8 @@
         "检索相关资料，核对来源，维护适合共享的知识。"
       ]
     ],
-    "diagramLabel": "企业资源能力示意",
-    "caption": "能力关系示意，不代表内部实现架构。",
+    "diagramLabel": "EAF 逻辑架构",
+    "caption": "逻辑架构示意，仅展示能力关系。",
     "useTitle": "让 AI 参与实际工作。",
     "useIntro": "以下为参考部署支持的典型业务流程。",
     "uses": [
@@ -101,7 +101,14 @@
     ],
     "allProjects": "返回项目列表",
     "archive": "EAO 历史项目",
-    "closingTitle": "企业的数据，企业自己掌握。"
+    "closingTitle": "企业的数据，企业自己掌握。",
+    "diagramDescription": "企业原始文件与企业知识是互补资源。EAF 支持 AI 客户端在授权范围内使用这些资源，形成供人工复核的业务成果。",
+    "diagramFiles": "原始文件",
+    "diagramKnowledge": "企业知识",
+    "diagramAccess": "授权访问",
+    "diagramClient": "AI 客户端",
+    "diagramOutput": "业务成果",
+    "diagramReview": "人工复核"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
@@ -125,8 +132,8 @@
         "Retrieve relevant material, check sources and maintain knowledge suitable for sharing."
       ]
     ],
-    "diagramLabel": "Enterprise resource capabilities",
-    "caption": "Conceptual capability diagram; not the internal implementation.",
+    "diagramLabel": "EAF logical architecture",
+    "caption": "Conceptual architecture showing capability relationships only.",
     "useTitle": "AI in everyday work.",
     "useIntro": "Illustrative workflows supported by the reference deployment.",
     "uses": [
@@ -205,6 +212,13 @@
     ],
     "allProjects": "Back to projects",
     "archive": "Historical EAO project",
-    "closingTitle": "Keep enterprise data in your hands."
+    "closingTitle": "Keep enterprise data in your hands.",
+    "diagramDescription": "Source files and enterprise knowledge are complementary resources. EAF supports authorized access by AI clients to produce business outputs for human review.",
+    "diagramFiles": "Source files",
+    "diagramKnowledge": "Knowledge",
+    "diagramAccess": "Authorized access",
+    "diagramClient": "AI client",
+    "diagramOutput": "Business output",
+    "diagramReview": "Human review"
   }
 }
