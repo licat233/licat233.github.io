@@ -9,7 +9,11 @@ for(const locale of ['zh','en'] as const){
      await expect(page.locator('.site-header')).toHaveCount(1);
      const crop=await page.locator('.eaf-sculpture').evaluate(el=>{const a=el.getBoundingClientRect();return [...el.querySelectorAll('.eaf-plate')].map(p=>{const b=p.getBoundingClientRect();return Math.max(a.top-b.top,b.bottom-a.bottom,a.left-b.left,b.right-a.right)})});
      expect(Math.max(...crop)).toBeLessThanOrEqual(2);
-     await expect(page.locator('.eaf-lenses .eaf-glass')).toHaveCount(2);
+     await expect(page.locator('.eaf-architecture-svg[role="img"]')).toHaveCount(1);
+     await expect(page.locator('.eaf-architecture-svg text')).toHaveCount(7);
+     await expect(page.locator('.eaf-architecture-svg')).toHaveAccessibleName(locale==='zh'?/EAF 逻辑架构/:/EAF logical architecture/);
+     const diagram=await page.locator('.eaf-architecture-svg').evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('text')].every(n=>{const b=n.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1&&b.top>=box.top-1&&b.bottom<=box.bottom+1})});
+     expect(diagram).toBe(true);
      await expect(page.locator('#security .eaf-security')).toHaveCount(4);
      await expect(page.locator('#status, a[href="#status"], .eaf-status, .eaf-status-grid')).toHaveCount(0);
      await expect(page.locator('#faq details')).toHaveCount(5);
@@ -37,9 +41,9 @@ for(const locale of ['zh','en'] as const){
      const expected=await page.evaluate(progress=>{const st=(window as any).ScrollTrigger.getById('eaf-resource-structure');const y=Math.round(st.start+(st.end-st.start)*progress);window.scrollTo(0,y);return y},progress);
      await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=2,expected);
      await page.evaluate(()=> (window as any).ScrollTrigger.update());
-     samples.push(await page.evaluate(()=>Number((window as any).gsap.getProperty(document.querySelector('.eaf-visual-file'),'xPercent'))));
+     samples.push(await page.evaluate(()=>Number((window as any).gsap.getProperty(document.querySelector('.eaf-visual-file'),'x'))));
    }
-   expect(samples[0]-samples[4]).toBeGreaterThan(35);
+   expect(samples[0]-samples[4]).toBeGreaterThan(30);
    expect(samples[2]).toBeGreaterThan(samples[4]+5);
    expect(Math.abs(samples[2]-samples[5])).toBeLessThan(4);
    expect(Math.abs(samples[0]-samples[6])).toBeLessThan(4);
@@ -113,5 +117,15 @@ test('EAF uses neutral full-rim glass and no decorative numerical UI',async({pag
   const styles=await page.locator('.eaf-content main .liquid-demo').evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el);const filter=getComputedStyle(el.querySelector('.lg-glass-filter')!);return {colors:[s.borderTopColor,s.borderRightColor,s.borderBottomColor,s.borderLeftColor],widths:[s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth],blur:filter.backdropFilter,background:s.backgroundColor}}));
   for(const s of styles){expect(new Set(s.colors).size).toBe(1);expect(new Set(s.widths).size).toBe(1);expect(s.blur).toContain('blur(');expect(s.background).toBe('rgba(0, 0, 0, 0)')}
   expect(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage)).toContain('licat-hero');
+ }
+});
+
+test('Public EAF logical diagram contains no implementation details',async({page})=>{
+ for(const lang of ['zh','en']){
+  await page.goto(lang==='en'?'/en/eaf/':'/eaf/');
+  const diagram=page.locator('.eaf-architecture-svg');
+  await expect(diagram).toBeVisible();
+  expect(await diagram.evaluate(el=>el.outerHTML)).not.toMatch(/Shared Project|SMB|Remote Desktop Commander|WeKnora|ACL|OAuth|knowledge\.py|mount path|鉴权流程|凭据/i);
+  await expect(page.locator('#status, a[href="#status"]')).toHaveCount(0);
  }
 });

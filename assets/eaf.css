@@ -44,10 +44,6 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-manifesto h2,.eaf-manifesto .eaf-intro{margin-inline:auto}
 .eaf-resources{text-align:center}.eaf-resources>h2,.eaf-resources>.eaf-intro{margin-inline:auto}
 .eaf-resource-stage{margin-top:42px;position:relative}
-.eaf-lenses{position:relative;height:clamp(220px,30vw,360px);max-width:760px;margin-inline:auto;overflow:clip}
-.eaf-content .eaf-lens.liquid-demo{position:absolute;top:8%;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
-.eaf-visual-file{left:12%;z-index:1}.eaf-visual-knowledge{left:54%;z-index:2}
-.eaf-lens-mark{color:var(--eaf-accent);width:57%}.eaf-lens-mark svg{width:100%;height:auto;display:block}
 .eaf-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,7vw,95px);max-width:790px;margin:35px auto 0;text-align:left}
 .eaf-channel p,.eaf-use p,.eaf-security p{margin:0;color:var(--eaf-secondary);font-size:16px;line-height:1.75}
 .eaf-use-list{margin-top:35px}
@@ -70,8 +66,15 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 .eaf-closing h2{margin:0}.eaf-closing .eaf-actions{justify-content:center;margin:0}
 @media(max-width:1024px){body.eaf-page .seo-breadcrumbs{padding-top:146px}.eaf-section{scroll-margin-top:146px}}
 @media(max-width:860px){.eaf-hero{grid-template-columns:1fr;gap:28px;min-height:0;padding:42px 0 35px}.eaf-hero-art{width:min(100%,540px);margin-inline:auto}.eaf-hero-copy{max-width:680px}.eaf-sculpture{height:clamp(300px,70vw,440px)}.eaf-security-section{grid-template-columns:1fr;gap:30px}.eaf-use{grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}}
-@media(max-width:760px){body.eaf-page{--eaf-frost:blur(1.8px) saturate(120%)}body.eaf-page::before{background-image:linear-gradient(110deg,rgb(244 248 249 / .84),rgb(232 242 244 / .66)),url("/assets/licat-hero-mobile.webp")}:root[data-theme=dark] body.eaf-page::before{background-image:linear-gradient(110deg,rgb(10 22 29 / .90),rgb(12 30 38 / .78)),url("/assets/licat-hero-mobile.webp")}body.eaf-page .seo-breadcrumbs,.eaf-wrap{width:calc(100% - 36px)}.eaf-hero{padding-top:29px;gap:16px}.eaf-wordmark{font-size:clamp(92px,26vw,145px)}.eaf-name{margin-top:17px;font-size:clamp(24px,6vw,36px)}.eaf-subtitle{margin-top:15px}.eaf-actions{margin-top:20px}.eaf-sculpture{height:clamp(255px,80vw,400px)}.eaf-content h2{font-size:clamp(34px,8.7vw,51px)}.eaf-section{padding:70px 0}.eaf-manifesto{padding:85px 0}.eaf-resource-stage{margin-top:25px}.eaf-lenses{height:clamp(155px,49vw,250px)}.eaf-content .eaf-lens.liquid-demo{width:39%}.eaf-visual-file{left:5%}.eaf-visual-knowledge{left:56%}.eaf-channel-grid{gap:20px;margin-top:25px}.eaf-channel h3{font-size:21px}.eaf-channel p{font-size:15px}.eaf-use{grid-template-columns:1fr;gap:7px;padding:20px 0}.eaf-closing{padding:65px 0 80px}}
+@media(max-width:760px){body.eaf-page{--eaf-frost:blur(1.8px) saturate(120%)}body.eaf-page::before{background-image:linear-gradient(110deg,rgb(244 248 249 / .84),rgb(232 242 244 / .66)),url("/assets/licat-hero-mobile.webp")}:root[data-theme=dark] body.eaf-page::before{background-image:linear-gradient(110deg,rgb(10 22 29 / .90),rgb(12 30 38 / .78)),url("/assets/licat-hero-mobile.webp")}body.eaf-page .seo-breadcrumbs,.eaf-wrap{width:calc(100% - 36px)}.eaf-hero{padding-top:29px;gap:16px}.eaf-wordmark{font-size:clamp(92px,26vw,145px)}.eaf-name{margin-top:17px;font-size:clamp(24px,6vw,36px)}.eaf-subtitle{margin-top:15px}.eaf-actions{margin-top:20px}.eaf-sculpture{height:clamp(255px,80vw,400px)}.eaf-content h2{font-size:clamp(34px,8.7vw,51px)}.eaf-section{padding:70px 0}.eaf-manifesto{padding:85px 0}.eaf-resource-stage{margin-top:25px}.eaf-channel-grid{gap:20px;margin-top:25px}.eaf-channel h3{font-size:21px}.eaf-channel p{font-size:15px}.eaf-use{grid-template-columns:1fr;gap:7px;padding:20px 0}.eaf-closing{padding:65px 0 80px}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-overlay{background:var(--eaf-env)}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){body.eaf-page::before,:root[data-theme=dark] body.eaf-page::before{background:var(--eaf-env)}.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-filter{backdrop-filter:none;-webkit-backdrop-filter:none}.eaf-content :is(.eaf-glass,.eaf-button)>.lg-glass-overlay{background:var(--eaf-env)}}
 @media(forced-colors:active){body.eaf-page::before,:root[data-theme=dark] body.eaf-page::before{background:Canvas}.eaf-content :is(.eaf-glass,.eaf-button)>:is(.lg-glass-filter,.lg-glass-overlay,.lg-glass-specular){display:none}.eaf-content :is(.eaf-glass,.eaf-button).liquid-demo{border:1px solid CanvasText;background:Canvas;color:CanvasText;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.eaf-content *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Open SVG ink on the continuous page environment, not a separate panel. */
+.eaf-architecture-svg{display:block;width:100%;max-width:530px;height:auto;margin-inline:auto;overflow:visible;color:var(--eaf-ink);font-family:inherit}
+.eaf-architecture-svg text{text-anchor:middle;fill:currentColor;font-weight:600;font-size:17px;letter-spacing:0}
+.eaf-architecture-svg .eaf-architecture-name{font-size:25px;font-weight:750;letter-spacing:-.035em}
+.eaf-architecture-icon{color:var(--eaf-accent)}
+.eaf-architecture-links{color:var(--eaf-secondary)}
