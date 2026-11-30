@@ -1,11 +1,11 @@
 {
-  "description": "PR 128 migration exception. Staged disabled; enable these two rules after verifying deployed destinations. Do not replace unrelated Cloudflare rules.",
+  "description": "PR 128 migration exception. Enabled after verifying the deployed destinations and Cloudflare proxy redirects. Do not replace unrelated Cloudflare rules.",
   "phase": "http_request_dynamic_redirect",
   "rules": [
     {
       "ref": "native_project_i18n_zh",
       "description": "Native project i18n: legacy zh URLs (PR 128)",
-      "enabled": false,
+      "enabled": true,
       "expression": "(http.host eq \"licat.xyz\" and http.request.uri.path in {\"/eao/zh\" \"/eao/zh/\" \"/eao/zh/index.html\" \"/toolscout/zh\" \"/toolscout/zh/\" \"/toolscout/zh/index.html\" \"/ai-writing-audit/zh\" \"/ai-writing-audit/zh/\" \"/ai-writing-audit/zh/index.html\" \"/armor-memory/zh\" \"/armor-memory/zh/\" \"/armor-memory/zh/index.html\" \"/disable-macos-auto-updates/zh\" \"/disable-macos-auto-updates/zh/\" \"/disable-macos-auto-updates/zh/index.html\" \"/greenram/zh\" \"/greenram/zh/\" \"/greenram/zh/index.html\" \"/opencore-h81/zh\" \"/opencore-h81/zh/\" \"/opencore-h81/zh/index.html\"})",
       "action": "redirect",
       "action_parameters": {
@@ -21,7 +21,7 @@
     {
       "ref": "native_project_i18n_en",
       "description": "Native project i18n: legacy en URLs (PR 128)",
-      "enabled": false,
+      "enabled": true,
       "expression": "(http.host eq \"licat.xyz\" and http.request.uri.path in {\"/eao/en\" \"/eao/en/\" \"/eao/en/index.html\" \"/toolscout/en\" \"/toolscout/en/\" \"/toolscout/en/index.html\"})",
       "action": "redirect",
       "action_parameters": {
