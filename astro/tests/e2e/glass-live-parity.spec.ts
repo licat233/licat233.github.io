@@ -56,13 +56,21 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
      return el ? Math.round(el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginTop)) : 0;
    });
    const breadcrumbOffset=await crumbHeight(page)-await crumbHeight(live);
+   // Adding a featured project can increase the home Projects section height.
+   // Compare downstream sections after accounting for that intentional content delta.
+   const projectHeight=async(p:typeof page)=>p.locator('#projects')
+     .evaluate(el=>Math.round(el.getBoundingClientRect().height));
+   const projectHeightOffset=(c.url==='/'||c.url==='/en/')
+     ? await projectHeight(page)-await projectHeight(live) : 0;
    for(const selector of c.items){
      const reference=(old as any)[selector],after=(cur as any)[selector];
      if(reference.missing||after.missing){errors.push(c.url+': missing '+selector);continue}
      if(reference.tag!==after.tag||!after.layers)errors.push(c.url+': tag/optical layer mismatch '+selector);
      for(const dim of ['top','left','width','height']){
+      const followsHomepageProjects=['#skills .skill-card','.phase-glass','.principle','.site-footer'].includes(selector);
       const expected=reference[dim]+
-       (dim==='top'&&selector==='.site-section-card'?breadcrumbOffset:0);
+       (dim==='top'&&selector==='.site-section-card'?breadcrumbOffset:0)+
+       (dim==='top'&&followsHomepageProjects?projectHeightOffset:0);
       if(Math.abs(expected-after[dim])>5)
        errors.push(c.url+': layout drift '+selector+' '+dim+' expected='+expected+' new='+after[dim]);
      }
