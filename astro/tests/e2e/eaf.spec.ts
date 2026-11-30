@@ -18,7 +18,8 @@ for(const locale of ['zh','en'] as const){
      await expect(page.locator('.eaf-channel-grid .eaf-channel')).toHaveCount(3);
      await expect(page.locator('main a[href*="/eao"]')).toHaveCount(0);
      await expect(page.locator('main')).not.toContainText(/EAO|历史项目|Historical EAO project|尚待验收|仍需全面验收|comprehensive acceptance|reference deployment|参考部署/i);
-     await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveCount(3);
+     await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveCount(1);
+     await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveText(locale==='zh'?'AI 客户端':'AI clients');
      await expect(page.locator('.eaf-foundation-symbol')).toBeVisible();
      await expect(page.locator('.eaf-workflow-visual svg')).toHaveCount(9);
      await expect(page.locator('.eaf-scope-svg[role="img"]')).toHaveCount(1);
