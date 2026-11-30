@@ -1,6 +1,6 @@
 name: "disable-macos-auto-updates"
 order: 7
-featured_rank: 8
+featured_rank: 9
 featured_zh_url: "/disable-macos-auto-updates/"
 featured_en_url: "/en/disable-macos-auto-updates/"
 featured_zh_description: "用于安全关闭并恢复 macOS 自动系统更新的轻量工具，目标明确、依赖很少、使用路径直接。"
