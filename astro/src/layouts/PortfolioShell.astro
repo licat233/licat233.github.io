@@ -19,7 +19,8 @@ const title=home?t.homeTitle:prompt?prompt[lang].seoTitle:t.promptsTitle;
 const socialTitle=home?t.homeSocialTitle:title;
 const socialDescription=home?t.homeSocialDescription:undefined;
 const breadcrumbTitle=prompt?.[lang].title;
-const description=home?t.homeDescription:prompt?prompt[lang].summary:
+const localizedPrompt = prompt?.[lang];
+const description=home?t.homeDescription:localizedPrompt?('seoDescription' in localizedPrompt ? localizedPrompt.seoDescription : localizedPrompt.summary):
  `${t.promptsDescriptionBefore}${promptCatalogue.length}${t.promptsDescriptionAfter}`;
 const canonical=prompt ? localizedPath(lang,'prompts',prompt.slug) : localeUrl(lang,kind);
 const zhHref=prompt ? localizedPath('zh','prompts',prompt.slug) : localeUrl('zh',kind);

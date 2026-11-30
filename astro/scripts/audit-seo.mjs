@@ -18,6 +18,15 @@ function attrs(markup) {
   return Object.fromEntries([...markup.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)]
     .map(match => [match[1].toLowerCase(), match[3]]));
 }
+// Count decoded Unicode code points, not HTML entity bytes or UTF-16 units.
+function decodedText(value) {
+  const named = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: '\u00a0' };
+  return value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi, (entity, key) => {
+    if (key.startsWith('#')) return String.fromCodePoint(key[1].toLowerCase() === 'x'
+      ? parseInt(key.slice(2), 16) : Number(key.slice(1)));
+    return named[key.toLowerCase()] ?? entity;
+  });
+}
 const sitemapIndex = await text('sitemap-index.xml');
 ensure(sitemapIndex.includes('<loc>https://licat.xyz/sitemap-0.xml</loc>'),
   'Official Sitemap Index does not reference sitemap-0.xml');
@@ -50,9 +59,11 @@ for (const url of urls) {
   const htmlTag = tags(html, 'html')[0] || '';
   ensure(['zh-CN', 'en'].includes(attrs(htmlTag).lang), 'missing/invalid language: ' + url);
   ensure(/<title[^>]*>[^<]+<\/title>/i.test(head), 'missing title: ' + url);
-  const description = tags(head, 'meta').find(tag => attrs(tag).name === 'description');
-  ensure(Boolean(description && attrs(description).content?.trim()),
-    'missing meta description: ' + url);
+  const descriptions = tags(head, 'meta').filter(tag => attrs(tag).name === 'description');
+  ensure(descriptions.length === 1 && Boolean(attrs(descriptions[0]).content?.trim()),
+    'missing/duplicate meta description: ' + url);
+  const descriptionLength = [...decodedText(attrs(descriptions[0]).content)].length;
+  ensure(descriptionLength <= 160, 'meta description exceeds 160 characters (' + descriptionLength + '): ' + url);
   const ogImages = tags(head, 'meta').filter(tag => attrs(tag).property === 'og:image');
   const twitterImages = tags(head, 'meta').filter(tag => attrs(tag).name === 'twitter:image');
   const twitterCards = tags(head, 'meta').filter(tag => attrs(tag).name === 'twitter:card');

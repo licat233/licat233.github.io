@@ -45,7 +45,7 @@
   },
   "en": {
     "title": "GreenRAM — Licat",
-    "description": "A macOS menu bar app that watches native Memory Pressure, Swap and process risk, then asks eligible long-idle background apps to quit under explicit rules while protecting the apps that should stay running.",
+    "description": "GreenRAM is a macOS menu bar utility that monitors memory pressure and swap, safely quitting eligible idle background apps under explicit rules.",
     "small_span_brand_text_1": "macOS memory utility",
     "a_is_active_2": "Highlights",
     "a_div_nav_links_3": "Details",
