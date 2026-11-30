@@ -48,7 +48,7 @@
   },
   "en": {
     "title": "ai-writing-audit — Licat",
-    "description": "A source-traceable local skill for detecting AI-style writing risk and guiding full-article repair. It combines deterministic scanning with an agent-led editorial workflow without claiming authorship probability.",
+    "description": "A local AI writing review Skill with source-traceable scans and targeted article revision. It flags writing risks without claiming authorship probability.",
     "small_span_brand_text_1": "AI writing audit skill",
     "a_is_active_2": "Highlights",
     "a_div_nav_links_3": "Details",

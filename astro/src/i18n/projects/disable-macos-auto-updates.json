@@ -50,7 +50,7 @@
   },
   "en": {
     "title": "Disable macOS Auto Updates — Licat",
-    "description": "A reversible, idempotent shell-based approach for disabling automatic macOS system update checks, downloads and installations while keeping manual update capability available.",
+    "description": "Disable automatic macOS update checks, downloads and installs with a reversible, idempotent shell script that preserves manual updates.",
     "small_span_brand_text_1": "macOS update control",
     "a_is_active_2": "Highlights",
     "a_div_nav_links_3": "Details",

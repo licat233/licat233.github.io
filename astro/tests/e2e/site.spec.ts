@@ -20,17 +20,26 @@ const featuredProjectCount=expectedFeaturedProjects.length;
 
 test('homepage surfaces the latest blog articles in the active language', async ({page}) => {
  const locales = [
-  {route:'/',article:'/blog/directory-submission-guide/',archive:'/blog/',title:'网站目录提交指南'},
-  {route:'/en/',article:'/en/blog/directory-submission-guide/',archive:'/en/blog/',title:'Directory Submission Sites: A Practical SEO Guide'},
+  {route:'/',archive:'/blog/'},
+  {route:'/en/',archive:'/en/blog/'},
  ];
  for (const locale of locales) {
+  // Compare against the dated archive instead of a hard-coded article slug.
+  await page.goto(locale.archive);
+  const latest = await page.locator('.blog-list-item h3 a').evaluateAll(links =>
+    links.slice(0, 3).map(link => ({ href: link.getAttribute('href'), title: link.textContent?.trim() })));
+  expect(latest).toHaveLength(3);
   await page.goto(locale.route);
   const section=page.locator('#blog');
   await expect(section).toBeVisible();
-  await expect(section.locator('.home-blog-feature')).toHaveAttribute('href',locale.article);
+  const previews = section.locator('.home-blog-feature, .home-blog-item');
+  await expect(previews).toHaveCount(3);
+  for (const [index, article] of latest.entries()) {
+   await expect(previews.nth(index)).toHaveAttribute('href', article.href!);
+   await expect(previews.nth(index).locator('h3')).toHaveText(article.title!);
+  }
   await expect(section.locator('.home-blog-item')).toHaveCount(2);
   await expect(section.locator('.home-blog-footer a')).toHaveAttribute('href',locale.archive);
-  await expect(section).toContainText(locale.title);
   await expect(page.locator('.home-section-nav a[href="#blog"]')).toBeVisible();
   const links=await section.locator('a[href*="/blog/"]').evaluateAll(elements =>
    elements.map(element=>element.getAttribute('href')||''));

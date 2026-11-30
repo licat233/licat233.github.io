@@ -197,6 +197,7 @@
     "en": {
       "title": "Product Detail Designer: Page-First Ecommerce Detail Page Prompt",
       "summary": "Create an eight-slice ecommerce detail page with Product Detail Designer v1.0.6. Plan one complete page, then generate and inspect slices sequentially. Original product photos remain the identity anchors; every product-bearing slice must pass P0 comparison against its source. Choose canvas extension, reference continuation, or tonal continuity according to actual tool capability—without forcing physical edge carriers or a fixed bottom strip.",
+      "seoDescription": "Create an eight-slice ecommerce detail page with Product Detail Designer, using real product photos, sequential image generation and P0 appearance checks.",
       "type": "Ecommerce prompt · 8 image slices",
       "tags": [
         "design",

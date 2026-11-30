@@ -54,7 +54,7 @@
   },
   "en": {
     "title": "ToolScout — Tool-first gate for AI agents",
-    "description": "ToolScout: a tool-first pre-code gate for AI agents, helping agents discover mature local tools, MCP integration and verified tool memory before writing incidental code.",
+    "description": "ToolScout helps AI agents discover mature local tools, CLI commands, MCP services and verified tool memory before writing new code.",
     "a_nav_link_desktop_1": "Why",
     "a_nav_link_desktop_2": "Install",
     "a_div_lang_toggle_aria_current_3": null,

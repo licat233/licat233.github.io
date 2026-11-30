@@ -50,7 +50,7 @@
   },
   "en": {
     "title": "armor-memory — Licat",
-    "description": "A substantial engineering project that explored how Codex, Claude Code and Hermes Agent could share one routing discipline, one durable business-memory vault and explicit read-only quality checks.",
+    "description": "Explore shared memory routing, a persistent knowledge vault and read-only quality checks for Codex, Claude Code and Hermes Agent.",
     "small_span_brand_text_1": "Shared memory architecture",
     "a_is_active_2": "Highlights",
     "a_div_nav_links_3": "Details",

@@ -54,7 +54,7 @@
   },
   "en": {
     "title": "OpenCore · Haswell H81 — Licat",
-    "description": "A compact OpenCore EFI built around 4th-generation Haswell i3/i5 systems with Intel H81, HD4400–HD4600 graphics and ALC662 audio. The repository emphasizes stability, small size and removing unnecessary patches.",
+    "description": "A compact OpenCore EFI for Intel Haswell i3/i5 and H81 boards with HD4400–HD4600 graphics and ALC662 audio, focused on stability and simplicity.",
     "a_is_active_1": "Highlights",
     "a_div_nav_links_2": "Details",
     "a_div_nav_links_3": "Use",

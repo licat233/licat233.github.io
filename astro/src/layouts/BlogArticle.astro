@@ -58,7 +58,7 @@ const tocLabel = en ? 'On this page' : '文章目录';
 const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章节';
 ---
 
-<BaseLayout {lang} active="blog" title={post.data.title} description={post.data.description || post.data.title} {canonical} {zhHref} {enHref} {alternateZh} {alternateEn} styles={blogStyles} ogType="article" pageClass="blog-page">
+<BaseLayout {lang} active="blog" title={post.data.title} description={post.data.seo_description || post.data.description || post.data.title} {canonical} {zhHref} {enHref} {alternateZh} {alternateEn} styles={blogStyles} ogType="article" pageClass="blog-page">
   <meta slot="head" property="article:published_time" content={post.data.date.toISOString()} />
   <script slot="head" type="application/ld+json" set:html={articleSchema}></script>
   <main id="content" class="blog-main">

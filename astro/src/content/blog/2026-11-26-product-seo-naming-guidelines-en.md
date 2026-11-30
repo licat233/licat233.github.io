@@ -3,6 +3,7 @@ title: "Product SEO Naming Guide: MIC, Websites, and Google"
 date: 2026-11-26 14:47:00 +0800
 lang: en
 description: "A practical guide to product naming for Made-in-China.com, independent websites, Google Search, and Merchant Center, covering keyword selection, product attributes, applications, official requirements, real examples, and Python validation."
+seo_description: "Learn product SEO naming for Made-in-China.com, websites and Google Merchant Center, with official rules, examples and Python length validation."
 translation_url: /blog/product-seo-naming-guidelines/
 ---
 
