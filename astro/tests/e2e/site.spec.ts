@@ -12,6 +12,12 @@ const discoveredSkillCountPromise=(async ()=>{
 })();
 
 
+const expectedFeaturedProjects=[
+  'Enterprise AI Foundation','Enterprise AI Office','OpenCore · Haswell H81','ToolScout',
+  'ai-writing-audit','armor-memory','lottery-calculate','GreenRAM','disable-macos-auto-updates'
+];
+const featuredProjectCount=expectedFeaturedProjects.length;
+
 test('homepage surfaces the latest blog articles in the active language', async ({page}) => {
  const locales = [
   {route:'/',article:'/blog/directory-submission-guide/',archive:'/blog/',title:'网站目录提交指南'},
@@ -368,7 +374,11 @@ test('theme preference persists between content pages',async ({page})=>{
 test('project and Skill pages load with correct site hierarchy',async ({page})=>{
  await page.goto('/projects/');
  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/projects/');
- await expect(page.locator('.site-section-card')).toHaveCount(8);
+ await expect(page.locator('.site-section-card')).toHaveCount(featuredProjectCount);
+ await page.locator('.site-section-card[href="/eao/"]').click();
+ await expect(page).toHaveURL(/\/eao\/$/);
+ await expect(page.locator('.seo-breadcrumbs')).toContainText('Enterprise AI Office');
+ await page.goto('/projects/');
  await page.locator('.site-section-card[href="/eaf/"]').click();
  await expect(page).toHaveURL(/\/eaf\/$/);
  await expect(page.locator('.seo-breadcrumbs')).toContainText('Enterprise AI Foundation');
@@ -384,7 +394,7 @@ test('critical local links and assets return no HTTP errors', async ({page}) => 
      failures.push(response.status() + ' ' + response.url());
  });
  for (const route of ['/', '/en/', '/projects/', '/skills/', '/blog/', '/en/blog/',
-                      '/prompts/', '/en/prompts/', '/eaf/', '/en/eaf/', '/eao/', '/en/toolscout/']) {
+                      '/prompts/', '/en/prompts/', '/eaf/', '/en/eaf/', '/eao/', '/en/eao/', '/en/toolscout/']) {
    await page.goto(route, {waitUntil:'domcontentloaded'});
    await expect(page.locator('main').first()).toBeAttached();
    await page.waitForTimeout(120);
@@ -409,17 +419,16 @@ test('prompt copy and cross-language sharing preserve the selected prompt', asyn
 });
 
 test('homepage project and Skill previews share one bilingual data structure',async ({page})=>{
- const expected=['Enterprise AI Foundation','OpenCore · Haswell H81','ToolScout',
- 'ai-writing-audit','armor-memory','lottery-calculate','GreenRAM','disable-macos-auto-updates'];
- for(const url of ['/','/en/']){
+  for(const url of ['/','/en/']){
    await page.goto(url);
    const cards=page.locator('#projects .projects > a.project');
-   await expect(cards).toHaveCount(8);
-   await expect(cards.locator('h3')).toHaveText(expected);
+   await expect(cards).toHaveCount(featuredProjectCount);
+   await expect(cards.locator('h3')).toHaveText(expectedFeaturedProjects);
    await expect(page.locator('#skills .skill-card')).toHaveCount(await discoveredSkillCountPromise);
    await expect(page.locator('#skills .skill-card h3'))
      .toHaveText(['design-liquid-glass-ui','reversible-scroll-motion']);
    await expect(cards.first().locator('.project-icon svg')).toBeAttached();
+   await expect(page.locator('#projects a.project[href="'+(url==='/en/'?'/en/eao/':'/eao/')+'"] .project-icon svg')).toBeAttached();
  }
 });
 
@@ -451,7 +460,7 @@ test('Projects and Skills directories use original three-layer Liquid Glass', as
  for(const route of ['/projects/','/en/projects/','/skills/','/en/skills/']){
    await page.goto(route);
    const cards=page.locator('.site-section-grid > .site-section-card');
-   const count=route.includes('projects')?8:2;
+   const count=route.includes('projects')?featuredProjectCount:2;
    await expect(cards).toHaveCount(count);
    for(const mode of ['light','dark']){
      await page.evaluate(mode=>document.documentElement.setAttribute('data-theme',mode),mode);
@@ -487,8 +496,8 @@ test('Projects and Skills directories use original three-layer Liquid Glass', as
  // The existing homepage featured cards must keep their previously accepted
  // glass structure; do not fix the directory by changing the homepage UI.
  await page.goto('/');
- await expect(page.locator('#projects .project.liquid-demo')).toHaveCount(8);
- await expect(page.locator('#projects .project > .lg-glass-filter')).toHaveCount(8);
+ await expect(page.locator('#projects .project.liquid-demo')).toHaveCount(featuredProjectCount);
+ await expect(page.locator('#projects .project > .lg-glass-filter')).toHaveCount(featuredProjectCount);
 });
 
 test('every Astro-owned glass surface uses the complete material in both languages',async ({page})=>{
@@ -534,7 +543,7 @@ test('shared GlassSurface keeps link, button, nav, and footer semantics',async (
    await expect(page.locator('.site-header a.github-cta.liquid-demo')).toHaveAttribute('href','https://github.com/licat233');
    await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/en/eaf/':'/eaf/');
    await expect(page.locator('footer.site-footer.liquid-demo')).toHaveCount(1);
-   await expect(page.locator('#projects a.project.liquid-demo')).toHaveCount(8);
+   await expect(page.locator('#projects a.project.liquid-demo')).toHaveCount(featuredProjectCount);
    await expect(page.locator('#skills article.skill-card.liquid-demo')).toHaveCount(await discoveredSkillCountPromise);
    await expect(page.locator('.principles article.principle.liquid-demo')).toHaveCount(3);
  }
