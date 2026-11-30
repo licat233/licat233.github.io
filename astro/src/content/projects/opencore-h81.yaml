@@ -1,6 +1,6 @@
 name: "OpenCore · Haswell H81"
 order: 5
-featured_rank: 2
+featured_rank: 3
 featured_zh_url: "/opencore-h81/"
 featured_en_url: "/en/opencore-h81/"
 featured_zh_description: "面向 Haswell + H81 + HD4600 + ALC662 的精简 OpenCore EFI，也是目前 GitHub 上获得外部认可最多的公开项目。"

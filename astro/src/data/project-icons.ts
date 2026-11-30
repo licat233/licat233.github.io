@@ -1,6 +1,7 @@
 // Decorative SVG assets from the original published project cards.
 // Keep these icons independent of project content data; no third-party icon set.
 export const projectIcons: Record<string,string> = {
+  "Enterprise AI Office": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21V6l8-3 8 3v15M8 21v-5h8v5M8 9h.01M12 9h.01M16 9h.01\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
   "Enterprise AI Foundation": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 8 4-8 4-8-4 8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
   "OpenCore · Haswell H81": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M9.5 9.5h5v5h-5zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>",
   "ToolScout": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"m15 15 5 5M10.5 8v5M8 10.5h5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"/></svg>",

@@ -340,10 +340,13 @@ const {readdir:readContent}=await import('node:fs/promises');
 // Blog entries are published incrementally; adding a post must not fail the site check.
 const blogFiles=await readContent(new URL('../src/content/blog/',import.meta.url));
 assert(blogFiles.some(file=>file.endsWith('.md')),'Missing blog content');
-for(const [kind,expected] of [['projects',8],['skills',2]]){
- const files=await readContent(new URL('../src/content/'+kind+'/',import.meta.url));
- assert(files.length===expected,'Unexpected '+kind+' content entry count: '+files.length);
-}
+// Project entries are intentionally incremental; adding a project must not require
+// changing a hard-coded collection count. Astro's content schema validates each entry.
+const projectFiles=await readContent(new URL('../src/content/projects/',import.meta.url));
+assert(projectFiles.some(file=>file.endsWith('.yaml')),'Missing project content');
+const skillFiles=await readContent(new URL('../src/content/skills/',import.meta.url));
+assert(skillFiles.filter(file=>file.endsWith('.yaml')).length===2,
+ 'Unexpected skills content entry count: '+skillFiles.length);
 console.log('ASTRO_ARCHITECTURE_PASS: one bilingual home component, shared cards and prompt templates');
 
 const prompts=JSON.parse(await readFile(new URL('../src/data/prompts.json',import.meta.url),'utf8'));
@@ -509,7 +512,7 @@ for(const name of skillFolders){
 }
 for(const route of ['projects/index.html','en/projects/index.html','skills/index.html','en/skills/index.html']){
  const html=await read(route);
- const expected=route.includes('projects')?8:skillSources.length;
+ const expected=route.includes('projects')?projectFiles.filter(file=>file.endsWith('.yaml')).length:skillSources.length;
  assert((html.match(/class="site-section-card liquid-demo apple-glass-base apple-glass-regular"/g)||[]).length===expected,
    'Missing material classes on '+route);
  for(const layer of ['lg-glass-filter','lg-glass-overlay','lg-glass-specular']){

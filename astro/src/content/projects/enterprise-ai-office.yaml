@@ -1,0 +1,13 @@
+name: "Enterprise AI Office"
+order: 9
+featured_rank: 2
+featured_zh_url: "/eao/"
+featured_en_url: "/en/eao/"
+featured_zh_description: "面向企业日常工作的 AI 办公系统，将企业知识、文件、部门权限与业务工具整合到统一工作环境。"
+featured_en_description: "An AI office system that brings enterprise knowledge, files, department permissions and business tools into one environment for day-to-day work."
+featured_tags: ["Enterprise AI", "AI Office", "Open Source"]
+featured_meta: ["Open Source", "Standalone Project"]
+zh_url: "/eao/"
+en_url: "/en/eao/"
+zh_description: "EAO（Enterprise AI Office）将企业知识、文件、部门权限与业务工具整合到统一工作环境，帮助团队处理日常工作。"
+en_description: "EAO (Enterprise AI Office) brings enterprise knowledge, files, department permissions and business tools into one work environment to support everyday team workflows."
