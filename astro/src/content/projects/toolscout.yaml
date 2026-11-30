@@ -1,6 +1,6 @@
 name: "ToolScout"
 order: 2
-featured_rank: 3
+featured_rank: 4
 featured_zh_url: "/toolscout/"
 featured_en_url: "/en/toolscout/"
 featured_zh_description: "Rust CLI / MCP + Skill 规则层。让 AI Agent 在写临时代码之前，先发现成熟工具和已有经验。"
