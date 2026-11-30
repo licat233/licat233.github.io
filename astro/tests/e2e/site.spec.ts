@@ -432,6 +432,39 @@ test('homepage project and Skill previews share one bilingual data structure',as
  }
 });
 
+test('featured project grid keeps an unpaired final card readable at desktop and mobile widths',async ({page})=>{
+ for(const url of ['/','/en/']){
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto(url);
+  const cards=page.locator('#projects .projects > a.project');
+  await expect(cards).toHaveCount(featuredProjectCount);
+  const desktop=await cards.last().evaluate(el=>{
+   const style=getComputedStyle(el);
+   return {
+    start:style.gridColumnStart,
+    end:style.gridColumnEnd,
+    width:el.getBoundingClientRect().width,
+    gridWidth:el.parentElement!.getBoundingClientRect().width,
+    number:getComputedStyle(el,'::after').content
+   };
+  });
+  if(featuredProjectCount%2===1){
+   expect(desktop.start).toBe('4');
+   expect(desktop.end).toBe('span 6');
+  }
+  expect(desktop.width).toBeGreaterThan(desktop.gridWidth*.3);
+  expect(desktop.number).toContain('counter(featured-project, decimal-leading-zero)');
+
+  await page.setViewportSize({width:390,height:844});
+  await page.reload();
+  const mobile=await cards.evaluateAll(elements=>elements.map(el=>{
+   const style=getComputedStyle(el);
+   return {start:style.gridColumnStart,width:el.getBoundingClientRect().width};
+  }));
+  expect(mobile.every(card=>card.start==='1'&&card.width>300)).toBe(true);
+ }
+});
+
 test('both prompt languages render the shared catalog UI and all 18 items',async ({page})=>{
  for(const url of ['/prompts/','/en/prompts/']){
    await page.goto(url);
