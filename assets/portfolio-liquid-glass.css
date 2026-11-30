@@ -923,9 +923,11 @@ body > .site-footer {
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .7s ease;
+  transition: opacity .8s ease-in-out;
 }
 .site-background-video.is-ready { opacity: 1; }
+/* Fade to the existing WebP image at the loop boundary, then fade back to video. */
+.site-background-video.is-loop-transition { opacity: 0; }
 .site-background-video video {
   position: absolute;
   inset: 0;
