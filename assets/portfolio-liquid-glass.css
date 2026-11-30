@@ -910,3 +910,48 @@ body > .site-footer {
     filter: url("#portfolioCardLensFilter");
   }
 }
+
+
+/* Deferred homepage video: the fixed WebP remains visible until a video frame is ready. */
+.site-background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.site-background-video.is-ready { opacity: 1; }
+.site-background-video video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+}
+.site-background-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgba(230, 240, 245, .30), rgba(227, 237, 242, .29));
+}
+:root[data-theme="dark"] .site-background-video::before {
+  background: linear-gradient(rgba(8, 17, 24, .68), rgba(8, 19, 27, .70));
+}
+@media (max-width: 760px) {
+  .site-background-video video { object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-background-video { display: none; transition: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .site-background-video { display: none; }
+}
