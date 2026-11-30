@@ -825,9 +825,12 @@ html[lang="zh-CN"] .hero-title {
   display: grid;
   grid-template-columns: repeat(12, minmax(0,1fr));
   gap: var(--space-3);
+  counter-reset: featured-project;
 }
 .project {
   position: relative;
+  grid-column: span 6;
+  counter-increment: featured-project;
   min-height: 18.25rem;
   display: flex;
   flex-direction: column;
@@ -846,6 +849,8 @@ html[lang="zh-CN"] .hero-title {
 .project:nth-child(3),
 .project:nth-child(6),
 .project:nth-child(7) { grid-column: span 5; }
+/* Keep an unpaired final project readable and visually balanced. */
+.project:last-child:nth-child(odd) { grid-column: 4 / span 6; }
 .project:nth-child(1),
 .project:nth-child(4) { min-height: 20.625rem; }
 .project::before {
@@ -867,14 +872,7 @@ html[lang="zh-CN"] .hero-title {
   line-height: 1;
   letter-spacing: -.08em;
 }
-.project:nth-child(1)::after { content: "01"; }
-.project:nth-child(2)::after { content: "02"; }
-.project:nth-child(3)::after { content: "03"; }
-.project:nth-child(4)::after { content: "04"; }
-.project:nth-child(5)::after { content: "05"; }
-.project:nth-child(6)::after { content: "06"; }
-.project:nth-child(7)::after { content: "07"; }
-.project:nth-child(8)::after { content: "08"; }
+.project::after { content: counter(featured-project, decimal-leading-zero); }
 .project > * { position: relative; z-index: 1; }
 .project:hover {
   border-color: rgba(255,255,255,.95);
@@ -1305,6 +1303,7 @@ html[lang="zh-CN"] .hero-title {
   .project,
   .principle { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--apple-glass-bg-thick); }
   .project:nth-child(n) { grid-column:1; min-height:17.1875rem; }
+  .projects > .project:last-child:nth-child(odd) { grid-column:1; }
   /* Preserve the Chinese flagship card's visual hierarchy across CJK font fallbacks. */
   html[lang="zh-CN"] #projects .project:first-child { min-height:18.25rem; }
   .timeline { grid-template-columns:1fr; gap:0; }
