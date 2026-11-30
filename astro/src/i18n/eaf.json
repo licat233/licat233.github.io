@@ -27,8 +27,8 @@
     ],
     "diagramLabel": "EAF 逻辑架构",
     "caption": "企业资源与 AI 办公的能力关系示意。",
-    "useTitle": "从资料到工作成果。",
-    "useIntro": "以真实企业资料为依据，完成日常业务任务。",
+    "useTitle": "应用场景示例",
+    "useIntro": "以下是 EAF 可支持的典型工作方式。实际流程取决于企业资料、权限配置及 AI 客户端的接入情况。",
     "uses": [
       [
         "销售",
@@ -96,7 +96,7 @@
       ],
       [
         "EAF 是开源项目吗？",
-        "不是。EAF 采用闭源开发，公开主页仅介绍项目定位、功能与应用场景。"
+        "目前 EAF 为闭源项目。"
       ]
     ],
     "allProjects": "返回项目列表",
@@ -108,14 +108,15 @@
     "diagramClient": "AI 客户端",
     "diagramOutput": "业务成果",
     "diagramReview": "人工复核",
-    "clientLayer": "AI 应用示例",
+    "clientLayer": "AI 应用层",
     "foundationLayer": "企业 AI 办公底座",
-    "clientNote": "架构示意。不同 AI 客户端须分别适配与验证。",
+    "clientNote": "架构示意。不同 AI 客户端需要分别完成接入与验证。",
     "securityGraphicLabel": "企业授权范围示意",
     "securityAllowed": "授权范围",
     "securityRestricted": "范围之外",
     "securityActor": "AI 应用",
-    "securityGraphicNote": "授权边界示意。"
+    "securityGraphicNote": "授权边界示意。",
+    "clientLabel": "AI 客户端"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
@@ -145,8 +146,8 @@
     ],
     "diagramLabel": "EAF logical architecture",
     "caption": "Illustrative relationship between enterprise resources and AI-powered work.",
-    "useTitle": "From materials to deliverables.",
-    "useIntro": "Complete everyday business tasks using real enterprise materials.",
+    "useTitle": "Illustrative use cases",
+    "useIntro": "These examples show workflows EAF can support. Actual workflows depend on enterprise materials, permission settings and AI client integrations.",
     "uses": [
       [
         "Sales",
@@ -214,7 +215,7 @@
       ],
       [
         "Is EAF open source?",
-        "No. EAF is developed as a closed-source project. The public homepage describes its purpose, capabilities and use cases."
+        "EAF is currently a closed-source project."
       ]
     ],
     "allProjects": "Back to projects",
@@ -226,13 +227,14 @@
     "diagramClient": "AI client",
     "diagramOutput": "Business output",
     "diagramReview": "Human review",
-    "clientLayer": "Examples of AI applications",
+    "clientLayer": "AI application layer",
     "foundationLayer": "Enterprise AI work foundation",
-    "clientNote": "Conceptual illustration. Each AI client requires integration and verification.",
+    "clientNote": "Conceptual architecture. Each AI client requires separate integration and validation.",
     "securityGraphicLabel": "Illustrative enterprise authorization scope",
     "securityAllowed": "Authorized scope",
     "securityRestricted": "Outside scope",
     "securityActor": "AI application",
-    "securityGraphicNote": "Illustrative authorization boundary."
+    "securityGraphicNote": "Illustrative authorization boundary.",
+    "clientLabel": "AI clients"
   }
 }

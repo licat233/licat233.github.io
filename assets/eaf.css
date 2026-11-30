@@ -82,7 +82,7 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 /* Visual story: open diagrams and short captions, no added content cards. */
 .eaf-foundation-figure{max-width:680px;margin:46px auto 0;text-align:center}
 .eaf-figure-label,.eaf-visual-note,.eaf-scope-figure figcaption{font-size:13px;color:var(--eaf-muted);line-height:1.6}
-.eaf-client-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px;margin:20px auto 0;gap:0;font-size:clamp(17px,3vw,28px);font-weight:660;letter-spacing:-.04em}
+.eaf-client-names{display:flex;justify-content:center;max-width:480px;margin:20px auto 0;font-size:clamp(17px,3vw,28px);font-weight:660;letter-spacing:-.04em}
 .eaf-foundation-connect{display:block;width:min(100%,480px);height:auto;margin:10px auto 0;color:var(--eaf-secondary)}
 .eaf-foundation-symbol{display:block;width:clamp(154px,24vw,216px);height:auto;margin:-14px auto -10px;object-fit:contain}
 .eaf-foundation-label{font-size:clamp(20px,2.6vw,30px);font-weight:700;margin:0 0 12px}
