@@ -27,6 +27,12 @@ interface Props {
   ogType?: 'website' | 'article';
   socialTitle?: string;
   socialDescription?: string;
+  contentSchema?: {
+    type: 'Article' | 'CreativeWork' | 'SoftwareApplication' | 'SoftwareSourceCode' | 'WebApplication';
+    name: string;
+    operatingSystem?: string;
+    applicationCategory?: string;
+  };
 }
 const {
   lang, active, title, breadcrumbTitle, description, canonical, zhHref, enHref, pageClass = '',
@@ -44,6 +50,22 @@ const alternateEn = Astro.props.alternateEn !== undefined
   ? Astro.props.alternateEn : (enHref || (lang === 'en' ? canonical : null));
 const origin = 'https://licat.xyz';
 const socialImage = origin + '/assets/licat-social.jpg';
+const content = Astro.props.contentSchema;
+const contentUrl = origin + canonical;
+const contentJsonLd = content ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': content.type,
+  '@id': contentUrl + '#main-content',
+  name: content.name,
+  ...(content.type === 'Article' ? { headline: content.name } : {}),
+  description,
+  url: contentUrl,
+  inLanguage: lang === 'en' ? 'en' : 'zh-CN',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': contentUrl },
+  author: { '@type': 'Person', '@id': origin + '/#person', name: 'Licat', url: origin + '/' },
+  ...(content.operatingSystem ? { operatingSystem: content.operatingSystem } : {}),
+  ...(content.applicationCategory ? { applicationCategory: content.applicationCategory } : {}),
+}).replace(/</g, '\\u003c') : null;
 const socialImageAlt = lang === 'en'
   ? 'Licat: a cat overlooking a mountain lake'
   : 'Licat 网站形象：猫咪眺望山间湖泊';
@@ -140,6 +162,7 @@ if (Astro.currentLocale !== lang) {
   {deferredStyles.map(href => <noscript><link rel="stylesheet" href={href} /></noscript>)}
   {homeSchema && <script type="application/ld+json" set:html={homeSchema}></script>}
   {breadcrumbSchema && <script type="application/ld+json" set:html={breadcrumbSchema}></script>}
+  {contentJsonLd && <script type="application/ld+json" set:html={contentJsonLd}></script>}
 
   <style is:global>
     .seo-breadcrumbs { width:min(1190px,calc(100% - 48px));margin:14px auto 0; color:var(--muted,var(--ink2,#6b7b85));font-size:12px;line-height:1.6 }

@@ -13,7 +13,7 @@ const canonical=localizedPath(lang,'eao');
 const zhHref=localizedPath('zh','eao');
 const enHref=localizedPath('en','eao');
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectThemeColor="#f7f9f8" projectFavicon="/eao/eao-logo.svg" projectIdentity="" pageClass="eao-v2" breadcrumbTitle="Enterprise AI Office" styles={[]} includeSiteNavScript={false} includeLensFilter={false}>
+<BaseLayout {lang} contentSchema={{"type":"SoftwareApplication","name":"Enterprise AI Office","applicationCategory":"BusinessApplication"}} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectThemeColor="#f7f9f8" projectFavicon="/eao/eao-logo.svg" projectIdentity="" pageClass="eao-v2" breadcrumbTitle="Enterprise AI Office" styles={[]} includeSiteNavScript={false} includeLensFilter={false}>
   <ProjectHead slot="head" {lang} />
   <Content {lang} />
 </BaseLayout>

@@ -29,7 +29,18 @@ const urls = [...xml.matchAll(/<loc>(https:\/\/licat\.xyz\/[^<]*)<\/loc>/g)]
 ensure(urls.length >= 60, 'Sitemap unexpectedly short');
 ensure(new Set(urls).size === urls.length, 'Sitemap repeats canonical URLs');
 const inbound = new Map(urls.map(url => [url, 0]));
-let imageCount = 0, structuredCount = 0, linkCount = 0;
+let imageCount = 0, structuredCount = 0, linkCount = 0, contentSchemaCount = 0;
+const projectSchemaTypes = {
+  "greenram": "SoftwareApplication",
+  "eao": "SoftwareApplication",
+  "armor-memory": "SoftwareSourceCode",
+  "ai-writing-audit": "SoftwareSourceCode",
+  "toolscout": "SoftwareApplication",
+  "disable-macos-auto-updates": "SoftwareSourceCode",
+  "opencore-h81": "SoftwareSourceCode",
+  "lottery-calculate": "WebApplication"
+};
+const articlePromptSlugs = new Set(['ai-natural-communication', 'codex-workflow-tips']);
 for (const url of urls) {
   const pathname = new URL(url).pathname;
   ensure(pathname.endsWith('/'), 'noncanonical trailing slash: ' + url);
@@ -74,6 +85,25 @@ for (const url of urls) {
       catch (error) { throw new Error('SEO_AUDIT_FAIL: invalid JSON-LD: ' + url + ' script ' + i + ' ' + error); }
     });
   structuredCount += schemas.length;
+  const route = pathname.replace(/^\/en\//, '/').split('/').filter(Boolean);
+  const expectedType = route[0] === 'blog' && route.length === 2 ? 'BlogPosting'
+    : route[0] === 'prompts' && route.length === 2
+      ? (articlePromptSlugs.has(route[1]) ? 'Article' : 'CreativeWork')
+      : route.length === 1 ? projectSchemaTypes[route[0]] : undefined;
+  if (expectedType) {
+    const nodes = schemas.flatMap(schema => schema['@graph'] || [schema]);
+    const mainTypes = ['Article', 'BlogPosting', 'CreativeWork', 'SoftwareApplication', 'SoftwareSourceCode', 'WebApplication'];
+    const main = nodes.filter(node => mainTypes.includes(node['@type']));
+    ensure(main.length === 1 && main[0]['@type'] === expectedType, 'missing/duplicate/wrong main content Schema (' + expectedType + '): ' + url);
+    const entity = main[0];
+    ensure(entity['@context'] === 'https://schema.org' && entity['@id']?.startsWith(url + '#') &&
+      (entity.name || entity.headline)?.trim() && entity.description?.trim() &&
+      entity.inLanguage === attrs(htmlTag).lang && entity.mainEntityOfPage?.['@id'] === url &&
+      entity.author?.name === 'Licat', 'invalid main content Schema properties: ' + url);
+    if (expectedType === 'BlogPosting') ensure(entity.headline && !Number.isNaN(Date.parse(entity.datePublished)), 'invalid blog article fields: ' + url);
+    else ensure(entity.url === url, 'main content Schema URL mismatch: ' + url);
+    contentSchemaCount++;
+  }
   const crumbs = schemas.filter(schema => schema['@type'] === 'BreadcrumbList');
   const isHome = pathname === '/' || pathname === '/en/';
   if (isHome) ensure(crumbs.length === 0, 'homepage should not have a breadcrumb: ' + url);
@@ -120,7 +150,7 @@ ensure(socialJpeg.length > 10000 && socialJpeg[0] === 0xFF && socialJpeg[1] === 
   'Social image is missing or not a valid JPEG');
 console.log('SEO_SITEWIDE_AUDIT_PASS ' + JSON.stringify({
   pages: urls.length, canonical: urls.length, oneH1: urls.length, socialCards: urls.length,
-  visibleBreadcrumbs: urls.length - 2, jsonLdScripts: structuredCount,
+  visibleBreadcrumbs: urls.length - 2, jsonLdScripts: structuredCount, contentSchemas: contentSchemaCount,
   imageAlts: imageCount, localLinks: linkCount, orphanPages: 0,
   publishedMarkdownArticles: bundleUrls.length,
 }));
