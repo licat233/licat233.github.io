@@ -512,7 +512,7 @@ for(const name of skillFolders){
 }
 for(const route of ['projects/index.html','en/projects/index.html','skills/index.html','en/skills/index.html']){
  const html=await read(route);
- const expected=route.includes('projects')?8:skillSources.length;
+ const expected=route.includes('projects')?projectFiles.filter(file=>file.endsWith('.yaml')).length:skillSources.length;
  assert((html.match(/class="site-section-card liquid-demo apple-glass-base apple-glass-regular"/g)||[]).length===expected,
    'Missing material classes on '+route);
  for(const layer of ['lg-glass-filter','lg-glass-overlay','lg-glass-specular']){
