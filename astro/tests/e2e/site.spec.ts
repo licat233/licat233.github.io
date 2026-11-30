@@ -377,7 +377,7 @@ test('project and Skill pages load with correct site hierarchy',async ({page})=>
  await expect(page.locator('.site-section-card')).toHaveCount(featuredProjectCount);
  await page.locator('.site-section-card[href="/eao/"]').click();
  await expect(page).toHaveURL(/\/eao\/$/);
- await expect(page.locator('.seo-breadcrumbs')).toContainText('Enterprise AI Office');
+ await expect(page.locator('.site-context')).toContainText('Enterprise AI Office');
  await page.goto('/projects/');
  await page.locator('.site-section-card[href="/eaf/"]').click();
  await expect(page).toHaveURL(/\/eaf\/$/);
