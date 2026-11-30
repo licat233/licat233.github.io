@@ -220,7 +220,10 @@ if (Astro.currentLocale !== lang) {
               window.requestAnimationFrame(reveal);
             }
           } catch {
-            // Keep the static image when autoplay is unavailable.
+            // Keep the static image and release the video request if autoplay is blocked.
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
           }
         }, { once: true });
         video.addEventListener('error', () => {
