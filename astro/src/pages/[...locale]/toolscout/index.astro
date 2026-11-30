@@ -12,6 +12,6 @@ const canonical=localizedPath(lang,'toolscout');
 const zhHref=localizedPath('zh','toolscout');
 const enHref=localizedPath('en','toolscout');
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="" pageClass="" breadcrumbTitle="ToolScout" styles={['/assets/toolscout-legacy.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+<BaseLayout {lang} contentSchema={{"type":"SoftwareApplication","name":"ToolScout"}} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="" pageClass="" breadcrumbTitle="ToolScout" styles={['/assets/toolscout-legacy.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
   <Content {lang} />
 </BaseLayout>

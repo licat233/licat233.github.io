@@ -12,6 +12,6 @@ const canonical=localizedPath(lang,'greenram');
 const zhHref=localizedPath('zh','greenram');
 const enHref=localizedPath('en','greenram');
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="greenram" pageClass="" breadcrumbTitle="GreenRAM" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+<BaseLayout {lang} contentSchema={{"type":"SoftwareApplication","name":"GreenRAM","operatingSystem":"macOS","applicationCategory":"UtilitiesApplication"}} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="greenram" pageClass="" breadcrumbTitle="GreenRAM" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
   <Content {lang} />
 </BaseLayout>

@@ -12,6 +12,6 @@ const canonical=localizedPath(lang,'disable-macos-auto-updates');
 const zhHref=localizedPath('zh','disable-macos-auto-updates');
 const enHref=localizedPath('en','disable-macos-auto-updates');
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="updates" pageClass="" breadcrumbTitle="disable-macos-auto-updates" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+<BaseLayout {lang} contentSchema={{"type":"SoftwareSourceCode","name":"disable-macos-auto-updates"}} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="updates" pageClass="" breadcrumbTitle="disable-macos-auto-updates" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
   <Content {lang} />
 </BaseLayout>

@@ -12,6 +12,6 @@ const canonical=localizedPath(lang,'armor-memory');
 const zhHref=localizedPath('zh','armor-memory');
 const enHref=localizedPath('en','armor-memory');
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="memory" pageClass="" breadcrumbTitle="armor-memory" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+<BaseLayout {lang} contentSchema={{"type":"SoftwareSourceCode","name":"armor-memory"}} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="memory" pageClass="" breadcrumbTitle="armor-memory" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
   <Content {lang} />
 </BaseLayout>

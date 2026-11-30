@@ -12,6 +12,6 @@ const canonical=localizedPath(lang,'opencore-h81');
 const zhHref=localizedPath('zh','opencore-h81');
 const enHref=localizedPath('en','opencore-h81');
 ---
-<BaseLayout {lang} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="opencore" pageClass="" breadcrumbTitle="OpenCore · Haswell H81" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
+<BaseLayout {lang} contentSchema={{"type":"SoftwareSourceCode","name":"OpenCore · Haswell H81"}} active="projects" title={t.title} description={t.description} {canonical} {zhHref} {enHref} exactTitle projectNavigation projectIdentity="opencore" pageClass="" breadcrumbTitle="OpenCore · Haswell H81" styles={['/assets/project-page.css','/assets/site-context.css?v=20261027-ia1']} includeSiteNavScript={false} includeLensFilter={false}>
   <Content {lang} />
 </BaseLayout>
