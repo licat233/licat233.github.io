@@ -453,7 +453,7 @@ test('featured project grid keeps an unpaired final card readable at desktop and
    expect(desktop.end).toBe('span 6');
   }
   expect(desktop.width).toBeGreaterThan(desktop.gridWidth*.3);
-  expect(desktop.number).toBe('"'+String(featuredProjectCount).padStart(2,'0')+'"');
+  expect(desktop.number).toContain('counter(featured-project, decimal-leading-zero)');
 
   await page.setViewportSize({width:390,height:844});
   await page.reload();
