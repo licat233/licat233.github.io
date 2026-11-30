@@ -158,6 +158,20 @@ if (Astro.currentLocale !== lang) {
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W68HGFLR" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
+  {!projectNavigation && (
+    <div class="site-background-video" aria-hidden="true">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        tabindex="-1"
+        data-src="/assets/licat-hero.mp4"
+      ></video>
+    </div>
+  )}
+
   {!projectNavigation && <SiteHeader {lang} {active} {zhHref} {enHref} />}
   {!projectNavigation && breadcrumbItems.length > 0 && (
     <nav class="seo-breadcrumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑导航'}>
@@ -175,5 +189,70 @@ if (Astro.currentLocale !== lang) {
   <slot />
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
   {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261112-nav-defer1"></script>}
+  {!projectNavigation && <script is:inline>
+    (() => {
+      const layer = document.querySelector('.site-background-video');
+      const video = layer?.querySelector('video');
+      if (!layer || !video) return;
+
+      const staticPreference = [
+        '(prefers-reduced-motion: reduce)',
+        '(prefers-reduced-transparency: reduce)',
+        '(prefers-contrast: more)',
+        '(forced-colors: active)',
+      ].some(query => window.matchMedia(query).matches);
+      if (staticPreference || navigator.connection?.saveData) return;
+
+      let started = false;
+      const startVideo = () => {
+        if (started) return;
+        started = true;
+        const source = video.dataset.src;
+        if (!source) return;
+
+        video.preload = 'auto';
+        video.addEventListener('loadeddata', async () => {
+          try {
+            await video.play();
+            const reveal = () => layer.classList.add('is-ready');
+            if (typeof video.requestVideoFrameCallback === 'function') {
+              video.requestVideoFrameCallback(reveal);
+            } else {
+              window.requestAnimationFrame(reveal);
+            }
+          } catch {
+            // Keep the static image and release the video request if autoplay is blocked.
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+          }
+        }, { once: true });
+        video.addEventListener('error', () => {
+          layer.classList.remove('is-ready');
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+        }, { once: true });
+        video.src = source;
+        video.load();
+      };
+      const scheduleVideo = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(startVideo, { timeout: 3000 });
+        } else {
+          window.setTimeout(startVideo, 1200);
+        }
+      };
+      const afterPageLoad = () => {
+        Promise.resolve(document.fonts?.ready).then(scheduleVideo);
+      };
+
+      if (document.readyState === 'complete') {
+        afterPageLoad();
+      } else {
+        window.addEventListener('load', afterPageLoad, { once: true });
+      }
+    })();
+  </script>}
 </body>
 </html>
