@@ -1,7 +1,19 @@
-import { readFile, stat, access } from 'node:fs/promises';
+import { readFile, readdir, stat, access } from 'node:fs/promises';
 import path from 'node:path';
+import { parse } from 'yaml';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist');
+// Resolve the latest localized article from the content collection source.
+const blogDir = new URL('../src/content/blog/', import.meta.url);
+const blogPosts = await Promise.all((await readdir(blogDir)).filter(name => name.endsWith('.md')).map(async name => {
+ const source = await readFile(new URL(name, blogDir), 'utf8');
+ const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+ if (!frontmatter) throw Error('Missing blog frontmatter: ' + name);
+ const data = parse(frontmatter[1]);
+ const date = new Date(data.date).getTime();
+ if (!Number.isFinite(date)) throw Error('Invalid blog date: ' + name);
+ return {lang: data.lang ?? 'zh', date, slug: name.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-en$/, '')};
+}));
 const core=[
  ['index.html','zh','home'],['en/index.html','en','home'],
  ['projects/index.html','zh','projects'],['en/projects/index.html','en','projects'],
@@ -56,9 +68,12 @@ for(const [filename,lang,active] of core){
    assert(html.includes('id="'+section+'"'),'Missing homepage section '+section);
    assert(html.includes('href="#'+section+'"'),'Missing homepage anchor '+section);
   }
-  const latestBlogUrl = lang === 'en' ? '/en/blog/product-seo-naming-guidelines/' : '/blog/product-seo-naming-guidelines/';
+  const latest = blogPosts.filter(post => post.lang === lang).sort((a,b) => b.date-a.date)[0];
+  assert(latest, 'No localized blog articles '+filename);
+  const latestBlogUrl = (lang === 'en' ? '/en/blog/' : '/blog/') + latest.slug + '/';
   assert(html.includes('home-blog-feature') && html.includes('home-blog-item'), 'Homepage blog cards absent '+filename);
-  assert(html.includes('href="'+latestBlogUrl+'"'), 'Latest localized blog article missing '+filename);
+  const featured = (html.match(/<a\b[^>]*>/g) || []).find(tag => /class="[^"]*\bhome-blog-feature\b[^"]*"/.test(tag));
+  assert(featured?.includes('href="'+latestBlogUrl+'"'), 'Latest localized blog article not featured '+filename);
   assert(html.includes('/assets/portfolio-motion.js'),'GSAP entrypoint absent '+filename);
  }
 }
