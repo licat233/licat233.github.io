@@ -912,7 +912,7 @@ body > .site-footer {
 }
 
 
-/* Deferred homepage video: the fixed WebP remains visible until a video frame is ready. */
+/* Deferred fixed site video: the WebP remains visible until a video frame is ready. */
 .site-background-video {
   position: fixed;
   inset: 0;
