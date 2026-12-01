@@ -83,7 +83,7 @@
         "AI Agent 是应用或执行层的一种形态。EAF 聚焦企业 AI 工作所需的基础能力，支持企业在不同应用之间保持一致的资源与治理思路。"
       ],
       [
-        "EAF 是否绑定 ChatGPT？",
+        "EAF 是否绑定某个 AI 产品？",
         "不绑定。EAF 的定位是独立于单一模型或 AI 应用的企业 AI 基础设施。"
       ],
       [
@@ -202,7 +202,7 @@
         "An AI agent is one form of application or execution layer. EAF focuses on the foundational needs of enterprise AI work, helping organizations maintain consistent resource and governance principles across applications."
       ],
       [
-        "Is EAF tied to ChatGPT?",
+        "Is EAF tied to a specific AI product?",
         "No. EAF is positioned as an enterprise AI foundation independent of any single model or AI application."
       ],
       [
