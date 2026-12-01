@@ -210,7 +210,7 @@ GEO（Generative Engine Optimization，生成式引擎优化）关注内容在 A
 | 类别 | Industrial Suppliers / LED Lighting Components |
 | 简介 | Manufacturer of LED lighting components for retail displays and commercial interiors, with custom product design and OEM manufacturing services. |
 | 服务市场 | 国际 B2B 客户 |
-| 联系方式 | sales@example.com（示例） |
+| 联系方式 | <!--email_off-->sales@example.com<!--/email_off-->（示例） |
 | 补充资料 | 真实产品照片、规格书、工厂地址、可核验的认证（如适用） |
 
 个人博客的资料表则应包含博客名称、主题、网址、有效 RSS/Atom 地址、语言和简短介绍。不必准备企业资质，也不应该填写虚假的企业地址。
