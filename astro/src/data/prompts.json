@@ -39,15 +39,15 @@
     }
   },
   {
-    "id": "ai-natural-communication-v1.5.0",
+    "id": "ai-natural-communication-v1.6.0",
     "slug": "ai-natural-communication",
     "category": "thinking",
     "companion": "ai-high-value-writing-audit-v1.1",
     "translatedEnglish": true,
     "zh": {
-      "title": "AI 说人话指南 V1.5.0",
+      "title": "AI 说人话指南 V1.6.0",
       "label": "表达与思考",
-      "type": "正式使用版 · V1.5.0",
+      "type": "正式使用版 · V1.6.0",
       "summary": "这份指南帮助 AI 用自然、清楚、容易理解的语言表达专业内容。它要求从读者的理解出发解释复杂问题，减少晦涩术语、机械套话、过度防御和无意义纠偏，同时保留必要细节、事实依据与专业深度。可直接复制使用，并根据具体任务调整输入资料与输出要求。",
       "tags": [
         "自然表达",
@@ -61,9 +61,9 @@
       "seoTitle": "AI 自然表达指南：让 AI 清晰、准确地表达 | Licat"
     },
     "en": {
-      "title": "Making AI Sound Natural — Guide V1.5.0",
+      "title": "Making AI Sound Natural — Guide V1.6.0",
       "summary": "Help AI explain complex topics in clear language. Put reader understanding first, avoid needless jargon and retain useful detail, evidence and expertise.",
-      "type": "Main guide · V1.5.0",
+      "type": "Main guide · V1.6.0",
       "tags": [
         "communication",
         "reader-first writing",
