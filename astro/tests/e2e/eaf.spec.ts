@@ -11,7 +11,7 @@ for(const locale of ['zh','en'] as const){
      expect(Math.max(...crop)).toBeLessThanOrEqual(2);
      await expect(page.locator('.eaf-architecture-svg[role="img"]')).toHaveCount(1);
      await expect(page.locator('.eaf-architecture-svg text')).toHaveCount(12);
-     await expect(page.locator('.eaf-architecture-svg')).toHaveAccessibleName(locale==='zh'?/EAF 逻辑架构/:/EAF logical architecture/);
+     await expect(page.locator('.eaf-architecture-svg')).toHaveAccessibleName(locale==='zh'?/EAF 实际访问架构/:/EAF access architecture/);
      const diagram=await page.locator('.eaf-architecture-svg').evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('text')].every(n=>{const b=n.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1&&b.top>=box.top-1&&b.bottom<=box.bottom+1})});
      expect(diagram).toBe(true);
      await expect(page.locator('#security .eaf-security')).toHaveCount(3);
