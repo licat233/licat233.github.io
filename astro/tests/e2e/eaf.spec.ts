@@ -134,7 +134,7 @@ test('Public EAF architecture explains the deployed components without exposing 
   const diagram=page.locator('.eaf-architecture-svg');
   await expect(diagram).toBeVisible();
   const labels=(await diagram.locator('text').allTextContents()).join(' ');
-  for(const term of ['ChatGPT','Custom Instructions','RDC','armor-nas','SMB','ACL','MacStudio','knowledge.py','WeKnora','Company Knowledge']){
+  for(const term of (lang==='zh'?['ChatGPT','Custom Instructions','RDC','NAS','SMB','ACL','知识库主机','knowledge.py','WeKnora','Company Knowledge']:['ChatGPT','Custom Instructions','RDC','NAS','SMB','ACL','Knowledge host','knowledge.py','WeKnora','Company Knowledge'])){
    expect(labels).toContain(term);
   }
   const markup=await page.locator('main').evaluate(el=>el.outerHTML);

@@ -14,7 +14,7 @@
     "channels": [
       [
         "RDC · 统一远程访问",
-        "通过现有 ARMOR RDC 账户连接 armor-nas 与 MacStudio。RDC 提供访问通道，不承担 NAS 文件鉴权。"
+        "通过现有 ARMOR RDC 账户连接 NAS 和知识库主机。RDC 提供访问通道，不承担 NAS 文件鉴权。"
       ],
       [
         "NAS / SMB · 原始文件与权限",
@@ -22,7 +22,7 @@
       ],
       [
         "WeKnora · 共享企业知识",
-        "通过 MacStudio 上的 knowledge.py 访问 Company Knowledge，共享知识库用于语义检索、信息发现和来源核对。"
+        "通过知识库主机上的 knowledge.py 访问 Company Knowledge，共享知识库用于语义检索、信息发现和来源核对。"
       ]
     ],
     "diagramLabel": "EAF 实际访问架构",
@@ -73,7 +73,7 @@
       ],
       [
         "RDC 与 WeKnora",
-        "RDC 是现有远程访问入口；知识库通过 MacStudio 和 knowledge.py 连接现有 Company Knowledge。知识检索不替代 NAS 的文件权限判断。"
+        "RDC 是现有远程访问入口；知识库通过知识库主机和 knowledge.py 连接现有 Company Knowledge。知识检索不替代 NAS 的文件权限判断。"
       ]
     ],
     "faqTitle": "关于 EAF",
@@ -105,7 +105,7 @@
     ],
     "allProjects": "返回项目列表",
     "closingTitle": "AI 持续演进，企业底座长期保留。",
-    "diagramDescription": "每位员工使用自己的个人 ChatGPT 账户，并通过 Custom Instructions 选择部门工作路径。Custom Instructions 不负责身份认证。一个 ARMOR RDC 账户连接 armor-nas 的部门 SMB 自动挂载目录，以及 MacStudio 上的 knowledge.py。NAS SMB 与 ACL 执行文件权限；WeKnora 提供 Company Knowledge。",
+    "diagramDescription": "每位员工使用自己的个人 ChatGPT 账户，并通过 Custom Instructions 选择部门工作路径。Custom Instructions 不负责身份认证。一个 ARMOR RDC 账户连接 NAS 的部门 SMB 自动挂载目录，以及知识库主机上的 knowledge.py。NAS SMB 与 ACL 执行文件权限；WeKnora 提供 Company Knowledge。",
     "diagramKnowledge": "WeKnora",
     "diagramClient": "员工个人 ChatGPT 账户",
     "clientLayer": "AI 应用层",
@@ -120,13 +120,13 @@
     "diagramInstructions": "个人 Custom Instructions",
     "diagramInstructionsNote": "全员通用规范 + 部门专属路径",
     "diagramRdc": "唯一 ARMOR RDC 账户",
-    "diagramNas": "armor-nas",
+    "diagramNas": "NAS",
     "diagramNasMounts": "部门 SMB 自动挂载目录",
     "diagramNasAcl": "NAS SMB + ACL",
     "diagramNasPermission": "实际文件权限由 NAS 执行",
-    "diagramMac": "MacStudio",
     "diagramKnowledgeAccess": "knowledge.py",
-    "diagramKnowledgeBase": "Company Knowledge"
+    "diagramKnowledgeBase": "Company Knowledge",
+    "diagramKnowledgeHost": "知识库主机"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
@@ -143,7 +143,7 @@
     "channels": [
       [
         "RDC · Unified remote access",
-        "The existing ARMOR RDC account connects to armor-nas and MacStudio. RDC provides the access channel; it does not authenticate NAS file operations."
+        "The existing ARMOR RDC account connects to the NAS and knowledge host. RDC provides the access channel; it does not authenticate NAS file operations."
       ],
       [
         "NAS / SMB · Files and permissions",
@@ -151,7 +151,7 @@
       ],
       [
         "WeKnora · Shared enterprise knowledge",
-        "knowledge.py on MacStudio connects to Company Knowledge for semantic retrieval, information discovery and source verification."
+        "knowledge.py on the knowledge host connects to Company Knowledge for semantic retrieval, information discovery and source verification."
       ]
     ],
     "diagramLabel": "EAF access architecture",
@@ -202,7 +202,7 @@
       ],
       [
         "RDC and WeKnora",
-        "RDC is the existing remote access path. The knowledge base is reached through MacStudio and knowledge.py; knowledge retrieval does not replace NAS file authorization."
+        "RDC is the existing remote access path. The knowledge base is reached through the knowledge host and knowledge.py; knowledge retrieval does not replace NAS file authorization."
       ]
     ],
     "faqTitle": "About EAF",
@@ -234,7 +234,7 @@
     ],
     "allProjects": "Back to projects",
     "closingTitle": "AI evolves. The enterprise foundation remains.",
-    "diagramDescription": "Each employee uses a personal ChatGPT account configured with Custom Instructions to select the department work path. The instructions do not authenticate users. One ARMOR RDC account connects to department SMB automounts on armor-nas and to knowledge.py on MacStudio. NAS SMB and ACL enforce file permissions; WeKnora provides Company Knowledge.",
+    "diagramDescription": "Each employee uses a personal ChatGPT account configured with Custom Instructions to select the department work path. The instructions do not authenticate users. One ARMOR RDC account connects to department SMB automounts on the NAS and to knowledge.py on the knowledge host. NAS SMB and ACL enforce file permissions; WeKnora provides Company Knowledge.",
     "diagramKnowledge": "WeKnora",
     "diagramClient": "Personal ChatGPT accounts",
     "clientLayer": "AI application layer",
@@ -249,12 +249,12 @@
     "diagramInstructions": "Personal Custom Instructions",
     "diagramInstructionsNote": "Shared rules + department-specific paths",
     "diagramRdc": "One ARMOR RDC account",
-    "diagramNas": "armor-nas",
+    "diagramNas": "NAS",
     "diagramNasMounts": "Department SMB automounts",
     "diagramNasAcl": "NAS SMB + ACL",
     "diagramNasPermission": "NAS-enforced file permissions",
-    "diagramMac": "MacStudio",
     "diagramKnowledgeAccess": "knowledge.py",
-    "diagramKnowledgeBase": "Company Knowledge"
+    "diagramKnowledgeBase": "Company Knowledge",
+    "diagramKnowledgeHost": "Knowledge host"
   }
 }
