@@ -136,7 +136,7 @@ test('Public EAF overview presents product principles rather than deployment det
   const labels=await diagram.locator('text').allTextContents();
   expect(labels).toEqual(lang==='zh'
    ? ['AI 应用与智能助手','EAF · 企业 AI 基础设施','企业知识','组织经验与专业信息','业务资源','资料、流程与工作成果']
-   : ['AI applications and assistants','EAF · Enterprise AI Foundation','Enterprise knowledge','Organizational expertise and information','Business resources','Materials, workflows and work products']);
+   : ['AI applications and assistants','EAF · Enterprise AI Foundation','Enterprise knowledge','Shared knowledge & expertise','Business resources','Materials & workflows']);
   await expect(page.locator('.eaf-channel-grid .eaf-channel')).toHaveCount(3);
   await expect(page.locator('#faq details')).toHaveCount(5);
   await expect(page.locator('#status, a[href="#status"]')).toHaveCount(0);
