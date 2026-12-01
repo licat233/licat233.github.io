@@ -50,45 +50,31 @@ const workflowIcons=[
       <p class="eaf-intro">{t.architectureIntro}</p>
       <div class="eaf-resource-stage">
         <figure class="eaf-diagram">
-          <svg class="eaf-architecture-svg" viewBox="0 0 420 490" role="img" aria-labelledby="eaf-architecture-title eaf-architecture-desc" xmlns="http://www.w3.org/2000/svg">
+          <svg class="eaf-architecture-svg" viewBox="0 0 420 360" role="img" aria-labelledby="eaf-architecture-title eaf-architecture-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="eaf-architecture-title">{t.diagramLabel}</title>
             <desc id="eaf-architecture-desc">{t.diagramDescription}</desc>
             <g class="eaf-architecture-links" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M210 72V100M206 94L210 100L214 94"/>
-              <path d="M210 170V198M206 192L210 198L214 192"/>
-              <path class="eaf-architecture-branch" d="M210 256V282H105V304M99 298L105 304L111 298"/>
-              <path class="eaf-architecture-branch" d="M210 256V282H315V304M309 298L315 304L321 298"/>
-              <path class="eaf-architecture-branch" d="M105 382V414M99 408L105 414L111 408"/>
-              <path class="eaf-architecture-branch" d="M315 382V414M309 408L315 414L321 408"/>
+              <path d="M210 72V112M206 106L210 112L214 106"/>
+              <path d="M210 180V216H105V246M99 240L105 246L111 240"/>
+              <path d="M210 216H315V246M309 240L315 246L321 240"/>
             </g>
             <g class="eaf-architecture-node-group">
               <rect class="eaf-architecture-node eaf-architecture-node--accent" x="20" y="16" width="380" height="56" rx="17"/>
               <text x="210" y="50" class="eaf-architecture-label">{t.diagramClient}</text>
             </g>
             <g class="eaf-architecture-node-group">
-              <rect class="eaf-architecture-node" x="20" y="102" width="380" height="68" rx="17"/>
-              <text x="210" y="130" class="eaf-architecture-label">{t.diagramInstructions}</text>
-              <text x="210" y="152" class="eaf-architecture-note">{t.diagramInstructionsNote}</text>
-            </g>
-            <g class="eaf-architecture-node-group">
-              <rect class="eaf-architecture-node eaf-architecture-node--accent" x="20" y="200" width="380" height="56" rx="17"/>
-              <text x="210" y="235" class="eaf-architecture-label">{t.diagramRdc}</text>
+              <rect class="eaf-architecture-node eaf-architecture-node--accent" x="20" y="112" width="380" height="68" rx="17"/>
+              <text x="210" y="153" class="eaf-architecture-label">{t.diagramFoundation}</text>
             </g>
             <g class="eaf-visual-file">
-              <rect class="eaf-architecture-node" x="6" y="304" width="198" height="78" rx="15"/>
-              <text x="105" y="335" class="eaf-architecture-label">{t.diagramNas}</text>
-              <text x="105" y="359" class="eaf-architecture-note">{t.diagramNasMounts}</text>
-              <rect class="eaf-architecture-node" x="6" y="414" width="198" height="68" rx="15"/>
-              <text x="105" y="443" class="eaf-architecture-label">{t.diagramNasAcl}</text>
-              <text x="105" y="466" class="eaf-architecture-note">{t.diagramNasPermission}</text>
+              <rect class="eaf-architecture-node" x="6" y="246" width="198" height="90" rx="15"/>
+              <text x="105" y="282" class="eaf-architecture-label">{t.diagramKnowledge}</text>
+              <text x="105" y="308" class="eaf-architecture-note">{t.diagramKnowledgeNote}</text>
             </g>
             <g class="eaf-visual-knowledge">
-              <rect class="eaf-architecture-node" x="216" y="304" width="198" height="78" rx="15"/>
-              <text x="315" y="335" class="eaf-architecture-label">{t.diagramKnowledgeHost}</text>
-              <text x="315" y="359" class="eaf-architecture-note">{t.diagramKnowledgeAccess}</text>
-              <rect class="eaf-architecture-node" x="216" y="414" width="198" height="68" rx="15"/>
-              <text x="315" y="443" class="eaf-architecture-label">{t.diagramKnowledge}</text>
-              <text x="315" y="466" class="eaf-architecture-note">{t.diagramKnowledgeBase}</text>
+              <rect class="eaf-architecture-node" x="216" y="246" width="198" height="90" rx="15"/>
+              <text x="315" y="282" class="eaf-architecture-label">{t.diagramBusiness}</text>
+              <text x="315" y="308" class="eaf-architecture-note">{t.diagramBusinessNote}</text>
             </g>
           </svg>
           <figcaption>{t.caption}</figcaption>

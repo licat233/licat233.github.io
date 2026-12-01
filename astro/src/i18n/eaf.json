@@ -1,32 +1,32 @@
 {
   "zh": {
     "title": "EAF — 企业 AI 办公底座",
-    "description": "EAF 以 RDC、NAS/SMB 和 WeKnora 构建企业 AI 办公底座，让 AI 客户端在真实权限范围内访问企业文件与共享知识。",
+    "description": "EAF 为企业提供独立、可持续演进的 AI 办公基础，连接 AI 应用、企业知识与业务资源。",
     "name": "Enterprise AI Foundation",
     "subtitle": "企业 AI 办公的底座",
-    "lead": "员工使用各自的 AI 账户接入企业文件与知识。EAF 将 AI 应用与企业资源分离，让企业持续掌握原始资料、知识和实际访问权限。",
-    "architectureLink": "了解 EAF 架构",
-    "heroCaption": "知识 · 文件 · 权限",
-    "whyTitle": "AI 应用可以更换，企业资源底座保持稳定。",
-    "whyIntro": "EAF 不提供独立的 AI Agent 或聊天平台。AI 客户端负责理解任务，EAF 通过远程访问、文件存储和知识检索能力连接企业资源。",
-    "architectureTitle": "三个核心组件，支撑企业 AI 办公。",
-    "architectureIntro": "RDC 提供远程访问入口；NAS/SMB 保存原始文件并执行真实权限；WeKnora 提供共享企业知识检索。",
+    "lead": "EAF 为企业提供稳定、可持续演进的 AI 工作基础。企业可以按需选择 AI 应用，同时保持对自身知识、业务资料与管理规则的掌控。",
+    "architectureLink": "了解 EAF 的设计理念",
+    "heroCaption": "AI 应用 · 企业知识 · 业务资源",
+    "whyTitle": "AI 应用持续变化，企业基础能力应保持稳定。",
+    "whyIntro": "EAF 不绑定单一模型或 AI Agent。它聚焦企业 AI 工作所需的基础能力，让应用选择与企业资源管理保持相对独立。",
+    "architectureTitle": "EAF 的三个设计重点",
+    "architectureIntro": "EAF 连接 AI 应用与企业知识、业务资料和业务流程，并以企业治理为基础，支持更一致的 AI 工作体验。",
     "channels": [
       [
-        "RDC · 统一远程访问",
-        "通过现有 ARMOR RDC 账户连接 NAS 和知识库主机。RDC 提供访问通道，不承担 NAS 文件鉴权。"
+        "AI 应用自由选择",
+        "根据任务选择适合的 AI 工具与模型，避免企业工作方式被单一应用绑定。"
       ],
       [
-        "NAS / SMB · 原始文件与权限",
-        "各部门使用自己的 SMB 身份和自动挂载目录。NAS 原生 SMB 与 ACL 决定实际可读写范围。"
+        "企业知识与资料",
+        "让组织知识、业务资料和工作成果更容易被发现、理解和用于日常工作。"
       ],
       [
-        "WeKnora · 共享企业知识",
-        "通过知识库主机上的 knowledge.py 访问 Company Knowledge，共享知识库用于语义检索、信息发现和来源核对。"
+        "企业治理与管理",
+        "让信息所有权、管理边界与组织要求始终纳入企业自身的治理框架。"
       ]
     ],
-    "diagramLabel": "EAF 实际访问架构",
-    "caption": "Custom Instructions 只指引部门工作路径；NAS SMB + ACL 执行真实文件权限。",
+    "diagramLabel": "EAF 概念架构",
+    "caption": "AI 应用可以演进，企业知识、业务资源与治理框架保持连续。",
     "useTitle": "应用场景示例",
     "useIntro": "以下是 EAF 可支持的典型工作方式。实际流程取决于企业资料、权限配置及 AI 客户端的接入情况。",
     "uses": [
@@ -60,43 +60,39 @@
         "检索验证"
       ]
     ],
-    "securityTitle": "配置指引路径，基础设施执行权限。",
-    "securityIntro": "个人 Custom Instructions 不是认证系统。实际文件权限由 NAS SMB 身份与 ACL 执行。",
+    "securityTitle": "企业始终掌握自己的信息与管理边界。",
+    "securityIntro": "EAF 以企业治理为前提，帮助组织在引入 AI 的同时，持续管理信息使用、业务协作与内部责任。",
     "security": [
       [
-        "Custom Instructions",
-        "提供全员通用规范与部门专属路径指引，不负责身份认证，也不能授予额外文件权限。"
+        "应用独立性",
+        "AI 工具和模型可以按需调整，不必让企业基础能力绑定单一应用。"
       ],
       [
-        "NAS SMB + ACL",
-        "NAS 根据实际 SMB 账户、目录 ACL 和读写权限，允许或拒绝每一次文件操作。"
+        "信息归属清晰",
+        "企业知识、业务资料和工作成果仍属于企业管理的核心资产。"
       ],
       [
-        "RDC 与 WeKnora",
-        "RDC 是现有远程访问入口；知识库通过知识库主机和 knowledge.py 连接现有 Company Knowledge。知识检索不替代 NAS 的文件权限判断。"
+        "治理贯穿流程",
+        "围绕企业自身的管理要求组织 AI 工作，确保责任边界与管理原则清晰。"
       ]
     ],
     "faqTitle": "关于 EAF",
     "faq": [
       [
         "EAF 与 AI Agent 有什么区别？",
-        "EAF 是企业资源基础设施，不提供独立的 AI Agent 或聊天平台。推理与任务编排由 AI 应用承担，企业文件、知识与访问权限由企业侧管理。"
+        "AI Agent 是应用或执行层的一种形态。EAF 聚焦企业 AI 工作所需的基础能力，支持企业在不同应用之间保持一致的资源与治理思路。"
       ],
       [
         "EAF 是否绑定 ChatGPT？",
-        "EAF 架构不绑定某个模型或 AI Agent。ARMOR 当前采用员工各自的个人 ChatGPT 账户，并在每个账户中配置 Custom Instructions。其他 AI 客户端需要单独接入并验证连接、权限及操作能力。"
+        "不绑定。EAF 的定位是独立于单一模型或 AI 应用的企业 AI 基础设施。"
       ],
       [
-        "Custom Instructions 能授予文件访问权限吗？",
-        "不能。它只提供工作规范和部门路径指引，不是身份认证系统。NAS 根据实际 SMB 身份和 ACL 决定文件是否允许读取或修改。"
-      ],
-      [
-        "知识库是否替代企业原始资料？",
-        "不会。原始文件是权威资料，WeKnora Company Knowledge 辅助信息发现、语义检索与来源核对。"
+        "EAF 会取代现有企业系统吗？",
+        "不会。EAF 的目标是让 AI 更好地服务于企业已有知识、资料与业务流程，而不是取代这些权威系统。"
       ],
       [
         "企业资料是否始终留在本地？",
-        "企业可以自托管资源，但获授权的云端 AI 应用可能接收任务所需资料或检索结果。应按照企业数据政策配置访问范围。"
+        "这取决于企业选择的部署方式、AI 应用及数据策略。企业应根据资料敏感程度和合规要求确定数据处理边界。"
       ],
       [
         "EAF 是开源项目吗？",
@@ -105,57 +101,51 @@
     ],
     "allProjects": "返回项目列表",
     "closingTitle": "AI 持续演进，企业底座长期保留。",
-    "diagramDescription": "每位员工使用自己的个人 ChatGPT 账户，并通过 Custom Instructions 选择部门工作路径。Custom Instructions 不负责身份认证。一个 ARMOR RDC 账户连接 NAS 的部门 SMB 自动挂载目录，以及知识库主机上的 knowledge.py。NAS SMB 与 ACL 执行文件权限；WeKnora 提供 Company Knowledge。",
-    "diagramKnowledge": "WeKnora",
-    "diagramClient": "员工个人 ChatGPT 账户",
+    "diagramDescription": "概念示意图：AI 应用通过 EAF 与企业知识和业务资源协同工作；企业治理贯穿整个过程。",
+    "diagramKnowledge": "企业知识",
+    "diagramClient": "AI 应用与智能助手",
     "clientLayer": "AI 应用层",
-    "foundationLayer": "EAF 核心基础设施：RDC + NAS/SMB + WeKnora",
-    "clientNote": "每位员工独立配置个人 Custom Instructions，组合 ARMOR 通用规范与本人部门工作路径。其他 AI 客户端可按同一底座适配并单独验证。",
-    "securityGraphicLabel": "企业授权范围示意",
-    "securityAllowed": "授权范围",
-    "securityRestricted": "范围之外",
+    "foundationLayer": "EAF · Enterprise AI Foundation",
+    "clientNote": "按业务需要选择和更换 AI 应用；企业知识、业务资料与治理要求不应随某个应用而绑定。",
+    "securityGraphicLabel": "企业治理范围示意",
+    "securityAllowed": "企业管理范围",
+    "securityRestricted": "治理边界之外",
     "securityActor": "AI 应用",
-    "securityGraphicNote": "授权边界示意。",
-    "clientLabel": "员工个人 ChatGPT 账户（ARMOR 当前部署）",
-    "diagramInstructions": "个人 Custom Instructions",
-    "diagramInstructionsNote": "全员通用规范 + 部门专属路径",
-    "diagramRdc": "唯一 ARMOR RDC 账户",
-    "diagramNas": "NAS",
-    "diagramNasMounts": "部门 SMB 自动挂载目录",
-    "diagramNasAcl": "NAS SMB + ACL",
-    "diagramNasPermission": "实际文件权限由 NAS 执行",
-    "diagramKnowledgeAccess": "knowledge.py",
-    "diagramKnowledgeBase": "Company Knowledge",
-    "diagramKnowledgeHost": "知识库主机"
+    "securityGraphicNote": "企业治理边界示意。",
+    "clientLabel": "AI 应用与智能助手",
+    "diagramFoundation": "EAF · 企业 AI 基础设施",
+    "diagramKnowledgeNote": "组织经验与专业信息",
+    "diagramBusiness": "业务资源",
+    "diagramBusinessNote": "资料、流程与工作成果"
   },
   "en": {
     "title": "EAF — Enterprise AI Foundation",
-    "description": "EAF combines RDC, NAS/SMB and WeKnora to connect AI clients with enterprise files and shared knowledge under real access controls.",
+    "description": "EAF provides an independent, evolving foundation for enterprise AI work, connecting AI applications with organizational knowledge and business resources.",
     "name": "Enterprise AI Foundation",
     "subtitle": "The foundation for enterprise AI-powered work",
-    "lead": "Employees connect through their own AI accounts. EAF keeps AI applications separate from enterprise resources while the enterprise retains control of source files, knowledge and actual access permissions.",
-    "architectureLink": "Explore the EAF architecture",
-    "heroCaption": "Knowledge · Files · Permissions",
-    "whyTitle": "Change the AI, not the enterprise foundation.",
-    "whyIntro": "EAF is not an agent runtime or chat platform. AI applications handle the task; EAF connects them to enterprise resources through remote access, file storage and knowledge retrieval.",
-    "architectureTitle": "Three core components for enterprise AI work.",
-    "architectureIntro": "RDC provides the remote access path; NAS/SMB stores source files and enforces actual permissions; WeKnora provides shared enterprise knowledge retrieval.",
+    "lead": "EAF provides a stable, evolving foundation for enterprise AI work. Organizations can choose the AI applications that fit their needs while retaining ownership of their knowledge, business materials and governance principles.",
+    "architectureLink": "Explore the EAF design principles",
+    "heroCaption": "AI applications · Knowledge · Business resources",
+    "whyTitle": "AI applications evolve. Enterprise foundations should remain stable.",
+    "whyIntro": "EAF is not tied to a single model or AI agent. It focuses on the foundational needs of enterprise AI work, keeping application choices independent from the way an organization manages its resources.",
+    "architectureTitle": "Three design priorities of EAF",
+    "architectureIntro": "EAF connects AI applications with organizational knowledge, business materials and workflows, with enterprise governance as a guiding principle.",
     "channels": [
       [
-        "RDC · Unified remote access",
-        "The existing ARMOR RDC account connects to the NAS and knowledge host. RDC provides the access channel; it does not authenticate NAS file operations."
+        "Freedom of application choice",
+        "Choose AI tools and models to suit each task, without tying enterprise ways of working to a single application."
       ],
       [
-        "NAS / SMB · Files and permissions",
-        "Each department uses its own SMB identity and automounted directories. Native NAS SMB permissions and ACLs determine actual read/write access."
+        "Enterprise knowledge and materials",
+        "Make organizational knowledge, business materials and work products easier to discover, understand and use."
       ],
       [
-        "WeKnora · Shared enterprise knowledge",
-        "knowledge.py on the knowledge host connects to Company Knowledge for semantic retrieval, information discovery and source verification."
+        "Enterprise governance",
+        "Keep information ownership, management boundaries and organizational requirements within the enterprise's governance framework."
       ]
     ],
-    "diagramLabel": "EAF access architecture",
-    "caption": "Custom Instructions guide department path selection; NAS SMB + ACL enforce actual file permissions.",
+    "diagramLabel": "EAF conceptual architecture",
+    "caption": "AI applications can evolve while enterprise knowledge, business resources and governance remain continuous.",
     "useTitle": "Illustrative use cases",
     "useIntro": "These examples show workflows EAF can support. Actual workflows depend on enterprise materials, permission settings and AI client integrations.",
     "uses": [
@@ -189,43 +179,39 @@
         "Verify retrieval"
       ]
     ],
-    "securityTitle": "Instructions guide the path. Infrastructure enforces access.",
-    "securityIntro": "Personal Custom Instructions are not an authentication system. NAS SMB identities and ACLs enforce actual file permissions.",
+    "securityTitle": "The enterprise remains in control of its information and boundaries.",
+    "securityIntro": "EAF is grounded in enterprise governance, helping organizations manage information use, business collaboration and internal accountability as they adopt AI.",
     "security": [
       [
-        "Custom Instructions",
-        "Provide shared working rules and department-specific path guidance. They do not authenticate users or grant additional file permissions."
+        "Application independence",
+        "AI tools and models can change as needed without binding the enterprise foundation to one application."
       ],
       [
-        "NAS SMB + ACL",
-        "The NAS allows or denies each file operation according to the actual SMB identity, directory ACLs and read/write permissions."
+        "Clear information ownership",
+        "Enterprise knowledge, business materials and work products remain core assets managed by the organization."
       ],
       [
-        "RDC and WeKnora",
-        "RDC is the existing remote access path. The knowledge base is reached through the knowledge host and knowledge.py; knowledge retrieval does not replace NAS file authorization."
+        "Governance throughout the workflow",
+        "Organize AI work around the enterprise's own management requirements, with clear responsibilities and principles."
       ]
     ],
     "faqTitle": "About EAF",
     "faq": [
       [
         "How is EAF different from an AI agent?",
-        "EAF provides enterprise resource infrastructure, not an independent agent runtime or chat platform. AI applications handle reasoning and orchestration; enterprise files, knowledge and access permissions are managed on the enterprise side."
+        "An AI agent is one form of application or execution layer. EAF focuses on the foundational needs of enterprise AI work, helping organizations maintain consistent resource and governance principles across applications."
       ],
       [
         "Is EAF tied to ChatGPT?",
-        "EAF is not tied to a particular model or AI agent. ARMOR currently uses each employee's personal ChatGPT account, configured with Custom Instructions. Other AI clients require separate integration and verification of connectivity, permissions and operations."
+        "No. EAF is positioned as an enterprise AI foundation independent of any single model or AI application."
       ],
       [
-        "Do Custom Instructions grant file access?",
-        "No. They provide working rules and department path guidance, but they are not an authentication system. The NAS uses the actual SMB identity and ACLs to decide whether files can be read or changed."
-      ],
-      [
-        "Does a knowledge base replace original enterprise files?",
-        "No. Source files remain authoritative. WeKnora Company Knowledge supports discovery, semantic retrieval and source verification."
+        "Does EAF replace existing enterprise systems?",
+        "No. EAF is intended to help AI work better with an organization's existing knowledge, materials and business processes, not replace authoritative systems."
       ],
       [
         "Does enterprise data always stay on premises?",
-        "Enterprises can self-host their resources, but authorized cloud AI applications may receive materials or retrieval results required for a task. Configure access according to enterprise data policies."
+        "That depends on the deployment model, AI applications and data policies an organization chooses. Data boundaries should reflect information sensitivity and compliance requirements."
       ],
       [
         "Is EAF open source?",
@@ -234,27 +220,21 @@
     ],
     "allProjects": "Back to projects",
     "closingTitle": "AI evolves. The enterprise foundation remains.",
-    "diagramDescription": "Each employee uses a personal ChatGPT account configured with Custom Instructions to select the department work path. The instructions do not authenticate users. One ARMOR RDC account connects to department SMB automounts on the NAS and to knowledge.py on the knowledge host. NAS SMB and ACL enforce file permissions; WeKnora provides Company Knowledge.",
-    "diagramKnowledge": "WeKnora",
-    "diagramClient": "Personal ChatGPT accounts",
+    "diagramDescription": "Conceptual overview: AI applications work with enterprise knowledge and business resources through EAF, with enterprise governance spanning the whole process.",
+    "diagramKnowledge": "Enterprise knowledge",
+    "diagramClient": "AI applications and assistants",
     "clientLayer": "AI application layer",
-    "foundationLayer": "EAF core infrastructure: RDC + NAS/SMB + WeKnora",
-    "clientNote": "Each employee configures their own Custom Instructions with shared ARMOR working rules and department-specific paths. Other AI clients can be integrated and validated separately.",
-    "securityGraphicLabel": "Illustrative enterprise authorization scope",
-    "securityAllowed": "Authorized scope",
-    "securityRestricted": "Outside scope",
-    "securityActor": "AI application",
-    "securityGraphicNote": "Illustrative authorization boundary.",
-    "clientLabel": "Personal ChatGPT accounts (ARMOR's current deployment)",
-    "diagramInstructions": "Personal Custom Instructions",
-    "diagramInstructionsNote": "Shared rules + department-specific paths",
-    "diagramRdc": "One ARMOR RDC account",
-    "diagramNas": "NAS",
-    "diagramNasMounts": "Department SMB automounts",
-    "diagramNasAcl": "NAS SMB + ACL",
-    "diagramNasPermission": "NAS-enforced permissions",
-    "diagramKnowledgeAccess": "knowledge.py",
-    "diagramKnowledgeBase": "Company Knowledge",
-    "diagramKnowledgeHost": "Knowledge host"
+    "foundationLayer": "EAF · Enterprise AI Foundation",
+    "clientNote": "Choose and change AI applications as business needs evolve. Enterprise knowledge, business materials and governance should not be bound to a single application.",
+    "securityGraphicLabel": "Illustrative enterprise governance scope",
+    "securityAllowed": "Within enterprise scope",
+    "securityRestricted": "Outside governance scope",
+    "securityActor": "AI applications",
+    "securityGraphicNote": "Illustrative enterprise governance boundary.",
+    "clientLabel": "AI applications and assistants",
+    "diagramFoundation": "EAF · Enterprise AI Foundation",
+    "diagramKnowledgeNote": "Organizational expertise and information",
+    "diagramBusiness": "Business resources",
+    "diagramBusinessNote": "Materials, workflows and work products"
   }
 }
