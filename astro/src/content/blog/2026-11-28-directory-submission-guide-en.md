@@ -210,7 +210,7 @@ Create a reusable information sheet. The following is a fictional industrial lig
 | Category | Industrial Suppliers / LED Lighting Components |
 | Description | Manufacturer of LED lighting components for retail displays and commercial interiors, with custom product design and OEM manufacturing services. |
 | Market | International B2B customers |
-| Contact | sales@example.com (example) |
+| Contact | <!--email_off-->sales@example.com<!--/email_off--> (example) |
 | Supporting material | Genuine product photos, specifications, factory address and verifiable certifications, where applicable |
 
 For a personal blog, the sheet should contain the blog name, topic, URL, valid RSS or Atom feed, language and a short description. You do not need company credentials and should not enter a fictitious business address.
