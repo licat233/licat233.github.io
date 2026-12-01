@@ -1,6 +1,7 @@
 ---
 title: "GA4 Lead Conversion Tracking with GTM: Measure Successful Form Submissions"
 date: 2026-10-31 12:00:00 +0800
+updated: "2026-11-24T02:25:44Z"
 lang: en
 description: "Track successful inquiry form submissions with GTM and GA4: dataLayer events, generate_lead tags, key events, DebugView tests, and conversion reports."
 translation_url: /blog/ga4-gtm-lead-tracking/

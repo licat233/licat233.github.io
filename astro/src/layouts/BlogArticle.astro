@@ -28,6 +28,8 @@ const date = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Taipei',
 }).format(post.data.date).replaceAll('-', '.');
 const pageUrl = 'https://licat.xyz' + canonical;
+const datePublished = post.data.date.toISOString();
+const dateModified = (post.data.updated ?? post.data.date).toISOString();
 const articleSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -36,7 +38,8 @@ const articleSchema = JSON.stringify({
   image: 'https://licat.xyz/assets/licat-social.jpg',
   description: post.data.description || post.data.title,
   inLanguage: en ? 'en' : 'zh-CN',
-  datePublished: post.data.date.toISOString(),
+  datePublished,
+  dateModified,
   mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
   author: { '@type': 'Person', '@id': 'https://licat.xyz/#person', name: 'Licat', url: 'https://licat.xyz/' },
   publisher: { '@type': 'Person', '@id': 'https://licat.xyz/#person', name: 'Licat', url: 'https://licat.xyz/' },

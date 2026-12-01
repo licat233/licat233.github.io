@@ -13,6 +13,8 @@ const articleSlugs = new Set(['ai-natural-communication', 'codex-workflow-tips']
 const contentSchema = prompt ? {
   type: articleSlugs.has(prompt.slug) ? 'Article' as const : 'CreativeWork' as const,
   name: prompt[lang].title,
+  datePublished: prompt[lang].datePublished,
+  dateModified: prompt[lang].dateModified,
 } : undefined;
 const t=dictionary(lang).portfolio;
 const title=home?t.homeTitle:prompt?prompt[lang].seoTitle:t.promptsTitle;

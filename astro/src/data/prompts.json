@@ -58,7 +58,9 @@
         "独立判断",
         "内容自审"
       ],
-      "seoTitle": "AI 自然表达指南：让 AI 清晰、准确地表达 | Licat"
+      "seoTitle": "AI 自然表达指南：让 AI 清晰、准确地表达 | Licat",
+      "datePublished": "2026-10-20T17:00:53Z",
+      "dateModified": "2026-12-01T00:28:48Z"
     },
     "en": {
       "title": "Making AI Sound Natural — Guide V1.6.0",
@@ -73,7 +75,9 @@
         "self-review"
       ],
       "label": "Writing & Thinking",
-      "seoTitle": "Natural AI Writing: Clear, Reader-First | Licat"
+      "seoTitle": "Natural AI Writing: Clear, Reader-First | Licat",
+      "datePublished": "2026-10-28T04:52:43Z",
+      "dateModified": "2026-12-01T00:28:48Z"
     }
   },
   {
@@ -93,7 +97,9 @@
         "SEO",
         "AI 说人话指南"
       ],
-      "seoTitle": "AI 高价值内容写作与自审指南 | Licat"
+      "seoTitle": "AI 高价值内容写作与自审指南 | Licat",
+      "datePublished": "2026-10-21T09:41:38Z",
+      "dateModified": "2026-10-31T05:27:03Z"
     },
     "en": {
       "title": "High-Value AI Writing and Self-Review V1.1",
@@ -105,7 +111,9 @@
         "verification"
       ],
       "label": "Writing & Thinking",
-      "seoTitle": "High-Value AI Writing & Self-Review | Licat"
+      "seoTitle": "High-Value AI Writing & Self-Review | Licat",
+      "datePublished": "2026-10-28T04:52:43Z",
+      "dateModified": "2026-10-31T05:27:03Z"
     }
   },
   {
@@ -126,7 +134,9 @@
         "最小验证",
         "完成即停"
       ],
-      "seoTitle": "AI Agent 最小必要执行原则 | Licat"
+      "seoTitle": "AI Agent 最小必要执行原则 | Licat",
+      "datePublished": "2026-10-28T07:09:32Z",
+      "dateModified": "2026-10-28T07:09:32Z"
     },
     "en": {
       "title": "Minimum Necessary Execution Principles for AI Agents V1.0",
@@ -141,7 +151,9 @@
         "verification",
         "stop when done"
       ],
-      "seoTitle": "Minimum Necessary Execution for AI Agents | Licat"
+      "seoTitle": "Minimum Necessary Execution for AI Agents | Licat",
+      "datePublished": "2026-10-28T07:09:35Z",
+      "dateModified": "2026-10-28T07:09:35Z"
     }
   },
   {
@@ -359,7 +371,9 @@
         "问题拆解",
         "需求澄清"
       ],
-      "seoTitle": "AI 四象限协作框架：发现问题与认知盲区 | Licat"
+      "seoTitle": "AI 四象限协作框架：发现问题与认知盲区 | Licat",
+      "datePublished": "2026-10-20T16:58:43Z",
+      "dateModified": "2026-10-24T00:55:26Z"
     },
     "en": {
       "title": "Four-Quadrant Collaboration: Identify Blind Spots",
@@ -371,7 +385,9 @@
         "questions"
       ],
       "label": "Agents & Workflows",
-      "seoTitle": "Four-Quadrant AI Collaboration Framework | Licat"
+      "seoTitle": "Four-Quadrant AI Collaboration Framework | Licat",
+      "datePublished": "2026-10-27T04:52:46Z",
+      "dateModified": "2026-10-27T04:52:46Z"
     }
   },
   {
@@ -389,7 +405,9 @@
         "推理",
         "决策"
       ],
-      "seoTitle": "第一性原理提示词：事实与约束审查 | Licat"
+      "seoTitle": "第一性原理提示词：事实与约束审查 | Licat",
+      "datePublished": "2026-10-20T16:58:46Z",
+      "dateModified": "2026-10-24T00:55:28Z"
     },
     "en": {
       "title": "First Principles: Facts and Constraints",
@@ -401,7 +419,9 @@
         "decision"
       ],
       "label": "Writing & Thinking",
-      "seoTitle": "First-Principles Reasoning: Facts & Constraints | Licat"
+      "seoTitle": "First-Principles Reasoning: Facts & Constraints | Licat",
+      "datePublished": "2026-10-27T04:52:46Z",
+      "dateModified": "2026-10-27T04:52:46Z"
     }
   },
   {
@@ -448,7 +468,9 @@
         "开发效率",
         "Skills"
       ],
-      "seoTitle": "Codex 使用技巧：提升 AI 编程效率 | Licat"
+      "seoTitle": "Codex 使用技巧：提升 AI 编程效率 | Licat",
+      "datePublished": "2026-10-20T16:58:27Z",
+      "dateModified": "2026-10-24T00:55:33Z"
     },
     "en": {
       "title": "10 Tips for Using Codex Efficiently",
@@ -460,7 +482,9 @@
         "skills"
       ],
       "label": "Development & Design",
-      "seoTitle": "Codex Tips for More Efficient AI Coding | Licat"
+      "seoTitle": "Codex Tips for More Efficient AI Coding | Licat",
+      "datePublished": "2026-10-27T04:52:46Z",
+      "dateModified": "2026-10-27T04:52:46Z"
     }
   },
   {
@@ -568,7 +592,9 @@
         "Skill",
         "工作优化"
       ],
-      "seoTitle": "AI 对话复盘：发现洞察与 Skill 封装机会 | Licat"
+      "seoTitle": "AI 对话复盘：发现洞察与 Skill 封装机会 | Licat",
+      "datePublished": "2026-10-20T16:58:52Z",
+      "dateModified": "2026-10-24T00:55:51Z"
     },
     "en": {
       "title": "Find Insights and Reusable Skills in Past Conversations",
@@ -580,7 +606,9 @@
         "skills"
       ],
       "label": "Agents & Workflows",
-      "seoTitle": "AI Conversation Review: Insights & Reusable Skills | Licat"
+      "seoTitle": "AI Conversation Review: Insights & Reusable Skills | Licat",
+      "datePublished": "2026-10-27T04:52:46Z",
+      "dateModified": "2026-10-27T04:52:46Z"
     }
   }
 ]

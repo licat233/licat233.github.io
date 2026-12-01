@@ -1,6 +1,7 @@
 ---
 title: "B2B 外贸独立站增长指南：从市场需求到有效询盘"
 date: 2026-11-30 22:35:00 +0800
+updated: "2026-12-01T00:03:10Z"
 lang: zh
 description: "面向外贸企业的独立站运营实战指南，讲解市场需求、采购关键词、产品页面、Google Ads、SEO/GEO、询盘跟进及增长复盘。"
 translation_url: /en/blog/b2b-website-growth-guide/

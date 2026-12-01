@@ -1,6 +1,7 @@
 ---
 title: "Website SEO/GEO Basics: Search and AI Visibility"
 date: 2026-10-29 12:00:00 +0800
+updated: "2026-12-01T00:47:30Z"
 lang: en
 description: "An introductory SEO/GEO guide for personal, content and business websites, starting with how search engines discover, crawl and understand pages, then explaining keywords, search intent, content quality, URL structure, internal links, structured data and AI search visibility."
 seo_description: "Learn SEO and GEO fundamentals, including search intent, title and meta description length, URLs, internal links, structured data, and AI visibility."
