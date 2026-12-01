@@ -8,7 +8,7 @@ translation_url: /blog/b2b-website-growth-guide/
 
 For a B2B exporter, the value of an independent website is not simply how many people visit it each day. It is whether the right overseas buyers can find the business, verify its products and supply capabilities, and move on to an inquiry, quotation, sample order, or production order.
 
-SEO, GEO (generative engine optimization), and Google Ads offer different ways to reach buyers, but none replaces product, supply, or sales capabilities. Website operations need to connect market demand, keywords, page content, and sales follow-up. This guide explains how manufacturers, trading companies, and B2B service providers can establish that process from scratch or review an existing website.
+SEO (search engine optimization) helps buyers find your pages in search engines such as Google. GEO (generative engine optimization) helps AI search tools discover, understand, and cite your product information. Google Ads lets you pay to show ads to people searching for relevant products. Once buyers find you, they still need to understand the product, check supply conditions, and contact sales. This guide follows that process. This guide explains how manufacturers, trading companies, and B2B service providers can establish that process from scratch or review an existing website.
 
 ## 1. Research Market Demand Before Deciding How Much to Invest
 
@@ -16,13 +16,17 @@ SEO, GEO (generative engine optimization), and Google Ads offer different ways t
 
 Some buyers already know the product and specifications they need. They search for a product name with terms such as manufacturer, supplier, or wholesale to find businesses that can supply it. Others are still comparing materials, construction, manufacturing processes, or operating conditions. They need technical explanations or selection guides first.
 
-A product or service page that can support a quotation is suitable for the first type of demand. A technical article can answer the second and link to the relevant product page. Both are potential acquisition opportunities, but they should not necessarily use the same page or conversion goal.
+For example, someone searching for cat tree manufacturer may already be looking for a factory that can manufacture cat trees to a design. Send them to a manufacturing service page where they can check materials, customization, minimum order quantities, and quotation instructions. Someone searching for how to assemble a cat tree needs an installation guide instead. That guide can link to a relevant product page for readers who also need to buy.
 
 ### Do not estimate traffic potential from article count
 
 Different products and applications have different levels of search demand. A niche industrial website with hundreds of articles may have less potential traffic than a category with substantial consumer demand.
 
+Imagine two websites: an industrial lighting site with around 280 articles and a sink website with sixty or seventy. Even if the second attracts more traffic, that alone does not establish that it is better managed. Sinks can attract home renovation, retail, and business purchasing demand, while industrial lighting may have a narrower buying audience. Research the demand available to each category before comparing their growth potential and performance. These article counts illustrate the comparison method; they are not independently verified business statistics.
+
 Search volume is not commercial value, however. A niche machine or custom component may attract few relevant searches, yet a single project order may be valuable. Consumer products may attract many visitors who have no business purchasing requirements.
+
+Consider a niche product such as a QR-code access control system. Suppose a supplier receives four clear project inquiries, two buyers pay for sample units, and another confirms a sample order but is still arranging payment. Traffic may be limited, but these buyers have already moved into actual procurement. This teaching scenario illustrates the value of niche products, not a particular company's conversion rate. Build useful product and application pages to capture organic demand before deciding whether to expand advertising.
 
 Evaluate product terms, materials, applications, specifications, and sourcing queries in the target country. Consider margins, supply scope, the number of potential customers, and sales capacity before deciding how much to invest. Do not reject a market simply because a keyword has low search volume, or expand into products you cannot supply just to attract traffic.
 
@@ -36,6 +40,8 @@ Evaluate product terms, materials, applications, specifications, and sourcing qu
 | Sales follow-up | Can someone receive inquiries, clarify requirements, and quote? |
 
 Start with one reliably available product, one target market, and a test budget the business can afford. Confirm inquiry quality and delivery capability before increasing spending, expanding markets, or hiring more marketing staff.
+
+Consider a wallpaper business with one person initially responsible for marketing. They can start with one reliably available wallpaper product and a small advertising campaign in one region. Rather than hiring immediately after receiving inquiries, check the designs, quantities, and delivery requirements, and confirm whether the business can quote, send samples, and deliver. Increase spending and staffing once relevant demand is recurring and the team can handle it. If the inquiries mostly come from consumers buying one roll, adjust the keywords and pages before increasing the budget.
 
 If target buyers may soon visit China for trade fairs, pre-event ads can also be tested to arrange relevant factory visits, provided sales and production staff can actually host them.
 
@@ -51,21 +57,29 @@ Consider a manufacturer that only produces double-sided foam tape:
 | adhesive tape manufacturer | Finding a tape manufacturer | Purchasing intent, but spans many categories |
 | double sided foam tape manufacturer | Finding a source of double-sided foam tape | Closer to the actual supply scope |
 
+If a foam tape factory buys the broad product term double sided tape, a homeowner looking for rug tape might click its ad. Each click may cost money, even though the factory cannot supply the desired product. The second term contains manufacturer but may still attract buyers of packing or insulating tape. The third narrows demand to foam tape. Do not add thickness, length, and other restrictions indefinitely: if almost nobody searches for the resulting phrase, step back to a group of less restrictive but still relevant terms.
+
 Even a query containing manufacturer may return distributors or suppliers of other categories. Look at actual search results in the target market and distinguish retail pages, tutorials, distributors, and manufacturers. Use keyword tools to verify search volume for the same location, language, and reporting period.
 
-Different product types call for different starting strategies:
+Search volume also needs context. Suppose two relevant business sourcing keywords have global search volumes of approximately 500 and 30 over the same reporting period. The first offers more potential clicks; the second may make it difficult to gather enough advertising data quickly, but a small test may still be worthwhile, especially for high-value orders. Global volume does not equal demand in the target country. These figures are teaching examples, not Google Ads eligibility thresholds.
+
+B2B means business buyers, wholesalers, or customers seeking contract manufacturing; B2C means individual consumers. Different product types call for different starting strategies:
 
 - **Consumer-oriented products:** For items such as insulated cups or shoes, start with specific products combined with wholesale, manufacturer, or supplier to avoid paying for substantial retail traffic.
 - **Business-oriented products:** For industrial equipment or CNC machining, start with specific product or service categories. If volume is limited, research applications, models, specifications, and longer sourcing queries.
-- **Mixed B2B and B2C products:** Test explicit sourcing queries first, state cooperation terms on the page, and decide whether to broaden coverage based on the actual proportion of business inquiries and individual retail requests.
+- **Mixed B2B and B2C products:** Computers and leather goods, for example, attract both business and consumer buyers. Start with explicit wholesale or manufacturer queries. If expanding to model numbers, explain minimum order quantities, intended customer types, and how to submit specifications. Ask sales staff to classify inquiries as business procurement, personal use, or not yet verified before deciding whether to retain the expanded terms.
 
-AI can help generate and group candidate keywords, but search volume, search results, and supply capabilities must be verified. Record the keyword, target market, intent, data source, period, target page, and priority. See the [SEO keyword research guide](/en/blog/seo-keyword-research-guide/) for a more detailed process.
+Give AI a product catalog, materials, applications, target countries, and customer types, and ask it to organize candidate keywords. Use a keyword tool to verify volume, inspect Google results, and ask the people responsible for supply to confirm what the business can actually produce. Record keywords, target countries, reporting periods, data sources, what buyers want, the intended page, and priority. If a packaging business has more than two hundred candidate terms, do not create a page for each. Ask the company whether hazardous-goods packaging, heavy-duty packaging, wooden cases, or liners should come first, then group terms for the same service.
+
+When choosing an English brand name, search candidate names in Google to see whether several brands already use them and consider whether international customers can spell, pronounce, and remember them. Check domains and trademarks separately: an absence of duplicate names in Google does not establish registration availability. See the [SEO keyword research guide](/en/blog/seo-keyword-research-guide/) for a more detailed process.
 
 ## 3. Plan Pages Around Purchasing Needs, Not One Page per Keyword
 
 Each page should have one clear primary topic. Synonyms and different expressions of the same purchasing need can be covered on one page. Separate pages are justified when product specifications, manufacturing capabilities, applications, or purchasing conditions differ materially.
 
-The homepage explains who the business is, what it mainly supplies, and why buyers can trust it. Category pages narrow the choices. Product and service pages address specific purchasing needs. Technical articles answer selection and usage questions. Case studies demonstrate real projects, and contact paths support the next step.
+Consider a computer numerical control (CNC) machining company. Its homepage explains what machining services it provides and shows real equipment, the factory, and contact details. Category pages can follow actual processes or materials. Product and service pages explain machining capabilities, dimensional tolerances, inspection, and quoting. Articles answer specific material selection, design, or processing questions. Case studies show real components and projects approved for publication. To test the navigation, use a genuine inquiry and ask a salesperson to find the requested service starting from the homepage.
+
+If aluminum CNC machining and CNC machining aluminum describe the same service, one page is usually sufficient. If the business also machines another material with materially different processes, capabilities, or quoting conditions, consider a separate page.
 
 When resources are limited, prioritize product pages for offerings with genuine demand, reliable supply, and quotation capability. Then create related articles and videos. Do not publish large volumes of blog content just for traffic while important product information remains incomplete.
 
@@ -76,7 +90,7 @@ A buyer visiting a product page needs to answer two different questions: can I w
 | Content layer | Question | Suggested content |
 | --- | --- | --- |
 | Commercial decision layer | Can I work with this supplier? | Product positioning, applications and benefits, supply capability, customization, minimum order quantity, sampling and delivery terms, real cases, inquiry options |
-| Technical layer | Will the product fit my project? | Specifications, materials, construction, principles, scope, installation and compatibility, tests and certifications, selection guidance, FAQs |
+| Technical layer | Will the product fit my project? | Specifications, materials, construction, principles, scope, installation and compatibility, tests and certifications, selection guidance, FAQs (frequently asked questions) |
 
 The first screen should quickly explain what the product is, who it is for, what the business can provide, and how to contact it. More detailed technical information and evidence can follow. In-depth explanations and comparisons can also be separate articles linked from the product page.
 
@@ -84,7 +98,9 @@ The first screen should quickly explain what the product is, who it is for, what
 
 A custom product buyer may already have artwork and a firm delivery deadline. If a page only shows images, dimensions, and materials, the buyer still needs to ask about the minimum order quantity, branding options, sample lead time, and production lead time.
 
-Make confirmed customization options, MOQ, sampling times, and production lead times easy to find. Where conditions depend on specifications, quantity, or production schedules, explain the factors and how they are confirmed rather than inventing fixed commitments.
+Imagine a custom plush toy factory and a buyer who has mascot artwork ready for an event next month. Suppose the page specifies a minimum order of 200 pieces, customization of the toy's T-shirt and brand label, samples in 7–15 days, and production in 20–25 days. The buyer can immediately assess whether the quantity and timing are plausible without repeatedly emailing the factory. They should still confirm whether production follows sample approval and whether shipping is additional. These figures are illustrative, not industry-wide lead times or a particular factory's commitment.
+
+Make confirmed customization options, MOQ (minimum order quantity), sampling times, and production lead times easy to find. Where conditions depend on specifications, quantity, or production schedules, explain the factors and how they are confirmed rather than inventing fixed commitments.
 
 ### Add selection guidance to technical specifications
 
@@ -94,8 +110,8 @@ The following custom manufacturing example is illustrative, not a claim about an
 
 | Parameter | Supply capability | Buyer notes |
 | --- | --- | --- |
-| Substrate | Available material range | Confirm heat resistance, processing deformation, and operating conditions |
-| Overmold material | Available elastomer range | Confirm hardness, material bonding, and surface requirements |
+| Substrate | Examples: ABS, PC, PP; confirm actual scope with the factory | Confirm heat resistance and deformation during secondary molding |
+| Overmold material | Examples: TPE, TPU, TPV; confirm actual scope with the factory | Confirm material grade, Shore hardness, adhesion to the substrate, and surface requirements |
 | Dimensions and tolerances | Confirm against drawings | Identify critical dimensions and inspection requirements |
 
 For simple products, there is no need to explain every parameter. Add guidance only where it helps the buyer make a decision.
@@ -104,7 +120,9 @@ For simple products, there is no need to explain every parameter. Add guidance o
 
 Show real products, equipment, manufacturing processes, inspection items, reports for applicable models, and authorized project examples. For complex products, quality control can be explained through incoming inspection, machining or processing, assembly, and finished-product or sample inspection, as appropriate to the actual workflow.
 
-For example, a fire-resistance test can be recorded from start to finish, with an accelerated version for convenient viewing. A video is not a substitute for a certification report; reports should identify applicable models, standards, and scope. Provide a way to request inspection documents where appropriate.
+Consider an overmolding tool: overmolding forms a layer of material over an existing part. Incoming inspections can cover mold steel, substrates, and key components. During machining, check CNC work, electrical discharge machining, and electrodes. After assembly, check mold fit, cooling channels, and ejection. Finally, inspect sample bonding, delamination, and critical dimensions. If the factory actually uses a coordinate measuring machine (CMM), buyers can be given a way to request the corresponding dimensional inspection report. These are examples of checks; the actual factory process determines what applies.
+
+For a fire-resistance test lasting three hours, record the full three hours from the start; for four hours, record the full four hours. Keep the original record, create an accelerated version for YouTube, and embed it on the website so buyers can review the process and final condition without watching for hours. A video is not a substitute for a certification report; reports should identify applicable models, standards, and scope. Provide a way to request inspection documents where appropriate.
 
 ### Tell buyers what information a quotation requires
 
@@ -113,7 +131,7 @@ Instead of providing only a contact button, explain what information is needed a
 | Quotation information | Purpose |
 | --- | --- |
 | 2D or 3D drawings, or specifications | Determine dimensions, processing scope, and technical feasibility |
-| Estimated quantity or annual demand | Determine production approach, costs, and delivery arrangements |
+| Estimated quantity or annual demand | For tooling projects, annual demand can influence cavity count, automation, and mold steel selection |
 | Destination and project requirements | Confirm applicable standards, equipment compatibility, and export delivery conditions |
 
 This does not mean every visitor must complete a complex form. Allow initial inquiries and request further details according to the product and project. Do not ask for sensitive information unrelated to quoting.
@@ -122,23 +140,29 @@ This does not mean every visitor must complete a complex form. Allow initial inq
 
 ### Advertising landing pages versus ordinary product pages
 
-A landing page should address a defined group of purchasing needs, aligning ad copy, actual queries, page content, and inquiry options.
+An advertising landing page is the first webpage a visitor sees after clicking an ad. Imagine advertising custom plush toys. A buyer searches for custom plush toy manufacturer, sees your ad, and clicks. Send them straight to the custom plush toy page rather than making them search your homepage. Explain what can be customized, cooperation terms, quality, and how to request a quote, with an easy-to-find inquiry button.
 
 For dedicated campaign pages, reducing unrelated navigation and product links can help buyers focus on supply capability, customization terms, quality evidence, and quotation options. Ordinary website product pages still need normal navigation and relevant links. Reduced navigation is a campaign design choice, not a universal requirement.
 
-Before launch, test on mobile and desktop, submit a real test inquiry, verify that the business inbox or system receives it, and check WhatsApp and other contact channels.
+When building a site with AI, give it company information to organize English copy and a page structure, then use a page-building tool for a first draft. For a CNC page, generate the layout first and replace placeholder visuals with real equipment, machined components, and measurement photos. Engineering staff should confirm materials, processes, dimensions, and tolerances. Do not present AI-generated illustrations as factory photography. Know where your content and media are stored and whether you can maintain and export them. Businesses already using WordPress or another architecture do not need to replace their entire website simply to make a campaign page.
+
+Maintain a checklist by page URL: image compression, descriptive file names, page titles, search descriptions, and PageSpeed results on mobile and desktop. Open the page on both devices, click the inquiry button, submit the form, then open the business inbox or inquiry system to verify receipt. A success message on the webpage does not establish that a salesperson received the email. Check that WhatsApp points to the correct contact too.
 
 ### Distinguish keywords, search terms, and negative keywords
 
 Keywords are the terms configured in an ad account. Search terms are the actual queries that trigger ads. Negative keywords help exclude unwanted searches.
 
-Phrase, exact, and broad match have different coverage. Broad match may uncover new sourcing expressions but can also attract irrelevant traffic. When using it, verify conversion tracking, bidding goals, and actual search terms. Classify queries as relevant, off-target, or requiring review. Exclude irrelevant demand and use spending and real inquiries to decide whether to adjust match types. Set the observation period according to data volume and budget rather than applying a fixed number of days.
+Google Ads match types determine which searches a keyword can cover. Exact match is relatively focused on searches with the same meaning or intent; phrase match can cover searches containing the keyword's meaning; broad match can cover a wider range of related queries. See the official reference below for details.
 
-Competitor brand queries also require intent analysis. Someone searching for a brand alone may need its official website, support, or documentation. A brand combined with specific specifications may indicate a purchasing need. Test only when the business can genuinely supply the relevant product, clearly identify its own brand and capabilities, and follow trademark policies.
+Suppose you use sourcing terms such as supplier and vendor with broad match. After launch, the search terms report shows that about nine of ten queries concern tape products you do not manufacture or individual retail purchases. Add clearly irrelevant queries as negative keywords, while retaining and monitoring newly discovered relevant sourcing terms. Set a short observation period, perhaps one week, and check whether most spending still goes to irrelevant searches. If the problem continues, consider narrowing coverage, for example by using phrase match. One week is an illustrative observation period, not a universal rule; budget and data volume matter.
+
+When using broad match, Google also needs signals about valuable actions. Conversion tracking records such actions, such as a successfully submitted inquiry rather than merely a click on a contact button. Verify form receipt and the conversion setup before choosing a bidding strategy based on your goal. Judge performance from spending, actual search terms, and quote-ready inquiries, not only cost per click.
+
+Competitor brand queries also require intent analysis. Someone searching for a brand alone may need its official website, support, or documentation. For example, a search for a board manufacturer's brand alone may seek its official website; adding 100 mm board may indicate a buyer looking for that specification or an alternative supplier. Test only when the business can genuinely supply the relevant product, clearly identify its own brand and capabilities, and follow trademark policies.
 
 ### Do not immediately increase budgets when inquiries decline
 
-A new supplier may initially attract accumulated purchasing demand, followed by fewer inquiries. This is only one possible explanation. Review weekly impressions, spending, queries, budgets, match types, pages, and form performance, and confirm that sales staff are not missing messages. If relevant demand in the current keyword group is limited, consider expanding into products or markets the business can serve, or slowing down advertising.
+Some websites receive many inquiries in the first weeks of advertising, then see a sudden decline. One possible explanation is that buyers already looking for a new supplier contact the business when it first appears, while new purchasing demand arrives more slowly. This is sometimes called a launch effect. This is only one possible explanation. Review weekly impressions, spending, queries, budgets, match types, pages, and form performance, and confirm that sales staff are not missing messages. If relevant demand in the current keyword group is limited, consider expanding into products or markets the business can serve, or slowing down advertising.
 
 ## 6. Build SEO and GEO on Real Professional Content
 
@@ -146,9 +170,9 @@ A new supplier may initially attract accumulated purchasing demand, followed by 
 
 Topics should come from actual customer questions, engineering documentation, keyword research, and information gaps on existing pages. Useful formats include selection guides, material and process comparisons, installation instructions, troubleshooting, and FAQs.
 
-For example, an injection molding buyer may want to choose between hot and cold runner systems. An article should explain their construction, material flow, applicable conditions, and trade-offs. A related video can demonstrate the structures and operation, while the article links to the relevant product or service page. The video description can link back to the article.
+For example, an injection molding buyer may want to choose between hot and cold runner systems. In a cold runner, plastic in the runner cools with each cycle and the solidified runner material is removed alongside the part. A hot runner uses heating to keep plastic molten within the runner. An article can illustrate the material flow, explain which materials and production conditions suit each system, and discuss the trade-offs. A related video can demonstrate the structures and operation, while the article links to the relevant product or service page. The video description can link back to the article.
 
-AI can help organize materials, propose topics, and draft content, but it cannot replace verified engineering data, real cases, or commercial review. Avoid producing large numbers of similar pages that lack useful professional information.
+If AI drafts a hundred articles at once, they may attract some visitors but can easily become similar. Write comparisons for comparison questions, selection guides for selection problems, and FAQs for recurring buyer questions. Do not force different questions into the same structure. AI can help organize materials, propose topics, and draft content, but it cannot replace verified engineering data, real cases, or commercial review. Avoid producing large numbers of similar pages that lack useful professional information.
 
 ### Use realistic procurement questions to review AI search
 
@@ -157,6 +181,12 @@ One practical GEO method is to simulate an overseas buyer looking for suppliers 
 Here is a reusable English prompt:
 
 > Search the web for manufacturers of [product] for [application], with [material/specification] and [delivery requirement]. What should a buyer verify before requesting a quote? Recommend suitable suppliers and cite their public product or capability pages.
+
+Imagine you are sourcing a soft-touch TPE overmold for an ABS plastic handle and need export tooling. Ask an AI search tool:
+
+> Find custom TPE overmolding mold manufacturers for an ABS handle with a soft-touch grip. The buyer needs export tooling. What should they verify about material bonding, trial samples and tool transfer? Cite public manufacturer pages.
+
+This is more specific than asking for five mold factories. It explains material, application, feel, and delivery requirements. If the model recommends a supplier because its site describes ABS substrates, TPE overmolding, trial samples, inspection reports, trial videos, tooling drawings, and spare parts, open the cited pages and verify those details. Search custom TPE overmolding mold manufacturer in Google as well and see what buyers can find in organic results. This illustrates the review method, not a real supplier ranking.
 
 First, check whether the recommended businesses actually meet the conditions. Then inspect their original pages for specific specifications, processable materials, technical capabilities, test documents, application examples, and quotation requirements. Compare those pages with your own website, identify information buyers cannot verify, add real evidence, and repeat the test with different purchasing questions.
 
@@ -174,13 +204,28 @@ See the [website SEO and GEO fundamentals guide](/blog/website-seo-geo-basics/) 
 
 Clicks from advertising or organic search are not orders. Marketing and sales should distinguish visits, contact submissions, confirmed purchasing needs, quote-ready inquiries, sample orders, and production orders.
 
-Assign a responsible person to each inquiry channel. Check forms, email, and instant messaging separately, record the first response time and next follow-up date, and document why inquiries are invalid. Before promising sample or production delivery times, sales staff should confirm designs, quantities, acceptance requirements, and schedules with the people responsible for production, then communicate progress during delivery.
+Imagine a salesperson who checks email every day but forgets WhatsApp, discovering a buyer's message 15 days later. The website and advertising attracted the customer, but nobody replied. Assign a named person to receive and respond to forms, email, and instant messaging, and record the first response time and next follow-up date.
 
-If the sales team cannot respond promptly to existing customers, it may be better to pause advertising expansion rather than generate more traffic that cannot be handled.
+Consider another sample order: a supplier verbally promises seven days, sales allows fifteen days when speaking to the buyer, but the sample takes almost a month. Merely adding extra days to a promise does not resolve production uncertainty. Before promising a delivery date, confirm drawings, quantities, acceptance requirements, and sample dates with the actual production staff. Agree on intermediate sample checks and who will report progress. These two teaching scenarios show why sales follow-up and delivery affect website outcomes too.
+
+Suppose a pet toy business receives inquiries from seven custom buyers at once and its salesperson has no remaining time to discuss their designs and specifications. It may be sensible to reduce or pause advertising, clarify existing customer needs, and then decide when to resume. Low click costs cannot replace sales follow-up.
 
 ## 8. Review Performance Around Qualified Inquiries
 
-Google Search Console allows filtering by a specific page URL and reviewing the queries for which that page received impressions, clicks, and average position. Some low-frequency queries may be omitted. When relevant queries appear, check whether the page answers the corresponding material, specification, or application questions. When impressions are absent, first check indexing, the reporting period, and market demand.
+Google Search Console (GSC) is Google's tool for monitoring a website's search performance. Open the Performance report for your property, select the reporting period and search type, add a Page filter, enter the complete URL of the product page, and open the Queries tab. You can see which searches displayed that page in Google and the resulting impressions and clicks. Average position is another observation metric; some low-frequency queries may be omitted.
+
+If a machining service page regularly receives impressions for a material plus manufacturer query, open the page and check whether it explains machining that material, available inspection, and how to submit drawings. If there are hardly any relevant impressions, use GSC's URL Inspection tool to confirm indexing before reviewing the reporting period and market demand. Do not immediately rewrite a page just because clicks are low.
+
+Here is an illustrative GSC metric example, not a particular company's performance data:
+
+| Metric | Example | Meaning |
+| --- | --- | --- |
+| Total impressions | About 4,000 | Number of appearances in search results |
+| Total clicks | 13 | Number of clicks from search results to the website |
+| Average CTR | About 0.3% | Clicks divided by impressions |
+| Average position | 43.1 | Average search result position |
+
+These metrics help monitor search performance, but do not reveal how many people asked for a quote. Check email, forms, and sales records for actual inquiries.
 
 | Metric | Purpose |
 | --- | --- |
@@ -190,7 +235,11 @@ Google Search Console allows filtering by a specific page URL and reviewing the 
 | Quote-ready inquiries | Determine whether the business has enough information and capability to proceed with a quote |
 | Sample and production orders | Observe sales progress and actual commercial outcomes |
 
-Cost per quote-ready inquiry equals ad spending divided by the number of quote-ready inquiries within the same reporting period and attribution scope. If there are none, do not record the cost as zero; record that there have been no such conversions and investigate. Purchasing cycles, margins, and order values vary substantially between products and markets, so click costs or inquiry totals alone are not sufficient for comparison.
+Suppose you spend USD 1,000 on advertising this month and receive 20 inquiries from those ads. Only five have clear purchasing requirements that the business can quote for. The cost per inquiry is 1,000 ÷ 20 = USD 50. The cost per quote-ready inquiry is 1,000 ÷ 5 = USD 200, four times as much.
+
+This is why sales staff should participate in performance reviews. Record which buyers can receive quotes, which have paid for samples, which have placed production orders, and why other inquiries are invalid (for example, someone wants one retail item, the specification cannot be met, or shipping to that country is unavailable). Marketing staff can then see what kinds of buyers the money reached.
+
+Use advertising spending and quote-ready inquiries confirmed to come from those ads over the same period: advertising spending divided by quote-ready inquiries. If there are none, do not record the cost as zero; record that there have been no such conversions and investigate. Purchasing cycles, margins, and order values vary substantially between products and markets, so click costs or inquiry totals alone are not sufficient for comparison.
 
 ## 9. Start With One Product
 
@@ -201,7 +250,7 @@ Cost per quote-ready inquiry equals ad spending divided by the number of quote-r
 5. Publish articles and videos around real product questions without duplicating topics. When ready to advertise, test defined purchasing needs with a small budget.
 6. Regularly review GSC, ad search terms, real inquiries, and sales progress. Decide whether to refine keywords, improve pages, improve follow-up, or expand market investment.
 
-Website growth is not about doing as many things as possible at once. Each stage must support the next. Establish a working process connecting demand, pages, acquisition, and sales follow-up for one product before expanding to more products and markets.
+Start with one product: reach buyers looking for it, give them the information they need on the website, follow up promptly when inquiries arrive, and use real inquiries to improve pages and advertising. Expand to more products once that process works reliably.
 
 ## Official References
 
