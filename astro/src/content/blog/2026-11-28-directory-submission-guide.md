@@ -210,7 +210,7 @@ GEO（Generative Engine Optimization，生成式引擎优化）关注内容在 A
 | 类别 | Industrial Suppliers / LED Lighting Components |
 | 简介 | Manufacturer of LED lighting components for retail displays and commercial interiors, with custom product design and OEM manufacturing services. |
 | 服务市场 | 国际 B2B 客户 |
-| 联系方式 | sales@example.com（示例） |
+| 联系方式 | <!--email_off-->sales@example.com<!--/email_off-->（示例） |
 | 补充资料 | 真实产品照片、规格书、工厂地址、可核验的认证（如适用） |
 
 个人博客的资料表则应包含博客名称、主题、网址、有效 RSS/Atom 地址、语言和简短介绍。不必准备企业资质，也不应该填写虚假的企业地址。
@@ -239,7 +239,7 @@ GEO（Generative Engine Optimization，生成式引擎优化）关注内容在 A
 
 ### 一个个人博客提交示例
 
-假设你经营一个名为 Home Lab Notes 的个人博客，内容是 Linux、自建服务器和开源软件教程。可先在 [indieblog.page 的提交页面](https://indieblog.page/suggest) 填写博客主页或 RSS/Atom 地址，例如 https://example.com/feed.xml（仅为演示地址）。如果自动识别失败，先检查订阅源是否有效，再填写准确的订阅源 URL。随后在目录中搜索博客，确认收录状态及链接。若选择 Curlie，则先浏览对应主题和语言分类，按其[提交指南](https://curlie.org/docs/en/add.html) 建议一个最相关的分类，由编辑审核。两种提交方式不同，但都应从读者真正能够发现和使用内容的角度出发。
+假设你经营一个名为 Home Lab Notes 的个人博客，内容是 Linux、自建服务器和开源软件教程。可先在 [indieblog.page 的提交页面](https://indieblog.page/suggest) 填写博客主页或 RSS/Atom 地址，例如 `https://example.com/feed.xml`（仅为演示地址）。如果自动识别失败，先检查订阅源是否有效，再填写准确的订阅源 URL。随后在目录中搜索博客，确认收录状态及链接。若选择 Curlie，则先浏览对应主题和语言分类，按其[提交指南](https://curlie.org/docs/en/add.html) 建议一个最相关的分类，由编辑审核。两种提交方式不同，但都应从读者真正能够发现和使用内容的角度出发。
 
 ## 八、如何管理和维护目录提交记录？
 
