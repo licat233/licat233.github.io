@@ -16,6 +16,8 @@ jobs:
         working-directory: astro
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -24,6 +26,16 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm run check
+      - name: Prepare IndexNow URL batch
+        env:
+          INDEXNOW_BASE_SHA: ${{ github.event.before }}
+          INDEXNOW_HEAD_SHA: ${{ github.sha }}
+        run: node scripts/generate-indexnow-urls.mjs "$INDEXNOW_BASE_SHA" "$INDEXNOW_HEAD_SHA" "$RUNNER_TEMP/indexnow-urls.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-url-batch
+          path: ${{ runner.temp }}/indexnow-urls.json
+          retention-days: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -42,3 +54,19 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  notify-indexnow:
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-url-batch
+          path: indexnow-batch
+      - name: Submit changed URLs to IndexNow
+        run: node astro/scripts/submit-indexnow.mjs indexnow-batch/indexnow-urls.json
