@@ -2,6 +2,8 @@
 title: "网站 SEO/GEO 基础指南：从搜索可见性到 AI 搜索"
 date: 2026-10-29 12:00:00 +0800
 description: "这是一份面向个人站、内容站和企业网站的 SEO/GEO 入门指南，从搜索引擎如何发现、抓取和理解网页讲起，逐步说明关键词与搜索意图、内容质量、URL 结构、内部链接、结构化数据和 AI 搜索可见性，适合建立完整的网站优化基础。"
+seo_description: "从搜索引擎抓取和索引讲起，学习关键词与搜索意图、标题和元描述长度、URL 结构、内部链接、结构化数据及 AI 搜索可见性的优化方法。"
+translation_url: /en/blog/website-seo-geo-basics/
 ---
 
 SEO 并不是把网站的技术评分刷到满分，GEO 也不是给页面添加几段“专门写给 AI 的话”。两者最终都在解决同一个问题：**让真正需要这些信息的人或系统能够发现、理解并信任你的内容。**
@@ -117,44 +119,98 @@ SEO 并不是把网站的技术评分刷到满分，GEO 也不是给页面添加
 
 ### 1. Title：明确告诉读者这页讲什么
 
-每个重要页面都应该有与正文一致、能区分其他页面的 HTML Title。标题应自然、具体，不要机械堆砌关键词。
+每个重要页面都应该有与正文一致、能区分其他页面的 HTML Title（SEO 标题）。它通常是搜索结果中最显眼的文字。标题应自然、具体，优先写清页面主题、核心关键词和有实际价值的区分信息，不要机械堆砌关键词。
 
-例如：
-
-- 不够明确：`技术知识分享 | 首页`
-- 更明确：`GitHub Pages 部署教程：从仓库到网站上线`
-
-**Google 没有规定所有 Title 必须少于 60 个字符。** 60 字符可以作为某些团队的编辑参考值，但搜索结果标题还受像素宽度、设备、查询和 Google 自行生成标题等因素影响。
+例如，用户想学习如何部署静态网站，“网站部署”虽然简短，却没有说明是静态网站还是其他类型的网站，也没有告诉用户能学到哪些内容。写清仓库配置、域名绑定和故障排查，读者才能更容易判断这篇教程是否适合自己。
 
 ### 2. Meta Description：用一两句话描述页面价值
 
-Description 应该概括页面能帮助读者完成什么。它可能影响搜索结果摘要的表达，但 Google 不保证原样展示，也不能把它当作直接排名按钮。
+Meta Description（SEO 元描述）应该概括页面能帮助读者完成什么，补充标题无法容纳的关键信息，而不是简单重复标题。它可能影响搜索结果摘要的表达，但 Google 不保证原样展示，也不能把它当作直接排名按钮。
 
-160 字符同样是常见的内部编辑目标，**不是 Google 的统一强制限制**。
+例如，“了解网站部署方法。”虽然没有超过字符上限，却没有交代部署对象、主要步骤或读者能得到什么帮助。一个更充分的描述可以告诉读者，这篇教程会从创建代码仓库讲到发布流程、自定义域名和常见错误排查。
 
-### 3. H1、H2、H3：让文章按内容逻辑组织
+### 3. Title 和 Meta Description 的合理字符长度区间
 
-通常使用一个清楚的主 H1，再以 H2、H3 分层组织正文。不要为了视觉字号而随意改变标题语义，也不要为了所谓 SEO 固定插入大量小节。
+| SEO 项目 | 英文推荐长度 | 中文推荐长度 |
+| --- | --- | --- |
+| Title | 50–60 字符 | 25–30 字符 |
+| Meta Description | 120–155 字符 | 60–80 字符 |
 
-### 4. AI 生成元数据时，用代码核对长度
+以上区间包括上下限，统计完整 HTML Title（包括模板自动追加的站点名称）、Meta Description 中的所有字符，包括空格、标点和数字。中文混合英文时也要检查实际显示宽度。
 
-AI 适合提出候选文案，但不适合依赖目测准确统计字符。若网站自行采用 Title ≤60、Description ≤160 的编辑规范，可用 Python 做实际校验：
+**不超过上限，不等于符合 SEO 编辑规范。** 为普通文章页、产品页和服务页编写元数据时，应默认满足合理区间，而不是以尽可能短为目标。AI 生成的文案也必须同时检查下限和上限。
+
+- **低于下限**：检查是否遗漏了页面主题、适用对象、应用场景、关键特点或读者能够获得的价值，补充真正有用的信息。
+- **位于区间内**：通过字符长度检查，但仍须检查准确性、自然程度、搜索意图和实际显示宽度。
+- **超过上限**：删除重复和冗余表达，把最重要的信息放在前面，避免重要内容在搜索结果中被截断。
+
+例如，以下是同一篇静态网站部署教程的三种写法：
+
+| 长度情况 | 中文 Title | 英文 Title |
+| --- | --- | --- |
+| 过短 | 网站部署（4 字符） | Website Setup（13 字符） |
+| 合理 | 静态网站部署教程：从仓库配置到域名绑定与常见故障排查（26 字符） | Deploy a Static Website: Repository, Domain and Setup（53 字符） |
+| 过长 | 静态网站部署完整入门教程：从创建代码仓库、配置自动发布流程到绑定自定义域名及解决各种常见部署错误（48 字符） | Complete Beginner's Guide to Deploying a Static Website with Repository Configuration, Custom Domains and Troubleshooting（121 字符） |
+
+Meta Description 同样需要区分过短、合理和过长：
+
+| 长度情况 | 中文示例 |
+| --- | --- |
+| 过短 | 了解网站部署方法。（9 字符） |
+| 合理 | 学习如何部署静态网站，从创建代码仓库、配置发布流程到绑定自定义域名，并了解常见错误的排查方法，帮助初学者顺利完成网站上线。（61 字符） |
+| 过长 | 学习如何部署静态网站，从创建代码仓库、配置发布流程到绑定自定义域名，并了解常见错误的排查方法，帮助初学者顺利完成网站上线。本教程还将为初学者详细介绍静态网站部署过程中涉及的各类配置。（91 字符） |
+
+| 长度情况 | 英文示例 |
+| --- | --- |
+| 过短 | Learn how to deploy a website.（30 字符） |
+| 合理 | Learn how to deploy a static website, configure its repository and publishing workflow, connect a custom domain, and troubleshoot common setup errors.（150 字符） |
+| 过长 | Learn how to deploy a static website, configure its repository and publishing workflow, connect a custom domain, and troubleshoot common setup errors. This beginner's guide also provides detailed information about all kinds of deployment configuration.（252 字符） |
+
+这里的示例假设标题没有额外站点名称。实际发布时，如果模板自动追加站点名称，应预留其长度。
+
+**这些区间是实用的编辑标准，不是 Google 的排名门槛。** Google 对 Title 和 Meta Description 没有固定字符上限，搜索结果会根据设备宽度等因素截断内容，也可能重新生成标题或摘要。英文区间参考 Semrush 的 50–60 字符标题建议、Yoast 的 120–156 字符元描述检查，以及 Screaming Frog 的过长、过短审计提示；中文区间考虑汉字通常比拉丁字母占用更大显示宽度，是近似的编辑建议，并非这些工具或 Google 发布的统一中文标准。
+
+字符数只是便于自动检查的参考，不能替代实际展示宽度。应预览电脑和手机搜索结果的显示效果，尤其是中英文混排、宽字符和品牌后缀；预览也不能保证 Google 的实际展示完全相同。首页、联系页等确实适合短标题的特殊页面可以例外，但应有明确理由，不能让 AI 默认以例外为标准。不要为了凑够下限添加无关词汇，也不要为了达到上限删除必要信息。
+
+参考：[Google 标题链接](https://developers.google.com/search/docs/appearance/title-link)、[Google 搜索摘要](https://developers.google.com/search/docs/appearance/snippet)、[Semrush SEO 基础教程](https://www.semrush.com/blog/seo-basics/)、[Yoast 元描述指南](https://yoast.com/meta-descriptions/)、[Screaming Frog SEO Spider 审计说明](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/)。
+
+### 4. H1、H2、H3：让文章按内容逻辑组织
+
+通常使用一个清楚的主 H1，再以 H2、H3 分层组织正文。不要为了视觉字号而随意改变标题语义，也不要为了所谓 SEO 固定插入大量小节。上述长度区间针对 HTML Title 和 Meta Description，不是 H1、H2 或 H3 的字数限制。
+
+### 5. AI 生成元数据时，用代码同时核对上下限
+
+AI 适合提出候选文案，但不适合依赖目测准确统计字符。用 Python 对最终输出的完整标题和描述进行双向校验：
 
 ```python
-title = "GitHub Pages 部署教程：从仓库到网站上线"
-description = "了解使用 GitHub Pages 部署静态网站的主要步骤，以及常见配置问题。"
+limits = {
+    "en": {"title": (50, 60), "description": (120, 155)},
+    "zh": {"title": (25, 30), "description": (60, 80)},
+}
 
-title_limit = 60
-description_limit = 160
+def validate_metadata(lang, title, description):
+    for field, value in (("title", title), ("description", description)):
+        minimum, maximum = limits[lang][field]
+        length = len(value)
+        if not minimum <= length <= maximum:
+            raise ValueError(
+                f"{field}: {length} characters; expected {minimum}–{maximum}"
+            )
+        print(f"{field}: {length} characters — PASS")
 
-assert len(title) <= title_limit, "请重新改写 Title"
-assert len(description) <= description_limit, "请重新改写 Description"
-
-print("Title:", len(title))
-print("Description:", len(description))
+validate_metadata(
+    "zh",
+    "静态网站部署教程：从仓库配置到域名绑定与常见故障排查",
+    "学习如何部署静态网站，从创建代码仓库、配置发布流程到绑定自定义域名，并了解常见错误的排查方法，帮助初学者顺利完成网站上线。",
+)
+validate_metadata(
+    "en",
+    "Deploy a Static Website: Repository, Domain and Setup",
+    "Learn how to deploy a static website, configure its repository and publishing workflow, connect a custom domain, and troubleshoot common setup errors.",
+)
 ```
 
-程序负责判断是否超限，作者负责保证文案准确自然；不要使用字符串切片生硬截断。模板可能自动添加站点名称，因此最终仍需核对生成 HTML 中的完整标题和描述。
+只要任一字段低于下限或超过上限，便不应直接通过常规长度检查。先根据页面实际内容重新编写，再运行代码，直到通过检查。程序负责判断长度，作者负责保证信息准确、表达自然；不要使用字符串切片生硬截断，也不要用空话填充字符。模板可能自动添加站点名称，因此发布前仍需核对生成 HTML 中的完整标题和描述。
 
 另外，Python 的 `len()` 统计 Unicode 码位数量，和搜索结果的实际像素宽度、某些 Emoji 的视觉字符数不是一回事。
 
@@ -374,6 +430,7 @@ Schema.org 的结构化数据可帮助搜索引擎识别某些内容类型。常
 - [ ] 页面解决一个明确的用户问题，内容与标题一致。
 - [ ] 事实、数据、截图和案例有可靠依据；推断与事实已区分。
 - [ ] Title、Description、H1 具体且自然，没有刻意堆词。
+- [ ] 使用程序核对最终 HTML Title 和 Meta Description 的字符数，按语言同时检查合理下限和上限；检查实际显示宽度，特殊页面的例外应有明确理由。
 - [ ] 页面在电脑和手机上都能完整阅读。
 - [ ] 正文、图片、代码和相关链接显示正常。
 - [ ] 规范 URL、Canonical、Sitemap 与站内链接互相一致。
