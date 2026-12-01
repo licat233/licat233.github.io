@@ -179,7 +179,7 @@ For a website that is already operating, review the Performance report in Google
 
 Google explains that the report can show clicks, impressions, click-through rate, and average position by search query and page. This helps you understand the terms people actually use to reach the site and whether a product page has already gained exposure for relevant searches.
 
-Reference: [Google Search Console: Performance report](https://support.google.com/webmasters/answer/7576553?hl=en).
+Reference: [Google Search Console: Performance report](https://support.google.com/webmasters/answer/10268906?hl=en).
 
 Remember that Search Console reports the search performance the website has already received. It is not a complete database of market search volume. If a query does not appear, that does not prove nobody searches for it. Search-volume and difficulty figures from other tools should also be treated as estimates, not as proof that a keyword is relevant to the product.
 
@@ -576,7 +576,7 @@ This guide prioritizes official platform and search-engine documentation. Use th
 4. [Google Merchant Center: Title and Structured Title](https://support.google.com/merchants/answer/6324415?hl=en)  
    Product Feed title length, product accuracy, variant identification, and requirements for AI-generated titles.
 
-5. [Google Search Console: Performance Report](https://support.google.com/webmasters/answer/7576553?hl=en)  
+5. [Google Search Console: Performance Report](https://support.google.com/webmasters/answer/10268906?hl=en)  
    How to use query, page, click, impression, click-through-rate, and average-position data.
 
 **Scope:** MIC's product-name recommendations apply to the MIC marketplace field. Google Search Central's title and snippet guidance applies to webpage presentation in Google organic search. Google Merchant Center's title requirements apply to product data Feeds. The 8–12-word target in this guide is an editorial recommendation for practical naming, not a Google ranking rule or a mandatory limit for every platform.

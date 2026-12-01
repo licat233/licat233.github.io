@@ -99,7 +99,7 @@ For real storefronts and service-area businesses. Check eligibility against actu
 
 | Platform / official entry | Audience and market | Fees and submission rules |
 |---|---|---|
-| [Google Business Profile](https://business.google.com/) | Supported markets; storefronts, service-area businesses | Free; claim or create and verify; [business eligibility rules](https://support.google.com/business/answer/13763036) apply |
+| [Google Business Profile](https://support.google.com/business/answer/2911778?hl=en) | Supported markets; storefronts, service-area businesses | Free; claim or create and verify; [business eligibility rules](https://support.google.com/business/answer/13763036) apply |
 | [Bing Places](https://www.bing.com/forbusiness/help/createYourListing?setlang=en-US) | Supported markets; local businesses | Free basic listing; claim or create and verify; regional features vary |
 | [Apple Business](https://business.apple.com/) | Apple service markets; brands and locations | Basic brand and location management; follow account verification; check fees for other services |
 | [Yelp](https://biz.yelp.com/) | Yelp-active markets; dining and local services | Free claim; manage profiles and reviews; ads extra |
@@ -210,7 +210,7 @@ Create a reusable information sheet. The following is a fictional industrial lig
 | Category | Industrial Suppliers / LED Lighting Components |
 | Description | Manufacturer of LED lighting components for retail displays and commercial interiors, with custom product design and OEM manufacturing services. |
 | Market | International B2B customers |
-| Contact | sales@example.com (example) |
+| Contact | <!--email_off-->sales@example.com<!--/email_off--> (example) |
 | Supporting material | Genuine product photos, specifications, factory address and verifiable certifications, where applicable |
 
 For a personal blog, the sheet should contain the blog name, topic, URL, valid RSS or Atom feed, language and a short description. You do not need company credentials and should not enter a fictitious business address.
@@ -239,7 +239,7 @@ If a submission is declined, read the reason and correct the information. If a p
 
 ### A personal blog submission example
 
-Suppose you run a personal blog called Home Lab Notes, covering Linux, self-hosting and open-source software tutorials. Start by entering the blog homepage or RSS/Atom address in the [indieblog.page submission form](https://indieblog.page/suggest), such as https://example.com/feed.xml (a demonstration URL only). If automatic detection fails, check that the feed is valid and enter its exact URL. Then search the directory to check whether the blog is listed and the link works. If you choose Curlie instead, browse the relevant topic and language categories first and suggest the single most relevant category according to its [submission guidelines](https://curlie.org/docs/en/add.html), for editorial review. The two submission methods differ, but both start from how readers can actually discover and use the content.
+Suppose you run a personal blog called Home Lab Notes, covering Linux, self-hosting and open-source software tutorials. Start by entering the blog homepage or RSS/Atom address in the [indieblog.page submission form](https://indieblog.page/suggest), such as `https://example.com/feed.xml` (a demonstration URL only). If automatic detection fails, check that the feed is valid and enter its exact URL. Then search the directory to check whether the blog is listed and the link works. If you choose Curlie instead, browse the relevant topic and language categories first and suggest the single most relevant category according to its [submission guidelines](https://curlie.org/docs/en/add.html), for editorial review. The two submission methods differ, but both start from how readers can actually discover and use the content.
 
 ## 8. Manage and maintain directory listings
 
