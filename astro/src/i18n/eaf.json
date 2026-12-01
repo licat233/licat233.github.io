@@ -233,8 +233,8 @@
     "securityGraphicNote": "Illustrative enterprise governance boundary.",
     "clientLabel": "AI applications and assistants",
     "diagramFoundation": "EAF · Enterprise AI Foundation",
-    "diagramKnowledgeNote": "Organizational expertise and information",
+    "diagramKnowledgeNote": "Shared knowledge & expertise",
     "diagramBusiness": "Business resources",
-    "diagramBusinessNote": "Materials, workflows and work products"
+    "diagramBusinessNote": "Materials & workflows"
   }
 }
