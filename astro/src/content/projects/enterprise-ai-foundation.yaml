@@ -3,8 +3,8 @@ order: 1
 featured_rank: 1
 featured_zh_url: "/eaf/"
 featured_en_url: "/en/eaf/"
-featured_zh_description: "面向企业的 AI 基础设施，连接 AI 应用、企业知识与业务资源。"
-featured_en_description: "An enterprise AI foundation connecting AI applications with organizational knowledge and business resources."
+featured_zh_description: "面向企业的 AI 基础设施，连接 AI 应用、企业知识、业务资料与日常工作流程。"
+featured_en_description: "An enterprise AI foundation connecting AI applications with organizational knowledge and business resources across everyday team workflows."
 featured_tags: ["Enterprise AI", "Knowledge", "Governance"]
 featured_meta: ["Independent foundation", "Active development"]
 zh_url: "/eaf/"
