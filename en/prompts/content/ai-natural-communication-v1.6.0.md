@@ -478,6 +478,8 @@ During review, consider the practical effect: Does this passage offer new inform
 
 ### Principle 15: Preserve teaching content so beginners can actually learn
 
+**Do not turn teaching materials into revision outlines. Teaching materials help people learn new knowledge; revision outlines help people review knowledge they have already mastered. Do not confuse the two.**
+
 **The value of teaching material is helping people who have not yet mastered a subject understand and use it, not merely helping knowledgeable readers recall conclusions quickly.**
 
 AI often already knows the subject it is explaining, so it may write from the perspective of someone who has mastered it. A single sentence may seem sufficient to AI, making the source's examples, analogies, and explanations appear redundant. Beginners, however, often need precisely those details to understand what a conclusion means, why it is true, and how to apply it.
