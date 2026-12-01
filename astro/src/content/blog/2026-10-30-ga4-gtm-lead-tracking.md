@@ -64,7 +64,7 @@ window.dataLayer.push({
 
 以下步骤假设网站在成功提交后发送的自定义事件名为 `inquiry_success`。
 
-1. 打开 [Google 跟踪代码管理器](https://tagmanager.google.com/)。
+1. 打开 [Google 跟踪代码管理器](https://marketingplatform.google.com/about/tag-manager/)。
 2. 选择对应网站的容器，进入**工作区**。
 3. 点击左侧 **触发器**，再点击 **新建**。
 4. 为触发器命名，例如：

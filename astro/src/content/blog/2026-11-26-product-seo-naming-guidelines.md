@@ -177,7 +177,7 @@ MIC 官方教程提到的组成信息可以拆成六类。它们是可选的信�
 
 官方说明该报告可以按搜索查询和页面查看点击、展示、点击率及平均排名等数据。这些数据可以帮助判断用户实际用什么词找到网站，以及某个产品页面是否已经获得相关搜索曝光。
 
-参考：[Google Search Console：搜索结果效果报告](https://support.google.com/webmasters/answer/7576553?hl=zh-CN)。
+参考：[Google Search Console：搜索结果效果报告](https://support.google.com/webmasters/answer/10268906?hl=zh-Hans)。
 
 需要注意：Search Console 展示的是网站已经获得的搜索表现，不是完整的市场搜索量数据库。没有出现某个查询，不代表市场上没人搜索它；工具给出的搜索量和难度也应作为参考，而不是产品相关性的证明。
 
@@ -330,7 +330,7 @@ Google Merchant Center 的商品标题字段上限为 150 个字符。官方要�
 
 这与 Google 自然搜索中的 HTML Title 是两个不同字段，不要把 150 字符上限误认为独立站 SEO Title 的长度规则。
 
-参考：[Google Merchant Center：Title 和 Structured Title](https://support.google.com/merchants/answer/6324415?hl=zh-CN)。
+参考：[Google Merchant Center：Title 和 Structured Title](https://support.google.com/merchants/answer/6324415?hl=zh-Hans)。
 
 ## 八、H1、SEO Title、Meta Description 和商品 Feed 的正确分工
 
@@ -571,10 +571,10 @@ for name, value in fields.items():
 3. [Google Search Central：控制搜索结果摘要](https://developers.google.com/search/docs/appearance/snippet)  
    搜索摘要的生成方式、Meta Description 的作用和长度说明。
 
-4. [Google Merchant Center：Title 和 Structured Title](https://support.google.com/merchants/answer/6324415?hl=zh-CN)  
+4. [Google Merchant Center：Title 和 Structured Title](https://support.google.com/merchants/answer/6324415?hl=zh-Hans)  
    商品 Feed 标题的字符限制、商品准确性、变体区分和 AI 生成标题要求。
 
-5. [Google Search Console：搜索结果效果报告](https://support.google.com/webmasters/answer/7576553?hl=zh-CN)  
+5. [Google Search Console：搜索结果效果报告](https://support.google.com/webmasters/answer/10268906?hl=zh-Hans)  
    查询、页面、点击、展示、点击率和平均排名等数据的使用方法。
 
 **适用范围说明：** MIC 的产品名称建议适用于 MIC 平台字段；Google Search Central 的标题和摘要说明适用于 Google 自然搜索中的网页展示；Google Merchant Center 的商品标题规则适用于商品数据 Feed。本文的 8–12 个单词优先目标属于命名执行建议，不是 Google 的排名规则，也不应被理解为所有平台的硬性限制。

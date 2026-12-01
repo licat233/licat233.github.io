@@ -99,7 +99,7 @@ GEO（Generative Engine Optimization，生成式引擎优化）关注内容在 A
 
 | 平台及官方入口 | 适用对象与市场 | 费用及提交规则 |
 |---|---|---|
-| [Google Business Profile](https://business.google.com/) | 支持地区；门店、上门服务 | 免费；认领或创建并验证，须符合[商家资格要求](https://support.google.com/business/answer/13763036) |
+| [Google Business Profile](https://support.google.com/business/answer/2911778?hl=zh-Hans) | 支持地区；门店、上门服务 | 免费；认领或创建并验证，须符合[商家资格要求](https://support.google.com/business/answer/13763036) |
 | [Bing Places](https://www.bing.com/forbusiness/help/createYourListing?setlang=en-US) | 支持地区；本地企业 | 基础资料免费；认领或创建并验证，地区功能不同 |
 | [Apple Business](https://business.apple.com/) | Apple 服务覆盖市场；品牌与地点 | 基础品牌与地点管理；按账户提示验证，具体服务费用另查 |
 | [Yelp](https://biz.yelp.com/) | Yelp 活跃市场；餐饮和本地服务 | 免费认领；管理资料和评价，广告另收费 |

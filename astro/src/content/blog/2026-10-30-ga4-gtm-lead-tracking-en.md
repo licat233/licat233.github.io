@@ -64,7 +64,7 @@ This approach depends on the page's structure. Tracking can break if the success
 
 The following steps assume that the website pushes the custom event `inquiry_success` after a successful submission.
 
-1. Open [Google Tag Manager](https://tagmanager.google.com/).
+1. Open [Google Tag Manager](https://marketingplatform.google.com/about/tag-manager/).
 2. Select your website's container and open the **Workspace**.
 3. Select **Triggers** in the left sidebar, then click **New**.
 4. Give the trigger a descriptive name, such as:

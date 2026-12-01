@@ -636,7 +636,7 @@ YouTube 兼有搜索、首页推荐、相关推荐和 Shorts 等入口。搜索�
 
 #### 4.1 平台定位
 
-TikTok 以个性化兴趣推荐见长，也有搜索功能。[TikTok 官方说明](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content)介绍了观看、跳过、点赞、分享、搜索等行为，以及内容信息和用户信息对推荐的影响。观看时长不是单独决定流量的因素。运营人员应该让真正对产品有兴趣的人能够看懂内容，并愿意继续看。
+TikTok 以个性化兴趣推荐见长，也有搜索功能。[TikTok 官方说明](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content/)介绍了观看、跳过、点赞、分享、搜索等行为，以及内容信息和用户信息对推荐的影响。观看时长不是单独决定流量的因素。运营人员应该让真正对产品有兴趣的人能够看懂内容，并愿意继续看。
 
 B2B 企业可以做 TikTok，但不能用传统企业宣传片的方式做。
 
@@ -2456,7 +2456,7 @@ B2B 询盘应尽量收集：
 
 本文的运营策略、建议频率、素材评分及预算示例属于实战方法和经验性建议，并非平台保证流量或转化的规则。平台功能、可用指标、广告目标及数据权限会随地区、账号和更新变化。以下官方资料用于核对推荐机制及投放功能（2026 年 11 月 19 日查阅）：
 
-- [TikTok：How TikTok recommends content](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content)
+- [TikTok：How TikTok recommends content](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content/)
 - [YouTube：Performance FAQ and troubleshooting](https://support.google.com/youtube/answer/141805?hl=en)
 - [YouTube：关于推荐系统的说明](https://support.google.com/youtube/answer/16559651?hl=en)
 - [Meta：Facebook 和 Instagram 推荐系统说明](https://ai.meta.com/blog/how-ai-powers-experiences-facebook-instagram-system-cards/)

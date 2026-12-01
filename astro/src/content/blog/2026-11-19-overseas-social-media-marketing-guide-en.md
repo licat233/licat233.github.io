@@ -629,7 +629,7 @@ The most important purpose of a factory video is not simply to prove that the co
 
 #### 4.1 Platform positioning
 
-TikTok is known for personalized interest-based recommendations, and it also has a search function. [TikTok's official explanation](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content) describes how viewing, skipping, liking, sharing, searching, content information, and user information can affect recommendations. Watch time is not the only factor that determines distribution. The goal is to make content understandable and interesting to people who may genuinely care about the product.
+TikTok is known for personalized interest-based recommendations, and it also has a search function. [TikTok's official explanation](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content/) describes how viewing, skipping, liking, sharing, searching, content information, and user information can affect recommendations. Watch time is not the only factor that determines distribution. The goal is to make content understandable and interesting to people who may genuinely care about the product.
 
 B2B companies can use TikTok, but they should not simply upload traditional corporate promotional videos.
 
@@ -2455,7 +2455,7 @@ Its ultimate goal is:
 
 The operating methods, suggested publishing frequencies, content scoring, and budget examples in this guide are practical recommendations and experience-based guidance. They are not platform rules that guarantee reach or conversions. Platform features, available metrics, advertising objectives, and data permissions may change by region, account, and product updates. The following official resources were used to check recommendation systems and advertising features (reviewed on November 19, 2026):
 
-- [TikTok: How TikTok recommends content](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content)
+- [TikTok: How TikTok recommends content](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content/)
 - [YouTube: Performance FAQ and troubleshooting](https://support.google.com/youtube/answer/141805?hl=en)
 - [YouTube: How YouTube recommendations work](https://support.google.com/youtube/answer/16559651?hl=en)
 - [Meta: How Facebook and Instagram recommendation systems work](https://ai.meta.com/blog/how-ai-powers-experiences-facebook-instagram-system-cards/)

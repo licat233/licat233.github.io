@@ -48,7 +48,7 @@
       "zh-CN": "Claude"
     },
     "aliases": [],
-    "url": "https://claude.ai/",
+    "url": "https://claude.ai/login",
     "description": {
       "en": "Anthropic’s AI assistant for writing, research, analysis and software development.",
       "zh-CN": "Anthropic 推出的 AI 助手，适用于写作、研究、分析与软件开发。"
@@ -535,7 +535,7 @@
       "zh-CN": "Google AI Studio"
     },
     "aliases": [],
-    "url": "https://aistudio.google.com/prompts/new_chat",
+    "url": "https://aistudio.google.com/welcome",
     "description": {
       "en": "A browser-based workspace for prototyping with Google AI models and APIs.",
       "zh-CN": "在浏览器中体验 Google AI 模型并构建 API 原型的开发环境。"
@@ -2258,7 +2258,7 @@
       "zh-CN": "Google 跟踪代码管理器"
     },
     "aliases": [],
-    "url": "https://tagmanager.google.com/",
+    "url": "https://marketingplatform.google.com/about/tag-manager/",
     "description": {
       "en": "Manage website and app measurement tags without editing site code for every change.",
       "zh-CN": "无需每次修改网站代码即可管理网站与应用的衡量标签。"

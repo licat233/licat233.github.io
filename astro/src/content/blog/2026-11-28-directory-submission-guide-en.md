@@ -99,7 +99,7 @@ For real storefronts and service-area businesses. Check eligibility against actu
 
 | Platform / official entry | Audience and market | Fees and submission rules |
 |---|---|---|
-| [Google Business Profile](https://business.google.com/) | Supported markets; storefronts, service-area businesses | Free; claim or create and verify; [business eligibility rules](https://support.google.com/business/answer/13763036) apply |
+| [Google Business Profile](https://support.google.com/business/answer/2911778?hl=en) | Supported markets; storefronts, service-area businesses | Free; claim or create and verify; [business eligibility rules](https://support.google.com/business/answer/13763036) apply |
 | [Bing Places](https://www.bing.com/forbusiness/help/createYourListing?setlang=en-US) | Supported markets; local businesses | Free basic listing; claim or create and verify; regional features vary |
 | [Apple Business](https://business.apple.com/) | Apple service markets; brands and locations | Basic brand and location management; follow account verification; check fees for other services |
 | [Yelp](https://biz.yelp.com/) | Yelp-active markets; dining and local services | Free claim; manage profiles and reviews; ads extra |
