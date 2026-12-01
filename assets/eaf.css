@@ -102,3 +102,8 @@ body.eaf-page .seo-breadcrumbs [aria-current=page]{color:var(--eaf-ink)}
 @media(max-width:760px){.eaf-foundation-figure{margin-top:32px}.eaf-client-names{font-size:clamp(17px,5vw,24px)}.eaf-resource-stage{grid-template-columns:1fr;gap:25px}.eaf-channel-grid{gap:20px}.eaf-use{grid-template-columns:1fr;gap:10px;padding:26px 0}.eaf-use ol.eaf-workflow-visual{margin-top:18px}.eaf-scope-figure{margin-inline:auto}}
 
 .eaf-channel-grid .eaf-channel h3{font-size:clamp(23px,2.6vw,32px)}
+
+/* EAF deployment architecture: personal AI accounts connect to the three existing core components. */
+.eaf-architecture-svg .eaf-architecture-node{fill:transparent;stroke:currentColor;stroke-opacity:.28;stroke-width:1.2}
+.eaf-architecture-svg .eaf-architecture-node--accent{stroke:var(--eaf-accent);stroke-opacity:.85}
+.eaf-architecture-svg .eaf-architecture-note{font-size:13.5px;font-weight:500;letter-spacing:0;opacity:.82}
