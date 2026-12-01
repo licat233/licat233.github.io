@@ -79,7 +79,7 @@ test.describe('Resources compact bookmark directory', () => {
     });
     expect(preservedSearchChrome).toBe(true);
     await expect(page.locator('#rd-results .rd-card:visible').first()).toHaveAttribute('data-resource-id', claude.id);
-    await expect(claudeCard.locator('.rd-card-title')).toHaveAttribute('href', 'https://claude.ai/');
+    await expect(claudeCard.locator('.rd-card-title')).toHaveAttribute('href', 'https://claude.ai/login');
 
     const popupPromise = page.waitForEvent('popup', { timeout: 500 }).catch(() => null);
     await search.press('Enter');
