@@ -252,7 +252,7 @@
     "diagramNas": "NAS",
     "diagramNasMounts": "Department SMB automounts",
     "diagramNasAcl": "NAS SMB + ACL",
-    "diagramNasPermission": "NAS-enforced file permissions",
+    "diagramNasPermission": "NAS-enforced permissions",
     "diagramKnowledgeAccess": "knowledge.py",
     "diagramKnowledgeBase": "Company Knowledge",
     "diagramKnowledgeHost": "Knowledge host"
