@@ -3,11 +3,11 @@ order: 1
 featured_rank: 1
 featured_zh_url: "/eaf/"
 featured_en_url: "/en/eaf/"
-featured_zh_description: "以 RDC、NAS/SMB 和 WeKnora 构建企业 AI 办公底座，连接个人 AI 账户、企业文件与共享知识，并由基础设施执行实际权限。"
-featured_en_description: "An enterprise AI foundation built on RDC, NAS/SMB and WeKnora, connecting personal AI accounts to files and shared knowledge under real access controls."
+featured_zh_description: "RDC、NAS/SMB、WeKnora 连接个人 AI 与企业文件、知识。"
+featured_en_description: "An AI-independent foundation built on RDC, NAS/SMB and WeKnora for enterprise files, knowledge and access."
 featured_tags: ["Enterprise AI", "Data Governance", "Knowledge"]
 featured_meta: ["Self-hosted", "Active development"]
 zh_url: "/eaf/"
 en_url: "/en/eaf/"
-zh_description: "以 RDC、NAS/SMB 和 WeKnora 构建企业 AI 办公底座，连接 AI 应用、原始文件与共享知识。"
-en_description: "Enterprise AI infrastructure built on RDC, NAS/SMB and WeKnora for AI applications, source files and shared knowledge."
+zh_description: "RDC、NAS/SMB、WeKnora 构成 EAF。"
+en_description: "Enterprise AI infrastructure for files and knowledge, built on RDC, NAS/SMB and WeKnora."
