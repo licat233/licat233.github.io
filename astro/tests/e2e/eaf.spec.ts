@@ -10,7 +10,7 @@ for(const locale of ['zh','en'] as const){
      const crop=await page.locator('.eaf-sculpture').evaluate(el=>{const a=el.getBoundingClientRect();return [...el.querySelectorAll('.eaf-plate')].map(p=>{const b=p.getBoundingClientRect();return Math.max(a.top-b.top,b.bottom-a.bottom,a.left-b.left,b.right-a.right)})});
      expect(Math.max(...crop)).toBeLessThanOrEqual(2);
      await expect(page.locator('.eaf-architecture-svg[role="img"]')).toHaveCount(1);
-     await expect(page.locator('.eaf-architecture-svg text')).toHaveCount(7);
+     await expect(page.locator('.eaf-architecture-svg text')).toHaveCount(12);
      await expect(page.locator('.eaf-architecture-svg')).toHaveAccessibleName(locale==='zh'?/EAF 逻辑架构/:/EAF logical architecture/);
      const diagram=await page.locator('.eaf-architecture-svg').evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('text')].every(n=>{const b=n.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1&&b.top>=box.top-1&&b.bottom<=box.bottom+1})});
      expect(diagram).toBe(true);
@@ -19,12 +19,12 @@ for(const locale of ['zh','en'] as const){
      await expect(page.locator('main a[href*="/eao"]')).toHaveCount(0);
      await expect(page.locator('main')).not.toContainText(/EAO|历史项目|Historical EAO project|尚待验收|仍需全面验收|comprehensive acceptance|reference deployment|参考部署/i);
      await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveCount(1);
-     await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveText(locale==='zh'?'AI 客户端':'AI clients');
+     await expect(page.locator('.eaf-foundation-figure .eaf-client-names span')).toHaveText(locale==='zh'?'员工个人 ChatGPT 账户（ARMOR 当前部署）':"Personal ChatGPT accounts (ARMOR's current deployment)");
      await expect(page.locator('.eaf-foundation-symbol')).toBeVisible();
      await expect(page.locator('.eaf-workflow-visual svg')).toHaveCount(9);
      await expect(page.locator('.eaf-scope-svg[role="img"]')).toHaveCount(1);
      await expect(page.locator('#status, a[href="#status"], .eaf-status, .eaf-status-grid')).toHaveCount(0);
-     await expect(page.locator('#faq details')).toHaveCount(5);
+     await expect(page.locator('#faq details')).toHaveCount(6);
      const dims=await page.evaluate(()=>{const n=document.querySelector('.site-header')!.getBoundingClientRect();const b=document.querySelector('.seo-breadcrumbs li')!.getBoundingClientRect();return {width:document.documentElement.scrollWidth,nav:n.bottom,crumb:b.top}});
      expect(dims.width).toBeLessThanOrEqual(width+1);expect(dims.crumb).toBeGreaterThanOrEqual(dims.nav-1);
      await page.locator('#faq summary').first().click();await expect(page.locator('#faq details').first()).toHaveAttribute('open','');
@@ -128,12 +128,18 @@ test('EAF uses neutral full-rim glass and no decorative numerical UI',async({pag
  }
 });
 
-test('Public EAF logical diagram contains no implementation details',async({page})=>{
+test('Public EAF architecture explains the deployed components without exposing credentials',async({page})=>{
  for(const lang of ['zh','en']){
   await page.goto(lang==='en'?'/en/eaf/':'/eaf/');
   const diagram=page.locator('.eaf-architecture-svg');
   await expect(diagram).toBeVisible();
-  expect(await page.locator('main').evaluate(el=>el.outerHTML)).not.toMatch(/Shared Project|SMB|Remote Desktop Commander|WeKnora|ACL|OAuth|knowledge\.py|mount path|鉴权流程|凭据/i);
+  const labels=(await diagram.locator('text').allTextContents()).join(' ');
+  for(const term of ['ChatGPT','Custom Instructions','RDC','armor-nas','SMB','ACL','MacStudio','knowledge.py','WeKnora','Company Knowledge']){
+   expect(labels).toContain(term);
+  }
+  const markup=await page.locator('main').evaluate(el=>el.outerHTML);
+  expect(markup).not.toMatch(/eaf-8q3m6v2x|smb:\/\/|\/mnt\/armor\/|password|credential|secret|access[_ -]?key/i);
+  await expect(page.locator('.eaf-channel-grid .eaf-channel')).toHaveCount(3);
   await expect(page.locator('#status, a[href="#status"]')).toHaveCount(0);
  }
 });

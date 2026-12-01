@@ -3,11 +3,11 @@ order: 1
 featured_rank: 1
 featured_zh_url: "/eaf/"
 featured_en_url: "/en/eaf/"
-featured_zh_description: "企业 AI 办公底座，提供知识、资料管理与授权访问能力，不绑定模型或 Agent。"
-featured_en_description: "A model- and agent-independent foundation for enterprise AI-powered work, knowledge, files and governed access."
+featured_zh_description: "以 RDC、NAS/SMB 和 WeKnora 构建企业 AI 办公底座，连接个人 AI 账户、企业文件与共享知识，并由基础设施执行实际权限。"
+featured_en_description: "An enterprise AI foundation built on RDC, NAS/SMB and WeKnora, connecting personal AI accounts to files and shared knowledge under real access controls."
 featured_tags: ["Enterprise AI", "Data Governance", "Knowledge"]
 featured_meta: ["Self-hosted", "Active development"]
 zh_url: "/eaf/"
 en_url: "/en/eaf/"
-zh_description: "企业 AI 办公底座：企业知识、资料管理与授权访问。"
-en_description: "Enterprise AI infrastructure for knowledge, file management and governed resource access."
+zh_description: "以 RDC、NAS/SMB 和 WeKnora 构建企业 AI 办公底座，连接 AI 应用、原始文件与共享知识。"
+en_description: "Enterprise AI infrastructure built on RDC, NAS/SMB and WeKnora for AI applications, source files and shared knowledge."
