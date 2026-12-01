@@ -30,6 +30,8 @@ interface Props {
   contentSchema?: {
     type: 'Article' | 'CreativeWork' | 'SoftwareApplication' | 'SoftwareSourceCode' | 'WebApplication';
     name: string;
+    datePublished?: string;
+    dateModified?: string;
     operatingSystem?: string;
     applicationCategory?: string;
   };
@@ -61,6 +63,8 @@ const contentJsonLd = content ? JSON.stringify({
   description,
   url: contentUrl,
   inLanguage: lang === 'en' ? 'en' : 'zh-CN',
+  ...(content.datePublished ? { datePublished: content.datePublished } : {}),
+  ...(content.dateModified ? { dateModified: content.dateModified } : {}),
   mainEntityOfPage: { '@type': 'WebPage', '@id': contentUrl },
   author: { '@type': 'Person', '@id': origin + '/#person', name: 'Licat', url: origin + '/' },
   ...(content.operatingSystem ? { operatingSystem: content.operatingSystem } : {}),

@@ -1,6 +1,7 @@
 ---
 title: "付费广告入门与实操指南：零基础看懂投放逻辑、后台数据与主流平台"
 date: 2026-11-19 15:10:00 +0800
+updated: "2026-11-24T02:25:44Z"
 lang: zh
 translation_url: /en/blog/paid-advertising-guide/
 description: "这篇付费广告入门指南从常见计费方式讲起，解释 CPT、CPM、CPC、CPA、oCPM 和 eCPM 的区别，并介绍 SEM、信息流、广告联盟、DSP 等渠道。文章还梳理后台数据指标、投放目标和渠道选择方法，帮助初学者理解广告预算如何转化为有效客户。"

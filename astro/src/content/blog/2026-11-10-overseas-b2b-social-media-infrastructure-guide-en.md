@@ -1,6 +1,7 @@
 ---
 title: "Overseas B2B Social Media Operations Infrastructure: A Practical Guide"
 date: 2026-11-10 12:00:00 +0800
+updated: "2026-11-24T02:21:32Z"
 lang: en
 description: "A setup guide for B2B teams covering social accounts, devices, networks, publishing, phone numbers, permissions, security, recovery and team access."
 translation_url: /blog/overseas-b2b-social-media-infrastructure-guide/
