@@ -1,6 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BlogArticle from '../../../layouts/BlogArticle.astro';
+import BlogReadingTools from '../../../components/BlogReadingTools.astro';
+import ArticleActions from '../../../components/blog/ArticleActions.astro';
+import ArticleShare from '../../../components/blog/ArticleShare.astro';
 import { blogSlug, localizedPath, type Lang } from '../../../lib/site';
 import { localePaths } from '../../../lib/locale-routes';
 
@@ -18,4 +21,11 @@ const {post,lang}=Astro.props;
 const {Content,headings}=await render(post);
 const canonical=localizedPath(lang,'blog',blogSlug(post.id));
 ---
-<BlogArticle {lang} {post} {canonical} {headings}><Content /></BlogArticle>
+<BlogArticle {lang} {post} {canonical} {headings}>
+  <Fragment slot="toolbar">
+    <ArticleActions {post} {canonical} />
+    <BlogReadingTools {lang} {canonical} title={post.data.title} />
+  </Fragment>
+  <Content />
+  <ArticleShare slot="share" {post} {canonical} selection={false} />
+</BlogArticle>

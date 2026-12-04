@@ -130,6 +130,7 @@ export function initBlogReadingTools() {
     const top = action('top');
     const hideTop = window.scrollY < 320;
     if (top.hidden !== hideTop) top.hidden = hideTop;
+    root.classList.toggle('brt-scrolled', !hideTop);
     persist(false, measured);
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(renderProgress); }
