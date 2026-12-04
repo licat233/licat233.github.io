@@ -3,6 +3,10 @@ title: "独立站 SEO/GEO 进阶指南：从搜索合规到客户决策工作台
 date: 2026-10-30 12:00:00 +0800
 updated: "2026-11-24T02:25:44Z"
 description: "这篇进阶指南面向已经具备 SEO 基础的网站运营者，进一步讨论如何围绕客户任务组织内容、提升信息增益并支持选型决策。文章涵盖技术资料、决策档案、GEO、询盘质量和轻量实施路径，帮助企业把搜索流量转化为更有价值的业务机会。"
+category: seo-geo
+tags: [seo, geo, b2b-marketing, customer-needs, product-pages, content-strategy]
+series: website-seo-geo
+series_order: 2
 ---
 
 **副标题：** 从搜索合规到 Specification & Decision Workbench——专业事实、采购避险与商业价值

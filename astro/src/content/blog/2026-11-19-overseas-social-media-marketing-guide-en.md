@@ -4,6 +4,8 @@ date: 2026-11-19
 lang: en
 translation_url: /blog/overseas-social-media-marketing-guide/
 description: "A practical B2B guide to overseas social media, platform strategy, content planning, video marketing, paid advertising, analytics, and lead conversion."
+category: digital-marketing
+tags: [social-media, video-marketing, account-management, b2b-marketing, paid-advertising, lead-generation]
 ---
 
 **A practical handbook for B2B exporters starting with social media, video marketing, and paid advertising in overseas markets**

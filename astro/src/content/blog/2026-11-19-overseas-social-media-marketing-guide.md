@@ -5,6 +5,8 @@ updated: "2026-11-24T02:25:44Z"
 lang: zh
 translation_url: /en/blog/overseas-social-media-marketing-guide/
 description: "这份海外社交媒体运营与投放指南面向外贸 B2B 企业，系统介绍 Facebook、Instagram、YouTube、TikTok、LinkedIn 和 X 等平台的运营方式。内容涵盖账号矩阵、内容规划、视频营销、付费广告、数据复盘与询盘转化，帮助团队建立可执行的海外获客流程。"
+category: digital-marketing
+tags: [social-media, video-marketing, account-management, b2b-marketing, paid-advertising, lead-generation]
 ---
 
 **外贸 B2B 企业从零开始的社媒运营、视频营销与广告投放实战手册**

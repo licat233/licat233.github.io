@@ -5,6 +5,8 @@ updated: "2026-11-24T02:25:44Z"
 lang: zh
 description: "本教程介绍如何使用 Google Tag Manager 和 GA4 追踪网站询盘表单的成功提交，而不是把按钮点击误认为转化。内容涵盖 dataLayer 成功事件、generate_lead 标签、GA4 关键事件配置、DebugView 调试和转化报表检查，帮助验证数据是否真实可靠。"
 translation_url: /en/blog/ga4-gtm-lead-tracking/
+category: digital-marketing
+tags: [ga4, gtm, analytics, conversion-tracking, lead-generation]
 ---
 
 对于以获取客户询盘为目标的网站，仅知道有多少人浏览页面还不够。更有价值的问题是：**有多少访客成功提交了询盘？他们从哪些渠道来到网站？**

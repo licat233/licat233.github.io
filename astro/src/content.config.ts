@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { BLOG_CATEGORIES, BLOG_TAGS, BLOG_SERIES, type BlogCategory, type BlogTag, type BlogSeries } from './lib/blog-taxonomy';
 
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
@@ -14,6 +15,11 @@ const blog = defineCollection({
     lang: z.enum(['zh','en']).default('zh'),
     translation_url: z.string().optional(),
     permalink: z.string().optional(),
+    category: z.enum(Object.keys(BLOG_CATEGORIES) as [BlogCategory, ...BlogCategory[]]),
+    tags: z.array(z.enum(Object.keys(BLOG_TAGS) as [BlogTag, ...BlogTag[]])).default([]),
+    cover: z.string().min(1).optional(),
+    series: z.enum(Object.keys(BLOG_SERIES) as [BlogSeries, ...BlogSeries[]]).optional(),
+    series_order: z.number().int().positive().optional(),
   }),
 });
 const projects = defineCollection({

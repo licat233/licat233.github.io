@@ -5,6 +5,8 @@ updated: "2026-11-24T02:25:44Z"
 lang: zh
 description: "这篇 SEO 关键词研究指南适用于 B2B、跨境电商、SaaS 和独立站，介绍如何从业务与产品证据出发收集关键词，判断搜索意图和数据质量，完成关键词聚类、页面归属、竞品对照与内部链接规划，并建立后续效果检查方法，便于落地执行与持续优化。"
 translation_url: /en/blog/seo-keyword-research-guide/
+category: seo-geo
+tags: [seo, keyword-research, search-intent, content-strategy, b2b-marketing]
 ---
 
 > 更新：V1.3（2026-11-03，补充证据分级、数据质量控制、页面 Owner 决策与匿名化 B2B 实践案例）  
