@@ -252,7 +252,8 @@ test('prompt library search, detail and share deep links work', async ({page}) =
 });
 test('minimal necessary agent prompt has six rules and a working dedicated URL', async ({page}) => {
  await page.goto('/prompts/ai-agent-minimal-necessary-execution/');
- await expect(page.locator('#detail-title')).toHaveText('AI Agent 最小必要执行原则 V1.0');
+ await expect(page.locator('#detail-title')).toHaveText('AI Agent 最小必要执行原则 V1.1');
+ await expect(page.locator('#prompt-article')).toContainText('普通文章、博客、营销材料、产品宣传册及日常业务工作');
  await expect(page.locator('#prompt-article')).toContainText('任务完成立即停止');
  await expect(page.locator('#prompt-article')).toContainText('以下是强制执行约束');
  await expect(page.locator('#prompt-article')).not.toContainText('适用：约束 AI Agent');
