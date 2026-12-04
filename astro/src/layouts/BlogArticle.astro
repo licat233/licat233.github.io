@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import BlogFooter from '../components/BlogFooter.astro';
-import { blogStyles } from '../lib/blog';
+import { blogStyles, getReadingStats, getAdjacentPosts, getRelatedPosts, getSeriesPosts, getPostUrl, getCategoryLabel, getTagLabel, getSeriesLabel } from '../lib/blog';
 import { dictionary } from '../lib/translation';
 import type { CollectionEntry } from 'astro:content';
 import { localeUrl, type Lang } from '../lib/site';
@@ -24,9 +24,23 @@ const hasTranslation = Boolean(post.data.translation_url);
 // but hreflang must never claim that the archive is a translated article.
 const alternateZh = hasTranslation ? zhHref : (en ? null : canonical);
 const alternateEn = hasTranslation ? enHref : (en ? canonical : null);
-const date = new Intl.DateTimeFormat('en-CA', {
+const formatDate = (value: Date) => new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Taipei',
-}).format(post.data.date).replaceAll('-', '.');
+}).format(value).replaceAll('-', '.');
+const date = formatDate(post.data.date);
+const updated = post.data.updated && post.data.updated.getTime() > post.data.date.getTime()
+  ? post.data.updated : undefined;
+const { wordCount, readingMinutes } = getReadingStats(post);
+const [{ previous, next }, related, seriesPosts] = await Promise.all([
+  getAdjacentPosts(post),
+  getRelatedPosts(post),
+  post.data.series ? getSeriesPosts(lang, post.data.series) : Promise.resolve([]),
+]);
+const archive = localeUrl(lang, 'blog');
+const categoryUrl = archive + '?category=' + encodeURIComponent(post.data.category);
+const tagUrl = (tag: string) => archive + '?tag=' + encodeURIComponent(tag);
+const number = new Intl.NumberFormat(en ? 'en' : 'zh-CN');
+const hasToolbar = Astro.slots.has('toolbar');
 const pageUrl = 'https://licat.xyz' + canonical;
 const datePublished = post.data.date.toISOString();
 const dateModified = (post.data.updated ?? post.data.date).toISOString();
@@ -61,21 +75,40 @@ const tocLabel = en ? 'On this page' : '文章目录';
 const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章节';
 ---
 
-<BaseLayout {lang} active="blog" title={post.data.seo_title || post.data.title} breadcrumbTitle={post.data.title} description={post.data.seo_description || post.data.description || post.data.title} {canonical} {zhHref} {enHref} {alternateZh} {alternateEn} styles={blogStyles} ogType="article" pageClass="blog-page">
+<BaseLayout {lang} active="blog" title={post.data.seo_title || post.data.title} breadcrumbTitle={post.data.title} description={post.data.seo_description || post.data.description || post.data.title} {canonical} {zhHref} {enHref} {alternateZh} {alternateEn} styles={blogStyles} ogType="article" pageClass="blog-page blog-article-page">
   <meta slot="head" property="article:published_time" content={post.data.date.toISOString()} />
+  {updated && <meta slot="head" property="article:modified_time" content={updated.toISOString()} />}
   <script slot="head" type="application/ld+json" set:html={articleSchema}></script>
   <main id="content" class="blog-main">
     <div class="blog-article-layout">
       <article class="blog-article">
-        <a class="blog-back" href={localeUrl(lang, 'blog')}>← {t.back}</a>
         <header class="blog-article-header">
-          <time datetime={post.data.date.toISOString().slice(0, 10)}>{date}</time>
+          <a class="blog-category" href={categoryUrl}>{getCategoryLabel(post.data.category, lang)}</a>
           <h1>{post.data.title}</h1>
+          <div class="blog-article-meta">
+            <a class="blog-author" href={localeUrl(lang, 'home')}>Licat</a>
+            <span>{en ? 'Published' : '发布于'} <time datetime={post.data.date.toISOString()}>{date}</time></span>
+            {updated && <span>{en ? 'Updated' : '更新于'} <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+            <span>{en ? `${readingMinutes} min read` : `约 ${readingMinutes} 分钟阅读`}</span>
+            <span>{number.format(wordCount)} {en ? 'words' : '字'}</span>
+          </div>
           {post.data.description && <p>{post.data.description}</p>}
+          {hasToolbar && <div class="blog-article-toolbar" role="group" aria-label={en ? 'Article tools' : '文章工具'}><slot name="toolbar" /></div>}
         </header>
+        {post.data.cover && <img class="blog-article-cover" src={post.data.cover} alt={post.data.title} decoding="async" />}
+        {post.data.series && seriesPosts.length > 0 && (
+          <nav class="blog-series" aria-label={en ? 'Article series' : '系列文章'}>
+            <h2>{getSeriesLabel(post.data.series, lang)}</h2>
+            <ol>
+              {seriesPosts.map(item => <li>{item.id === post.id
+                ? <span aria-current="page">{item.data.title}</span>
+                : <a href={getPostUrl(item)}>{item.data.title}</a>}</li>)}
+            </ol>
+          </nav>
+        )}
 
         {hasToc && (
-          <details class="blog-toc-mobile">
+          <details class="blog-toc-mobile" id="blog-toc-mobile">
             <summary>
               <span>{tocLabel}</span>
               <span class="blog-toc-mobile__count">{tocCount}</span>
@@ -132,8 +165,31 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
           </details>
         )}
 
-        <div class="blog-prose"><slot /></div>
-        <div class="blog-article-end"><a href={localeUrl(lang, 'blog')}>← {t.backAll}</a></div>
+        <div class="blog-prose" id="blog-prose"><slot /></div>
+        <footer class="blog-article-end">
+          {post.data.tags.length > 0 && (
+            <nav class="blog-article-tags" aria-label={en ? 'Article tags' : '文章标签'}>
+              {post.data.tags.map(tag => <a href={tagUrl(tag)}>#{getTagLabel(tag, lang)}</a>)}
+            </nav>
+          )}
+          {Astro.slots.has('share') && <div class="blog-article-share"><slot name="share" /></div>}
+          {(previous || next) && (
+            <nav class="blog-adjacent" aria-label={en ? 'Previous and next articles' : '上一篇和下一篇'}>
+              {previous && <a class="blog-adjacent-prev" href={getPostUrl(previous)}><span>← {en ? 'Previous article' : '上一篇'}</span><strong>{previous.data.title}</strong></a>}
+              {next && <a class="blog-adjacent-next" href={getPostUrl(next)}><span>{en ? 'Next article' : '下一篇'} →</span><strong>{next.data.title}</strong></a>}
+            </nav>
+          )}
+          {related.length > 0 && (
+            <section class="blog-related" aria-label={en ? 'Related articles' : '相关文章'}>
+              <h2>{en ? 'Related articles' : '相关文章'}</h2>
+              <ul>
+                {related.map(item => <li><a href={getPostUrl(item)}><strong>{item.data.title}</strong>{item.data.description && <span>{item.data.description}</span>}</a></li>)}
+              </ul>
+            </section>
+          )}
+          {Astro.slots.has('article-notes') && <div class="blog-article-notes"><slot name="article-notes" /></div>}
+          <a class="blog-back-all" href={archive}>← {t.backAll}</a>
+        </footer>
       </article>
 
       {hasToc && (
@@ -191,6 +247,8 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
         </aside>
       )}
     </div>
+    {hasToc && <button type="button" class="blog-toc-float" aria-controls="blog-toc-mobile" aria-expanded="false" hidden data-blog-toc-float>{tocLabel}</button>}
+    <slot name="reading-tools" />
   </main>
   <BlogFooter {lang} />
   <script is:inline>
@@ -280,7 +338,13 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
               link.getAttribute('data-blog-toc-link') === activeLinkId &&
               link.getClientRects().length > 0
             );
-            visibleActiveLink?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+            const scroller = visibleActiveLink?.closest('.blog-toc-desktop, .blog-toc-mobile nav');
+            if (scroller && (!scroller.closest('details') || scroller.closest('details').open)) {
+              const linkRect = visibleActiveLink.getBoundingClientRect();
+              const bounds = scroller.getBoundingClientRect();
+              if (linkRect.top < bounds.top) scroller.scrollTop += linkRect.top - bounds.top;
+              else if (linkRect.bottom > bounds.bottom) scroller.scrollTop += linkRect.bottom - bounds.bottom;
+            }
           }
           scheduled = false;
         });
@@ -316,12 +380,40 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
         });
       });
 
-      document.querySelectorAll('.blog-toc-mobile').forEach(details => {
-        details.addEventListener('toggle', () => {
+      const mobileToc = document.getElementById('blog-toc-mobile');
+      const floatingToggle = document.querySelector('[data-blog-toc-float]');
+      if (mobileToc && floatingToggle) {
+        floatingToggle.hidden = false;
+        const closeFloating = () => {
+          mobileToc.open = false;
+          mobileToc.classList.remove('is-floating');
+          floatingToggle.setAttribute('aria-expanded', 'false');
+        };
+        floatingToggle.addEventListener('click', () => {
+          if (mobileToc.classList.contains('is-floating') && mobileToc.open) {
+            closeFloating();
+          } else {
+            mobileToc.classList.add('is-floating');
+            mobileToc.open = true;
+            floatingToggle.setAttribute('aria-expanded', 'true');
+            mobileToc.querySelector('summary')?.focus({ preventScroll: true });
+          }
+        });
+        mobileToc.addEventListener('toggle', () => {
+          if (!mobileToc.open) closeFloating();
           lastActiveId = '';
           updateActiveHeading();
         });
-      });
+        mobileToc.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && mobileToc.classList.contains('is-floating')) {
+            closeFloating();
+            floatingToggle.focus();
+          }
+        });
+        window.matchMedia('(max-width: 1140px)').addEventListener('change', event => {
+          if (!event.matches && mobileToc.classList.contains('is-floating')) closeFloating();
+        });
+      }
       window.addEventListener('scroll', updateActiveHeading, { passive: true });
       window.addEventListener('resize', updateActiveHeading);
       window.addEventListener('hashchange', updateActiveHeading);
