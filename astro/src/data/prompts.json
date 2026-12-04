@@ -117,35 +117,39 @@
     }
   },
   {
-    "id": "ai-agent-minimal-necessary-execution-v1",
+    "id": "ai-agent-minimal-necessary-execution-v1.1",
     "slug": "ai-agent-minimal-necessary-execution",
     "category": "agent",
     "translatedEnglish": true,
     "zh": {
-      "title": "AI Agent 最小必要执行原则 V1.0",
+      "title": "AI Agent 最小必要执行原则 V1.1",
       "label": "Agent 与工作流",
-      "type": "轻量执行约束 · 6 条",
-      "summary": "这份提示词用六条明确规则约束 AI Agent 的执行过程，防止任务偏离、过度设计、假想风险和重复验证。它要求围绕用户目标连续推进，采用满足需求的最小可靠方案，并在交付完成后及时停止。可直接复制使用，并根据具体任务调整输入资料与输出要求。",
+      "type": "默认工作模式 · 6 条执行约束",
+      "summary": "这份提示词帮助 AI Agent 按照任务的真实性质开展工作：普通文章、营销材料和日常业务采用正常专业工作方式，不套用法律文书或审计流程；同时通过六条规则控制任务范围、复杂度、风险防御与验证强度。",
       "tags": [
         "AI Agent",
         "最小必要执行",
-        "任务防漂移",
+        "普通专业工作",
         "反过度设计",
+        "风险匹配",
+        "任务防漂移",
         "最小验证",
         "完成即停"
       ],
       "seoTitle": "AI Agent 最小必要执行原则 | Licat",
       "datePublished": "2026-10-28T07:09:32Z",
-      "dateModified": "2026-10-28T07:09:32Z"
+      "dateModified": "2026-12-04T09:32:00Z"
     },
     "en": {
-      "title": "Minimum Necessary Execution Principles for AI Agents V1.0",
+      "title": "Minimum Necessary Execution Principles for AI Agents V1.1",
       "label": "Agents & Workflows",
-      "type": "Mandatory rules · 6 principles",
-      "summary": "Six rules keep AI agents focused. Prevent scope drift and overengineering, verify only what is needed and stop when the requested work is complete.",
+      "type": "Default work mode · 6 execution rules",
+      "summary": "Help AI agents handle ordinary work like competent professionals instead of imposing legalistic or audit-style processes. Six rules keep execution focused, proportionate to actual risk, and free of unnecessary complexity.",
       "tags": [
         "AI agents",
         "minimal execution",
+        "ordinary professional work",
+        "risk-proportionate execution",
         "task focus",
         "overengineering",
         "verification",
@@ -153,7 +157,7 @@
       ],
       "seoTitle": "Minimum Necessary Execution for AI Agents | Licat",
       "datePublished": "2026-10-28T07:09:35Z",
-      "dateModified": "2026-10-28T07:09:35Z"
+      "dateModified": "2026-12-04T09:32:00Z"
     }
   },
   {
