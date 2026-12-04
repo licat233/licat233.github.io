@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import BlogFooter from '../components/BlogFooter.astro';
 import { blogStyles, getBlogPosts, getPostUrl, getReadingStats, getCategoryLabel, getTagLabel } from '../lib/blog';
+import { blogRssPath } from '../lib/blog-seo';
 import '../styles/blog-index.css';
 import { dictionary } from '../lib/translation';
 import { localeUrl, type Lang } from '../lib/site';
@@ -13,9 +14,9 @@ const posts = await getBlogPosts(lang);
 const categories = [...new Set(posts.map(post => post.data.category))];
 const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort((a,b) => getTagLabel(a,lang).localeCompare(getTagLabel(b,lang), en ? 'en' : 'zh-CN'));
 const labels = en ? {
-  search:'Search articles', placeholder:'Search titles, topics and article text', category:'Category', tag:'Tag', all:'All', sort:'Sort', relevance:'Best match', newest:'Latest published', updated:'Recently updated', random:'Random article', clear:'Clear filters', empty:'No articles match your search. Try different keywords or filters.', error:'Full-text search is temporarily unavailable. Titles and summaries are still searchable.', previous:'Previous', next:'Next', minutes:'min read', shortcut:'Search shortcut', loading:'Searching…', results:'articles'
+  search:'Search articles', placeholder:'Search titles, topics and article text', category:'Category', tag:'Tag', all:'All', sort:'Sort', relevance:'Best match', newest:'Latest published', updated:'Recently updated', random:'Random article', clear:'Clear filters', empty:'No articles match your search. Try different keywords or filters.', error:'Full-text search is temporarily unavailable. Titles and summaries are still searchable.', previous:'Previous', next:'Next', minutes:'min read', shortcut:'Search shortcut', loading:'Searching…', results:'articles', favorites:'My bookmarks', recent:'Recently read', read:'Read', noFavorites:'No saved articles yet. Bookmark an article while reading or from this list.', noRecent:'No reading history yet.'
 } : {
-  search:'搜索文章', placeholder:'搜索标题、主题及正文', category:'分类', tag:'标签', all:'全部', sort:'排序', relevance:'相关度优先', newest:'最新发布', updated:'最近更新', random:'随机阅读', clear:'清除筛选', empty:'没有找到符合条件的文章，试试其他关键词或筛选条件。', error:'暂时无法加载正文索引，仍可搜索标题和摘要。', previous:'上一页', next:'下一页', minutes:'分钟阅读', shortcut:'搜索快捷键', loading:'搜索中…', results:'篇文章'
+  search:'搜索文章', placeholder:'搜索标题、主题及正文', category:'分类', tag:'标签', all:'全部', sort:'排序', relevance:'相关度优先', newest:'最新发布', updated:'最近更新', random:'随机阅读', clear:'清除筛选', empty:'没有找到符合条件的文章，试试其他关键词或筛选条件。', error:'暂时无法加载正文索引，仍可搜索标题和摘要。', previous:'上一页', next:'下一页', minutes:'分钟阅读', shortcut:'搜索快捷键', loading:'搜索中…', results:'篇文章', favorites:'我的收藏', recent:'最近阅读', read:'已读', noFavorites:'还没有收藏文章，可以在列表或阅读时收藏。', noRecent:'还没有阅读记录。'
 };
 const date=(d:Date)=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Taipei'}).format(d).replaceAll('-','.');
 const title = en ? 'Digital Marketing & Operations Guides' : '数字营销与运营实战指南';
@@ -41,7 +42,7 @@ const intro=t.intro;
  <div class="blog-eyebrow">LICAT / WRITING</div>
  <h1 id="blog-heading">{t.title}<span class="blog-title-dot">.</span></h1><p>{intro}</p>
  </section>
- <section class="blog-archive blog-index" aria-label={t.listLabel} data-blog-index data-index-url={localeUrl(lang,'blog') + 'search-index.json'} data-unit={labels.results} data-loading={labels.loading}>
+ <section class="blog-archive blog-index" aria-label={t.listLabel} data-blog-index data-index-url={localeUrl(lang,'blog') + 'search-index.json'} data-unit={labels.results} data-loading={labels.loading} data-save={en ? "Save article" : "收藏文章"} data-unsave={en ? "Remove bookmark" : "取消收藏"}>
   <div class="blog-index-tools" hidden>
     <div class="blog-index-search">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -55,7 +56,12 @@ const intro=t.intro;
       <button type="button" data-random>{labels.random} ↗</button>
     </div>
   </div>
-  <div class="blog-archive-heading"><h2>{t.all}</h2><div class="blog-index-heading-actions"><span data-count role="status">{posts.length} {labels.results}</span><a class="blog-index-rss" href={en ? "/en/rss.xml" : "/rss.xml"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
+  <div class="blog-archive-heading"><h2>{t.all}</h2><div class="blog-index-heading-actions"><span data-count role="status">{posts.length} {labels.results}</span><a class="blog-index-rss" href={blogRssPath(lang)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
+  <div class="blog-index-views" role="group" aria-label={en ? 'Article views' : '文章视图'} hidden>
+    <button type="button" data-view="all" aria-pressed="true">{t.all}</button>
+    <button type="button" data-view="favorites" aria-pressed="false">{labels.favorites} <span data-favorite-count></span></button>
+    <button type="button" data-view="recent" aria-pressed="false">{labels.recent} <span data-recent-count></span></button>
+  </div>
   <p data-search-error class="blog-index-notice" hidden>{labels.error}</p>
   <div class="blog-list" data-post-list>
     {posts.map(post => <article class="blog-list-item blog-index-item" data-post data-url={getPostUrl(post)} data-category={post.data.category} data-tags={post.data.tags.join(' ')} data-published={post.data.date.getTime()} data-updated={(post.data.updated ?? post.data.date).getTime()}>
@@ -63,15 +69,15 @@ const intro=t.intro;
         {post.data.cover ? <img src={post.data.cover} alt="" width="240" height="150" loading="lazy" decoding="async" /> : <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 120 85 47l48 45 41-38 66 66v30H0Z" fill="currentColor" opacity=".09"/><g transform="translate(90 42)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="0" y="0" width="60" height="66" rx="6"/><path d="M13 17h34M13 29h34M13 41h25M13 53h18"/></g></svg>}
       </a>
       <div class="blog-index-copy">
-        <div class="blog-list-meta"><span data-category-label>{getCategoryLabel(post.data.category,lang)}</span><span aria-hidden="true">·</span><time datetime={post.data.date.toISOString()}>{date(post.data.date)}</time><span aria-hidden="true">·</span><span>{getReadingStats(post).readingMinutes} {labels.minutes}</span></div>
+        <div class="blog-list-meta"><span data-category-label>{getCategoryLabel(post.data.category,lang)}</span><span aria-hidden="true">·</span><time datetime={post.data.date.toISOString()}>{date(post.data.date)}</time><span aria-hidden="true">·</span><span>{getReadingStats(post).readingMinutes} {labels.minutes}</span><span class="blog-index-read" data-read hidden>{labels.read}</span></div>
         <h3><a data-title href={getPostUrl(post)}>{post.data.title}</a></h3>
         {post.data.description && <p data-description>{post.data.description}</p>}
         <p class="blog-index-snippet" data-snippet hidden></p>
-        <div class="blog-index-item-bottom"><a class="blog-read-link" href={getPostUrl(post)}>{t.read} ↗</a><div class="blog-index-tags">{post.data.tags.map(tag => <a data-tag-link={tag} href={localeUrl(lang,'blog') + '?tag=' + encodeURIComponent(tag)}>{getTagLabel(tag,lang)}</a>)}</div></div>
+        <div class="blog-index-item-bottom"><a class="blog-read-link" href={getPostUrl(post)}>{t.read} ↗</a><button class="blog-index-bookmark" type="button" data-bookmark aria-label={en ? 'Save article' : '收藏文章'} aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg></button><div class="blog-index-tags">{post.data.tags.map(tag => <a data-tag-link={tag} href={localeUrl(lang,'blog') + '?tag=' + encodeURIComponent(tag)}>{getTagLabel(tag,lang)}</a>)}</div></div>
       </div>
     </article>)}
   </div>
-  <div data-empty class="blog-empty" hidden><p>{labels.empty}</p><button type="button" data-clear>{labels.clear}</button></div>
+  <div data-empty class="blog-empty" hidden><p data-empty-message>{labels.empty}</p><p data-empty-favorites hidden>{labels.noFavorites}</p><p data-empty-recent hidden>{labels.noRecent}</p><button type="button" data-clear>{labels.clear}</button></div>
   {posts.length > 24 && <nav class="blog-index-pagination" aria-label={en ? 'Article pages' : '文章分页'} data-pagination hidden><button type="button" data-prev>{labels.previous}</button><span data-page></span><button type="button" data-next>{labels.next}</button></nav>}
  </section>
 </main>

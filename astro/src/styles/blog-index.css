@@ -8,7 +8,7 @@
 .blog-index-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; }
 .blog-index-filters label { display: grid; gap: .25rem; font-size: .78rem; color: var(--text-2); min-width: 0; }
 .blog-index select,.blog-index button { border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--text); font: inherit; font-size: .85rem; min-height: 40px; padding: .45rem .65rem; cursor: pointer; }
-.blog-index select { max-width: 100%; }
+.blog-index select { min-width: 0; width: 100%; max-width: 100%; }
 .blog-index select option { background: var(--bg-2); color: var(--text); }
 .blog-index button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
 .blog-index button:disabled { opacity: .45; cursor: default; }
@@ -30,7 +30,8 @@
 .blog-index-pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-block: 1.5rem; }
 @media (max-width: 540px) {
   .blog-index-search kbd { display: none; }
-  .blog-index-filters label { flex: 1 1 28%; }
+  .blog-index-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .blog-index-filters label { grid-template-columns: minmax(0,1fr); }
   .blog-index-filters [data-random] { margin-inline-start: 0; }
   .blog-page .blog-index-item { grid-template-columns: minmax(0,1fr) 86px; gap: .7rem; }
   .blog-index .blog-list-item h3 { font-size: 1.2rem; }
@@ -40,3 +41,11 @@
 .blog-index-rss { display: inline-flex; align-items: center; gap: .25rem; color: var(--text-2); text-decoration: none; font-size: .82rem; }
 .blog-index-rss svg { width: 15px; height: 15px; }
 .blog-index-rss:hover { color: var(--blue); }
+.blog-index-views { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .3rem; }
+.blog-index-views button { color: var(--text-2); border-color: transparent; }
+.blog-index-views button[aria-pressed="true"] { color: var(--blue); border-color: var(--line); background: color-mix(in srgb, var(--text) 5%, transparent); }
+.blog-index-views button span { color: var(--muted); font-size: .75em; margin-inline-start: .15em; }
+.blog-index .blog-index-bookmark { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 32px; padding: .3rem; border-color: transparent; color: var(--muted); }
+.blog-index .blog-index-bookmark[aria-pressed="true"] { color: var(--blue); }
+.blog-index-bookmark[aria-pressed="true"] svg { fill: currentColor; }
+.blog-index-read { color: var(--muted); font-size: .75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; }

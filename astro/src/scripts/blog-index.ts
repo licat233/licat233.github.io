@@ -1,6 +1,9 @@
+import { articleKey, getFavorites, getRecentReading, subscribeReadingState, toggleFavorite } from '../lib/blog-reading';
+
 export function initBlogIndex() {
   const root = document.querySelector<HTMLElement>('[data-blog-index]');
-  if (!root) return;
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "true";
   const search = root.querySelector<HTMLInputElement>('[data-search]')!;
   const category = root.querySelector<HTMLSelectElement>('[data-category]')!;
   const tag = root.querySelector<HTMLSelectElement>('[data-tag]')!;
@@ -11,6 +14,10 @@ export function initBlogIndex() {
   const error = root.querySelector<HTMLElement>('[data-search-error]')!;
   const pagination = root.querySelector<HTMLElement>('[data-pagination]');
   const random = root.querySelector<HTMLButtonElement>('[data-random]')!;
+  const views = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-view]'));
+  let view = 'all';
+  let favorites = new Map<string, number>();
+  let recent = new Map<string, number>();
   const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-post]')).map(node => {
     const title = node.querySelector<HTMLElement>('[data-title]')!;
     const description = node.querySelector<HTMLElement>('[data-description]');
@@ -23,6 +30,9 @@ export function initBlogIndex() {
       url: node.dataset.url!, category: node.dataset.category!, tags: (node.dataset.tags ?? '').split(' '),
       published: Number(node.dataset.published), updated: Number(node.dataset.updated),
       snippet: node.querySelector<HTMLElement>('[data-snippet]')!,
+      bookmark: node.querySelector<HTMLButtonElement>('[data-bookmark]')!,
+      read: node.querySelector<HTMLElement>('[data-read]')!,
+      key: articleKey(node.dataset.url!),
     };
   });
   let index: Promise<Map<string, string>> | undefined;
@@ -32,9 +42,27 @@ export function initBlogIndex() {
   const pageSize = pagination ? 12 : Math.max(rows.length, 1);
   const params = new URLSearchParams(location.search);
   search.value = params.get('q') ?? '';
+  const requestedView = params.get('view');
+  if (views.some(button => button.dataset.view === requestedView)) view = requestedView!;
   for (const [control, key] of [[category,'category'], [tag,'tag'], [sort,'sort']] as const) {
     const value = params.get(key);
     if (value && Array.from(control.options).some(option => option.value === value)) control.value = value;
+  }
+  function updateReadingState() {
+    favorites = new Map(getFavorites().map(item => [articleKey(item.url), item.savedAt]));
+    const records = getRecentReading();
+    recent = new Map(records.map(item => [articleKey(item.url), item.visitedAt]));
+    const read = new Set(records.filter(item => item.read).map(item => articleKey(item.url)));
+    for (const row of rows) {
+      const saved = favorites.has(row.key);
+      row.bookmark.hidden = false;
+      row.bookmark.setAttribute('aria-pressed', String(saved));
+      row.bookmark.setAttribute('aria-label', saved ? root!.dataset.unsave! : root!.dataset.save!);
+      row.bookmark.title = row.bookmark.getAttribute('aria-label')!;
+      row.read.hidden = !read.has(row.key);
+    }
+    root!.querySelector('[data-favorite-count]')!.textContent = String(rows.filter(row => favorites.has(row.key)).length);
+    root!.querySelector('[data-recent-count]')!.textContent = String(rows.filter(row => recent.has(row.key)).length);
   }
   function loadIndex() {
     return index ??= fetch(root!.dataset.indexUrl!).then(response => {
@@ -75,6 +103,12 @@ export function initBlogIndex() {
     });
     count.textContent = visible.length + ' ' + root!.dataset.unit;
     empty.hidden = visible.length !== 0;
+    const noRecords = (view === 'favorites' && !rows.some(row => favorites.has(row.key))) || (view === 'recent' && !rows.some(row => recent.has(row.key)));
+    empty.querySelector<HTMLElement>('[data-empty-message]')!.hidden = noRecords;
+    empty.querySelector<HTMLElement>('[data-empty-favorites]')!.hidden = !noRecords || view !== 'favorites';
+    empty.querySelector<HTMLElement>('[data-empty-recent]')!.hidden = !noRecords || view !== 'recent';
+    empty.querySelector<HTMLButtonElement>('[data-clear]')!.hidden = noRecords;
+    views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     random.disabled = visible.length === 0;
     if (pagination) {
       pagination.hidden = pages <= 1;
@@ -95,7 +129,7 @@ export function initBlogIndex() {
       catch { if (run === generation) error.hidden = false; }
     }
     if (run !== generation) return;
-    const matches = rows.filter(row => (!category.value || row.category === category.value) && (!tag.value || row.tags.includes(tag.value)))
+    const matches = rows.filter(row => (view === 'all' || (view === 'favorites' ? favorites : recent).has(row.key)) && (!category.value || row.category === category.value) && (!tag.value || row.tags.includes(tag.value)))
       .map(row => {
         const body = bodies.get(row.url) ?? '';
         const fields = [row.titleText, row.tagTexts.join(' ') + ' ' + row.tags.join(' '), row.categoryText + ' ' + row.category, row.descriptionText, body].map(text => text.toLowerCase());
@@ -105,8 +139,9 @@ export function initBlogIndex() {
         const bodyAt = terms.map(term => fields[4].indexOf(term)).filter(at => at >= 0).sort((a,b) => a-b)[0];
         return { row, score, body, bodyAt };
       }).filter(item => item.score >= 0);
+    const readingOrder = view === 'favorites' ? favorites : view === 'recent' ? recent : null;
     matches.sort((a,b) => sort.value === 'updated' ? b.row.updated-a.row.updated || b.row.published-a.row.published
-      : (sort.value === 'relevance' ? b.score-a.score : 0) || b.row.published-a.row.published);
+      : (sort.value === 'relevance' ? b.score-a.score || (readingOrder ? (readingOrder.get(b.row.key) ?? 0)-(readingOrder.get(a.row.key) ?? 0) : 0) : 0) || b.row.published-a.row.published);
     visible = matches.map(({row,body,bodyAt}) => {
       highlight(row.title, row.titleText, terms);
       highlight(row.description, row.descriptionText, terms);
@@ -122,7 +157,7 @@ export function initBlogIndex() {
     renderPage();
     if (syncUrl) {
       const url = new URL(location.href);
-      for (const [key,value] of [['q',search.value.trim()],['category',category.value],['tag',tag.value],['sort',sort.value === 'relevance' ? '' : sort.value]]) {
+      for (const [key,value] of [['view',view === 'all' ? '' : view],['q',search.value.trim()],['category',category.value],['tag',tag.value],['sort',sort.value === 'relevance' ? '' : sort.value]]) {
         if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
       }
       history.replaceState(history.state,'',url);
@@ -137,6 +172,14 @@ export function initBlogIndex() {
     if (!link) return;
     event.preventDefault(); tag.value = link.dataset.tagLink!; void apply();
   });
+  for (const button of views) button.addEventListener('click', () => { view = button.dataset.view!; void apply(); });
+  for (const row of rows) row.bookmark.addEventListener('click', () => toggleFavorite(row.url, row.titleText));
+  const refreshReading = () => { updateReadingState(); if (view !== 'all') void apply(false); };
+  const unsubscribe = subscribeReadingState(refreshReading);
+  window.addEventListener('pageshow', refreshReading);
+  document.addEventListener('astro:before-swap', () => { unsubscribe(); window.removeEventListener('pageshow', refreshReading); }, {once:true});
+  updateReadingState();
+  root.querySelector<HTMLElement>('.blog-index-views')!.hidden = false;
   root.querySelector('[data-clear]')!.addEventListener('click', () => { search.value = category.value = tag.value = ''; sort.value = 'relevance'; void apply(); search.focus(); });
   random.addEventListener('click', () => { if (visible.length) location.href = visible[Math.floor(Math.random() * visible.length)].url; });
   pagination?.querySelector('[data-prev]')?.addEventListener('click', () => { page--; renderPage(); root.scrollIntoView({block:'start'}); });
