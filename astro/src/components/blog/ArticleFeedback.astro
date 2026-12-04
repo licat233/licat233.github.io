@@ -1,0 +1,20 @@
+---
+import ArticleActionMenu from './ArticleActionMenu.astro';
+import { articleSharing, type ArticleActionProps } from '../../lib/blog-sharing';
+type Props = ArticleActionProps;
+const { post, canonical } = Astro.props;
+const a = articleSharing(post, canonical);
+const source = a.source.split('/').map(encodeURIComponent).join('/');
+const issue = a.repo + '/issues/new?title=' + encodeURIComponent((a.en ? 'Article correction: ' : '文章纠错：') + a.title)
+  + '&body=' + encodeURIComponent(a.url + '\n\n' + (a.en ? 'What needs correcting?\n\nSuggested correction:' : '需要纠正的内容：\n\n修改建议：'));
+---
+<ArticleActionMenu label={a.en ? 'More' : '更多功能'} icon="more">
+  <button type="button" data-copy={a.citation}>{a.en ? 'Copy citation' : '复制文章引用'}</button>
+  <a href={a.repo + '/blob/main/' + source} target="_blank" rel="noopener noreferrer">{a.en ? 'View GitHub source' : '查看 GitHub 源文件'}</a>
+  <a href={a.repo + '/edit/main/' + source} target="_blank" rel="noopener noreferrer">{a.en ? 'Suggest an edit' : '提出编辑建议'}</a>
+  <a href={issue} target="_blank" rel="noopener noreferrer">{a.en ? 'Report an error' : '报告文章错误'}</a>
+  <a href={a.repo + '/commits/main/' + source} target="_blank" rel="noopener noreferrer">{a.en ? 'View Git history' : '查看 Git 历史'}</a>
+</ArticleActionMenu>
+<script>
+  import './article-actions';
+</script>
