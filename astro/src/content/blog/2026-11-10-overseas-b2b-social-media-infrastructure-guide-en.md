@@ -5,6 +5,8 @@ updated: "2026-11-24T02:21:32Z"
 lang: en
 description: "A setup guide for B2B teams covering social accounts, devices, networks, publishing, phone numbers, permissions, security, recovery and team access."
 translation_url: /blog/overseas-b2b-social-media-infrastructure-guide/
+category: business-operations
+tags: [social-media, account-management, marketing-infrastructure, b2b-marketing]
 ---
 
 > **Audience:** Export manufacturers, international sales teams, and B2B marketing teams  

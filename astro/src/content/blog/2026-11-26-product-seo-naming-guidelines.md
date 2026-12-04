@@ -4,6 +4,8 @@ date: 2026-11-26 14:47:00 +0800
 lang: zh
 description: "结合中国制造网与 Google 官方资料，拆解产品名称的核心关键词、属性、用途、认证、型号及不同平台的标题规则，并提供实际案例和 Python 校验方法。"
 translation_url: /en/blog/product-seo-naming-guidelines/
+category: seo-geo
+tags: [seo, keyword-research, product-naming, product-marketing, made-in-china]
 ---
 
 **Product SEO Naming in Practice · V2.0**

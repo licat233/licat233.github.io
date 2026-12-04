@@ -6,6 +6,8 @@ lang: en
 description: "A practical SEO keyword research guide for B2B, cross-border e-commerce, SaaS, and independent websites, covering product evidence, market data quality, search intent, clustering, page ownership, competitor comparisons, internal links, and performance validation."
 seo_description: "Research SEO keywords with reliable market data, search intent, clustering, page ownership, competitor analysis, internal links and performance checks."
 translation_url: /blog/seo-keyword-research-guide/
+category: seo-geo
+tags: [seo, keyword-research, search-intent, content-strategy, b2b-marketing]
 ---
 
 > Updated: V1.3 (2026-11-03, adding evidence labels, data-quality controls, page-owner decisions, and an anonymized B2B case study)  

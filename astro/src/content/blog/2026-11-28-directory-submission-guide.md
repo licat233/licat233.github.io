@@ -4,6 +4,8 @@ date: 2026-11-28 17:23:00 +0800
 lang: zh
 description: "网站目录提交实操指南，分类介绍32个网站目录、博客目录及企业名录，提供平台筛选、提交教程、管理表和 SEO/GEO 效果评估方法。"
 translation_url: /en/blog/directory-submission-guide/
+category: seo-geo
+tags: [seo, geo, directory-submission, backlinks]
 ---
 
 网站目录提交（Directory Submission）是指将网站名称、网址、简介及相关资料提交到第三方目录，使读者、客户或采购人员能够通过分类浏览、搜索和比较找到你的网站。对于个人博客，它可以带来新读者；对于企业官网，它还可能带来业务咨询、采购机会和品牌曝光。
