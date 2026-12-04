@@ -5,6 +5,10 @@ updated: "2026-12-01T00:47:30Z"
 description: "这是一份面向个人站、内容站和企业网站的 SEO/GEO 入门指南，从搜索引擎如何发现、抓取和理解网页讲起，逐步说明关键词与搜索意图、内容质量、URL 结构、内部链接、结构化数据和 AI 搜索可见性，适合建立完整的网站优化基础。"
 seo_description: "从搜索引擎抓取和索引讲起，学习关键词与搜索意图、标题和元描述长度、URL 结构、内部链接、结构化数据及 AI 搜索可见性的优化方法。"
 translation_url: /en/blog/website-seo-geo-basics/
+category: seo-geo
+tags: [seo, geo, technical-seo, search-intent, keyword-research, content-strategy]
+series: website-seo-geo
+series_order: 1
 ---
 
 SEO 并不是把网站的技术评分刷到满分，GEO 也不是给页面添加几段“专门写给 AI 的话”。两者最终都在解决同一个问题：**让真正需要这些信息的人或系统能够发现、理解并信任你的内容。**

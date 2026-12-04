@@ -4,6 +4,8 @@ date: 2026-11-28 17:23:00 +0800
 lang: en
 description: "Explore 32 directory and discovery platforms, choose relevant free or paid listings, follow submission examples, and measure SEO and referral results."
 translation_url: /blog/directory-submission-guide/
+category: seo-geo
+tags: [seo, geo, directory-submission, backlinks]
 ---
 
 Directory submission means providing a website's name, URL, description and relevant information to a third-party directory so readers, customers or procurement teams can discover it through categories, search and comparison. A personal blog may gain new readers; a business website may gain inquiries, sourcing opportunities and brand exposure.

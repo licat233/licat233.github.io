@@ -6,6 +6,8 @@ lang: en
 description: "A practical guide to product naming for Made-in-China.com, independent websites, Google Search, and Merchant Center, covering keyword selection, product attributes, applications, official requirements, real examples, and Python validation."
 seo_description: "Learn product SEO naming for Made-in-China.com, websites and Google Merchant Center, with official rules, examples and Python length validation."
 translation_url: /blog/product-seo-naming-guidelines/
+category: seo-geo
+tags: [seo, keyword-research, product-naming, product-marketing, made-in-china]
 ---
 
 **Product SEO Naming in Practice · V2.0**

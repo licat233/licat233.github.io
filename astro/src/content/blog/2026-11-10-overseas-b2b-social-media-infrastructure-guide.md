@@ -5,6 +5,8 @@ updated: "2026-11-24T02:25:44Z"
 lang: zh
 description: "这份指南帮助出口制造企业和 B2B 团队搭建可长期维护的海外社媒运营基础设施。内容涵盖品牌与销售账号归属、设备和网络、内容发布流程、海外手机号、平台权限、安全防护、账号恢复及团队协作，重点是让企业掌握账号资产和日常运营。"
 translation_url: /en/blog/overseas-b2b-social-media-infrastructure-guide/
+category: business-operations
+tags: [social-media, account-management, marketing-infrastructure, b2b-marketing]
 ---
 
 > **适用对象：** 中国出口制造企业、外贸团队、B2B 企业海外市场团队  

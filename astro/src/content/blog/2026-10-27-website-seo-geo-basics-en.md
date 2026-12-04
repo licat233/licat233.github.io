@@ -6,6 +6,10 @@ lang: en
 description: "An introductory SEO/GEO guide for personal, content and business websites, starting with how search engines discover, crawl and understand pages, then explaining keywords, search intent, content quality, URL structure, internal links, structured data and AI search visibility."
 seo_description: "Learn SEO and GEO fundamentals, including search intent, title and meta description length, URLs, internal links, structured data, and AI visibility."
 translation_url: /blog/website-seo-geo-basics/
+category: seo-geo
+tags: [seo, geo, technical-seo, search-intent, keyword-research, content-strategy]
+series: website-seo-geo
+series_order: 1
 ---
 
 SEO is not about getting a perfect technical score for your website, and GEO is not about adding a few paragraphs written specifically for AI. Both address the same problem: **helping the people or systems that need your information discover, understand and trust it.**

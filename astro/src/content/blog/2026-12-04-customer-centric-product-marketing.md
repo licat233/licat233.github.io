@@ -5,6 +5,8 @@ date: 2026-12-04 22:18:00 +0800
 lang: zh
 description: "通过水杯、工业设备等案例，学习如何分析客户需求与使用场景，将产品特点转化为客户价值，并应用于产品详情页、搜索关键词和 SEO/GEO 优化。"
 translation_url: /en/blog/customer-centric-product-marketing/
+category: digital-marketing
+tags: [product-marketing, customer-needs, product-pages, search-intent, keyword-research, seo, geo, product-naming]
 ---
 
 为什么同样是喝水，有人购买玻璃杯，有人购买马克杯，有人购买运动水杯，还有人购买保温杯？

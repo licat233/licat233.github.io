@@ -5,6 +5,8 @@ updated: "2026-11-24T02:25:44Z"
 lang: en
 description: "Track successful inquiry form submissions with GTM and GA4: dataLayer events, generate_lead tags, key events, DebugView tests, and conversion reports."
 translation_url: /blog/ga4-gtm-lead-tracking/
+category: digital-marketing
+tags: [ga4, gtm, analytics, conversion-tracking, lead-generation]
 ---
 
 For websites focused on generating customer inquiries, knowing how many people viewed a page is not enough. More useful questions are: **How many visitors successfully submitted an inquiry? Which channels brought them to the website?**
