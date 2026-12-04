@@ -1,0 +1,14 @@
+{
+  "description": "Prevent published blog Markdown copies from competing with canonical HTML pages",
+  "expression": "(http.host eq \"licat.xyz\" and (http.request.uri.path eq \"/llms-full.txt\" or (ends_with(http.request.uri.path, \".md\") and (starts_with(http.request.uri.path, \"/blog/\") or starts_with(http.request.uri.path, \"/en/blog/\")))))",
+  "action": "rewrite",
+  "action_parameters": {
+    "headers": {
+      "x-robots-tag": {
+        "operation": "set",
+        "value": "noindex"
+      }
+    }
+  },
+  "enabled": true
+}
