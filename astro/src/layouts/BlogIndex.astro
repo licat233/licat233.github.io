@@ -1,15 +1,22 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import BlogFooter from '../components/BlogFooter.astro';
-import { blogStyles } from '../lib/blog';
+import { blogStyles, getBlogPosts, getPostUrl, getReadingStats, getCategoryLabel, getTagLabel } from '../lib/blog';
+import '../styles/blog-index.css';
 import { dictionary } from '../lib/translation';
-import { getCollection } from 'astro:content';
-import { blogSlug, localeUrl, localizedPath, type Lang } from '../lib/site';
+import { localeUrl, type Lang } from '../lib/site';
 interface Props {lang:Lang}
 const {lang}=Astro.props;
 const en=lang==='en';
 const t=dictionary(lang).blog;
-const posts=(await getCollection('blog', ({data})=>data.lang===lang)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+const posts = await getBlogPosts(lang);
+const categories = [...new Set(posts.map(post => post.data.category))];
+const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort((a,b) => getTagLabel(a,lang).localeCompare(getTagLabel(b,lang), en ? 'en' : 'zh-CN'));
+const labels = en ? {
+  search:'Search articles', placeholder:'Search titles, topics and article text', category:'Category', tag:'Tag', all:'All', sort:'Sort', relevance:'Best match', newest:'Latest published', updated:'Recently updated', random:'Random article', clear:'Clear filters', empty:'No articles match your search. Try different keywords or filters.', error:'Full-text search is temporarily unavailable. Titles and summaries are still searchable.', previous:'Previous', next:'Next', minutes:'min read', shortcut:'Search shortcut', loading:'Searching…', results:'articles'
+} : {
+  search:'搜索文章', placeholder:'搜索标题、主题及正文', category:'分类', tag:'标签', all:'全部', sort:'排序', relevance:'相关度优先', newest:'最新发布', updated:'最近更新', random:'随机阅读', clear:'清除筛选', empty:'没有找到符合条件的文章，试试其他关键词或筛选条件。', error:'暂时无法加载正文索引，仍可搜索标题和摘要。', previous:'上一页', next:'下一页', minutes:'分钟阅读', shortcut:'搜索快捷键', loading:'搜索中…', results:'篇文章'
+};
 const date=(d:Date)=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Taipei'}).format(d).replaceAll('-','.');
 const title = en ? 'Digital Marketing & Operations Guides' : '数字营销与运营实战指南';
 const desc = en
@@ -34,17 +41,44 @@ const intro=t.intro;
  <div class="blog-eyebrow">LICAT / WRITING</div>
  <h1 id="blog-heading">{t.title}<span class="blog-title-dot">.</span></h1><p>{intro}</p>
  </section>
- <section class="blog-archive" aria-label={t.listLabel}>
- <div class="blog-archive-heading"><h2>{t.all}</h2><span>{posts.length} {t.unit}</span></div>
- <div class="blog-list">
- {posts.map(post=><article class="blog-list-item">
- <div class="blog-list-meta"><time datetime={post.data.date.toISOString().slice(0,10)}>{date(post.data.date)}</time></div>
- <h3><a href={localizedPath(lang,'blog',blogSlug(post.id))}>{post.data.title}</a></h3>
- {post.data.description && <p>{post.data.description}</p>}
- <a class="blog-read-link" href={localizedPath(lang,'blog',blogSlug(post.id))}>{t.read} ↗</a>
- </article>)}
- </div>
+ <section class="blog-archive blog-index" aria-label={t.listLabel} data-blog-index data-index-url={localeUrl(lang,'blog') + 'search-index.json'} data-unit={labels.results} data-loading={labels.loading}>
+  <div class="blog-index-tools" hidden>
+    <div class="blog-index-search">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" aria-label={labels.search} placeholder={labels.placeholder} data-search autocomplete="off" />
+      <kbd title={labels.shortcut}>⌘ / Ctrl K</kbd>
+    </div>
+    <div class="blog-index-filters">
+      <label>{labels.category}<select data-category><option value="">{labels.all}</option>{categories.map(category => <option value={category}>{getCategoryLabel(category,lang)}</option>)}</select></label>
+      <label>{labels.tag}<select data-tag><option value="">{labels.all}</option>{tags.map(tag => <option value={tag}>{getTagLabel(tag,lang)}</option>)}</select></label>
+      <label>{labels.sort}<select data-sort><option value="relevance">{labels.relevance}</option><option value="published">{labels.newest}</option><option value="updated">{labels.updated}</option></select></label>
+      <button type="button" data-random>{labels.random} ↗</button>
+    </div>
+  </div>
+  <div class="blog-archive-heading"><h2>{t.all}</h2><div class="blog-index-heading-actions"><span data-count role="status">{posts.length} {labels.results}</span><a class="blog-index-rss" href={en ? "/en/rss.xml" : "/rss.xml"}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
+  <p data-search-error class="blog-index-notice" hidden>{labels.error}</p>
+  <div class="blog-list" data-post-list>
+    {posts.map(post => <article class="blog-list-item blog-index-item" data-post data-url={getPostUrl(post)} data-category={post.data.category} data-tags={post.data.tags.join(' ')} data-published={post.data.date.getTime()} data-updated={(post.data.updated ?? post.data.date).getTime()}>
+      <a class="blog-index-cover" href={getPostUrl(post)} tabindex="-1" aria-hidden="true">
+        {post.data.cover ? <img src={post.data.cover} alt="" width="240" height="150" loading="lazy" decoding="async" /> : <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 120 85 47l48 45 41-38 66 66v30H0Z" fill="currentColor" opacity=".09"/><g transform="translate(90 42)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="0" y="0" width="60" height="66" rx="6"/><path d="M13 17h34M13 29h34M13 41h25M13 53h18"/></g></svg>}
+      </a>
+      <div class="blog-index-copy">
+        <div class="blog-list-meta"><span data-category-label>{getCategoryLabel(post.data.category,lang)}</span><span aria-hidden="true">·</span><time datetime={post.data.date.toISOString()}>{date(post.data.date)}</time><span aria-hidden="true">·</span><span>{getReadingStats(post).readingMinutes} {labels.minutes}</span></div>
+        <h3><a data-title href={getPostUrl(post)}>{post.data.title}</a></h3>
+        {post.data.description && <p data-description>{post.data.description}</p>}
+        <p class="blog-index-snippet" data-snippet hidden></p>
+        <div class="blog-index-item-bottom"><a class="blog-read-link" href={getPostUrl(post)}>{t.read} ↗</a><div class="blog-index-tags">{post.data.tags.map(tag => <a data-tag-link={tag} href={localeUrl(lang,'blog') + '?tag=' + encodeURIComponent(tag)}>{getTagLabel(tag,lang)}</a>)}</div></div>
+      </div>
+    </article>)}
+  </div>
+  <div data-empty class="blog-empty" hidden><p>{labels.empty}</p><button type="button" data-clear>{labels.clear}</button></div>
+  {posts.length > 24 && <nav class="blog-index-pagination" aria-label={en ? 'Article pages' : '文章分页'} data-pagination hidden><button type="button" data-prev>{labels.previous}</button><span data-page></span><button type="button" data-next>{labels.next}</button></nav>}
  </section>
 </main>
 <BlogFooter {lang} />
 </BaseLayout>
+
+<script>
+  import { initBlogIndex } from '../scripts/blog-index';
+  initBlogIndex();
+</script>
