@@ -1,7 +1,7 @@
 ---
 import GlassSurface from './GlassSurface.astro';
 import { dictionary } from '../lib/translation';
-import { localeUrl, type Lang } from '../lib/site';
+import { localeUrl, localizedPath, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; homeAnchors?: boolean }
 const { lang, homeAnchors = false } = Astro.props;
@@ -22,6 +22,7 @@ const skillsHref = homeAnchors ? '#skills' : localeUrl(lang, 'skills');
       <a href={projectsHref}>{t.footerProjects}</a>
       <a href={skillsHref}>{labels.skills}</a>
       <a href={localeUrl(lang, 'resources')}>{labels.resources}</a>
+      <a href={localizedPath(lang,'tools')}>{lang === 'en' ? 'Online tools' : '在线工具'}</a>
       <a href={localeUrl(lang, 'prompts')}>{t.footerPrompts}</a>
     </nav>
     <div class="footer-note">{t.footerNote}</div>

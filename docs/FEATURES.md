@@ -113,17 +113,17 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 未实现 | /tools/ 候选 |
-| TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 未实现 | 按工具实际需求共用 |
+| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 部分实现 | 双语 `/tools/` 目录、名称搜索、分类与公共详情布局已编写；`src/lib/tool-catalog.ts`、`src/layouts/ToolLayout.astro`，待验收 |
+| TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 部分实现 | `src/scripts/tools.ts` 首批工具支持示例、清空、实时处理、复制及下载（按用途提供）；文件与批处理后续 |
 | TOOL-003 | 参数记忆、预设、非敏感配置分享、交换输入输出、统计、关联结果传递、本地处理标识 | 未实现 | 不建设独立工作流引擎 |
 | TOOL-AI-001 | Prompt Builder、变量填充、提示词对比 | 未实现 | 复用 PROMPT-003 |
 | TOOL-AI-002 | Token 计算、Custom Instructions 字符检测、上下文编辑 | 未实现 | Token 按具体模型说明 |
 | TOOL-AI-003 | JSON Schema 编辑、任务指令模板、Skill 编辑/检测/打包 | 未实现 | 复用 AGENT-003 |
-| TOOL-SEO-001 | SEO Title、Description 长度及像素估算、SERP 预览 | 未实现 | 合并为一个页面优化工具 |
-| TOOL-SEO-002 | Slug、UTM 链接生成 | 未实现 | |
+| TOOL-SEO-001 | SEO Title、Description 长度及像素估算、SERP 预览 | 部分实现 | `/tools/seo-preview/` 中英文字符区间、标题像素宽度估算及搜索摘要预览；待验收 |
+| TOOL-SEO-002 | Slug、UTM 链接生成 | 部分实现 | `/tools/utm-builder/` UTM 生成已编写，Slug 工具待开发 |
 | TOOL-SEO-003 | robots.txt、Sitemap、JSON-LD、OG、hreflang 生成 | 未实现 | 面向用户的工具；不重复 SEO-003 网站自身功能 |
 | TOOL-SEO-004 | 关键词去重/分类、产品 SEO 命名 | 未实现 | |
-| TOOL-DEV-001 | JSON 格式化/校验、JSON/YAML、JSON/CSV 转换 | 未实现 | |
+| TOOL-DEV-001 | JSON 格式化/校验、JSON/YAML、JSON/CSV 转换 | 部分实现 | `/tools/json-formatter/` JSON 格式化、压缩、校验已编写；其他转换待开发 |
 | TOOL-DEV-002 | Base64、URL 编解码、JWT 解析、Hash、UUID | 未实现 | JWT 仅本地解析 |
 | TOOL-DEV-003 | 正则、Cron、Unix 时间戳、文本/代码差异 | 未实现 | |
 | TOOL-DEV-004 | HTML/CSS/JS 实时预览、Mermaid、SVG 编辑预览与压缩 | 未实现 | |
@@ -139,7 +139,7 @@
 | TOOL-PDF-003 | PDF 压缩、文本提取 | 未实现 | 按实际能力评估 |
 | TOOL-FILE-001 | ZIP 打包/解压、文件重命名、文件大小计算 | 未实现 | |
 | TOOL-FILE-002 | Excel/CSV 转换与 CSV 预览 | 未实现 | |
-| TOOL-TEXT-001 | 字数统计、去重、排序、批量替换 | 未实现 | 共用文本工作台 |
+| TOOL-TEXT-001 | 字数统计、去重、排序、批量替换 | 部分实现 | `/tools/text-tools/` 字符/字数/行数统计、去重、排序、去空行；批量替换待开发 |
 | TOOL-TEXT-002 | Markdown 编辑预览、表格生成 | 未实现 | |
 | TOOL-OFFICE-001 | 二维码生成及识别 | 部分实现 | 博客已有二维码分享；独立工具待开发 |
 | TOOL-OFFICE-002 | 日期/工作日、单位换算、百分比、随机选择 | 未实现 | |
