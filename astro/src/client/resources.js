@@ -162,9 +162,9 @@
       $('rd-sort').options[0].text=tr('sortFeatured');
       $('rd-sort').options[1].text=tr('sortNewest');
       $('rd-sort').options[2].text=tr('sortName');
-      $('rd-clear').textContent=tr('clear');
-      $('rd-export').textContent=tr('export');
-      $('rd-import-trigger').textContent=tr('import');
+      $('rd-clear').querySelector('.licat-button-content').textContent=tr('clear');
+      $('rd-export').querySelector('.licat-button-content').textContent=tr('export');
+      $('rd-import-trigger').querySelector('.licat-button-content').textContent=tr('import');
     }
     function updateSaveButton(button) {
       const isSaved=saved.has(button.dataset.saveId);

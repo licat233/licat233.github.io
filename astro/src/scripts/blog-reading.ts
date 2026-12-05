@@ -57,6 +57,7 @@ export function initBlogReadingTools() {
       if (input.type === 'checkbox') input.checked = Boolean(value);
       else input.value = String(value);
     });
+    root.querySelectorAll<HTMLInputElement>('.licat-range').forEach(el=>el.style.setProperty('--ui-range-position',((el.valueAsNumber-Number(el.min))/(Number(el.max)-Number(el.min)||1)*100)+'%'));
     find('[data-brt-value="font"]').textContent = p.fontSize + '%';
     find('[data-brt-value="spacing"]').textContent = p.lineHeight.toFixed(1);
     find('[data-brt-value="rate"]').textContent = p.rate.toFixed(1) + '×';
@@ -277,7 +278,7 @@ export function initBlogReadingTools() {
     action('play').disabled = speaking && !paused;
     action('pause').disabled = !speaking || paused;
     action('stop').disabled = !speaking;
-    action('play').textContent = paused ? t.resume : (en ? 'Play' : '播放');
+    action('play').querySelector('.licat-button-content')!.textContent = paused ? t.resume : (en ? 'Play' : '播放');
   }
   function stopSpeech() {
     speaking = false;

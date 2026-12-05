@@ -1,4 +1,7 @@
 ---
+import Field from "../../../components/ui/Field.astro";
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BookmarkAction from '../../../components/BookmarkAction.astro';
 import { getSkills, type Skill } from '../../../lib/catalog';
@@ -59,21 +62,21 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
     <header class="site-page-heading"><p class="skill-kicker">AGENT SKILL</p><h1>{title}</h1><p class="site-page-lead">{description}</p></header>
     {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
     <div class="skill-actions-row">
-      <button type="button" data-skill-copy>{t.copy}</button>
+      <Button variant="quiet" type="button" data-skill-copy>{t.copy}</Button>
       <BookmarkAction {lang} url={canonical} {title}/>
-      <a href={skill.source} download>{t.download}</a>
-      {zip&&<a href={'/skills/'+skill.name+'.zip'} download>{t.zip}</a>}
-      <a href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+      <Button variant="quiet" href={skill.source} download>{t.download}</Button>
+      {zip&&<Button variant="quiet" href={'/skills/'+skill.name+'.zip'} download>{t.zip}</Button>}
+      <Button variant="quiet" href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</Button>
       <span data-skill-status data-copied={t.copied} role="status"></span>
     </div>
     <div class="skill-columns">
-      <article class="skill-content">
-        <div class="skill-tabs"><button type="button" data-skill-tab="read" aria-pressed="true">{t.read}</button><button type="button" data-skill-tab="raw" aria-pressed="false">{t.raw}</button></div>
+      <Card as="article" class="skill-content" material="ultra-thin" backdropBlur={false}>
+        <div class="skill-tabs"><Button variant="quiet" type="button" data-skill-tab="read" aria-pressed="true">{t.read}</Button><Button variant="quiet" type="button" data-skill-tab="raw" aria-pressed="false">{t.raw}</Button></div>
         <p class="skill-note">{t.original}</p>
         <div data-skill-panel="read" class="skill-markdown" set:html={rendered}></div>
         <pre data-skill-panel="raw" hidden><code data-skill-raw>{raw}</code></pre>
-      </article>
-      <aside class="skill-files"><h2>{t.files} ({files.length})</h2><label class="skill-file-search">{en?'Find a file':'查找文件'}<input type="search" data-skill-file-search placeholder={en?'File name…':'输入文件名…'}/></label><p data-skill-file-empty hidden>{en?'No matching files.':'没有匹配的文件。'}</p><ul>{files.map(file=><li data-skill-file={file}><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></aside>
+      </Card>
+      <Card as="aside" class="skill-files" material="ultra-thin" backdropBlur={false}><h2>{t.files} ({files.length})</h2><Field class="skill-file-search" label={en?'Find a file':'查找文件'}><input type="search" data-skill-file-search placeholder={en?'File name…':'输入文件名…'}/></Field><p data-skill-file-empty hidden>{en?'No matching files.':'没有匹配的文件。'}</p><ul>{files.map(file=><li data-skill-file={file}><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></Card>
     </div>
     <section class="skill-related"><h2>{t.other}</h2>{related.map(item=><p><a href={localizedPath(lang,'skills',item.name)}>{item.name}</a></p>)}</section>
   </main>
@@ -106,15 +109,15 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
 .skill-detail h1{font-size:clamp(30px,5vw,46px);overflow-wrap:anywhere;margin:0 0 14px}
 .skill-detail header p{line-height:1.65}.skill-use{margin:25px 0}.skill-use h2,.skill-related h2{font-size:20px}
 .skill-use li{margin:6px 0}.skill-actions-row,.skill-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;align-items:center}
-.skill-actions-row button,.skill-actions-row a,.skill-tabs button{font:inherit;font-size:13px;padding:9px 13px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;text-decoration:none;cursor:pointer}
-.skill-tabs button[aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent)}
+
+
 .skill-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,28%);gap:24px}
-.skill-content,.skill-files{min-width:0;padding:20px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 3%,transparent)}
+
 .skill-tabs{margin:0 0 16px}.skill-note{font-size:12px;opacity:.65}
 .skill-markdown{line-height:1.8;overflow-wrap:anywhere}.skill-markdown h2{font-size:24px;margin:28px 0 12px}.skill-markdown h3{font-size:19px;margin-top:20px}
 .skill-markdown a,.skill-related a{color:inherit;text-decoration:underline}.skill-markdown pre,.skill-content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,currentColor 7%,transparent);padding:14px;border-radius:8px;font-size:13px;line-height:1.6}
 .skill-markdown table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.skill-markdown th,.skill-markdown td{padding:8px;border:1px solid color-mix(in srgb,currentColor 16%,transparent)}.skill-markdown img{max-width:100%;height:auto}
-.skill-file-search{display:grid;gap:6px;font-size:12px;margin-bottom:12px}.skill-file-search input{width:100%;min-width:0;padding:8px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;color:inherit;background:transparent;font:inherit}.skill-files{align-self:start}.skill-files h2{font-size:16px;margin:0 0 15px}.skill-files ul{list-style:none;padding:0;margin:0}.skill-files li{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.skill-files a{color:inherit}
+.skill-file-search{display:grid;gap:6px;font-size:12px;margin-bottom:12px}.skill-files{align-self:start}.skill-files h2{font-size:16px;margin:0 0 15px}.skill-files ul{list-style:none;padding:0;margin:0}.skill-files li{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.skill-files a{color:inherit}
 .skill-related{margin-top:32px}.skill-detail [hidden]{display:none!important}
 @media(max-width:760px){.skill-columns{grid-template-columns:1fr}.skill-content,.skill-files{padding:14px}}
 </style>

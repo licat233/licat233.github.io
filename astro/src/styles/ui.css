@@ -38,7 +38,7 @@
   --ui-primary-bg: #0769ad;
   --ui-primary-ink: #073b60;
   --ui-action-tint: rgb(190 225 246 / .62);
-  --ui-dialog-tint: rgb(243 250 255 / .21);
+  --ui-dialog-tint: var(--ui-surface-regular);
   --ui-dialog-reflection: rgb(255 255 255 / .24);
   --ui-dialog-shade: rgb(12 22 30 / .12);
 }
@@ -54,7 +54,7 @@
   --ui-choice-selected:linear-gradient(155deg,rgba(177,224,249,.34),rgba(44,81,107,.76) 55%,rgba(19,44,63,.85));
   --ui-choice-gem:radial-gradient(circle at 36% 25%,#f7fdff 0%,#c4eaff 36%,#81c8ef 77%,#5598bb 100%);
   --ui-choice-mark-ink:#e2f5ff;
-  --ui-action-tint:rgb(14 50 76 / .72); --ui-dialog-tint:rgb(13 26 36 / .22); --ui-dialog-reflection:rgb(225 244 255 / .08); --ui-dialog-shade:rgb(0 0 0 / .28);
+  --ui-action-tint:rgb(14 50 76 / .72); --ui-dialog-tint:var(--ui-surface-regular); --ui-dialog-reflection:rgb(225 244 255 / .08); --ui-dialog-shade:rgb(0 0 0 / .28);
 }
 .licat-card.liquid-demo, .licat-button.liquid-demo {
   position:relative; isolation:isolate; overflow:hidden; border:1px solid var(--apple-glass-border);
@@ -268,7 +268,7 @@
   max-height:calc(100% - 32px); background:transparent; color:var(--ui-ink);
   box-shadow:0 24px 80px var(--lg-demo-depth),0 8px 24px var(--lg-demo-depth),inset 0 1px 0 var(--lg-demo-rim);
 }
-.licat-dialog.liquid-demo > .lg-glass-filter { -webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%); }
+.licat-dialog.liquid-demo > .lg-glass-filter { -webkit-backdrop-filter:blur(20px) saturate(125%); backdrop-filter:blur(20px) saturate(125%); }
 .licat-dialog.liquid-demo > .lg-glass-overlay { background:linear-gradient(135deg,var(--ui-dialog-reflection),transparent 58%),var(--ui-dialog-tint); }
 .licat-dialog-content { position:relative; z-index:3; padding:clamp(20px,4vw,28px); max-height:calc(100dvh - 34px); overflow:auto; }
 .licat-dialog-content h2 { font-size:1.35rem; font-weight:700; line-height:1.35; margin:0 0 12px; }

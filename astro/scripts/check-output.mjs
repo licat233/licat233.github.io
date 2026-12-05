@@ -128,7 +128,7 @@ for (const route of ['resources/index.html', 'en/resources/index.html']) {
   assert(html.includes('id="resource-collections"') && html.includes('id="rd-favorites-button"') &&
     html.includes('id="rd-collections-button"') && html.includes('id="rd-export"') &&
     html.includes('id="rd-import-trigger"'), 'Local Resources library controls missing: ' + route);
-  assert(html.includes('class="rd-card is-near-viewport"') && html.includes('data-favicon-origin=') && html.includes('fetchpriority="low"'),
+  assert(/class="[^"]*\brd-card\b[^"]*\bis-near-viewport\b[^"]*"/.test(html) && html.includes('data-favicon-origin=') && html.includes('fetchpriority="low"'),
     'Compact bookmark cards or progressive favicon avatars missing: ' + route);
   assert(html.includes('/assets/bundle-resources.css'), 'Resources styles missing: ' + route);
   assert(!/name="robots" content="[^"]*noindex/i.test(html), 'Resources index must be indexable: ' + route);

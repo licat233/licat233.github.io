@@ -1,9 +1,9 @@
 ---
 import GlassSurface from '../GlassSurface.astro';
 import '../../styles/ui.css';
-interface Props { as?: 'a'|'article'|'div'; material?: 'regular'|'ultra-thin'|'thick'; size?: 'normal'|'compact'|'panel'; interactive?: boolean; backdropBlur?: boolean; class?: string; [attr:string]:unknown }
-const {as='article',material='regular',size='normal',interactive=as==='a',backdropBlur=true,class:extra='',...attrs}=Astro.props;
+interface Props { as?: 'a'|'article'|'div'|'section'|'aside'; material?: 'regular'|'ultra-thin'|'thick'; size?: 'normal'|'compact'|'panel'; interactive?: boolean; backdropBlur?: boolean; class?: string; contentClass?:string; [attr:string]:unknown }
+const {as='article',material='regular',size='normal',interactive=as==='a',backdropBlur=true,class:extra='',contentClass='',...attrs}=Astro.props;
 ---
 <GlassSurface {as} {material} {backdropBlur} class={['licat-card','licat-card--'+size,'licat-card--'+material,interactive?'licat-card--interactive':'',extra].filter(Boolean).join(' ')} {...attrs}>
-  <div class="licat-card-content"><slot /></div>
+  <div class:list={["licat-card-content",contentClass]}><slot /></div>
 </GlassSurface>

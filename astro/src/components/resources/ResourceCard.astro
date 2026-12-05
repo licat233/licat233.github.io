@@ -1,4 +1,6 @@
 ---
+import Button from "../ui/Button.astro";
+import Card from "../ui/Card.astro";
 import type { Lang } from '../../lib/site';
 import type { Resource } from '../../lib/resources';
 
@@ -26,7 +28,7 @@ const description = item.description[locale];
 const site = new URL(item.url);
 
 ---
-<article class:list={['rd-card', isInitiallyNearViewport && 'is-near-viewport']} id={cardId} data-resource-id={item.id}
+<Card as="article" size="compact" material="ultra-thin" class={isInitiallyNearViewport?'rd-card is-near-viewport':'rd-card'} contentClass="rd-card-content" id={cardId} data-resource-id={item.id}
   data-resource-card={isResult ? item.id : undefined}
   data-pricing={item.pricing} data-tags={item.tags.join('|')}
   data-platforms={item.platforms.join('|')}>
@@ -45,10 +47,10 @@ const site = new URL(item.url);
       {item.tags.slice(0, 2).map(tag => <span class="rd-mini-tag">{tag}</span>)}
     </div>
   </div>
-  <button class="rd-save" type="button" data-save-id={item.id}
+  <Button variant="quiet" iconOnly backdropBlur={false} class="rd-save" type="button" data-save-id={item.id}
     aria-label={saveLabel} aria-pressed="false"
     data-save-label={saveLabel} data-saved-label={savedLabel}
     data-remove-saved-label={removeSavedLabel}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.75h11a1 1 0 0 1 1 1v14l-6.5-3.9-6.5 3.9v-14a1 1 0 0 1 1-1Z"></path></svg>
-  </button>
-</article>
+  </Button>
+</Card>

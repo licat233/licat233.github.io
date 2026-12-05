@@ -1,4 +1,9 @@
 ---
+import Card from "./ui/Card.astro";
+import Dialog from "./ui/Dialog.astro";
+import Choice from "./ui/Choice.astro";
+import Range from "./ui/Range.astro";
+import Button from "./ui/Button.astro";
 import { getCollection } from 'astro:content';
 import { type Lang } from '../lib/site';
 import { getPostUrl } from '../lib/blog';
@@ -33,43 +38,43 @@ const previews = Object.fromEntries(posts.map(post => [
 <div class="brt" data-blog-reading-tools data-lang={lang} data-url={canonical} data-title={title} data-prose={proseSelector} data-speech={String(speech)} hidden>
   <progress class="brt-progress" aria-label={t.progress} max="100" value="0"></progress>
   <div class="brt-resume brt-glass" hidden>
-    <button type="button" data-brt="resume">{t.resume}</button>
-    <button type="button" data-brt="dismiss" aria-label={t.dismiss}>×</button>
+    <Button variant="quiet" type="button" data-brt="resume">{t.resume}</Button>
+    <Button variant="quiet" type="button" data-brt="dismiss" aria-label={t.dismiss}>×</Button>
   </div>
   <div class="brt-float" role="group" aria-label={t.tools}>
     <div class="brt-controls brt-glass">
-      <button type="button" data-brt="favorite" aria-label={t.favorite} title={t.favorite} aria-pressed="false">
+      <Button variant="quiet" type="button" data-brt="favorite" aria-label={t.favorite} title={t.favorite} aria-pressed="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg>
         <span class="brt-control-label">{t.save}</span>
-      </button>
-      <button type="button" data-brt="settings" aria-label={t.settings} title={t.settings} aria-expanded="false">
+      </Button>
+      <Button variant="quiet" type="button" data-brt="settings" aria-label={t.settings} title={t.settings} aria-expanded="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 18 9 5l6 13M5 14h8m2 4 3-7 3 7m-5-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="brt-control-label">{t.settings}</span>
-      </button>
-      <button type="button" data-brt="top" aria-label={t.top} title={t.top} hidden>
+      </Button>
+      <Button variant="quiet" type="button" data-brt="top" aria-label={t.top} title={t.top} hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+      </Button>
     </div>
-    <div class="brt-panel brt-glass" hidden>
-      <div class="brt-panel-head"><strong>{t.settings}</strong><button type="button" data-brt="close" aria-label={t.close}>×</button></div>
-      <label>{t.font} <output data-brt-value="font"></output><input data-brt-setting="fontSize" type="range" min="85" max="135" step="5" value="100" /></label>
-      <label>{t.spacing} <output data-brt-value="spacing"></output><input data-brt-setting="lineHeight" type="range" min="1.4" max="2.4" step=".1" value="1.9" /></label>
-      <label class="brt-check"><input data-brt-setting="focus" type="checkbox" /> {t.focus}</label>
+    <Card as="div" material="thick" size="compact" class="brt-panel" contentClass="brt-panel-content" hidden>
+      <div class="brt-panel-head"><strong>{t.settings}</strong><Button variant="quiet" type="button" data-brt="close" aria-label={t.close}>×</Button></div>
+      <label>{t.font} <output data-brt-value="font"></output><Range data-brt-setting="fontSize"  min={85} max={135} step={5} value={100} /></label>
+      <label>{t.spacing} <output data-brt-value="spacing"></output><Range data-brt-setting="lineHeight"  min={1.4} max={2.4} step={0.1} value={1.9} /></label>
+      <Choice label={t.focus} class="brt-check" data-brt-setting="focus"/>
       <section class="brt-voice" hidden>
         <strong>{t.voice}</strong>
         <div class="brt-voice-actions">
-          <button type="button" data-brt="play">{t.play}</button><button type="button" data-brt="pause">{t.pause}</button><button type="button" data-brt="stop">{t.stop}</button>
+          <Button variant="quiet" type="button" data-brt="play">{t.play}</Button><Button variant="quiet" type="button" data-brt="pause">{t.pause}</Button><Button variant="quiet" type="button" data-brt="stop">{t.stop}</Button>
         </div>
-        <label>{t.rate} <output data-brt-value="rate"></output><input data-brt-setting="rate" type="range" min=".7" max="1.6" step=".1" value="1" /></label>
+        <label>{t.rate} <output data-brt-value="rate"></output><Range data-brt-setting="rate"  min={0.7} max={1.6} step={0.1} value={1} /></label>
       </section>
-      <button type="button" data-brt="reset">{t.reset}</button>
-      <button type="button" data-brt="clear">{t.clear}</button>
-    </div>
+      <Button variant="quiet" type="button" data-brt="reset">{t.reset}</Button>
+      <Button variant="quiet" type="button" data-brt="clear">{t.clear}</Button>
+    </Card>
   </div>
-  <dialog class="brt-dialog" aria-label={en ? 'Image preview' : '图片预览'}>
-    <button type="button" data-brt="image-close" aria-label={t.close}>×</button>
+  <Dialog class="brt-dialog" title={en ? 'Image preview' : '图片预览'} customContent>
+    <Button variant="quiet" type="button" data-brt="image-close" aria-label={t.close}>×</Button>
     <img alt="" />
-  </dialog>
+  </Dialog>
   <div class="brt-preview brt-glass" role="status" hidden></div>
   <span class="brt-status" role="status" aria-live="polite"></span>
   <script type="application/json" data-brt-previews set:html={JSON.stringify(previews).replace(/</g, '\\u003c')}></script>
