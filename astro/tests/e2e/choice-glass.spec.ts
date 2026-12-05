@@ -35,6 +35,11 @@ test('switch reverses track and thumb lightness with theme and state',async({pag
      await expect.poll(async()=>{const r=await read();return lightTrack?lum(r.track)>lum(r.thumb):lum(r.thumb)>lum(r.track)}).toBe(true);
      await expect.poll(async()=>{const r=await read(),a=lum(r.track),b=lum(r.thumb);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}).toBeGreaterThan(3);
      await expect(thumb).toHaveCSS('transform',checked?'matrix(1, 0, 0, 1, 23, 0)':'none');
+     await expect.poll(async()=>track.evaluate(e=>getComputedStyle(e,'::before').opacity)).toBe(checked?'0.64':'0.26');
+     const optics=await track.evaluate(e=>({fill:getComputedStyle(e).backgroundImage,shadow:getComputedStyle(e).boxShadow,reflection:getComputedStyle(e,'::before').backgroundImage}));
+     expect(optics.fill).toContain('radial-gradient');expect(optics.reflection).toContain('radial-gradient');
+     if(theme==='dark'&&checked)expect(optics.shadow).toContain('16px');
+
     }
    }
   }
