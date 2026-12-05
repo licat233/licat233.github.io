@@ -57,18 +57,23 @@ test('floating toolbar uses a narrow icon rail with accessible tool names',async
     await page.goto('/');
     const root=page.locator('[data-site-utilities]');
     const toggle=root.locator('[data-utility-toggle]');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const before=await toggle.boundingBox();
     await toggle.click();
     const panel=root.locator('.floating-tools-panel');
     await expect(panel).toBeVisible();
     const rect=await panel.boundingBox();
     expect(rect!.width).toBeLessThanOrEqual(50);
-    const expanded=await root.boundingBox();
+    const expanded=await toggle.boundingBox();
+    expect(Math.abs(expanded!.y-before!.y)).toBeLessThan(2);
+    expect(Math.abs(expanded!.x-before!.x)).toBeLessThan(2);
     expect(Math.abs(expanded!.y+expanded!.height/2-425)).toBeLessThan(3);
     await expect(root.locator('[data-utility-save]')).toHaveAttribute('aria-label','收藏页面');
     await expect(root.locator('.floating-trigger-close')).toBeVisible();
     await toggle.click();
     await expect(panel).toBeHidden();
-    const collapsed=await root.boundingBox();
-    expect(Math.abs(collapsed!.y+collapsed!.height/2-425)).toBeLessThan(3);
+    const collapsed=await toggle.boundingBox();
+    expect(Math.abs(collapsed!.y-before!.y)).toBeLessThan(2);
+    expect(Math.abs(collapsed!.x-before!.x)).toBeLessThan(2);
   }
 });

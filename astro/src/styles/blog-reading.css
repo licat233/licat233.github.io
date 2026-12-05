@@ -144,7 +144,7 @@
    The inline article actions remain available at the start of the article. */
 .has-floating-tools .brt-scrolled .brt-controls{display:none}
 .has-floating-tools .brt-from-utility .brt-panel.licat-card{
-  position:fixed;top:50%;bottom:auto;transform:translateY(-50%);right:calc(max(22px,env(safe-area-inset-right)) + 56px);left:auto;width:min(19rem,calc(100vw - 96px));z-index:93;
+  position:fixed;top:50%;bottom:auto;transform:translateY(-50%);right:calc(max(22px,env(safe-area-inset-right)) + 58px);left:auto;width:min(19rem,calc(100vw - 96px));z-index:93;
 }
 .has-floating-tools .brt-scrolled .brt-float{z-index:92}
 .has-floating-tools .brt-resume{bottom:max(128px,calc(env(safe-area-inset-bottom) + 112px))}

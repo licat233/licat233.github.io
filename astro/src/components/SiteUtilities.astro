@@ -1,7 +1,5 @@
 ---
-import GlassSurface from './GlassSurface.astro';
-import Button from './ui/Button.astro';
-import '../styles/ui.css';
+import FloatingDock from './ui/FloatingDock.astro';
 import type { Lang } from '../lib/site';
 interface Props { lang:Lang; article?:boolean }
 const {lang,article=false}=Astro.props;
@@ -39,27 +37,18 @@ const rows=[
  {key:'top',label:t.top,hidden:false},
 ];
 ---
-<div class="site-utilities floating-tools" data-site-utilities data-labels={JSON.stringify(t)} hidden>
-  <GlassSurface class="floating-tools-panel" material="regular" id="floating-page-tools" hidden>
-    <div class="floating-tools-content" role="group" aria-label={t.title}>
-      {rows.map(row=><button class="floating-tool-action" type="button" data-utility={row.key} data-utility-save={row.key==='save'?true:undefined} data-utility-background={row.key==='background'?true:undefined} data-utility-top={row.key==='top'?true:undefined} hidden={row.hidden} aria-label={row.label} title={row.label} aria-pressed={row.pressed?'false':undefined}>
+<FloatingDock id="floating-page-tools" label={t.title} openLabel={t.open} closeLabel={t.close} class="site-utilities" data-site-utilities data-labels={JSON.stringify(t)} hidden>
+  {rows.map(row=><button class="floating-tool-action" type="button" data-utility={row.key} data-utility-save={row.key==='save'?true:undefined} data-utility-background={row.key==='background'?true:undefined} data-utility-top={row.key==='top'?true:undefined} hidden={row.hidden} aria-label={row.label} aria-pressed={row.pressed?'false':undefined}>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[row.key]}/></svg>
       </button>)}
-    </div>
-  </GlassSurface>
-  <span class="floating-tools-status" data-utility-status role="status" aria-live="polite"></span>
-  <Button variant="quiet" iconOnly class="floating-tools-trigger" type="button" data-utility-toggle aria-label={t.open} title={t.open} aria-expanded="false" aria-controls="floating-page-tools">
-    <svg class="floating-trigger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="floating-trigger-open" d={icons.tools}/><path class="floating-trigger-close" d={icons.close}/></svg>
-  </Button>
-</div>
+  <span slot="status" class="floating-tools-status" data-utility-status role="status" aria-live="polite"></span>
+</FloatingDock>
 <script>
   import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
   import { READING_CHANGE_EVENT } from '../lib/blog-reading';
   const root=document.querySelector<HTMLElement>('[data-site-utilities]');
   if(root){
     const t=JSON.parse(root.dataset.labels!) as Record<string,string>;
-    const panel=root.querySelector<HTMLElement>('.floating-tools-panel')!;
-    const trigger=root.querySelector<HTMLButtonElement>('[data-utility-toggle]')!;
     const status=root.querySelector<HTMLElement>('[data-utility-status]')!;
     const action=(key:string)=>root.querySelector<HTMLButtonElement>('[data-utility="'+key+'"]')!;
     const pageUrl=()=>document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href||location.href;
@@ -69,17 +58,10 @@ const rows=[
       status.textContent=message;window.clearTimeout(messageTimer);
       messageTimer=window.setTimeout(()=>status.textContent='',2200);
     }
-    function setOpen(open:boolean,restore=false){
-      panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
-      trigger.setAttribute('aria-label',open?t.close:t.open);trigger.title=open?t.close:t.open;
-      if(restore)trigger.focus();
-    }
-    trigger.addEventListener('click',()=>setOpen(panel.hidden));
-    document.addEventListener('pointerdown',event=>{if(!panel.hidden&&!root!.contains(event.target as Node))setOpen(false)});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setOpen(false,true)}});
+    const setOpen=(_open:boolean)=>root.dispatchEvent(new Event('licat:dock-close'));
     const save=action('save');
     const updateSaved=()=>{
-      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?t.unsave:t.save);save.title=saved?t.unsave:t.save;
+      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?t.unsave:t.save);
     };
     if(/^\/(?:en\/)?me\/$/.test(location.pathname))save.hidden=true;
     else {updateSaved();save.addEventListener('click',()=>{const saved=toggleSavedPage(pageUrl(),pageTitle());updateSaved();announce(saved?t.savedNotice:t.removed)})}
@@ -139,28 +121,3 @@ const rows=[
     document.documentElement.classList.add('has-floating-tools');
   }
 </script>
-<style is:global>
-.site-utilities.floating-tools{position:fixed;z-index:91;right:max(22px,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-ink);font:600 13px/1.4 system-ui,sans-serif;--floating-material:var(--apple-glass-bg-regular)}
-.floating-tools[hidden],.floating-tools [hidden]{display:none!important}
-.floating-tools-panel.liquid-demo{position:relative;isolation:isolate;overflow:hidden;width:46px;padding:0;border-radius:999px;border:1px solid var(--apple-glass-border);background:transparent;box-shadow:var(--apple-glass-shadow)}
-.floating-tools .floating-tools-panel.liquid-demo>.lg-glass-overlay,.floating-tools .floating-tools-trigger.liquid-demo>.lg-glass-overlay{background:var(--crystal-reflection),var(--floating-material)}
-.floating-tools .liquid-demo>.lg-glass-filter{backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%)}
-.floating-tools-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.floating-tools-content::-webkit-scrollbar{display:none}
-.floating-tool-action{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ui-body);cursor:pointer}
-.floating-tool-action svg{width:19px;height:19px;flex:none}
-.floating-tool-action:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 10%,transparent)}
-.floating-tool-action[aria-pressed="true"]{color:var(--ui-accent);background:var(--color-status-fill)}
-.floating-tool-action[data-utility="save"][aria-pressed="true"] svg{fill:currentColor}
-.floating-tool-action[data-utility="top"]{position:relative;margin-top:8px}
-.floating-tool-action[data-utility="top"]::before{content:'';position:absolute;top:-5px;left:6px;right:6px;height:1px;background:color-mix(in srgb,var(--ui-body) 18%,transparent);pointer-events:none}
-.floating-tools-trigger.licat-button{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;color:var(--ui-body)}
-.floating-trigger-close,.floating-tools-trigger[aria-expanded="true"] .floating-trigger-open{display:none}
-.floating-tools-trigger[aria-expanded="true"] .floating-trigger-close{display:block}
-.floating-tools-status{position:absolute;right:calc(100% + 10px);bottom:10px;width:max-content;max-width:min(220px,calc(100vw - 100px));padding:7px 12px;border-radius:12px;background:var(--glass-floating);color:var(--ui-ink);font-size:12px;box-shadow:var(--ui-raised-shadow)}
-.floating-tools-status:empty{display:none}
-@media(max-width:600px){.site-utilities.floating-tools{right:max(12px,env(safe-area-inset-right));top:50%;bottom:auto}.floating-tools-panel.liquid-demo{width:48px}.floating-tool-action{width:42px;height:42px}.floating-tools-trigger.licat-button{width:48px;height:48px;min-height:48px}.floating-tools-content{padding:4px 2px;max-height:calc(100dvh - 164px)}}
-@media(prefers-reduced-motion:no-preference){.floating-tools-panel:not([hidden]){animation:floating-tools-enter .18s ease-out both;transform-origin:bottom center}@keyframes floating-tools-enter{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.site-utilities.floating-tools{--floating-material:var(--bg)}}
-@media print{.floating-tools{display:none!important}}
-</style>

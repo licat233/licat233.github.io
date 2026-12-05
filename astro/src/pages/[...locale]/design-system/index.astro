@@ -16,6 +16,7 @@ import MotionScene from '../../../components/ui/MotionScene.astro';
 import Range from '../../../components/ui/Range.astro';
 import Tabs from '../../../components/ui/Tabs.astro';
 import Menu from '../../../components/ui/Menu.astro';
+import FloatingDock from '../../../components/ui/FloatingDock.astro';
 export const getStaticPaths=localePaths;
 const {lang}=Astro.props as {lang:Lang};
 const en=lang==='en';
@@ -81,6 +82,7 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
         <section id="navigation"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">06 / NAVIGATION</p><h2>{sections[5][1]}</h2></Card>
           <Grid><Card id="ds-material-preview" material="ultra-thin"><h3 class="licat-card-title">{t('标签页','Tabs')}</h3><Tabs id="ds-tabs" label={t('材质示例','Material examples')} items={[{label:t('轻薄','Thin'),text:t('轻薄材质适合背景清晰的场景。','Thin material lets the backdrop show through.')},{label:t('标准','Regular'),text:t('标准材质适合通用内容。','Regular material for everyday content.')},{label:t('厚玻璃','Thick'),text:t('厚玻璃用于强调重点。','Thick glass emphasizes important content.')}]}/></Card>
           <Card><h3 class="licat-card-title">{t('浮动菜单','Floating menu')}</h3><Menu id="ds-menu" label={t('打开菜单','Open menu')} items={[{label:t('表单控件','Form controls'),href:'#forms'},{label:t('反馈组件','Feedback'),href:'#feedback'},{label:t('动画示例','Motion'),href:'#motion'}]}/></Card>
+          <Card><h3 class="licat-card-title">{t('悬浮工具栏','Floating Dock')}</h3><p class="licat-card-description">{t('标准材质，固定入口，点击展开；悬停图标可查看提示。','Standard material, stable trigger, click to expand; hover to reveal tool labels.')}</p><div class="ds-dock-demo" style="display:flex;align-items:end;justify-content:center;min-height:270px;padding:10px"><FloatingDock id="ds-floating-dock" label={t('示例工具','Example tools')} openLabel={t('展开示例工具','Open example tools')} closeLabel={t('收起示例工具','Close example tools')} fixed={false}><button type="button" class="floating-tool-action" data-dock-demo-save aria-label={t('收藏','Bookmark')} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button><button type="button" class="floating-tool-action" data-dock-demo-toggle aria-label={t('专注模式示例','Focus mode example')} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" class="floating-tool-action dock-separated" data-dock-demo-reset aria-label={t('重置示例','Reset demo')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6M3 12V5m0 7h7"/></svg></button></FloatingDock></div></Card>
           <Card><h3 class="licat-card-title">{t('折叠面板','Accordion')}</h3><div class="ds-stack"><Accordion title={t('展开更多信息','Expand details')}>{t('使用原生折叠组件，内容不会被动画阻碍。','Native disclosure; content remains accessible.')}</Accordion><Accordion title={t('已展开','Expanded')} open>{t('点击标题收起内容。','Click the heading to collapse the content.')}</Accordion></div></Card></Grid>
         </section>
         <section id="motion"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">07 / MOTION</p><h2>{sections[6][1]}</h2><p>{t('滚动驱动的空间变化，支持反向播放和手动拖动。内容始终可读。','Scroll-driven spatial motion with reverse playback and manual scrubbing. Content stays readable.')}</p></Card>
@@ -116,6 +118,9 @@ materialPreview?.addEventListener('licat:tab-change',event=>{
     materialPreview.classList.toggle('apple-glass-'+variant,variant===material);
   }
 });
+const dockDemo=document.querySelector('.ds-dock-demo');
+dockDemo?.querySelectorAll('[aria-pressed]').forEach(el=>el.addEventListener('click',()=>el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'))));
+dockDemo?.querySelector('[data-dock-demo-reset]')?.addEventListener('click',()=>dockDemo.querySelectorAll('[aria-pressed]').forEach(el=>el.setAttribute('aria-pressed','false')));
 const dialog=document.querySelector<HTMLDialogElement>('#ds-dialog');
 document.querySelector('[data-ds-dialog]')?.addEventListener('click',()=>dialog?.showModal());
 const notice=document.querySelector<HTMLElement>('#ds-notice');
