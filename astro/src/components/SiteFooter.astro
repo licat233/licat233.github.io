@@ -1,11 +1,12 @@
 ---
 import GlassSurface from './GlassSurface.astro';
+import SiteUtilities from './SiteUtilities.astro';
 import { dictionary } from '../lib/translation';
 import { blogRssPath } from '../lib/blog-seo';
 import { localeUrl, type Lang } from '../lib/site';
 
-interface Props { lang: Lang; homeAnchors?: boolean }
-const { lang, homeAnchors = false } = Astro.props;
+interface Props { lang: Lang; homeAnchors?: boolean; article?: boolean }
+const { lang, homeAnchors = false, article = false } = Astro.props;
 const t = dictionary(lang).home;
 const labels = dictionary(lang).navigation;
 const projectsHref = homeAnchors ? '#projects' : localeUrl(lang, 'projects');
@@ -35,6 +36,7 @@ const skillsHref = homeAnchors ? '#skills' : localeUrl(lang, 'skills');
         <a href={blogRssPath(lang)}>RSS</a>
       </div>
     </nav>
+    <SiteUtilities {lang} {article} />
     <div class="footer-note"><span>© {new Date().getUTCFullYear()} Licat</span><span>{t.footerNote}</span></div>
   </div>
 </GlassSurface>

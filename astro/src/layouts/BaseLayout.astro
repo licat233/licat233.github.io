@@ -1,7 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import SiteUtilities from '../components/SiteUtilities.astro';
 import { localeUrl, type Lang, type NavKey } from '../lib/site';
 import { dictionary } from '../lib/translation';
 import { blogRssPath, defaultBlogSocialImage, type BlogSeo } from '../lib/blog-seo';
@@ -349,7 +348,7 @@ if (Astro.currentLocale !== lang) {
     </nav>
   )}
   <slot />
-  {standardPage && <SiteFooter {lang} />}
+  {standardPage && <SiteFooter {lang} article={active === 'blog' && !isSectionIndex} />}
   {projectNavigation && <script is:inline>
     (() => {
       const en=document.documentElement.lang==='en';
@@ -365,7 +364,7 @@ if (Astro.currentLocale !== lang) {
       });
     })();
   </script>}
-  {!projectNavigation && <SiteUtilities {lang} article={active === 'blog' && !isSectionIndex} />}
+  {!projectNavigation && !(active === 'blog' && !isSectionIndex) && <button class="site-utility-top" type="button" data-utility-top title={lang === 'en' ? 'Back to top' : '回到顶部'} aria-label={lang === 'en' ? 'Back to top' : '回到顶部'} hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>}
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
   {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261112-nav-defer1"></script>}
 
