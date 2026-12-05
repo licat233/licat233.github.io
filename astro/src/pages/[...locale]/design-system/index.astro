@@ -79,7 +79,7 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
           <Card><h3 class="licat-card-title">{t('进度条','Progress')}</h3><div class="ds-stack">{[24,68,100].map(value=><div class="ds-progress-example"><span>{value}%</span><Progress {value} label={t('完成进度','Completion')+' '+value+'%'}/></div>)}</div></Card></Grid>
         </section>
         <section id="navigation"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">06 / NAVIGATION</p><h2>{sections[5][1]}</h2></Card>
-          <Grid><Card><h3 class="licat-card-title">{t('标签页','Tabs')}</h3><Tabs id="ds-tabs" label={t('材质示例','Material examples')} items={[{label:t('轻薄','Thin'),text:t('轻薄材质适合背景清晰的场景。','Thin material lets the backdrop show through.')},{label:t('标准','Regular'),text:t('标准材质适合通用内容。','Regular material for everyday content.')},{label:t('厚玻璃','Thick'),text:t('厚玻璃用于强调重点。','Thick glass emphasizes important content.')}]}/></Card>
+          <Grid><Card id="ds-material-preview" material="ultra-thin"><h3 class="licat-card-title">{t('标签页','Tabs')}</h3><Tabs id="ds-tabs" label={t('材质示例','Material examples')} items={[{label:t('轻薄','Thin'),text:t('轻薄材质适合背景清晰的场景。','Thin material lets the backdrop show through.')},{label:t('标准','Regular'),text:t('标准材质适合通用内容。','Regular material for everyday content.')},{label:t('厚玻璃','Thick'),text:t('厚玻璃用于强调重点。','Thick glass emphasizes important content.')}]}/></Card>
           <Card><h3 class="licat-card-title">{t('浮动菜单','Floating menu')}</h3><Menu id="ds-menu" label={t('打开菜单','Open menu')} items={[{label:t('表单控件','Form controls'),href:'#forms'},{label:t('反馈组件','Feedback'),href:'#feedback'},{label:t('动画示例','Motion'),href:'#motion'}]}/></Card>
           <Card><h3 class="licat-card-title">{t('折叠面板','Accordion')}</h3><div class="ds-stack"><Accordion title={t('展开更多信息','Expand details')}>{t('使用原生折叠组件，内容不会被动画阻碍。','Native disclosure; content remains accessible.')}</Accordion><Accordion title={t('已展开','Expanded')} open>{t('点击标题收起内容。','Click the heading to collapse the content.')}</Accordion></div></Card></Grid>
         </section>
@@ -106,6 +106,16 @@ const syncIndex=()=>{
 };
 syncIndex();
 window.addEventListener('hashchange',syncIndex);
+const materialPreview=document.querySelector<HTMLElement>('#ds-material-preview');
+const materials=['ultra-thin','regular','thick'] as const;
+materialPreview?.addEventListener('licat:tab-change',event=>{
+  const material=materials[(event as CustomEvent<{index:number}>).detail.index];
+  if(!material)return;
+  for(const variant of materials){
+    materialPreview.classList.toggle('licat-card--'+variant,variant===material);
+    materialPreview.classList.toggle('apple-glass-'+variant,variant===material);
+  }
+});
 const dialog=document.querySelector<HTMLDialogElement>('#ds-dialog');
 document.querySelector('[data-ds-dialog]')?.addEventListener('click',()=>dialog?.showModal());
 const notice=document.querySelector<HTMLElement>('#ds-notice');

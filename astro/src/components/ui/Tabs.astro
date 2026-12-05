@@ -22,6 +22,7 @@ const {id,label,items}=Astro.props;
         if(panel) panel.hidden=i!==index;
       });
       if(focus) tabs[index]?.focus();
+      root.dispatchEvent(new CustomEvent("licat:tab-change",{detail:{index},bubbles:true}));
     }
     tabs.forEach((tab,i)=>{
       tab.addEventListener('click',()=>select(i));

@@ -24,3 +24,37 @@ test('tabs use the navigation selection glass and sliding motion',async({page})=
   }
  }
 });
+
+
+test('material tabs preview actual shared card variants',async({page})=>{
+ test.setTimeout(45000);
+ for(const route of ['/design-system/','/en/design-system/']){
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  const card=page.locator('#ds-material-preview'),tabs=card.getByRole('tab');
+  const variants=['ultra-thin','regular','thick'];
+  const optics=(locator:typeof card)=>locator.evaluate(e=>{
+    const overlay=getComputedStyle(e.querySelector(':scope > .lg-glass-overlay')!);
+    return {tint:overlay.backgroundColor,gradient:overlay.backgroundImage,filter:getComputedStyle(e.querySelector(':scope > .lg-glass-filter')!).backdropFilter,rim:getComputedStyle(e.querySelector(':scope > .lg-glass-specular')!).boxShadow};
+  });
+  await expect(card).toHaveClass(/licat-card--ultra-thin/);
+  for(const theme of ['light','dark']){
+   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   const tints=new Set<string>();
+   for(const [i,variant] of variants.entries()){
+    await tabs.nth(i).click();
+    await expect(tabs.nth(i)).toHaveAttribute('aria-selected','true');
+    await expect(card).toHaveClass(new RegExp('licat-card--'+variant+'\\b'));
+    await expect(card.locator('[role=tabpanel]:visible')).toHaveCount(1);
+    await expect(card.locator('#ds-tabs-panel-'+i)).toBeVisible();
+    const actual=await optics(card);
+    expect(actual).toEqual(await optics(page.locator('#cards .licat-card--'+variant).first()));
+    tints.add(actual.tint);
+   }
+   expect(tints.size).toBe(3);
+   await tabs.last().press('Home');
+   await expect(card).toHaveClass(/licat-card--ultra-thin/);
+   await tabs.first().press('ArrowRight');
+   await expect(card).toHaveClass(/licat-card--regular/);
+  }
+ }
+});
