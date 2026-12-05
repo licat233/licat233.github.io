@@ -7,12 +7,13 @@ export const getStaticPaths=localePaths;
 const {lang}=Astro.props as {lang:Lang};
 const en=lang==='en';
 const title=en?'Latest website content and resource updates':'网站最新内容与资源更新';
-const description=en?'Browse the latest dated articles, prompt revisions and curated resource updates, or subscribe to the combined RSS feed.':'查看近期发布或更新的文章、AI 提示词与精选资源，按内容类型筛选，也可通过 RSS 订阅已记录日期的最新内容。';
+const description=en?"Browse the latest dated articles, prompt revisions and curated resource updates, or subscribe to the combined RSS feed. Filter by content type.":"查看近期发布或更新的文章、AI 提示词与精选资源，按内容类型筛选，也可通过 RSS 订阅已记录日期的最新内容。支持 OPML 订阅导出。";
+const seoTitle=en?"Latest Website Content, Resource Updates & RSS Feed":"网站最新动态：文章、提示词及资源订阅";
 const items=await getSiteUpdates(lang);
 const labels=en?{blog:'Articles',prompt:'Prompts',resource:'Resources'}:{blog:'文章',prompt:'提示词',resource:'资源'};
 const feed=localizedPath(lang,'updates','rss.xml').replace(/\/$/,'');
 ---
-<BaseLayout {lang} active="resources" {title} {description} canonical={localizedPath(lang,'updates')} zhHref={localizedPath('zh','updates')} enHref={localizedPath('en','updates')} pageClass="site-section-page">
+<BaseLayout {lang} active="resources" title={seoTitle} breadcrumbTitle={title} {description} canonical={localizedPath(lang,'updates')} zhHref={localizedPath('zh','updates')} enHref={localizedPath('en','updates')} pageClass="site-section-page">
  <link slot="head" rel="alternate" type="application/rss+xml" title={title} href={feed}/>
  <main class="updates-main" data-updates>
   <h1>{title}</h1><p>{description}</p>

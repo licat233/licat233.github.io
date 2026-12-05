@@ -9,13 +9,14 @@ export const getStaticPaths=localePaths;
 const {lang}=Astro.props as {lang:Lang};
 const en=lang==='en';
 const title=en?'Learning topics and practical guides':'学习专题与实用教程';
-const description=en?'Explore tutorials by topic, follow article series and find related tools and AI prompts. Your reading progress stays in your browser.':'按主题查找教程，跟随系列文章学习，并使用关联的在线工具与 AI 提示词。阅读进度仅保存在当前浏览器，方便随时继续学习。';
+const description=en?"Explore tutorials by topic, follow article series and find related tools and AI prompts. Your reading progress stays in your browser.":"按主题查找教程，跟随系列文章学习，并使用关联的在线工具与 AI 提示词。阅读进度仅保存在当前浏览器，方便随时继续学习。支持查看系列学习完成情况。";
+const seoTitle=en?"Learning Topics, Article Series & Practical Tools":"学习专题与系列教程：学习进度和关联工具";
 const posts=await getBlogPosts(lang);
 const groups=Object.entries(BLOG_CATEGORIES).map(([key,label])=>({key,label:label[lang],posts:posts.filter(p=>p.data.category===key)})).filter(g=>g.posts.length);
 const series=Object.entries(BLOG_SERIES).map(([key,label])=>({key,label:label[lang],posts:posts.filter(p=>p.data.series===key).sort((a,b)=>(a.data.series_order??0)-(b.data.series_order??0))})).filter(g=>g.posts.length);
 const related:Record<string,string[]>={'seo-geo':['seo-preview','slug-generator','utm-builder'],'digital-marketing':['utm-builder','marketing-calculator','seo-preview'],'artificial-intelligence':['prompt-template','instructions-counter','skill-checker'],'web-development':['json-formatter','regex-tester','glass-designer'],'technical-guides':['json-yaml','hash-uuid','encoding'],'business-operations':['profit-calculator','cbm-calculator','marketing-calculator']};
 ---
-<BaseLayout {lang} active="blog" {title} {description} canonical={localizedPath(lang,'topics')} zhHref={localizedPath('zh','topics')} enHref={localizedPath('en','topics')} pageClass="site-section-page">
+<BaseLayout {lang} active="blog" title={seoTitle} breadcrumbTitle={title} {description} canonical={localizedPath(lang,'topics')} zhHref={localizedPath('zh','topics')} enHref={localizedPath('en','topics')} pageClass="site-section-page">
  <main class="learning-main" data-learning-page data-read={en?'Read':'已读'} data-unread={en?'Not read':'未读'} data-progress={en?'complete':'已完成'}>
   <h1>{title}</h1><p>{description}</p>
   <nav class="learning-links" aria-label={en?'Topics':'专题'}>{groups.map(g=><a href={'#'+g.key}>{g.label} ({g.posts.length})</a>)}</nav>

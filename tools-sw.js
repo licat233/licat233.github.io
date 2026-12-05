@@ -16,7 +16,7 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(CACHE);
   try{
    const response=await fetch(request);
-   if(response.ok&&response.type==='basic')await cache.put(request,response.clone());
+   if(response.ok&&response.type==='basic')await cache.put(request,response.clone()).catch(()=>{});
    return response;
   }catch(error){
    const saved=await cache.match(request);
