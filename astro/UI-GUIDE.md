@@ -21,3 +21,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - New UI changes follow both skills in the repository. Extend shared components rather than copying selectors into each section. Keep content-specific geometry separate from material and state styles.
 
 - Dialogs use the same three-layer GlassSurface as cards and buttons, not a solid background panel. All Button variants use the shared optical structure; the primary action uses accent-tinted glass and quiet controls use restrained optics. Native inputs remain legible recessed controls. Do not bypass the material for floating dialogs or action controls.
+
+- 背景视频保留可辨识的景物与运动细节：常规页面浅色遮罩 30%、深色遮罩 50%，首帧和视频使用同一遮罩。优先通过前景文字和局部材质保证可读性，不以高不透明度全屏遮罩掩盖场景；系统辅助功能模式保留原有回退。 / Keep the scenic video visible; use foreground ink and local materials rather than an opaque full-page wash. Match poster and video tint. Preserve accessibility fallbacks.
