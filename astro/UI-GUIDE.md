@@ -39,3 +39,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - Text fields, search, textarea and select focus illuminate one edge with a soft optical glow. Keyboard focus strengthens the same edge using an inset outline; do not stack an external focus outline and a colored border. Focus must not alter control geometry or container material. Retain forced-colors focus.
 
 - The design-system index uses the same convex selection material as header navigation, tabs and pressed buttons. Selected text and icons inherit the shared active ink; hover must not introduce a dark control outline.
+
+- Choice: checkbox and radio retain a neutral convex glass lens when selected. Use a separate high-contrast check or luminous center gem instead of a solid accent-filled outer ring. Switch retains the same rim and a distinct tinted on-track. Focus strengthens one inset edge; disabled controls preserve shape and legible labels.
