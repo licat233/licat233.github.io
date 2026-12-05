@@ -531,8 +531,6 @@
 /* Restored compact bookmark layout from resources-layout-prototype.html. */
 .rd-prototype { min-height:100vh; }
     body.rd-prototype > main { background:none !important; }
-    body.rd-prototype::before { background:radial-gradient(circle at 1px 1px, rgba(13,31,41,.045) 1px, transparent 1.35px) 0 0 / 22px 22px !important; opacity:.42; }
-    :root[data-theme="dark"] body.rd-prototype::before { background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.045) 1px, transparent 1.35px) 0 0 / 22px 22px !important; opacity:.22; }
     .rd-main-shell { width:min(82rem,calc(100% - 2.625rem)); margin:0 auto; }
     .rd-page-head {
       display:grid; grid-template-columns:minmax(15rem,.78fr) minmax(25rem,1.22fr);
@@ -742,3 +740,9 @@
 
 /* Keep the compact workspace and sticky sidebar from being clipped. */
 .rd-prototype #resources-main { overflow: visible; }
+
+@media(prefers-contrast:no-preference) and (forced-colors:none) {
+ .resource-card.liquid-demo > .lg-glass-overlay {background:linear-gradient(130deg,var(--lg-demo-reflection),transparent 53%),var(--glass-card);}
+ .rd-card {background:linear-gradient(135deg,var(--lg-demo-reflection),transparent 62%),var(--glass-card);}
+}
+.resources-page :is(.resource-card__description,.rd-card-description,.rd-mini-tag,.rd-side-label,.rd-page-title small) {color:var(--glass-ink-muted);}

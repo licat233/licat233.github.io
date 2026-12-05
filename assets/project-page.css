@@ -237,3 +237,16 @@ main { position: relative; }
   .project-return { top: 78px; }
   .project-return a { padding: .3rem .65rem; }
 }
+
+/* Project hero headings must fit their grid track. */
+.hero-grid > * {min-width:0;}
+html[lang="en"] .hero h1 {overflow-wrap:anywhere;}
+@media(min-width:981px) {
+ html[data-project="memory"][lang="en"] .hero h1 {font-size:clamp(46px,4.65vw,72px);}
+}
+html[data-project="memory"] .visual {background:var(--surface);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.34);}
+html[data-project="memory"] .visual::before {opacity:.35;}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+ .project-nav,.visual {backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);}
+}
+@media(forced-colors:active) {.project-nav,.visual{background:Canvas;border-color:CanvasText;box-shadow:none;}}
