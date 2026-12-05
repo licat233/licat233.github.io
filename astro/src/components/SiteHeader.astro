@@ -5,6 +5,7 @@ interface Props { lang: Lang; active: NavKey; zhHref?: string; enHref?: string; 
 const { lang, active, zhHref = localeUrl('zh', active), enHref = localeUrl('en', active) } = Astro.props;
 import GlassSurface from './GlassSurface.astro';
 import PersonalMenu from './PersonalMenu.astro';
+import SiteSearch from './SiteSearch.astro';
 const t=dictionary(lang).header;
 const labels=dictionary(lang).navigation;
 ---
@@ -43,6 +44,7 @@ const labels=dictionary(lang).navigation;
       ))}
     </div>
     <div class="nav-actions">
+      <SiteSearch {lang} />
       <GlassSurface as="button" class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false">
         
         <span class="theme-toggle-track" aria-hidden="true">

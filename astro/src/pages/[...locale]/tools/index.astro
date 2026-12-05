@@ -1,0 +1,38 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import { tools } from '../../../lib/tool-catalog';
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const categories = en ? { all: 'All categories', dev: 'Development', office: 'Office', seo: 'SEO & marketing' }
+  : { all: '全部分类', dev: '开发工具', office: '办公工具', seo: 'SEO 与营销' };
+const title = en ? 'Online tools' : '在线工具';
+const description = en ? 'Practical utilities for everyday tasks. Run them directly in your browser.' : '处理日常工作中的文本、数据和营销链接。无需安装，在浏览器中直接使用。';
+---
+<ToolLayout {lang} {title} {description}>
+  <div class="tools-form" data-tools-index>
+    <label>{en ? 'Search tools' : '搜索工具'}<input type="search" data-tool-search placeholder={en ? 'Search by name or purpose…' : '按名称或用途搜索…'} /></label>
+    <label>{en ? 'Category' : '分类'}<select data-tool-category>{Object.entries(categories).map(([value,name])=><option value={value}>{name}</option>)}</select></label>
+    <div class="tools-grid">
+      {tools.map(tool=><a class="tools-card" data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><span class="tools-category">{categories[tool.category]}</span><h2>{tool[lang].title} ↗</h2><p>{tool[lang].description}</p></a>)}
+    </div>
+    <p data-tools-empty hidden>{en ? 'No matching tools.' : '未找到匹配的工具。'}</p>
+  </div>
+</ToolLayout>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tools-index]');
+  if(root){
+    const query = root.querySelector<HTMLInputElement>('[data-tool-search]')!;
+    const category = root.querySelector<HTMLSelectElement>('[data-tool-category]')!;
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-tool-card]')];
+    const render = () => {
+      const text = query.value.trim().toLowerCase();
+      cards.forEach(card=>{card.hidden = (category.value !== 'all' && category.value !== card.dataset.toolCard) || !(card.textContent || '').toLowerCase().includes(text)});
+      root.querySelector<HTMLElement>('[data-tools-empty]')!.hidden = cards.some(card=>!card.hidden);
+    };
+    query.addEventListener('input',render);category.addEventListener('change',render);
+  }
+</script>

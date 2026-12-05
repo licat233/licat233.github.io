@@ -1,0 +1,91 @@
+---
+import { localeUrl, localizedPath, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const t = en ? {
+  open: 'Search website', title: 'Search Licat', placeholder: 'Search articles, prompts, projects…',
+  close: 'Close', all: 'All', blog: 'Articles', prompt: 'Prompts', project: 'Projects', skill: 'Skills',
+  resource: 'Resources', tool: 'Tools', page: 'Pages', recent: 'Recent searches', clear: 'Clear', quick: 'Quick links',
+  empty: 'No results. Try a different keyword or category.', loading: 'Searching…',
+  error: 'Search is unavailable. Try again.', count: 'results', keys: '↑ ↓ Navigate · Enter Open · Esc Close',
+} : {
+  open: '搜索网站', title: '搜索 Licat', placeholder: '搜索文章、提示词、项目…',
+  close: '关闭', all: '全部', blog: '文章', prompt: '提示词', project: '项目', skill: 'Skills',
+  resource: '资源', tool: '工具', page: '页面', recent: '最近搜索', clear: '清除', quick: '快捷入口',
+  empty: '没有找到结果，试试其他关键词或分类。', loading: '搜索中…',
+  error: '暂时无法搜索，请重试。', count: '条结果', keys: '↑ ↓ 选择 · Enter 打开 · Esc 关闭',
+};
+const types = ['all','blog','prompt','project','skill','resource','tool','page'] as const;
+const shortcuts = [
+  { title: en ? 'Home' : '首页', url: localeUrl(lang, 'home') },
+  { title: t.blog, url: localeUrl(lang, 'blog') },
+  { title: t.prompt, url: localeUrl(lang, 'prompts') },
+  { title: t.skill, url: localeUrl(lang, 'skills') },
+  { title: t.project, url: localeUrl(lang, 'projects') },
+  { title: t.resource, url: localeUrl(lang, 'resources') },
+  { title: en ? 'Online tools' : '在线工具', url: localizedPath(lang, 'tools') },
+  { title: en ? 'My space' : '我的空间', url: localizedPath(lang, 'me') },
+];
+---
+<div class="site-search" data-site-search data-index={localizedPath(lang, 'site-search.json').replace(/\/$/, '')} data-labels={JSON.stringify(t)}>
+  <button class="site-search-trigger" type="button" data-search-open aria-label={t.open} title={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg>
+  </button>
+  <dialog class="site-search-dialog" aria-label={t.title}>
+    <div class="site-search-panel">
+      <div class="site-search-row">
+        <input type="search" data-search-query aria-label={t.title} placeholder={t.placeholder} autocomplete="off" />
+        <button type="button" data-search-close aria-label={t.close}>Esc</button>
+      </div>
+      <div class="site-search-filters" role="group" aria-label={t.all}>
+        {types.map(type => <button type="button" data-search-type={type} aria-pressed={type === 'all' ? 'true' : 'false'}>{t[type]}</button>)}
+      </div>
+      <div data-search-default>
+        <section data-search-history hidden>
+          <div class="site-search-heading"><strong>{t.recent}</strong><button type="button" data-search-clear>{t.clear}</button></div>
+          <div data-search-history-items class="site-search-history-items"></div>
+        </section>
+        <p class="site-search-heading">{t.quick}</p>
+        <div class="site-search-shortcuts">{shortcuts.map(item => <a href={item.url}>{item.title}<span aria-hidden="true">↗</span></a>)}</div>
+      </div>
+      <p class="site-search-status" data-search-status role="status" hidden></p>
+      <ul class="site-search-results" data-search-results hidden></ul>
+      <footer class="site-search-keys">{t.keys}</footer>
+    </div>
+  </dialog>
+</div>
+<script>
+  import { initSiteSearch } from '../scripts/site-search';
+  initSiteSearch();
+</script>
+<style>
+  .site-search {display:flex;flex:none;align-items:center}
+  .site-search-trigger {display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 16%,transparent);border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+  .site-search-trigger:hover {background:color-mix(in srgb,currentColor 8%,transparent)}
+  .site-search-dialog {position:fixed;inset:0 auto auto 50%;transform:translateX(-50%);margin: min(13vh,100px) 0 0;width:min(640px,calc(100vw - 24px));max-width:none;max-height:78dvh;padding:0;border:1px solid #d9e0e5;border-radius:18px;background:#fff;color:#17212b;box-shadow:0 24px 80px #0003;overflow:auto}
+  .site-search-dialog::backdrop {background:rgba(15,23,42,.42)}
+  :global(html[data-theme="dark"]) .site-search-dialog {background:#1b2229;color:#edf2f6;border-color:#3c4852}
+  .site-search-panel {padding:16px;display:grid;gap:12px}
+  .site-search-row {display:flex;gap:10px;align-items:center}
+  .site-search-row input {width:100%;min-width:0;flex:1;font:inherit;font-size:16px;line-height:1.5;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:10px;padding:12px}
+  .site-search-dialog button {font:inherit;font-size:12px;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:8px;padding:7px 10px;cursor:pointer}
+  .site-search-dialog button:hover,.site-search-dialog button[aria-pressed="true"] {background:color-mix(in srgb,currentColor 10%,transparent)}
+  .site-search-filters,.site-search-history-items {display:flex;flex-wrap:wrap;gap:6px}
+  .site-search-heading {display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:8px 0;color:inherit;opacity:.8}
+  .site-search-shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .site-search-shortcuts a {display:flex;justify-content:space-between;padding:10px;text-decoration:none;color:inherit;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent);font-size:14px}
+  .site-search-results {list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .site-search-status,.site-search-keys {font-size:12px;margin:0;opacity:.75}
+  .site-search-keys {border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding-top:10px}
+  .site-search-dialog [hidden] {display:none!important}
+  @media(max-width:650px){.site-search-trigger{width:30px;height:30px}.site-search-dialog{margin:5dvh 0 0;max-height:90dvh}.site-search-keys{display:none}}
+</style>
+<style is:global>
+  .site-search-results a {display:grid;gap:3px;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none}
+  .site-search-results a:hover,.site-search-results a:focus-visible {background:color-mix(in srgb,currentColor 9%,transparent);outline:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+  .site-search-results strong {font-size:14px;font-weight:650}
+  .site-search-results small {font-size:11px;opacity:.75}
+  .site-search-results p {font-size:13px;line-height:1.5;margin:0;overflow-wrap:anywhere;opacity:.85}
+  .site-search-results mark {background:#ffdc8a;color:#262017;border-radius:2px}
+</style>
