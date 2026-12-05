@@ -83,7 +83,8 @@ test('global navigation nests Skills and Prompts under AI', async ({page}) => {
  await expect(page).toHaveURL(/\/prompts\/$/);
  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/ai/');
  await expect(page.locator('.site-header .ai-subnav a[aria-current="page"]')).toHaveAttribute('href','/prompts/');
- await page.locator('.site-header .lang a').filter({hasText:'EN'}).click();
+ await page.locator('.site-header .nav-language-trigger').click();
+ await page.locator('.site-header .lang a[data-locale="en"]').click();
  await expect(page).toHaveURL(/\/en\/prompts\/$/);
  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/en/ai/');
  await expect(page.locator('.site-header .ai-subnav a[aria-current="page"]')).toHaveAttribute('href','/en/prompts/');
@@ -283,9 +284,11 @@ test('four newly localized prompts show English instructions and preserve langua
   // Large Markdown tables must scroll within the reader, not stretch mobile viewport.
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.visualViewport.width+3);
   expect(overflow,'Prompt content must not widen mobile viewport: '+id).toBe(false);
+  await page.locator('.site-header .nav-language-trigger').click();
   await page.locator('.site-header .lang a[data-locale="zh"]').click();
   await expect(page).toHaveURL('http://127.0.0.1:4321/prompts/'+slug+'/');
   await expect(page.locator('#copy-btn')).toBeEnabled();
+  await page.locator('.site-header .nav-language-trigger').click();
   await page.locator('.site-header .lang a[data-locale="en"]').click();
   await expect(page).toHaveURL('http://127.0.0.1:4321/en/prompts/'+slug+'/');
   await expect(page.locator('#prompt-article')).toContainText(phrase);
@@ -441,7 +444,7 @@ test('prompt copy and cross-language sharing preserve the selected prompt', asyn
  });
  await page.goto('/prompts/codex-workflow-tips/');
  await expect(page.locator('#copy-btn')).toBeEnabled();
- await expect(page.locator('.site-header .lang a').filter({hasText:'EN'}))
+ await expect(page.locator('.site-header .lang a[data-locale="en"]'))
    .toHaveAttribute('href','/en/prompts/codex-workflow-tips/');
  await page.locator('#copy-btn').click();
  await expect(page.locator('#toast')).toContainText(/已复制/);
@@ -603,8 +606,9 @@ test('shared GlassSurface keeps link, button, nav, and footer semantics',async (
  for(const route of ['/','/en/']){
    await page.goto(route);
    await expect(page.locator('header.site-header.liquid-demo nav')).toBeVisible();
-   await expect(page.locator('button.theme-toggle.liquid-demo')).toHaveCount(1);
-   await expect(page.locator('.site-header a.github-cta.liquid-demo')).toHaveAttribute('href','https://github.com/licat233');
+   await expect(page.locator('.nav-preferences.liquid-demo button.theme-toggle')).toHaveCount(1);
+   await expect(page.locator('.site-header a.github-cta')).toHaveCount(0);
+   await expect(page.locator('.site-footer a[href="https://github.com/licat233"]')).toBeVisible();
    await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/en/eaf/':'/eaf/');
    await expect(page.locator('footer.site-footer.liquid-demo')).toHaveCount(1);
    await expect(page.locator('#projects a.project.liquid-demo')).toHaveCount(featuredProjectCount);
@@ -663,7 +667,7 @@ test('AI toolkit links real published sources in both languages and preserves gl
    await expect(cards.nth(2)).toHaveAttribute('href',en?'/en/toolscout/':'/toolscout/');
    await expect(cards.nth(3)).toHaveAttribute('href',en?'/en/eaf/':'/eaf/');
    await expect(cards.nth(4)).toHaveAttribute('href',en?'/en/armor-memory/':'/armor-memory/');
-   await expect(page.locator('.site-header .lang a').filter({hasText:en?'中':'EN'}))
+   await expect(page.locator('.site-header .lang a[data-locale="'+(en?'zh':'en')+'"]'))
      .toHaveAttribute('href',en?'/ai/':'/en/ai/');
  }
 });

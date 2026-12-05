@@ -34,8 +34,9 @@ const shortcuts = [
 ];
 ---
 <div class="site-search" data-site-search data-index={localizedPath(lang, 'site-search.json').replace(/\/$/, '')} data-labels={JSON.stringify(t)}>
-  <Button variant="quiet" iconOnly class="site-search-trigger" type="button" data-search-open aria-label={t.open} title={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
+  <Button variant="quiet" class="site-search-trigger" type="button" data-search-open aria-label={t.open} title={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <span class="nav-search-label">{en?'Search':'搜索'}</span><kbd class="nav-search-key" aria-hidden="true">Ctrl K</kbd>
   </Button>
   <Dialog class="site-search-dialog" title={t.title} customContent>
     <div class="site-search-panel">
@@ -63,6 +64,8 @@ const shortcuts = [
 <script>
   import { initSiteSearch } from '../scripts/site-search';
   initSiteSearch();
+  const shortcut=document.querySelector('.nav-search-key');
+  if(shortcut && /Mac|iPhone|iPad/.test(navigator.platform))shortcut.textContent='⌘ K';
 </script>
 <style is:global>
   .site-search {display:flex;flex:none;align-items:center}
@@ -81,8 +84,9 @@ const shortcuts = [
   .site-search-dialog .licat-dialog-content{padding:0}
   .site-search-row .licat-field{flex:1;min-width:0}
   .site-search-dialog .licat-button{min-width:0;font-size:.8rem}
-  .site-search-trigger.licat-button{width:34px;min-height:34px;padding:0}
-  @media(max-width:650px){.site-search-trigger.licat-button{width:30px;min-height:30px}}
+  .site-header .site-search-trigger.licat-button{height:38px;min-height:38px;padding:0 11px;gap:0;white-space:nowrap;font-size:13px}
+  .nav-search-key{font:500 10px/1.2 inherit;font-family:inherit;padding:3px 5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:5px;opacity:.8}
+  @media(max-width:760px){.site-header .site-search-trigger.licat-button{width:34px;height:34px;min-height:34px;padding:0}.nav-search-label,.nav-search-key{display:none}}
 </style>
 <style is:global>
   .site-search-results a {display:grid;gap:3px;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none}

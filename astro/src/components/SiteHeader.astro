@@ -53,20 +53,42 @@ const navIcons: Partial<Record<NavKey, string>> = {
     </div>
     <div class="nav-actions">
       <SiteSearch {lang} />
-      <GlassSurface as="button" class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false">
+      <GlassSurface class="nav-preferences" material="ultra-thin">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false">
         
         <span class="theme-toggle-track" aria-hidden="true">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2L20 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.2 8.2 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         </span>
-      </GlassSurface>
-      <GlassSurface class="lang" aria-label="Language">
-        
-        <a data-locale="zh" href={zhHref} aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
-        <a data-locale="en" href={enHref} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      </button>
+      <span class="nav-preference-divider" aria-hidden="true"></span>
+      <div class="lang">
+        <button type="button" class="nav-language-trigger" aria-expanded="false" aria-controls="site-language-menu" aria-label={lang==='en'?'Change language':'切换语言'} title={lang==='en'?'Change language':'切换语言'}>
+          <svg class="nav-language-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 5c0 5 3 8 9 11M13 5c0 5-4 9-10 12M13 21l4.5-11L22 21M15 17h5"/></svg>
+          <svg class="nav-language-chevron" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <GlassSurface class="nav-language-menu" id="site-language-menu" material="regular" hidden>
+          <a data-locale="zh" href={zhHref} lang="zh-CN" hreflang="zh-CN" aria-current={lang === 'zh' ? 'page' : undefined}>简体中文<span class="nav-language-check" aria-hidden="true">✓</span></a>
+          <a data-locale="en" href={enHref} lang="en" hreflang="en" aria-current={lang === 'en' ? 'page' : undefined}>English<span class="nav-language-check" aria-hidden="true">✓</span></a>
+        </GlassSurface>
+      </div>
       </GlassSurface>
       <PersonalMenu {lang} />
-      <GlassSurface as="a" class="github-cta" href="https://github.com/licat233" target="_blank" rel="noreferrer"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297a12 12 0 0 0-3.793 23.386c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.333-5.466-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.323 3.301 1.23a11.527 11.527 0 0 1 6.007 0c2.291-1.553 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.804 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.004 12.004 0 0 0 12 .297z"/></svg><span>GitHub</span><b>↗</b></GlassSurface>
     </div>
   </nav>
 </GlassSurface>
+
+<script>
+  const group=document.querySelector<HTMLElement>('.site-header .lang');
+  if(group){
+    const trigger=group.querySelector<HTMLButtonElement>('.nav-language-trigger')!;
+    const menu=group.querySelector<HTMLElement>('.nav-language-menu')!;
+    const close=()=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false')};
+    trigger.addEventListener('click',()=>{
+      if(menu.hidden){menu.hidden=false;trigger.setAttribute('aria-expanded','true')}else close();
+    });
+    group.addEventListener('focusout',event=>{if(!group.contains(event.relatedTarget as Node|null))close()});
+    document.addEventListener('pointerdown',event=>{if(!group.contains(event.target as Node))close()});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden){close();trigger.focus()}});
+  }
+</script>

@@ -34,6 +34,7 @@ test('untranslated Blog posts never advertise fake English translations', async 
 test('prompt detail pages preserve ID and language-specific canonical URLs', async ({ page }) => {
   await page.goto('/prompts/codex-workflow-tips/');
   await expect(page.locator('.site-header a[data-locale="en"]')).toHaveAttribute('href', '/en/prompts/codex-workflow-tips/');
+  await page.locator('.site-header .nav-language-trigger').click();
   await page.locator('.site-header a[data-locale="en"]').click();
   await expect(page).toHaveURL(/\/en\/prompts\/codex-workflow-tips\/$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://licat.xyz/en/prompts/codex-workflow-tips/');
