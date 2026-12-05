@@ -6,19 +6,19 @@
   --site-heading-size: 2.5rem;
   --site-heading-gap: 2rem;
   --site-bottom-gap: 4rem;
-  --site-secondary: #344653;
+  --site-secondary: var(--color-ink-secondary);
   --site-surface: rgba(246,250,253,.88);
   --site-control: rgba(250,253,255,.94);
   /* Keep the moving scenery visible; readability belongs to foreground materials. */
   --site-video-tint: rgba(237,244,248,.30);
-  --site-focus: #075b91;
+  --site-focus: var(--color-focus);
 }
 :root[data-theme="dark"] {
-  --site-secondary: #d0dce5;
+  --site-secondary: var(--color-ink-secondary);
   --site-surface: rgba(19,30,39,.88);
   --site-control: rgba(25,39,50,.94);
   --site-video-tint: rgba(12,22,30,.50);
-  --site-focus: #83d2ff;
+  --site-focus: var(--color-focus);
 }
 @media(max-width:1050px) {
   :root { --site-nav-clearance: 9.25rem; }
@@ -110,12 +110,13 @@ body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-m
 body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button,input,textarea,select) { max-width:100%; }
 body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(input,textarea)::placeholder { color:var(--site-secondary); opacity:1; }
 body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(.tools-category,.tools-privacy,.tools-card p,.skill-note,.skill-kicker) { opacity:1; color:var(--site-secondary); }
+body .site-header { --text-2:var(--color-ink-primary); --muted:var(--color-ink-muted); }
 /* Keep the footer optically distinct from the denser floating header. */
 body .site-header.liquid-demo > .lg-glass-overlay,
 :root[data-theme="dark"] body .site-header.liquid-demo > .lg-glass-overlay { background:var(--crystal-reflection),var(--crystal-thick); }
 body .site-footer {
-  --site-secondary:#101d25;
-  --text:#081720;
+  --site-secondary:var(--color-ink-primary);
+  --text:var(--color-ink-primary);
   --footer-glass-tint:var(--crystal-thick);
   --footer-glass-reflection:rgba(255,255,255,.12);
   --footer-glass-rim:rgba(255,255,255,.86);
@@ -123,8 +124,8 @@ body .site-footer {
   position:relative; z-index:1; color:var(--text); width:100%;
 }
 :root[data-theme="dark"] body .site-footer {
-  --site-secondary:#f0f6fb;
-  --text:#f8fbff;
+  --site-secondary:var(--color-ink-primary);
+  --text:var(--color-ink-primary);
   --footer-glass-tint:var(--crystal-thick);
   --footer-glass-reflection:rgba(217,239,255,.06);
   --footer-glass-rim:rgba(222,243,255,.47);

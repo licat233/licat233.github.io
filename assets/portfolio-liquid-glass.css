@@ -7,11 +7,28 @@
  * Content, motion and layout remain owned by portfolio.css.
  */
 :root {
+  /* Semantic color roles: neutral glass, vivid interaction, readable foreground. */
+  --color-ink-primary:#0b1420;
+  --color-ink-secondary:#1c3040;
+  --color-ink-muted:#293d4e;
+  --color-accent:#005395;
+  --color-accent-strong:#006fd6;
+  --color-on-accent:#fff;
+  --color-selected-ink:#003d70;
+  --color-control-border:#526c80;
+  --color-disabled:#506171;
+  --color-success:#08633d;
+  --color-warning:#845000;
+  --color-danger:#a51d32;
+  --color-action-fill:#0069c5;
+  --color-status-fill:rgba(0,105,197,.12);
+  --color-focus:#005395;
+  --color-active-glow:rgba(0,133,255,.28);
   --crystal-thin:rgba(246,250,253,.12);
   --crystal-regular:rgba(246,250,253,.20);
   --crystal-thick:rgba(246,250,253,.32);
   --crystal-reflection:linear-gradient(145deg,rgba(255,255,255,.17),transparent 27%,transparent 78%,rgba(161,214,238,.08));
-  --crystal-selection:linear-gradient(155deg,rgba(255,255,255,.30),rgba(222,244,255,.12) 36%,rgba(182,219,238,.09) 78%,rgba(255,255,255,.18));
+  --crystal-selection:linear-gradient(155deg,rgba(255,255,255,.30),rgba(114,198,255,.24) 36%,rgba(51,156,235,.17) 78%,rgba(255,255,255,.18));
   --crystal-selected-shadow:0 4px 12px rgba(30,78,101,.17),inset 1px 1px 1px rgba(255,255,255,.98),inset -1px -2px 3px rgba(48,91,119,.25);
   --lg-demo-overlay: var(--crystal-thin);
   --lg-demo-reflection: rgba(255, 255, 255, .12);
@@ -19,12 +36,28 @@
   --lg-demo-depth: rgba(32, 79, 108, .16);
 }
 :root[data-theme="dark"] {
+  --color-ink-primary:#ffffff;
+  --color-ink-secondary:#f2f7fc;
+  --color-ink-muted:#e2edf6;
+  --color-accent:#8edaff;
+  --color-accent-strong:#67ceff;
+  --color-on-accent:#07273e;
+  --color-selected-ink:#a9e5ff;
+  --color-control-border:#b1c9db;
+  --color-disabled:#a4b6c5;
+  --color-success:#85efb5;
+  --color-warning:#ffd17b;
+  --color-danger:#ff9da7;
+  --color-action-fill:#86d8ff;
+  --color-status-fill:rgba(103,206,255,.18);
+  --color-focus:#8edaff;
+  --color-active-glow:rgba(103,206,255,.32);
   --crystal-thin:rgba(13,26,36,.14);
   --crystal-regular:rgba(13,26,36,.24);
   --crystal-thick:rgba(13,26,36,.36);
   --crystal-reflection:linear-gradient(145deg,rgba(224,246,255,.11),transparent 27%,transparent 78%,rgba(151,209,236,.07));
-  --crystal-selection:linear-gradient(153deg,rgba(213,237,249,.22),rgba(133,180,205,.07) 38%,rgba(129,174,193,.05) 78%,rgba(195,231,245,.13));
-  --crystal-selected-shadow:0 5px 15px rgba(0,0,0,.22),0 0 9px rgba(163,224,255,.13),inset 1px 1px 1px rgba(247,254,255,.64),inset -1px -2px 3px rgba(0,0,0,.38);
+  --crystal-selection:linear-gradient(153deg,rgba(213,237,249,.22),rgba(75,176,241,.22) 38%,rgba(55,140,210,.16) 78%,rgba(195,231,245,.13));
+  --crystal-selected-shadow:0 5px 15px rgba(0,0,0,.22),0 0 9px var(--color-active-glow),inset 1px 1px 1px rgba(247,254,255,.64),inset -1px -2px 3px rgba(0,0,0,.38);
   --lg-demo-overlay: var(--crystal-thin);
   --lg-demo-reflection: rgba(225, 244, 255, .07);
   --lg-demo-rim: rgba(231, 248, 255, .40);
@@ -276,24 +309,24 @@
 .licat-tab-list button[aria-selected="true"],
 .licat-button.liquid-demo[aria-pressed="true"],
 .ds-sidebar a[data-ds-section][aria-current="location"] {
-  color: #173240;
+  color: var(--color-selected-ink);
   font-weight: 730;
 }
 /* The AI label and disclosure chevron share one continuous selection glass.
  * The JS indicator follows the outer group, not the anchor's narrower box. */
 .site-header .nav-group:has(.nav-pill.active) .nav-submenu-trigger {
-  color: #173240;
+  color: var(--color-selected-ink);
 
 }
 /* The pre-JS fallback must also cover BOTH controls, not just the link. */
 .site-header .nav-links:not(.nav-ready) .nav-pill.active {
-  background: var(--crystal-regular);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+  background: var(--crystal-selection);
+  box-shadow: var(--crystal-selected-shadow);
 }
 .site-header .nav-links:not(.nav-ready) .nav-group:has(.nav-pill.active) {
   border-radius: var(--radius-pill);
-  background: var(--crystal-regular);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+  background: var(--crystal-selection);
+  box-shadow: var(--crystal-selected-shadow);
 }
 .site-header .nav-links:not(.nav-ready) .nav-group .nav-pill.active {
   background: transparent;
@@ -316,11 +349,11 @@
 :root[data-theme="dark"] .site-header .nav-pill.active,
 :root[data-theme="dark"] .licat-tab-list button[aria-selected="true"],
 :root[data-theme="dark"] .licat-button.liquid-demo[aria-pressed="true"],
-:root[data-theme="dark"] .ds-sidebar a[data-ds-section][aria-current="location"] { color: #f1fbff; }
-:root[data-theme="dark"] .site-header .nav-group:has(.nav-pill.active) .nav-submenu-trigger { color: #f1fbff; }
+:root[data-theme="dark"] .ds-sidebar a[data-ds-section][aria-current="location"] { color: var(--color-selected-ink); }
+:root[data-theme="dark"] .site-header .nav-group:has(.nav-pill.active) .nav-submenu-trigger { color: var(--color-selected-ink); }
 :root[data-theme="dark"] .site-header .nav-links:not(.nav-ready) .nav-pill.active,
 :root[data-theme="dark"] .site-header .nav-links:not(.nav-ready) .nav-group:has(.nav-pill.active) {
-  background: rgba(194, 227, 242, .18);
+  background: var(--crystal-selection);
   box-shadow: inset 0 0 0 1px rgba(227, 244, 255, .26);
 }
 :root[data-theme="dark"] .site-header .nav-links:not(.nav-ready) .nav-group .nav-pill.active {
