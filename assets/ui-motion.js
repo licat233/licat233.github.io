@@ -29,7 +29,7 @@
       const replay=scene.querySelector('[data-motion-replay]');
       const reverse=scene.querySelector('[data-motion-reverse]');
       const resume=scene.querySelector('[data-motion-resume]');
-      tl.eventCallback('onUpdate',()=>{if(range) range.value=String(Math.round(tl.progress()*100));});
+      tl.eventCallback('onUpdate',()=>{if(range){range.value=String(Math.round(tl.progress()*100));range.style.setProperty('--ui-range-position',range.value+'%');}});
       const manual=()=>{trigger.disable(false);};
       range?.addEventListener('input',()=>{manual();tl.pause().progress(Number(range.value)/100);});
       replay?.addEventListener('click',()=>{manual();tl.restart();});

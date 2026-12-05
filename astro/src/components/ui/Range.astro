@@ -1,0 +1,13 @@
+---
+import '../../styles/ui.css';
+interface Props { min?:number; max?:number; value?:number; step?:number; [attr:string]:unknown }
+const {min=0,max=100,value=min,step=1,class:extra='',...attrs}=Astro.props;
+const position=Math.min(100,Math.max(0,(value-min)/(max-min||1)*100));
+---
+<input type="range" class:list={['licat-range',extra]} {min} {max} {value} {step} style={`--ui-range-position:${position}%`} {...attrs}/>
+<script>
+  for(const el of document.querySelectorAll<HTMLInputElement>('.licat-range')){
+    const update=()=>el.style.setProperty('--ui-range-position',((el.valueAsNumber-Number(el.min))/(Number(el.max)-Number(el.min)||1)*100)+'%');
+    el.addEventListener('input',update); update();
+  }
+</script>

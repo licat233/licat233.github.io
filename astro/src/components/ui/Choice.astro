@@ -1,6 +1,12 @@
 ---
 import '../../styles/ui.css';
 interface Props { label:string; type?:'checkbox'|'radio'|'switch'; [attr:string]:unknown }
-const {label,type='checkbox',...attrs}=Astro.props;
+const {label,type='checkbox',class:extra='',...attrs}=Astro.props;
 ---
-<label class="licat-choice"><input type={type==='switch'?'checkbox':type} role={type==='switch'?'switch':undefined} class={type==='switch'?'licat-switch':undefined} {...attrs}/><span>{label}</span></label>
+<label class:list={['licat-choice','licat-choice--'+type,extra]}>
+  <span class="licat-choice-control">
+    <input type={type==='switch'?'checkbox':type} role={type==='switch'?'switch':undefined} class={type==='switch'?'licat-switch':undefined} {...attrs}/>
+    <span class="licat-choice-glass" aria-hidden="true"><span class="licat-choice-mark"></span></span>
+  </span>
+  <span class="licat-choice-label">{label}</span>
+</label>
