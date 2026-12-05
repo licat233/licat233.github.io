@@ -97,7 +97,9 @@
 .licat-button:disabled { cursor:not-allowed; box-shadow:none; }
 .licat-button:disabled .licat-button-content { color:var(--color-disabled); opacity:1; }
 /* Pressed buttons use the same convex selection material as navigation. */
-.licat-button--icon { width:40px; padding:0; border-radius:var(--radius-pill,999px); }
+.licat-button--icon,.licat-button--icon.liquid-demo { width:40px; padding:0; border-radius:var(--radius-pill,999px); }
+.licat-button--icon > .licat-button-content { flex:none; }
+.licat-button--icon > .licat-button-content > svg { flex:none; }
 .licat-badge { display:inline-flex; align-items:center; gap:.3rem; border:1px solid var(--ui-raised-rim); border-radius:var(--radius-pill,999px); padding:.2rem .65rem; color:var(--ui-muted); background:var(--ui-surface-thin); font-size:.76rem; line-height:1.45; }
 .licat-badge { background-image:linear-gradient(145deg,var(--ui-field-sheen),transparent 65%); box-shadow:var(--ui-raised-shadow); }
 .licat-badge--accent { background:var(--ui-action-tint); color:var(--ui-primary-ink); border-color:var(--ui-raised-rim); }

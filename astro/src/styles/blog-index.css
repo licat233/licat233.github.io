@@ -74,7 +74,7 @@
 .blog-page .blog-index-item.has-cover { grid-template-columns:minmax(0,1fr) minmax(100px,24%); align-items:center; }
 .blog-index .blog-list-meta { gap:.4rem; font-size:.78rem; min-height:32px; }
 .blog-index [data-category-label] { color:var(--blue); font-weight:650; }
-.blog-index .blog-index-bookmark { margin-left:auto; width:36px; height:36px; flex:none;}
+.blog-index .blog-index-bookmark { margin-left:auto; width:40px; height:40px; flex:none;}
 .blog-page .blog-index-item h3 { font-size:clamp(1.2rem,2.2vw,1.55rem); line-height:1.4; margin:.25rem 0 .5rem; }
 .blog-page .blog-index-item p { max-width:75ch; line-height:1.6; font-size:.93rem; margin-bottom:.65rem; }
 .blog-index-item-bottom { gap:.4rem .8rem; }
