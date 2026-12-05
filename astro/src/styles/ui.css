@@ -13,9 +13,13 @@
   --ui-ease: var(--ease-ui, ease-out);
   --ui-control-bg: color-mix(in srgb, var(--ui-ink) 5%, transparent);
   --ui-primary-bg: #0769ad;
-  --ui-primary-ink: #fff;
+  --ui-primary-ink: #07466e;
+  --ui-action-tint: rgb(0 119 200 / .16);
+  --ui-dialog-tint: rgb(243 250 255 / .21);
+  --ui-dialog-reflection: rgb(255 255 255 / .24);
+  --ui-dialog-shade: rgb(12 22 30 / .12);
 }
-:root[data-theme="dark"] { --ui-primary-bg:#92ceff; --ui-primary-ink:#102536; }
+:root[data-theme="dark"] { --ui-primary-bg:#92ceff; --ui-primary-ink:#d2eaff; --ui-action-tint:rgb(56 167 255 / .18); --ui-dialog-tint:rgb(13 26 36 / .22); --ui-dialog-reflection:rgb(225 244 255 / .08); --ui-dialog-shade:rgb(0 0 0 / .28); }
 .licat-card.liquid-demo, .licat-button.liquid-demo {
   position:relative; isolation:isolate; overflow:hidden; border:1px solid var(--apple-glass-border);
   color:var(--ui-ink); background:transparent; text-decoration:none;
@@ -42,8 +46,12 @@
   font:inherit; font-weight:600; line-height:1.25; border-radius:var(--ui-control-radius); text-decoration:none; cursor:pointer;
 }
 .licat-button-content { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; }
-.licat-button--primary { background:var(--ui-primary-bg); color:var(--ui-primary-ink); border:1px solid transparent; }
-.licat-button--quiet { background:var(--ui-control-bg); color:var(--ui-ink); border:1px solid var(--ui-line); }
+.licat-button--primary.liquid-demo { color:var(--ui-primary-ink); border-color:color-mix(in srgb,var(--ui-accent) 45%,var(--apple-glass-border)); }
+.licat-button--primary > .lg-glass-overlay { background:linear-gradient(135deg,var(--lg-demo-reflection),transparent 65%),var(--ui-action-tint); }
+.licat-button--quiet.liquid-demo { box-shadow:inset 0 1px 0 var(--lg-demo-rim); border-color:var(--ui-line); }
+.licat-button--quiet > .lg-glass-overlay { background:var(--ui-control-bg); }
+.licat-button--quiet > .lg-glass-specular { opacity:.55; }
+.licat-button.liquid-demo[aria-pressed="true"] > .lg-glass-overlay { background:var(--ui-action-tint); }
 .licat-button:disabled { opacity:.5; cursor:not-allowed; }
 .licat-button[aria-pressed="true"] { border-color:var(--ui-accent); color:var(--ui-accent); }
 .licat-button--icon { width:40px; padding:0; border-radius:var(--radius-pill,999px); }
@@ -60,12 +68,26 @@
 .licat-switch { appearance:none; width:42px!important; height:25px!important; margin:0; border-radius:999px; background:var(--ui-control-bg); border:1px solid var(--ui-line); cursor:pointer; position:relative; transition:background var(--ui-fast) var(--ui-ease); }
 .licat-switch::after { content:''; position:absolute; width:17px; height:17px; border-radius:50%; top:3px; left:3px; background:var(--ui-muted); transition:transform var(--ui-fast) var(--ui-ease); }
 .licat-switch:checked { background:var(--ui-primary-bg); }
-.licat-switch:checked::after { transform:translateX(17px); background:var(--ui-primary-ink); }
+.licat-switch:checked::after { transform:translateX(17px); background:var(--bg); }
 .licat-accordion { border-bottom:1px solid var(--ui-line); color:var(--ui-ink); }
 .licat-accordion summary { cursor:pointer; padding:1rem 0; font-weight:600; }
 .licat-accordion > div { padding:0 0 1rem; color:var(--ui-muted); }
-.licat-dialog { border:1px solid var(--apple-glass-border); border-radius:var(--ui-panel-radius); padding:var(--space-5,20px); background:var(--bg,#eceff1); color:var(--ui-ink); max-width:min(480px,calc(100% - 32px)); box-shadow:var(--apple-glass-shadow); }
-.licat-dialog::backdrop { background:rgba(12,22,30,.45); }
+.licat-dialog.liquid-demo {
+  position:fixed; inset:0; margin:auto; isolation:isolate; overflow:hidden;
+  border:1px solid var(--apple-glass-border); border-radius:var(--ui-panel-radius);
+  padding:0; width:min(440px,calc(100% - 32px)); max-width:calc(100% - 32px);
+  max-height:calc(100% - 32px); background:transparent; color:var(--ui-ink);
+  box-shadow:0 24px 80px var(--lg-demo-depth),0 8px 24px var(--lg-demo-depth),inset 0 1px 0 var(--lg-demo-rim);
+}
+.licat-dialog.liquid-demo > .lg-glass-filter { backdrop-filter:blur(10px) saturate(140%); -webkit-backdrop-filter:blur(10px) saturate(140%); }
+.licat-dialog.liquid-demo > .lg-glass-overlay { background:linear-gradient(135deg,var(--ui-dialog-reflection),transparent 58%),var(--ui-dialog-tint); }
+.licat-dialog-content { position:relative; z-index:3; padding:clamp(20px,4vw,28px); max-height:calc(100dvh - 34px); overflow:auto; }
+.licat-dialog-content h2 { font-size:1.35rem; font-weight:700; line-height:1.35; margin:0 0 12px; }
+.licat-dialog-content p { margin:0 0 20px; line-height:1.65; color:var(--ui-ink); }
+.licat-dialog-content form { display:flex; justify-content:flex-end; margin:0; }
+.licat-dialog-content .licat-button { min-width:92px; border-radius:var(--radius-pill,999px); }
+.licat-dialog::backdrop { background:var(--ui-dialog-shade); }
+.licat-dialog:not([open]) { display:none; }
 .licat-dialog[open] { animation:licat-dialog-enter var(--ui-normal) var(--ui-ease) both; }
 @keyframes licat-dialog-enter { from { transform:translateY(14px) scale(.98); } to { transform:none; } }
 .licat-notice { border-left:3px solid var(--ui-accent); border-radius:var(--ui-control-radius); padding:.8rem 1rem; background:var(--ui-control-bg); color:var(--ui-ink); }
@@ -80,8 +102,9 @@
 .licat-card:focus-within { border-color:var(--ui-accent); }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   .licat-card--ultra-thin > .lg-glass-overlay { opacity:1; }
-  .licat-card--thick > .lg-glass-overlay { background:var(--bg); }
+  .licat-card--thick > .lg-glass-overlay,.licat-dialog.liquid-demo > .lg-glass-overlay,.licat-button--primary > .lg-glass-overlay,.licat-button--quiet > .lg-glass-overlay { background:var(--bg); }
+  .licat-dialog.liquid-demo > .lg-glass-filter { backdrop-filter:none; -webkit-backdrop-filter:none; }
 }
 @media(forced-colors:active) {
-  .licat-card.liquid-demo,.licat-button.liquid-demo { background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none; }
+  .licat-card.liquid-demo,.licat-button.liquid-demo,.licat-dialog.liquid-demo { background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none; }
 }

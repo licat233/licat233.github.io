@@ -1,7 +1,10 @@
 ---
+import GlassSurface from '../GlassSurface.astro';
 import Button from './Button.astro';
 import '../../styles/ui.css';
 interface Props { id:string; title:string; closeLabel:string }
 const {id,title,closeLabel}=Astro.props;
 ---
-<dialog class="licat-dialog" {id} aria-labelledby={id+'-title'}><h2 id={id+'-title'}>{title}</h2><slot/><form method="dialog"><Button variant="primary" type="submit">{closeLabel}</Button></form></dialog>
+<GlassSurface as="dialog" material="regular" class="licat-dialog" {id} aria-labelledby={id+'-title'}>
+  <div class="licat-dialog-content"><h2 id={id+'-title'}>{title}</h2><slot/><form method="dialog"><Button variant="glass" backdropBlur={false} type="submit">{closeLabel}</Button></form></div>
+</GlassSurface>
