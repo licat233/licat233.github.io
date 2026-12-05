@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getSkills, type Skill } from '../../../lib/catalog';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import { readFile, readdir, access } from 'node:fs/promises';
+import path from 'node:path';
+import MarkdownIt from 'markdown-it';
+import sanitizeHtml from 'sanitize-html';
+
+export async function getStaticPaths() {
+  const skills=await getSkills();
+  return localePaths().flatMap(route=>skills.map(skill=>({params:{...route.params,slug:skill.name},props:{...route.props,skill}})));
+}
+interface Props {lang:Lang;skill:Skill}
+const {lang,skill}=Astro.props;
+const en=lang==='en';
+const root=path.resolve(process.cwd(),'..');
+const folder=path.join(root,'skills',skill.name);
+const raw=await readFile(path.join(folder,'SKILL.md'),'utf8');
+const body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,'').trim();
+const md=new MarkdownIt({html:false,linkify:true});
+const rendered=sanitizeHtml(md.render(body),{
+  allowedTags:[...sanitizeHtml.defaults.allowedTags,'img','h1','h2','h3','h4','h5','h6'],
+  allowedAttributes:{...sanitizeHtml.defaults.allowedAttributes,img:['src','alt','title'],a:['href','title','rel']},
+  transformTags:{
+    a:(tagName,attrs)=>({tagName,attribs:{...attrs,href:resolveLink(attrs.href||'')}}),
+    img:(tagName,attrs)=>({tagName,attribs:{...attrs,src:resolveLink(attrs.src||'')}}),
+    h1:'h2',
+  }
+});
+function resolveLink(href:string){
+  if(!href||/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(href))return href;
+  return '/skills/'+skill.name+'/'+href;
+}
+async function list(dir:string,prefix=''):Promise<string[]>{
+  const result:string[]=[];
+  for(const entry of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
+    if(entry.name.startsWith('.')||entry.name==='__pycache__')continue;
+    const relative=prefix+entry.name;
+    if(entry.isDirectory())result.push(...await list(path.join(dir,entry.name),relative+'/'));
+    else if(entry.isFile())result.push(relative);
+  }
+  return result;
+}
+const files=await list(folder);
+let zip=false;try{await access(path.join(root,'skills',skill.name+'.zip'));zip=true}catch{}
+const title=skill.name;
+const description=en?skill.en_description:skill.zh_description;
+const canonical=localizedPath(lang,'skills',skill.name);
+const gh='https://github.com/licat233/licat233.github.io';
+const t=en?{back:'All skills',read:'Read',raw:'Raw Markdown',copy:'Copy SKILL.md',copied:'Copied',download:'Download SKILL.md',zip:'Download ZIP',source:'Source repository',files:'Skill files',usage:'Use cases',original:'The skill instructions are shown in their original language.',other:'Other skills'}:{back:'全部 Skills',read:'阅读',raw:'Markdown 原文',copy:'复制 SKILL.md',copied:'已复制',download:'下载 SKILL.md',zip:'下载 ZIP',source:'源代码目录',files:'技能文件',usage:'适用场景',original:'技能正文保留原始语言。',other:'其他 Skills'};
+const related=(await getSkills()).filter(s=>s.name!==skill.name);
+---
+<BaseLayout {lang} active="skills" title={title} description={description} canonical={canonical} zhHref={localizedPath('zh','skills',skill.name)} enHref={localizedPath('en','skills',skill.name)} pageClass="site-section-page">
+  <main class="skill-detail" data-skill-detail>
+    <a class="skill-back" href={localizedPath(lang,'skills')}>← {t.back}</a>
+    <header><p class="skill-kicker">AGENT SKILL</p><h1>{title}</h1><p>{description}</p></header>
+    {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
+    <div class="skill-actions-row">
+      <button type="button" data-skill-copy>{t.copy}</button>
+      <a href={skill.source} download>{t.download}</a>
+      {zip&&<a href={'/skills/'+skill.name+'.zip'} download>{t.zip}</a>}
+      <a href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
+      <span data-skill-status data-copied={t.copied} role="status"></span>
+    </div>
+    <div class="skill-columns">
+      <article class="skill-content">
+        <div class="skill-tabs"><button type="button" data-skill-tab="read" aria-pressed="true">{t.read}</button><button type="button" data-skill-tab="raw" aria-pressed="false">{t.raw}</button></div>
+        <p class="skill-note">{t.original}</p>
+        <div data-skill-panel="read" class="skill-markdown" set:html={rendered}></div>
+        <pre data-skill-panel="raw" hidden><code data-skill-raw>{raw}</code></pre>
+      </article>
+      <aside class="skill-files"><h2>{t.files} ({files.length})</h2><ul>{files.map(file=><li><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></aside>
+    </div>
+    <section class="skill-related"><h2>{t.other}</h2>{related.map(item=><p><a href={localizedPath(lang,'skills',item.name)}>{item.name}</a></p>)}</section>
+  </main>
+</BaseLayout>
+<script>
+  const root=document.querySelector<HTMLElement>('[data-skill-detail]');
+  if(root){
+    const tabs=[...root.querySelectorAll<HTMLButtonElement>('[data-skill-tab]')];
+    tabs.forEach(button=>button.addEventListener('click',()=>{
+      tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      root.querySelectorAll<HTMLElement>('[data-skill-panel]').forEach(panel=>panel.hidden=panel.dataset.skillPanel!==button.dataset.skillTab);
+    }));
+    root.querySelector('[data-skill-copy]')?.addEventListener('click',async()=>{
+      const status=root.querySelector<HTMLElement>('[data-skill-status]')!;
+      try{await navigator.clipboard.writeText(root.querySelector('[data-skill-raw]')?.textContent||'');status.textContent=status.dataset.copied||''}
+      catch{tabs[1]?.click();root.querySelector('[data-skill-panel="raw"]')?.scrollIntoView({block:'nearest'});}
+    });
+  }
+</script>
+<style is:global>
+.skill-detail{width:min(1140px,calc(100% - 40px));margin:32px auto 70px;color:inherit}
+.skill-back{font-size:13px;color:inherit}.skill-kicker{font-size:12px;letter-spacing:.12em;opacity:.65;margin:24px 0 8px}
+.skill-detail h1{font-size:clamp(30px,5vw,46px);overflow-wrap:anywhere;margin:0 0 14px}
+.skill-detail header p{line-height:1.65}.skill-use{margin:25px 0}.skill-use h2,.skill-related h2{font-size:20px}
+.skill-use li{margin:6px 0}.skill-actions-row,.skill-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;align-items:center}
+.skill-actions-row button,.skill-actions-row a,.skill-tabs button{font:inherit;font-size:13px;padding:9px 13px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;text-decoration:none;cursor:pointer}
+.skill-tabs button[aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent)}
+.skill-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,28%);gap:24px}
+.skill-content,.skill-files{min-width:0;padding:20px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 3%,transparent)}
+.skill-tabs{margin:0 0 16px}.skill-note{font-size:12px;opacity:.65}
+.skill-markdown{line-height:1.8;overflow-wrap:anywhere}.skill-markdown h2{font-size:24px;margin:28px 0 12px}.skill-markdown h3{font-size:19px;margin-top:20px}
+.skill-markdown a,.skill-related a{color:inherit;text-decoration:underline}.skill-markdown pre,.skill-content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,currentColor 7%,transparent);padding:14px;border-radius:8px;font-size:13px;line-height:1.6}
+.skill-markdown table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.skill-markdown th,.skill-markdown td{padding:8px;border:1px solid color-mix(in srgb,currentColor 16%,transparent)}.skill-markdown img{max-width:100%;height:auto}
+.skill-files{align-self:start}.skill-files h2{font-size:16px;margin:0 0 15px}.skill-files ul{list-style:none;padding:0;margin:0}.skill-files li{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.skill-files a{color:inherit}
+.skill-related{margin-top:32px}.skill-detail [hidden]{display:none!important}
+@media(max-width:760px){.skill-columns{grid-template-columns:1fr}.skill-content,.skill-files{padding:14px}}
+</style>

@@ -62,6 +62,21 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
      .evaluate(el=>Math.round(el.getBoundingClientRect().height));
    const projectHeightOffset=(c.url==='/'||c.url==='/en/')
      ? await projectHeight(page)-await projectHeight(live) : 0;
+   // The new Useful shortcuts section intentionally shifts the existing journey
+   // and later sections. Measure the inserted space including normal margins.
+   const usefulOffset=async(p:typeof page)=>p.evaluate(()=>{
+     const section=document.getElementById('useful');
+     const journey=document.getElementById('journey');
+     if(!section||!journey)return 0;
+     const before=journey.getBoundingClientRect().top;
+     const original=section.style.display;
+     section.style.display='none';
+     const without=journey.getBoundingClientRect().top;
+     section.style.display=original;
+     return Math.round(before-without);
+   });
+   const usefulHeightOffset=(c.url==='/'||c.url==='/en/')
+     ? await usefulOffset(page)-await usefulOffset(live):0;
    for(const selector of c.items){
      const reference=(old as any)[selector],after=(cur as any)[selector];
      if(reference.missing||after.missing){errors.push(c.url+': missing '+selector);continue}
@@ -70,7 +85,8 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
       const followsHomepageProjects=['#skills .skill-card','.phase-glass','.principle','.site-footer'].includes(selector);
       const expected=reference[dim]+
        (dim==='top'&&selector==='.site-section-card'?breadcrumbOffset:0)+
-       (dim==='top'&&followsHomepageProjects?projectHeightOffset:0);
+       (dim==='top'&&followsHomepageProjects?projectHeightOffset:0)+
+       (dim==='top'&&['.phase-glass','.principle','.site-footer'].includes(selector)?usefulHeightOffset:0);
       if(Math.abs(expected-after[dim])>5)
        errors.push(c.url+': layout drift '+selector+' '+dim+' expected='+expected+' new='+after[dim]);
      }

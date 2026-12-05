@@ -1,0 +1,32 @@
+---
+import { localizedPath, type Lang } from '../../lib/site';
+import { tools } from '../../lib/tool-catalog';
+import { getSiteUpdates } from '../../lib/site-updates';
+const {lang}=Astro.props as {lang:Lang};
+const en=lang==='en';
+const featured=['json-formatter','prompt-template','seo-preview','image-tools','pdf-tools','profit-calculator'];
+const recent=(await getSiteUpdates(lang)).filter(item=>item.type!=='resource').slice(0,3);
+---
+<section class="section home-useful" id="useful">
+ <div class="shell">
+  <div class="section-head"><div><p class="kicker">WORK & LEARN</p><h2>{en?'Useful shortcuts':'实用功能入口'}</h2></div><a href={localizedPath(lang,'tools')}>{en?'All online tools':'全部在线工具'} ↗</a></div>
+  <div class="home-useful-grid">{tools.filter(tool=>featured.includes(tool.slug)).map(tool=><a href={localizedPath(lang,'tools',tool.slug)}><strong>{tool[lang].title}</strong><small>{tool[lang].description}</small></a>)}</div>
+  <div class="home-useful-links"><a href={localizedPath(lang,'topics')}>{en?'Learning topics':'学习专题'} ↗</a><a href={localizedPath(lang,'updates')}>{en?'Latest updates':'最新动态'} ↗</a><a href={localizedPath(lang,'me')}>{en?'My space':'我的空间'} ↗</a></div>
+  <div class="home-useful-split"><div><h3>{en?'Recently updated':'近期更新'}</h3>{recent.map(item=><p><time datetime={item.date}>{item.date.slice(0,10)}</time> <a href={item.url}>{item.title}</a></p>)}</div><div data-home-recent hidden><h3>{en?'Continue exploring':'继续上次访问'}</h3><div data-home-recent-items></div></div></div>
+ </div>
+</section>
+<script>
+ import { recentPages } from '../../lib/site-personal';
+ const section=document.querySelector<HTMLElement>('[data-home-recent]');
+ if(section){
+  const list=section.querySelector('[data-home-recent-items]')!;
+  for(const item of recentPages().filter(item=>item.url!=='/'&&item.url!=='/en/').slice(0,4)){
+   const url=new URL(item.url,location.origin);if(url.origin!==location.origin)continue;
+   const p=document.createElement('p'),a=document.createElement('a');a.href=url.href;a.textContent=item.title;p.append(a);list.append(p);
+  }
+  section.hidden=!list.children.length;
+ }
+</script>
+<style>
+.home-useful{padding-block:48px}.home-useful .section-head>a,.home-useful a{color:inherit}.home-useful-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.home-useful-grid a{display:grid;gap:7px;padding:18px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;background:color-mix(in srgb,currentColor 4%,transparent);text-decoration:none}.home-useful-grid a:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.home-useful-grid small{font-size:13px;line-height:1.5;opacity:.78}.home-useful-links{display:flex;flex-wrap:wrap;gap:18px;padding:8px 0 18px}.home-useful-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.home-useful-split h3{font-size:16px;margin:12px 0}.home-useful-split p{font-size:13px;margin:8px 0}.home-useful-split time{opacity:.65;margin-right:4px}.home-useful [hidden]{display:none!important}@media(max-width:700px){.home-useful-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-useful-split{grid-template-columns:1fr}.home-useful-grid a{padding:12px}}
+</style>

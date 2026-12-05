@@ -54,6 +54,7 @@ for (const [name, files] of Object.entries(styleBundles)) {
 // Only retained assets and independently published project pages are copied.
 await cp(path.join(root,'favicon.ico'),path.join(publicDir,'favicon.ico'));
 await cp(path.join(root,'llms.txt'),path.join(publicDir,'llms.txt'));
+for(const name of ['tools.webmanifest','tools-en.webmanifest','tools-sw.js'])await cp(path.join(root,name),path.join(publicDir,name));
 // IndexNow verifies site ownership through this public root-level key file.
 await cp(path.join(root,'99809c8a-3b39-4181-b4ab-0e0be0d56894.txt'),path.join(publicDir,'99809c8a-3b39-4181-b4ab-0e0be0d56894.txt'));
 

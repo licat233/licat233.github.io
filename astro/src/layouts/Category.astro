@@ -3,7 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import GlassSurface from '../components/GlassSurface.astro';
 import { getProjects, getSkills } from '../lib/catalog';
 import { dictionary } from '../lib/translation';
-import { localeUrl, type Lang } from '../lib/site';
+import { localeUrl, localizedPath, type Lang } from '../lib/site';
 interface Props { lang:Lang; kind:'projects'|'skills' }
 const {lang,kind}=Astro.props;
 const en=lang==='en';
@@ -33,7 +33,7 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1'];
        {skills.map((skill,i)=><GlassSurface as="article" class="site-section-card" material="regular">
          
          <span class="site-section-card__index">{String(i+1).padStart(2,'0')}</span><h2>{skill.name}</h2><p>{en?skill.en_description:skill.zh_description}</p>
-         <a class="site-section-card__go" href={'https://github.com/licat233/licat233.github.io/blob/main'+skill.source} target="_blank" rel="noopener noreferrer">{t.skills.explore} ↗</a>
+         <a class="site-section-card__go" href={localizedPath(lang,'skills',skill.name)}>{en?'Read skill':'阅读技能'} ↗</a>
        </GlassSurface>)}
      </div><p class="site-section-footer-link"><a href={localeUrl(lang,'home')}>{t.back}</a></p>
    </div>

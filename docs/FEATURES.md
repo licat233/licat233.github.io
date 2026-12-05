@@ -25,7 +25,7 @@
 | HOME-001 | 个人介绍、精选项目、Skills、提示词、博客、开发轨迹 | 已实现 | `src/components/home/`、`src/components/HomeSections.astro` |
 | HOME-002 | 图片优先、延迟加载背景视频及循环过渡 | 已实现 | `src/layouts/BaseLayout.astro` |
 | HOME-003 | 联系入口、联系表单及 Turnstile | 已实现 | `src/components/home/Home.astro`；未测试实际提交 |
-| HOME-004 | 首页工具入口、常用工具、继续上次使用、最新动态 | 未实现 | 待整合全站能力 |
+| HOME-004 | 首页工具入口、常用工具、继续上次使用、最新动态 | 部分实现 | `src/components/home/HomeUseful.astro` 新增首页工具快捷入口、专题、更新、个人空间、最近访问与近期更新；保留原有首页设计 |
 | SEO-001 | Title、description、canonical、hreflang、OG、Twitter 标签 | 已实现 | `src/layouts/BaseLayout.astro`；独立页面覆盖情况另查 |
 | SEO-002 | 结构化数据（主页、内容、面包屑、博客、资源） | 已实现 | `src/layouts/BaseLayout.astro`、`src/lib/blog-seo.ts`、`src/components/resources/ResourcesPage.astro` |
 | SEO-003 | XML Sitemap、robots.txt、非 canonical/noindex 排除 | 已实现 | `astro/astro.config.mjs`、`scripts/prepare-public.mjs` |
@@ -34,7 +34,7 @@
 | CORE-002 | 人类可读站点地图、帮助与快捷键说明 | 未实现 | 候选辅助栏目 |
 | CORE-003 | 智能 404 推荐 | 待核实 | 检查现有 404/错误页面后再决定 |
 | FEEDBACK-001 | 内容纠错、GitHub 源文件和编辑建议 | 部分实现 | 博客 `src/components/blog/ArticleFeedback.astro`；统一反馈入口尚待建设 |
-| PWA-001 | 安装、独立窗口、应用快捷入口、常用工具离线 | 未实现 | 无全站 PWA 入口 |
+| PWA-001 | 安装、独立窗口、应用快捷入口、常用工具离线 | 部分实现 | 工具区 manifest、支持浏览器的安装入口、已访问工具的有限离线缓存；`tools-sw.js`；初次访问及未缓存依赖仍需联网，待验收 |
 | PWA-002 | 系统分享接收、离线收藏、文件关联 | 未实现 | 按浏览器支持情况后续评估 |
 
 ## 搜索及个人空间
@@ -78,15 +78,15 @@
 | --- | --- | --- | --- |
 | PROMPT-001 | 双语提示词目录、独立详情页、分类、搜索及重置 | 已实现 | `src/components/prompts/PromptLibrary.astro`、`src/client/prompt-library.js`、`src/data/prompts.json` |
 | PROMPT-002 | Markdown 阅读、原文复制、分享链接、源文件、配套提示词 | 已实现 | 同上；原始文件 `prompts/content/`、`en/prompts/content/` |
-| PROMPT-003 | 变量填充、实时预览、在线编辑、恢复原文及字符统计 | 未实现 | 提示词工作台 |
-| PROMPT-004 | 我的提示词、收藏、最近使用、多个提示词组合 | 未实现 | 复用个人空间 |
-| PROMPT-005 | Markdown 下载、AI 平台快捷入口、案例、更新记录 | 部分实现 | 已有原文链接及复制；增强使用入口 |
+| PROMPT-003 | 变量填充、实时预览、在线编辑、恢复原文及字符统计 | 部分实现 | 提示词详情页进入 `/tools/prompt-template/?prompt=…`，载入原文、编辑、变量替换、实时预览及恢复；待验收 |
+| PROMPT-004 | 我的提示词、收藏、最近使用、多个提示词组合 | 部分实现 | 工作台支持每个提示词和语言的本地草稿及变量保存；普通页面收藏与访问历史复用 SITE-03；草稿集中管理和组合待开发 |
+| PROMPT-005 | Markdown 下载、AI 平台快捷入口、案例、更新记录 | 部分实现 | 详情提供原始 Markdown 下载及工作台入口；AI 平台入口、示例与更新记录待补充 |
 | SKILL-001 | 双语技能目录、描述、GitHub 源文件入口 | 已实现 | `src/layouts/Category.astro`、`src/lib/catalog.ts`、`src/content/skills/`、`skills/` |
-| SKILL-002 | 站内详情、Markdown/原文切换、目录树及一键复制 | 未实现 | 复用实际公开技能目录 |
-| SKILL-003 | SKILL.md 下载、完整 ZIP 下载、安装命令 | 部分实现 | 已有 GitHub 源文件入口，尚无确认站内获取功能 |
-| SKILL-004 | 分类搜索、兼容平台、案例、版本、关联 Skills/教程 | 部分实现 | 已有目录介绍；扩展实际元数据 |
-| AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | `llms.txt`、`scripts/prepare-public.mjs`、BLOG-013 |
-| AGENT-002 | 公开机器可读资源、Skills、提示词索引 | 部分实现 | 已有目录数据和页面 JSON；公开统一索引待实现 |
+| SKILL-002 | 站内详情、Markdown/原文切换、目录树及一键复制 | 部分实现 | 双语 `/skills/{slug}/` 详情、正文渲染、原文切换、复制和文件清单；源文件语言保留，待验收 |
+| SKILL-003 | SKILL.md 下载、完整 ZIP 下载、安装命令 | 部分实现 | 站内 SKILL.md 与各文件下载；已存在的 ZIP 提供直接下载，其他技能的完整 ZIP 和安装指令待补 |
+| SKILL-004 | 分类搜索、兼容平台、案例、版本、关联 Skills/教程 | 部分实现 | 详情复用技能适用场景与其他 Skills 链接；分类搜索、版本、平台兼容性和教程待完善 |
+| AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | llms.txt、llms-full.txt、博客 Markdown 及公开搜索索引入口；复用现有构建流程 |
+| AGENT-002 | 公开机器可读资源、Skills、提示词索引 | 部分实现 | 双语 `/site-search.json`、`/en/site-search.json` 已包含公开文章、提示词、Skills、项目、工具和资源的检索数据；llms.txt 增加入口；独立资源专用索引后续按需增加 |
 | AGENT-003 | Skill 规范检测、编辑及打包工具 | 部分实现 | `/tools/skill-checker/` 基础检查已编写；完整规范验证、编辑与打包待开发 |
 | AGENT-004 | AI 阅读入口、内容引用信息跨栏目共享 | 部分实现 | BLOG-014、BLOG-015 已实现博客能力 |
 
@@ -97,14 +97,14 @@
 | PROJECT-001 | 项目目录、精选项目、双语项目详情、GitHub 入口 | 已实现 | `src/lib/catalog.ts`、`src/content/projects/`、`src/components/projects/`、`src/pages/[...locale]/projects/` |
 | PROJECT-002 | EAF、EAO、ToolScout、armor-memory、AI Writing Audit、GreenRAM、OpenCore H81、macOS 自动更新等项目页面 | 已实现 | `src/pages/[...locale]/`、`src/components/projects/` |
 | PROJECT-003 | 独立演示与彩票资金分配/赔率计算器 | 已实现 | `public-sites/demo/`、`public-sites/lottery-calculate/`、`src/pages/[...locale]/lottery-calculate/`；计算器仅中文路由，内部算法未核验 |
-| PROJECT-004 | 在线演示、快速开始、命令复制、Release 下载、版本更新 | 部分实现 | 项目存在独立内容和演示；逐项目复用、补齐 |
+| PROJECT-004 | 在线演示、快速开始、命令复制、Release 下载、版本更新 | 部分实现 | 现有项目页面提供文档和演示，ToolScout 已有安装及 Releases；独立项目的 pre.code 增加快捷复制；其他项目逐项补齐 |
 | PROJECT-005 | 项目文档导航、截图视频、兼容性、维护状态、许可证、FAQ、GitHub Star/Fork、问题反馈 | 部分实现 | 项目详情已有部分说明；逐项目核实，不为展示制造数据 |
 | RESOURCE-001 | 双语资源目录、分类/子分类、合集、快速入口 | 已实现 | `src/components/resources/ResourcesPage.astro`、`src/lib/resources.ts`、`src/data/resource*.json` |
 | RESOURCE-002 | 本地模糊搜索、标签/价格/平台筛选、排序 | 已实现 | `src/client/resources.js` |
 | RESOURCE-003 | 收藏、收藏筛选、JSON 导入导出 | 已实现 | `src/client/resources.js`；浏览器本地存储 |
 | RESOURCE-004 | 管理者浏览器书签导入和候选审核 | 已实现 | `scripts/import-bookmarks.mjs`；仅后台整理，不是访客 HTML 书签导入 |
 | RESOURCE-005 | 用户自定义书签、分组、置顶、拖拽、最近访问 | 未实现 | 扩展 RESOURCE-003，不建新系统 |
-| RESOURCE-006 | 网格/列表切换、HTML 书签导入导出、开源筛选 | 未实现 | 已有价格筛选，免费筛选优先复用 |
+| RESOURCE-006 | 网格/列表切换、HTML 书签导入导出、开源筛选 | 部分实现 | 收藏 HTML 浏览器书签导出与导入（仅匹配现有资源，合并收藏）；保留 JSON 格式；网格/列表切换待开发，价格筛选已有开源选项 |
 | RESOURCE-007 | 同类工具对比、替代推荐、新资源、失效链接反馈、搜索引擎入口 | 未实现 | 按实际资源数据补充 |
 
 ## 在线工具中心（候选）
@@ -152,13 +152,13 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| KNOWLEDGE-001 | 跨栏目统一主题、关联文章/工具/提示词/Skills/资源 | 部分实现 | BLOG-006、PROMPT-002 已有局部关联 |
-| KNOWLEDGE-002 | 反向链接、跨栏目链接预览、专题索引及学习路径 | 未实现 | 复用 BLOG-010 预览及 BLOG-006 系列 |
+| KNOWLEDGE-001 | 跨栏目统一主题、关联文章/工具/提示词/Skills/资源 | 部分实现 | `/topics/` 按现有博客分类关联工具、AI 提示词与 Skills；更细粒度统一标签尚未完成 |
+| KNOWLEDGE-002 | 反向链接、跨栏目链接预览、专题索引及学习路径 | 部分实现 | `/topics/` 系列学习路径及分类索引，复用 BLOG-006；反向链接、跨栏目链接预览待开发 |
 | KNOWLEDGE-003 | 知识笔记、术语库、术语解释 | 未实现 | 可先复用 Content Collections |
-| KNOWLEDGE-004 | 学习进度、阅读清单、交互案例、练习答案、实操检查清单及个人笔记 | 未实现 | 关联 BLOG-017、USER-003 |
+| KNOWLEDGE-004 | 学习进度、阅读清单、交互案例、练习答案、实操检查清单及个人笔记 | 部分实现 | 专题学习页复用 BLOG-007 已读记录，显示系列完成进度；练习、笔记、检查清单待开发 |
 | KNOWLEDGE-005 | 模板及公开下载中心 | 未实现 | 与现有公开资源共享索引 |
-| SUBSCRIBE-001 | 全站最新动态、新内容标识、更新筛选 | 未实现 | /updates/ 候选；按真实发布日期/更新时间生成 |
-| SUBSCRIBE-002 | 全站 RSS、分类 RSS、OPML | 部分实现 | BLOG-016 已有双语博客 RSS |
+| SUBSCRIBE-001 | 全站最新动态、新内容标识、更新筛选 | 部分实现 | 双语 `/updates/` 依据内容真实记录日期汇总博客、提示词、资源更新及分类筛选；工具/项目版本记录未纳入 |
+| SUBSCRIBE-002 | 全站 RSS、分类 RSS、OPML | 部分实现 | BLOG-016 双语博客 RSS；新增 `/updates/rss.xml` 双语综合 RSS 及 subscriptions.opml；细分类 RSS 待开发 |
 | SUBSCRIBE-003 | 网站功能更新日志、项目版本日志 | 部分实现 | 项目已有开发轨迹或历史内容；统一展示待建设 |
 | CORE-004 | 实验室、Now、Uses 等辅助栏目 | 未实现 | 内容有实际价值再建设 |
 

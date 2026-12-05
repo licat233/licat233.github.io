@@ -87,6 +87,7 @@ const breadcrumbItems = active === 'home' ? [] : [
   ...(active === 'projects' && !isSectionIndex ? [{name:labels.projects,url:localeUrl(lang,'projects')}] : []),
   ...(active === 'blog' && !isSectionIndex ? [{name:labels.blog,url:localeUrl(lang,'blog')}] : []),
   ...(active === 'prompts' && !isSectionIndex ? [{name:labels.prompts,url:localeUrl(lang,'prompts')}] : []),
+  ...(active === 'skills' && !isSectionIndex ? [{name:labels.skills,url:localeUrl(lang,'skills')}] : []),
   {name:isSectionIndex ? labels[active] : (breadcrumbTitle || title.replace(/ — Licat Prompts$/, '')),url:canonical},
 ];
 const breadcrumbSchema = breadcrumbItems.length ? JSON.stringify({
@@ -141,6 +142,7 @@ if (Astro.currentLocale !== lang) {
   {projectThemeColor ? <meta name="theme-color" content={projectThemeColor} id={projectFavicon === "/eao/eao-logo.svg" ? "eao-theme-color" : undefined} /> : <><meta name="theme-color" content="#f2f7fa" media="(prefers-color-scheme:light)" /><meta name="theme-color" content="#111416" media="(prefers-color-scheme:dark)" /></>}
   <meta name="description" content={description} />
   <meta name="author" content="Licat" />
+  {/^\/(?:en\/)?tools\//.test(canonical) && <link rel="manifest" href={lang==='en'?'/tools-en.webmanifest':'/tools.webmanifest'} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={resolvedSocialTitle} />
   <meta name="twitter:description" content={resolvedSocialDescription} />
@@ -226,6 +228,21 @@ if (Astro.currentLocale !== lang) {
     </nav>
   )}
   <slot />
+  {projectNavigation && <script is:inline>
+    (() => {
+      const en=document.documentElement.lang==='en';
+      document.querySelectorAll('pre.code').forEach(pre=>{
+        const button=document.createElement('button');
+        button.type='button';button.className='project-copy-code';button.textContent=en?'Copy code':'复制代码';
+        button.style.cssText='display:block;margin:8px 0;padding:6px 11px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer';
+        pre.before(button);
+        button.addEventListener('click',async()=>{
+          try{await navigator.clipboard.writeText(pre.textContent||'');button.textContent=en?'Copied':'已复制';setTimeout(()=>button.textContent=en?'Copy code':'复制代码',1800);}
+          catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);}
+        });
+      });
+    })();
+  </script>}
   {!projectNavigation && <SiteUtilities {lang} article={active === 'blog' && !isSectionIndex} />}
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
   {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261112-nav-defer1"></script>}

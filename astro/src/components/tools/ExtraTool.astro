@@ -63,7 +63,7 @@ const commonText = ['prompt-template','instructions-counter','skill-checker','sl
   {commonText && <>
     {slug === 'regex-tester' && <div class="tools-grid"><label>{t.regex}<input data-extra="pattern" value="\d+" spellcheck="false"/></label><label>{t.flags}<input data-extra="flags" value="g" maxlength="8" spellcheck="false"/></label></div>}
     <label>{t.input}<textarea data-extra="input" spellcheck="false"></textarea></label>
-    {slug === 'prompt-template' && <><p>{t.templateHint}</p><div data-extra-variables class="tools-form"></div></>}
+    {slug === 'prompt-template' && <><p>{t.templateHint}</p><div data-prompt-draft-actions class="tools-actions" hidden><button type="button" data-extra-action="save-draft">{en?'Save draft':'保存草稿'}</button><button type="button" data-extra-action="restore-original">{en?'Restore original':'恢复原文'}</button></div><div data-extra-variables class="tools-form"></div></>}
     {slug === 'instructions-counter' && <label>{t.limit}<input type="number" min="1" step="1" data-extra="limit" value="1500"/></label>}
     {slug === 'skill-checker' && <p>{t.basicHint}</p>}
     {slug === 'slug-generator' && <><label>{t.mode}<select data-extra="mode"><option value="ascii">ASCII</option><option value="unicode">Unicode</option></select></label><p>{t.slugHint}</p></>}

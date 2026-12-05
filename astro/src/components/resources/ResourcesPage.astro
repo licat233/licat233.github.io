@@ -171,8 +171,9 @@ const itemListSchema = JSON.stringify({
         </div>
         <div class="rd-side-file-actions">
           <button id="rd-export" type="button">{uiCopy.export}</button>
+          <button id="rd-export-html" type="button">{lang==='en'?'Export HTML':'导出 HTML'}</button>
           <button id="rd-import-trigger" type="button">{uiCopy.import}</button>
-          <input id="rd-import-file" type="file" accept="application/json,.json" hidden />
+          <input id="rd-import-file" type="file" accept="application/json,text/html,.json,.html,.htm" hidden />
         </div>
       </aside>
 

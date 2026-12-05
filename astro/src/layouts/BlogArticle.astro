@@ -356,9 +356,17 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
       });
 
       links.forEach(link => {
-        link.addEventListener('click', () => {
+        link.addEventListener('click', event => {
           const details = link.closest('details');
-          if (details) details.open = false;
+          if (!details || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const slug = link.getAttribute('data-blog-toc-link');
+          const target = document.getElementById(slug);
+          if (!target) return;
+          event.preventDefault();
+          details.open = false;
+          if (location.hash !== '#' + encodeURIComponent(slug)) history.pushState(null, '', '#' + encodeURIComponent(slug));
+          target.scrollIntoView({ block: 'start' });
+          updateActiveHeading();
         });
       });
 

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import { getBlogPosts, getPostUrl, getReadingStats, BLOG_CATEGORIES, BLOG_SERIES } from '../../../lib/blog';
+import { tools } from '../../../lib/tool-catalog';
+import prompts from '../../../data/prompts.json';
+export const getStaticPaths=localePaths;
+const {lang}=Astro.props as {lang:Lang};
+const en=lang==='en';
+const title=en?'Learning topics and practical guides':'学习专题与实用教程';
+const description=en?"Explore tutorials by topic, follow article series and find related tools and AI prompts. Your reading progress stays in your browser.":"按主题查找教程，跟随系列文章学习，并使用关联的在线工具与 AI 提示词。阅读进度仅保存在当前浏览器，方便随时继续学习。支持查看系列学习完成情况。";
+const seoTitle=en?"Learning Topics, Article Series & Practical Tools":"学习专题与系列教程：学习进度和关联工具";
+const posts=await getBlogPosts(lang);
+const groups=Object.entries(BLOG_CATEGORIES).map(([key,label])=>({key,label:label[lang],posts:posts.filter(p=>p.data.category===key)})).filter(g=>g.posts.length);
+const series=Object.entries(BLOG_SERIES).map(([key,label])=>({key,label:label[lang],posts:posts.filter(p=>p.data.series===key).sort((a,b)=>(a.data.series_order??0)-(b.data.series_order??0))})).filter(g=>g.posts.length);
+const related:Record<string,string[]>={'seo-geo':['seo-preview','slug-generator','utm-builder'],'digital-marketing':['utm-builder','marketing-calculator','seo-preview'],'artificial-intelligence':['prompt-template','instructions-counter','skill-checker'],'web-development':['json-formatter','regex-tester','glass-designer'],'technical-guides':['json-yaml','hash-uuid','encoding'],'business-operations':['profit-calculator','cbm-calculator','marketing-calculator']};
+---
+<BaseLayout {lang} active="blog" title={seoTitle} breadcrumbTitle={title} {description} canonical={localizedPath(lang,'topics')} zhHref={localizedPath('zh','topics')} enHref={localizedPath('en','topics')} pageClass="site-section-page">
+ <main class="learning-main" data-learning-page data-read={en?'Read':'已读'} data-unread={en?'Not read':'未读'} data-progress={en?'complete':'已完成'}>
+  <h1>{title}</h1><p>{description}</p>
+  <nav class="learning-links" aria-label={en?'Topics':'专题'}>{groups.map(g=><a href={'#'+g.key}>{g.label} ({g.posts.length})</a>)}</nav>
+  {series.map(group=><section class="learning-section"><h2>{group.label}</h2><p data-series-progress></p><ol>{group.posts.map(post=><li data-learning-article={getPostUrl(post)}><a href={getPostUrl(post)}>{post.data.title}</a><small>{getReadingStats(post).readingMinutes} {en?'min':'分钟'}</small><span data-learning-state></span></li>)}</ol></section>)}
+  {groups.map(group=><section class="learning-section" id={group.key}><h2>{group.label}</h2><ul>{group.posts.map(post=><li data-learning-article={getPostUrl(post)}><a href={getPostUrl(post)}>{post.data.title}</a><small>{getReadingStats(post).readingMinutes} {en?'min':'分钟'}</small><span data-learning-state></span></li>)}</ul>
+   <div class="learning-links">{tools.filter(tool=>related[group.key]?.includes(tool.slug)).map(tool=><a href={localizedPath(lang,'tools',tool.slug)}>{tool[lang].title} ↗</a>)}
+   {group.key==='artificial-intelligence'&&<><a href={localizedPath(lang,'skills')}>Agent Skills ↗</a>{prompts.filter(p=>p.category==='agent').slice(0,3).map(p=><a href={localizedPath(lang,'prompts',p.slug)}>{p[lang].title} ↗</a>)}</>}</div>
+  </section>)}
+ </main>
+</BaseLayout>
+<script>
+ import { isRead } from '../../../lib/blog-reading';
+ const root=document.querySelector<HTMLElement>('[data-learning-page]');
+ if(root){
+  root.querySelectorAll<HTMLElement>('[data-learning-article]').forEach(item=>{const read=isRead(item.dataset.learningArticle!);item.querySelector('[data-learning-state]')!.textContent=read?root.dataset.read!:root.dataset.unread!;});
+  root.querySelectorAll<HTMLElement>('[data-series-progress]').forEach(item=>{const articles=[...item.parentElement!.querySelectorAll<HTMLElement>('[data-learning-article]')];item.textContent=articles.filter(article=>isRead(article.dataset.learningArticle!)).length+' / '+articles.length+' '+root.dataset.progress;});
+ }
+</script>
+<style>
+.learning-main{width:min(980px,calc(100% - 40px));margin:36px auto 80px;line-height:1.65}.learning-main h1{font-size:clamp(30px,5vw,44px);line-height:1.2}.learning-main>p{opacity:.8}.learning-section{margin:24px 0;padding:20px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:14px;scroll-margin-top:100px}.learning-section h2{font-size:22px;margin:0 0 12px}.learning-section ul,.learning-section ol{padding-left:24px}.learning-section li{margin:10px 0}.learning-section li a{color:inherit;text-decoration:underline;text-underline-offset:3px}.learning-section small,.learning-section [data-learning-state]{font-size:12px;opacity:.7;margin-left:10px;display:inline-block}.learning-links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.learning-links a{font-size:13px;color:inherit;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:7px 10px}.learning-links a:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+</style>
