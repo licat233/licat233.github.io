@@ -6,21 +6,23 @@ interface Props { lang: Lang; article?: boolean }
 const { lang, article = false } = Astro.props;
 const t = lang === 'en' ? {
   tools: 'Page options', copy: 'Copy page link', share: 'Share', background: 'Animated background',
-  copied: 'Link copied', failed: 'Could not copy the link',
+  copied: 'Link copied', failed: 'Could not copy the link', save: 'Save this page', unsave: 'Remove bookmark',
 } : {
   tools: '页面选项', copy: '复制页面链接', share: '分享', background: '动态背景',
-  copied: '链接已复制', failed: '复制链接失败',
+  copied: '链接已复制', failed: '复制链接失败', save: '收藏此页面', unsave: '取消收藏',
 };
 ---
 <div class="site-utilities" data-site-utilities data-copied={t.copied} data-failed={t.failed} hidden>
   <div class="site-utility-options" role="group" aria-label={t.tools}>
     {!article && <Button variant="quiet" type="button" data-utility-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m10 13 4-4m-7 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m4 4a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(2 2) scale(.83)"/></svg>{t.copy}</Button>}
     {!article && <Button variant="quiet" type="button" data-utility-share hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg>{t.share}</Button>}
+    {!article && <Button variant="quiet" type="button" data-utility-save data-save={t.save} data-unsave={t.unsave} aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span data-utility-save-label>{t.save}</span></Button>}
     <Choice type="switch" label={t.background} class="site-utility-preference" data-utility-background/>
     <span data-utility-status role="status" aria-live="polite"></span>
   </div>
 </div>
 <script>
+  import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
   const root = document.querySelector<HTMLElement>('[data-site-utilities]');
   if (root) {
     const status = root.querySelector<HTMLElement>('[data-utility-status]')!;
@@ -28,6 +30,19 @@ const t = lang === 'en' ? {
     const share = root.querySelector<HTMLButtonElement>('[data-utility-share]');
     const preference = root.querySelector<HTMLInputElement>('[data-utility-background]')!;
     const pageUrl = () => document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.href;
+    const save=root.querySelector<HTMLButtonElement>('[data-utility-save]');
+    if(save && !/^\/(?:en\/)?me\/$/.test(location.pathname) && ![...document.querySelectorAll<HTMLElement>('[data-bookmark-url]')].some(button=>new URL(button.dataset.bookmarkUrl!,location.origin).pathname===new URL(pageUrl(),location.origin).pathname)){
+      const update=()=>{
+        const saved=savedPage(pageUrl());
+        save.setAttribute('aria-pressed',String(saved));
+        save.querySelector('[data-utility-save-label]')!.textContent=(saved?save.dataset.unsave:save.dataset.save)!;
+      };
+      save.addEventListener('click',()=>{toggleSavedPage(pageUrl(),document.querySelector('h1')?.textContent?.trim()||document.title);update()});
+      window.addEventListener(PERSONAL_CHANGE_EVENT,update);
+      window.addEventListener('storage',update);
+      window.addEventListener('pageshow',update);
+      update();save.hidden=false;
+    }
     const copy = async () => {
       try {
         await navigator.clipboard.writeText(pageUrl());
@@ -64,6 +79,7 @@ const t = lang === 'en' ? {
 .site-utility-options{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:13px;line-height:1.4}
 .site-utility-options .licat-button{font-size:13px;min-height:36px}
 .site-utility-options svg{flex:none}
+[data-utility-save][aria-pressed="true"] svg{fill:currentColor}
 .site-utility-preference{flex-direction:row-reverse;padding:0 6px}
 .site-utilities[hidden],.site-utilities [hidden]{display:none!important}
 [data-utility-status]:empty{display:none}

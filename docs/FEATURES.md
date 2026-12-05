@@ -44,7 +44,7 @@
 | SEARCH-001 | 全站全文搜索、分类结果、快捷命令面板（Ctrl/⌘+K） | 部分实现 | `src/components/SiteSearch.astro`、`src/scripts/site-search.ts`、`src/pages/[...locale]/site-search.json.ts`：公共导航入口、博客/提示词正文、项目/Skills/资源/在线工具元数据；尚待构建及浏览器验收，独立项目局部导航未接入 |
 | SEARCH-002 | 搜索历史、关键词高亮、无结果推荐 | 部分实现 | `src/scripts/site-search.ts` 已有本地历史、搜索高亮和空状态建议；尚待验收 |
 | SEARCH-003 | 键盘快捷操作 | 部分实现 | `src/scripts/site-search.ts` 新增 Ctrl/⌘+K、方向键、Enter、Esc；资源目录局部搜索改用 /，避免快捷键冲突，尚待验收 |
-| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`：复用博客收藏，补充普通页面收藏；个人空间聚合已有资源收藏，待验收； 工具、提示词、Skills 详情一键收藏，工具目录卡片收藏与个人空间使用同一记录；无新增数据系统。 |
+| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`、`SiteUtilities.astro`：个人空间图标直接跳转，普通页面收藏移至页脚操作区，复用博客收藏；个人空间聚合已有资源收藏，待验收； 工具、提示词、Skills 详情一键收藏，工具目录卡片收藏与个人空间使用同一记录；无新增数据系统。 |
 | USER-002 | 最近访问、阅读历史及继续阅读 | 部分实现 | `src/lib/site-personal.ts` 聚合普通页面访问及现有博客阅读历史，待验收；博客续读仍复用原组件 |
 | USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 部分实现 | `src/pages/[...locale]/me/index.astro` 新增双语收藏、资源、历史集中入口，待验收；其他偏好和工具清单后续完善； 个人空间新增常用工具分组，工具目录提供收藏与最近使用筛选。 |
 | USER-004 | 个人数据导入、导出、清除 | 部分实现 | 资源已有 JSON 导入导出；个人空间新增汇总导出和历史清除，待验收；统一导入未完成 |

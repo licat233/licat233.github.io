@@ -688,3 +688,19 @@ test('visible breadcrumbs match their BreadcrumbList JSON-LD on public content r
     await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
   }
 });
+
+test('personal space icon opens the localized page directly and generic bookmarks remain available',async ({page})=>{
+ for(const prefix of ['','/en']){
+   await page.goto(prefix+'/projects/');
+   const link=page.locator('.site-header a.personal-trigger');
+   await expect(link).toHaveAttribute('href',prefix+'/me/');
+   await expect(page.locator('.personal-dialog')).toHaveCount(0);
+   const save=page.locator('[data-utility-save]');
+   await expect(save).toBeVisible();
+   await save.click();
+   await expect(save).toHaveAttribute('aria-pressed','true');
+   await link.click();
+   await expect(page).toHaveURL(prefix+'/me/');
+   await expect(page.locator('[data-list="saved"] a[href$="'+prefix+'/projects/"]')).toBeVisible();
+ }
+});
