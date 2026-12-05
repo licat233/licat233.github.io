@@ -39,7 +39,7 @@ test('public footer reaches the document bottom and retains page options', async
       await expect(footer.locator('[data-site-utilities]')).toHaveCount(0);
       const toolbar=page.locator('body > [data-site-utilities]');
       await expect(toolbar).toBeVisible();
-      await toolbar.locator('[data-utility-toggle]').click();
+      await expect(toolbar.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
       await expect(toolbar.locator('[data-utility-background]')).toBeVisible();
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       const gap=await footer.evaluate(el=>document.documentElement.scrollHeight-el.getBoundingClientRect().bottom-window.scrollY);
@@ -59,7 +59,7 @@ test('floating toolbar uses a narrow icon rail with accessible tool names',async
     const toggle=root.locator('[data-utility-toggle]');
     await page.emulateMedia({reducedMotion:'reduce'});
     const before=await toggle.boundingBox();
-    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded','true');
     const panel=root.locator('.floating-tools-panel');
     await expect(panel).toBeVisible();
     const rect=await panel.boundingBox();
@@ -75,5 +75,7 @@ test('floating toolbar uses a narrow icon rail with accessible tool names',async
     const collapsed=await toggle.boundingBox();
     expect(Math.abs(collapsed!.y-before!.y)).toBeLessThan(2);
     expect(Math.abs(collapsed!.x-before!.x)).toBeLessThan(2);
+    await toggle.click();
+    await expect(panel).toBeVisible();
   }
 });

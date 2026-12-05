@@ -695,7 +695,7 @@ test('personal space icon opens the localized page directly and generic bookmark
    const link=page.locator('.site-header a.personal-trigger');
    await expect(link).toHaveAttribute('href',prefix+'/me/');
    await expect(page.locator('.personal-dialog')).toHaveCount(0);
-   await page.locator('[data-utility-toggle]').click();
+   await expect(page.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
    const save=page.locator('[data-utility-save]');
    await expect(save).toBeVisible();
    await save.click();

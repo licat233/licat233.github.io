@@ -2,15 +2,15 @@
 import GlassSurface from '../GlassSurface.astro';
 import Button from './Button.astro';
 interface Props {
- id:string; label:string; openLabel:string; closeLabel:string; fixed?:boolean; class?:string; [attr:string]:unknown;
+ id:string; label:string; openLabel:string; closeLabel:string; fixed?:boolean; defaultOpen?:boolean; class?:string; [attr:string]:unknown;
 }
-const {id,label,openLabel,closeLabel,fixed=true,class:extra='',...attrs}=Astro.props;
+const {id,label,openLabel,closeLabel,fixed=true,defaultOpen=false,class:extra='',...attrs}=Astro.props;
 ---
-<div {...attrs} class:list={['floating-tools',fixed?'floating-dock-fixed':'floating-dock-preview',extra]} data-floating-dock data-open-label={openLabel} data-close-label={closeLabel} data-open="false">
-  <Button variant="quiet" iconOnly class="floating-tools-trigger" type="button" data-utility-toggle aria-label={openLabel} aria-expanded="false" aria-controls={id}>
+<div {...attrs} class:list={['floating-tools',fixed?'floating-dock-fixed':'floating-dock-preview',extra]} data-floating-dock data-open-label={openLabel} data-close-label={closeLabel} data-open={String(defaultOpen)}>
+  <Button variant="quiet" iconOnly class="floating-tools-trigger" type="button" data-utility-toggle aria-label={defaultOpen?closeLabel:openLabel} aria-expanded={String(defaultOpen)} aria-controls={id}>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="floating-trigger-open" d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/><path class="floating-trigger-close" d="M6 6l12 12M18 6 6 18"/></svg>
   </Button>
-  <GlassSurface class="floating-tools-panel" material="regular" {id} aria-hidden="true" inert>
+  <GlassSurface class="floating-tools-panel" material="regular" {id} aria-hidden={String(!defaultOpen)} inert={!defaultOpen}>
     <div class="floating-tools-content" role="group" aria-label={label}><slot/></div>
   </GlassSurface>
   <span class="floating-dock-tooltip" aria-hidden="true" hidden></span>
@@ -50,7 +50,7 @@ const {id,label,openLabel,closeLabel,fixed=true,class:extra='',...attrs}=Astro.p
     }
     trigger.addEventListener('click',()=>setOpen(root.dataset.open!=='true'));
     root.addEventListener('licat:dock-close',()=>setOpen(false));
-    document.addEventListener('pointerdown',event=>{if(root.dataset.open==='true'&&!root.contains(event.target as Node))setOpen(false)});
+    document.addEventListener('pointerdown',event=>{if(!root.classList.contains('floating-dock-fixed')&&root.dataset.open==='true'&&!root.contains(event.target as Node))setOpen(false)});
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&root.dataset.open==='true'){event.preventDefault();setOpen(false,true)}
     });
