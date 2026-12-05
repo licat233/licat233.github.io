@@ -76,7 +76,8 @@
     "skills": "Skills",
     "blog": "博客",
     "resources": "资源导航",
-    "prompts": "提示词"
+    "prompts": "提示词",
+    "me": "我的空间"
   },
   "prompts": {
     "heroLead": "好的提示词，",

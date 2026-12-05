@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { localizedPath, type Lang } from '../../../lib/site';
+import { getPublishedResources } from '../../../lib/resources';
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const t = en ? {
+  title: 'My space', description: 'Your saved pages, resources and recent visits. Data stays in this browser.',
+  saved: 'Saved pages', resources: 'Saved resources', recent: 'Recent visits', empty: 'Nothing here yet.',
+  remove: 'Remove', clear: 'Clear history', confirm: 'Clear recent visits and reading history?',
+  export: 'Export my data', explore: 'Explore resources',
+} : {
+  title: '我的空间', description: '收藏的页面、资源和最近访问记录。数据仅保存在当前浏览器中。',
+  saved: '收藏页面', resources: '收藏资源', recent: '最近访问', empty: '暂时没有记录。',
+  remove: '移除', clear: '清除历史', confirm: '清除最近访问及博客阅读记录？',
+  export: '导出个人数据', explore: '浏览资源导航',
+};
+const resources = getPublishedResources().map(item => ({ id: item.id, title: item.name[en ? 'en' : 'zh-CN'], url: item.url }));
+---
+<BaseLayout {lang} active="me" title={t.title} description={t.description} canonical={localizedPath(lang,'me')} zhHref={localizedPath('zh','me')} enHref={localizedPath('en','me')} pageClass="site-section-page">
+  <main class="personal-main" data-personal-page data-labels={JSON.stringify(t)}>
+    <h1>{t.title}</h1><p class="personal-lead">{t.description}</p>
+    <script type="application/json" data-personal-resources set:html={JSON.stringify(resources).replace(/</g,'\\u003c')}></script>
+    <section class="personal-section"><h2>{t.saved}</h2><ul data-list="saved"></ul></section>
+    <section class="personal-section"><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></section>
+    <section class="personal-section"><div class="personal-heading"><h2>{t.recent}</h2><button type="button" data-clear-visits>{t.clear}</button></div><ul data-list="recent"></ul></section>
+    <button class="personal-export" type="button" data-export-personal>{t.export}</button>
+  </main>
+</BaseLayout>
+<script>
+  import { savedPages, recentPages, toggleSavedPage, resourceFavoriteIds, removeResourceFavorite, clearVisits } from '../../../lib/site-personal';
+  const root = document.querySelector<HTMLElement>('[data-personal-page]');
+  if (root) {
+    const t = JSON.parse(root.dataset.labels!) as Record<string,string>;
+    const resources = JSON.parse(root.querySelector('[data-personal-resources]')!.textContent || '[]') as {id:string;title:string;url:string}[];
+    function renderList(name: string, entries: {title:string;url:string}[], remove?: (entry: {title:string;url:string}, index: number) => void) {
+      const list = root!.querySelector<HTMLElement>('[data-list="' + name + '"]')!;
+      list.replaceChildren();
+      if (!entries.length) {
+        const empty = document.createElement('li'); empty.textContent = t.empty; list.append(empty); return;
+      }
+      entries.forEach((entry, index) => {
+        const li = document.createElement('li'), link = document.createElement('a');
+        const url = new URL(entry.url, location.origin);
+        if (!['http:', 'https:'].includes(url.protocol)) return;
+        link.href = url.href; link.textContent = entry.title; li.append(link);
+        if (remove) {
+          const button = document.createElement('button');
+          button.type = 'button'; button.textContent = t.remove;
+          button.addEventListener('click', () => { remove(entry, index); render(); });
+          li.append(button);
+        }
+        list.append(li);
+      });
+    }
+    function render() {
+      const resourceItems = resources.filter(item => resourceFavoriteIds().includes(item.id));
+      renderList('saved', savedPages(), entry => toggleSavedPage(entry.url, entry.title));
+      renderList('resources', resourceItems, (_entry, index) => removeResourceFavorite(resourceItems[index].id));
+      renderList('recent', recentPages());
+    }
+    root.querySelector('[data-clear-visits]')!.addEventListener('click', () => { if (window.confirm(t.confirm)) { clearVisits(); render(); } });
+    root.querySelector('[data-export-personal]')!.addEventListener('click', () => {
+      const value = { saved: savedPages(), resources: resourceFavoriteIds(), recent: recentPages() };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)], {type:'application/json'}));
+      const a = document.createElement('a'); a.href = url; a.download = 'licat-personal-data.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+    });
+    window.addEventListener('storage', render);
+    render();
+  }
+</script>
+<style>
+  .personal-main{width:min(900px,calc(100% - 40px));margin:40px auto 80px;color:inherit}
+  .personal-main h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}
+  .personal-lead{opacity:.8;margin-bottom:30px}
+  .personal-section{padding:20px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+  .personal-section h2{font-size:20px;margin:0 0 12px}
+  .personal-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .personal-heading a,.personal-heading button,.personal-export{font:inherit;font-size:13px;color:inherit}
+  .personal-heading button,.personal-export{border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:transparent;border-radius:8px;padding:7px 10px;cursor:pointer}
+  .personal-export{margin-top:24px}
+</style>
+<style is:global>
+  .personal-main ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .personal-main li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent);font-size:14px}
+  .personal-main li a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+  .personal-main li a:hover{text-decoration:underline}
+  .personal-main li button{flex:none;font:inherit;font-size:12px;background:none;border:0;color:inherit;opacity:.7;cursor:pointer}
+</style>
