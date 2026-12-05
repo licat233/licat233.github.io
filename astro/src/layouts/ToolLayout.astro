@@ -23,7 +23,7 @@ const parts = tool ? ['tools', tool.slug] : ['tools'];
       button?.addEventListener('click',async()=>{if(!deferred?.prompt)return;await deferred.prompt();await deferred.userChoice;button.hidden=true;});
       if('serviceWorker' in navigator){const register=()=>navigator.serviceWorker.register('/tools-sw.js').catch(()=>{});if(document.readyState==='complete')void register();else window.addEventListener('load',register,{once:true});}
     </script>
-    {tool && <section class="tools-related"><h2>{lang === 'en' ? 'Related tools' : '相关工具'}</h2><div class="tools-grid">{tools.filter(item => item.slug !== tool.slug && item.category === tool.category).slice(0, 4).map(item => <Card as="a" class="tools-card" size="compact" backdropBlur={false} href={localizedPath(lang,'tools',item.slug)}>{item[lang].title} ↗</Card>)}</div></section>}
+    {tool && <section class="tools-related"><h2>{lang === 'en' ? 'Related tools' : '相关工具'}</h2><div class="tools-grid">{tools.filter(item => item.slug !== tool.slug && item.category === tool.category).slice(0, 4).map(item => <Card as="a" class="tools-card" size="compact" href={localizedPath(lang,'tools',item.slug)}>{item[lang].title} ↗</Card>)}</div></section>}
   </main>
 </BaseLayout>
 <style is:global>

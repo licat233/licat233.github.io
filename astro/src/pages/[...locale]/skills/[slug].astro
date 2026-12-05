@@ -70,13 +70,13 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
       <span data-skill-status data-copied={t.copied} role="status"></span>
     </div>
     <div class="skill-columns">
-      <Card as="article" class="skill-content" material="ultra-thin" backdropBlur={false}>
+      <Card as="article" class="skill-content" material="ultra-thin">
         <div class="skill-tabs"><Button variant="quiet" type="button" data-skill-tab="read" aria-pressed="true">{t.read}</Button><Button variant="quiet" type="button" data-skill-tab="raw" aria-pressed="false">{t.raw}</Button></div>
         <p class="skill-note">{t.original}</p>
         <div data-skill-panel="read" class="skill-markdown" set:html={rendered}></div>
         <pre data-skill-panel="raw" hidden><code data-skill-raw>{raw}</code></pre>
       </Card>
-      <Card as="aside" class="skill-files" material="ultra-thin" backdropBlur={false}><h2>{t.files} ({files.length})</h2><Field class="skill-file-search" label={en?'Find a file':'查找文件'}><input type="search" data-skill-file-search placeholder={en?'File name…':'输入文件名…'}/></Field><p data-skill-file-empty hidden>{en?'No matching files.':'没有匹配的文件。'}</p><ul>{files.map(file=><li data-skill-file={file}><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></Card>
+      <Card as="aside" class="skill-files" material="ultra-thin"><h2>{t.files} ({files.length})</h2><Field class="skill-file-search" label={en?'Find a file':'查找文件'}><input type="search" data-skill-file-search placeholder={en?'File name…':'输入文件名…'}/></Field><p data-skill-file-empty hidden>{en?'No matching files.':'没有匹配的文件。'}</p><ul>{files.map(file=><li data-skill-file={file}><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></Card>
     </div>
     <section class="skill-related"><h2>{t.other}</h2>{related.map(item=><p><a href={localizedPath(lang,'skills',item.name)}>{item.name}</a></p>)}</section>
   </main>

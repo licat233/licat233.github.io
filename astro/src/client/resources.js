@@ -346,10 +346,6 @@
     }
     function renderCollections() {
       $('rd-results').hidden=true; $('rd-collections').hidden=false; $('rd-empty').hidden=true;
-      $('rd-collections').innerHTML=collections.map((collection,index)=>{
-        const count=collection.resourceIds.filter(id=>resources.some(item=>item.id===id)).length;
-        return '<button type="button" class="rd-collection" data-collection="'+escapeHtml(collection.slug)+'"><small>'+String(index+1).padStart(2,'0')+' / '+count+' '+escapeHtml(tr('resultSuffix'))+'</small><strong>'+escapeHtml(collection.name[localeKey()])+'</strong><p>'+escapeHtml(collection.description[localeKey()])+'</p><span>'+(state.lang==='en'?'Explore collection ↗':'查看合集 ↗')+'</span></button>';
-      }).join('');
       $('rd-results-title').textContent=tr('collections');
       $('rd-results-subtitle').textContent=tr('collectionSubtitle');
       $('rd-result-count').textContent=String(collections.length)+(state.lang==='en'?' collections':' 个合集');

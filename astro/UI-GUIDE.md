@@ -41,3 +41,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - The design-system index uses the same convex selection material as header navigation, tabs and pressed buttons. Selected text and icons inherit the shared active ink; hover must not introduce a dark control outline.
 
 - Choice: checkbox and radio retain a neutral convex glass lens when selected. Use a separate high-contrast check or luminous center gem instead of a solid accent-filled outer ring. Switch retains the same rim and reverses track/thumb lightness with state: light off (light/dark), light on (dark/light), dark off (dark/light), dark on (light/dark). Use separate switch colors; maintain contrast and animate the thumb position and both colors together. Focus strengthens one inset edge; disabled controls preserve shape and legible labels.
+
+- 普通内容卡片统一使用 Card，包括首页入口、文章推荐及资源合集。栏目 CSS 只负责网格、内容和间距；不得覆盖 Card 的背景、三层光学材质、边框、阴影或选中/悬浮反馈。密集资源目录沿用近视口模糊策略，独立叙事场景保留专属运动设计。 / Use Card for ordinary content cards, including home shortcuts, article recommendations and collections. Section CSS owns layout only; card optics and interaction states belong to the shared component.

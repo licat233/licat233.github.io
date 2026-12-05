@@ -22,7 +22,7 @@ const feed=localizedPath(lang,'updates','rss.xml').replace(/\/$/,'');
   <header class="site-page-heading"><h1>{title}</h1><p class="site-page-lead">{description}</p></header>
   <div class="updates-actions"><a href={feed}>RSS ↗</a><a href={localizedPath(lang,'rss.xml').replace(/\/$/,'')}>{en?'Blog RSS':'博客 RSS'} ↗</a><a href={localizedPath(lang,'updates','subscriptions.opml').replace(/\/$/,'')}>{en?'Download OPML':'下载 OPML'} ↗</a></div>
   <Field label={en?'Content type':'内容类型'}><select data-update-filter><option value="all">{en?'All':'全部'}</option>{Object.entries(labels).map(([key,label])=><option value={key}>{label}</option>)}</select></Field>
-  <Card as="section" material="ultra-thin" backdropBlur={false}><ul class="updates-list">{items.map(item=><li data-update-type={item.type}><time datetime={item.date}>{item.date.slice(0,10)}</time><div><small>{labels[item.type as keyof typeof labels]}</small><a href={item.url}>{item.title}</a><p>{item.description}</p></div></li>)}</ul></Card>
+  <Card as="section" material="ultra-thin"><ul class="updates-list">{items.map(item=><li data-update-type={item.type}><time datetime={item.date}>{item.date.slice(0,10)}</time><div><small>{labels[item.type as keyof typeof labels]}</small><a href={item.url}>{item.title}</a><p>{item.description}</p></div></li>)}</ul></Card>
  </main>
 </BaseLayout>
 <script>

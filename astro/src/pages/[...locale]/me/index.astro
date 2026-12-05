@@ -26,10 +26,10 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
   <main class="personal-main" data-personal-page data-labels={JSON.stringify(t)}>
     <header class="site-page-heading"><h1>{t.title}</h1><p class="personal-lead site-page-lead">{t.description}</p></header>
     <script type="application/json" data-personal-resources set:html={JSON.stringify(resources).replace(/</g,'\\u003c')}></script>
-    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></Card>
-    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><h2>{t.saved}</h2><ul data-list="saved"></ul></Card>
-    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></Card>
-    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><div class="personal-heading"><h2>{t.recent}</h2><Button variant="quiet" type="button" data-clear-visits>{t.clear}</Button></div><ul data-list="recent"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin"><h2>{t.saved}</h2><ul data-list="saved"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.recent}</h2><Button variant="quiet" type="button" data-clear-visits>{t.clear}</Button></div><ul data-list="recent"></ul></Card>
     <Button variant="quiet" class="personal-export" type="button" data-export-personal>{t.export}</Button>
   </main>
 </BaseLayout>
