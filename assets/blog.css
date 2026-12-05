@@ -366,3 +366,13 @@ html:has(body.blog-page) { scroll-behavior: smooth; }
   .blog-page .blog-adjacent a { min-height:0; }
   .blog-page .blog-toc-mobile { margin-bottom:1.3rem; }
 }
+
+/* Reading ink remains readable across the existing scenic material. */
+.blog-page .blog-prose {color:var(--text);}
+.blog-page .blog-prose blockquote,.blog-page :is(.blog-list-meta,.blog-article-meta,.blog-toc-link--sub,.blog-adjacent span,.blog-related-description) {color:var(--glass-ink-muted);}
+.blog-page .blog-prose a {text-decoration:underline;}
+@media(min-width:761px) and (prefers-contrast:no-preference) and (forced-colors:none) {
+ .blog-page .blog-prose {text-shadow:0 1px 1px rgba(245,252,255,.32);}
+ :root[data-theme="dark"] .blog-page .blog-prose {text-shadow:0 1px 1px rgba(0,0,0,.35);}
+}
+@media(max-width:1050px) {.blog-page .blog-prose :is(h2,h3,h4)[id]{scroll-margin-top:9rem;}}

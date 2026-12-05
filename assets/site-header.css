@@ -369,3 +369,58 @@
 .prompts-page .site-header .github-cta b{font-size:var(--space-3)}
 @media(max-width:760px){.prompts-page #main{padding-top:132px}}
 @media(max-width:430px){.prompts-page .site-header .brand span{display:none}}
+
+/* Shared quiet surfaces, fields and emphasized floating controls. */
+:root {
+  --glass-quiet: rgba(241,249,253,.16);
+  --glass-card: rgba(246,252,255,.23);
+  --glass-control: rgba(247,252,255,.35);
+  --glass-floating: rgba(235,246,252,.72);
+  --glass-line: rgba(46,76,92,.28);
+  --glass-ink-muted: #334c5b;
+  --glass-frost: blur(3px) saturate(120%);
+  --glass-control-shadow: inset 0 1px 0 rgba(255,255,255,.65),0 2px 7px rgba(29,55,70,.08);
+  --text-2: var(--ink2,#33424d);
+}
+:root[data-theme="dark"] {
+  --glass-quiet: rgba(20,34,44,.18);
+  --glass-card: rgba(25,39,49,.28);
+  --glass-control: rgba(34,50,61,.42);
+  --glass-floating: rgba(20,33,43,.78);
+  --glass-line: rgba(220,240,252,.32);
+  --glass-ink-muted: #d2e0e8;
+  --glass-control-shadow: inset 0 1px 0 rgba(235,248,255,.20),0 2px 7px rgba(0,0,0,.16);
+  --text-2: var(--ink2,#e0e7ec);
+}
+body :is(button,a,input,select,textarea,summary):focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 3px;
+}
+@media(max-width:1050px) { html { scroll-padding-top: 145px; } }
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  :root { --glass-quiet:#edf4f7;--glass-card:#edf4f7;--glass-control:#f5f9fc;--glass-floating:#f5f9fc;--glass-frost:none;--glass-line:#687d8a; }
+  :root[data-theme="dark"] { --glass-quiet:#192831;--glass-card:#192831;--glass-control:#253843;--glass-floating:#192831;--glass-line:#a3b9c6; }
+}
+@media(forced-colors:active) {
+  :root,:root[data-theme="dark"] { --glass-quiet:Canvas;--glass-card:Canvas;--glass-control:Canvas;--glass-floating:Canvas;--glass-frost:none;--glass-line:CanvasText;--glass-ink-muted:CanvasText;--glass-control-shadow:none; }
+  body :is(button,a,input,select,textarea,summary):focus-visible {outline-color:Highlight;}
+}
+
+/* Separate open dialogs from text behind them without increasing the glass tint. */
+@media (prefers-contrast:no-preference) and (forced-colors:none) {
+  .site-header .site-search-dialog::backdrop,
+  .site-header .personal-dialog::backdrop {
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+  }
+}
+.site-header .site-search-dialog input::placeholder {
+  color:var(--glass-ink-muted);
+  opacity:1;
+}
+@media(prefers-reduced-transparency:reduce) {
+  .site-header .site-search-dialog::backdrop,
+  .site-header .personal-dialog::backdrop {
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+}
