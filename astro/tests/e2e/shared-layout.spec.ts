@@ -79,3 +79,21 @@ test('floating toolbar uses a narrow icon rail with accessible tool names',async
     await expect(panel).toBeVisible();
   }
 });
+
+test('floating toolbar follows the content edge on wide screens',async ({page})=>{
+  for(const width of [1920,2560]){
+    await page.setViewportSize({width,height:1000});
+    for(const path of ['/','/projects/','/blog/website-seo-geo-basics/']){
+      await page.goto(path);
+      const dock=page.locator('[data-site-utilities]');
+      await expect(dock).toBeVisible();
+      const gap=await page.evaluate(()=>{
+        const content=document.querySelector('body > main#top .hero-wrap .shell, body.site-standard-page > main')!;
+        const dock=document.querySelector('[data-site-utilities]')!;
+        return dock.getBoundingClientRect().left-content.getBoundingClientRect().right;
+      });
+      expect(gap,path).toBeGreaterThanOrEqual(14);
+      expect(gap,path).toBeLessThanOrEqual(18);
+    }
+  }
+});
