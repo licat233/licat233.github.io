@@ -101,3 +101,8 @@
 .blog-index-tools,.blog-page .blog-index-item {border-color:var(--glass-line);box-shadow:var(--glass-control-shadow);}
 .blog-index-search,.blog-index-filters select {background:var(--glass-control);border-color:var(--glass-line);}
 .blog-index-tags a,.blog-index-notice,.blog-index-search kbd {color:var(--glass-ink-muted);}
+
+.blog-page .blog-index-item.licat-card{display:block;background:transparent;border-radius:var(--ui-card-radius)}
+.blog-index-item .licat-card-content{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:center}
+.blog-index-item.has-cover .licat-card-content{grid-template-columns:minmax(0,1fr) minmax(100px,24%)}
+@media(max-width:540px){.blog-index-item.has-cover .licat-card-content{grid-template-columns:minmax(0,1fr);gap:.7rem}}

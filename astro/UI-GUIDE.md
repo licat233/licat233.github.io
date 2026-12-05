@@ -11,3 +11,11 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - 网格使用等宽列、min-width:0，文本可换行；封面按比例填充，Logo 与技术图完整显示。 / Equal grid columns, wrap text, cover photos without distortion; contain logos and diagrams.
 - 检查桌面和手机、中文和英文、浅色和深色，包含长标题、搜索、操作反馈、悬浮元素遮挡和键盘焦点。 / Check desktop/mobile, both languages and themes, long text, feedback, overlay collisions and keyboard focus.
 - 不增加不必要的动画、运行时依赖或阻塞 LCP 的资源；仅修改任务所需部分。 / No unnecessary animation, dependencies or render-blocking assets.
+
+## Shared component library / 公共组件库
+
+- `src/components/ui/` is the shared Astro component source; `src/styles/ui.css` aliases the existing Open Props-backed site tokens, not a second theme. Use Card (GlassSurface), Button, Badge, Field, Choice, Accordion, Dialog, Notice, Progress, Grid and MotionScene before writing new equivalents.
+- 实际组件示例 / Live components: `/design-system/`, `/en/design-system/`. The footer links to the catalogue. It renders the production components, not mock copies.
+- Card: use regular/ultra-thin/thick according to hierarchy; disable live blur for dense repeated cards. Use semantic links or articles; do not nest links or glass surfaces unnecessarily. Button: glass/primary/quiet; icon-only buttons need accessible labels. Native controls retain their keyboard behavior.
+- Animation: use the CSS interaction states for functional feedback. `assets/ui-motion.js` uses the existing vendored GSAP + ScrollTrigger and opts in via data-ui-motion. Assemble, unfold, path are reusable spatial recipes; choose motion by content meaning, leave ordinary reading static, and preserve custom narrative scenes. Load GSAP only on pages that actually use these recipes. Honor reduced motion.
+- New UI changes follow both skills in the repository. Extend shared components rather than copying selectors into each section. Keep content-specific geometry separate from material and state styles.

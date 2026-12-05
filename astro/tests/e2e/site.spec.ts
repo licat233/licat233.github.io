@@ -538,7 +538,7 @@ test('Projects and Skills directories use original three-layer Liquid Glass', as
        const filter=el.querySelector<HTMLElement>(':scope > .lg-glass-filter')!;
        const overlay=el.querySelector<HTMLElement>(':scope > .lg-glass-overlay')!;
        const specular=el.querySelector<HTMLElement>(':scope > .lg-glass-specular')!;
-       const text=el.querySelector<HTMLElement>('h2')!;
+       const text=el.querySelector<HTMLElement>(':scope > .licat-card-content') || el.querySelector<HTMLElement>('h2')!;
        const card=getComputedStyle(el),blur=getComputedStyle(filter);
        return {
          cardBg:card.backgroundColor,

@@ -485,7 +485,7 @@ console.log('ASTRO_DEMO_PRESERVED: public demos remain noindex and reachable');
 for(const route of ['blog/index.html','en/blog/index.html','blog/website-seo-geo-basics/index.html']){
  const html=await read(route);
  assert(/<footer[^>]*class="[^"]*\bsite-footer\b/.test(html),'Shared site footer missing from '+route);
- assert(html.includes('/assets/bundle-blog.css?v=20261205-unified-ui'),'Blog stylesheet URL missing or stale in '+route);
+ assert(html.includes('/assets/bundle-blog.css?v=20261205-design-system'),'Blog stylesheet URL missing or stale in '+route);
 }
 console.log('ASTRO_BLOG_SHELL_PARITY_PASS: shared footer and styles present');
 
@@ -529,7 +529,7 @@ for(const name of skillFolders){
 for(const route of ['projects/index.html','en/projects/index.html','skills/index.html','en/skills/index.html']){
  const html=await read(route);
  const expected=route.includes('projects')?projectFiles.filter(file=>file.endsWith('.yaml')).length:skillSources.length;
- assert((html.match(/class="site-section-card liquid-demo apple-glass-base apple-glass-regular"/g)||[]).length===expected,
+ assert((html.match(/class="(?=[^"]*\bsite-section-card\b)(?=[^"]*\bliquid-demo\b)(?=[^"]*\bapple-glass-base\b)(?=[^"]*\bapple-glass-regular\b)[^"]*"/g)||[]).length===expected,
    'Missing material classes on '+route);
  for(const layer of ['lg-glass-filter','lg-glass-overlay','lg-glass-specular']){
    // Astro can render component attributes in a different order; the real
@@ -542,7 +542,7 @@ console.log('ASTRO_DIRECTORY_GLASS_PASS: projects and Skills share existing Liqu
 for (const [route,lang] of [['ai/index.html','zh'],['en/ai/index.html','en']]) {
  const html=await read(route);
  assert(html.includes('AI '+(lang==='zh'?'开发工具箱':'Developer Toolkit')),'Toolkit heading absent '+route);
- assert((html.match(/class="site-section-card liquid-demo apple-glass-base apple-glass-regular"/g)||[]).length===5,
+ assert((html.match(/class="(?=[^"]*\bsite-section-card\b)(?=[^"]*\bliquid-demo\b)(?=[^"]*\bapple-glass-base\b)(?=[^"]*\bapple-glass-regular\b)[^"]*"/g)||[]).length===5,
   'Public AI hub must have five shared material cards: '+route);
  for(const dest of [lang==='zh'?'/skills/':'/en/skills/',lang==='zh'?'/prompts/':'/en/prompts/'])
   assert(html.includes('href="'+dest+'"'),'Toolkit destination missing '+dest+' on '+route);
@@ -575,9 +575,9 @@ await inspectAstroTemplates(sourceDir);
 for(const route of ['index.html','en/index.html','projects/index.html','en/projects/index.html',
                     'skills/index.html','en/skills/index.html','ai/index.html','en/ai/index.html','blog/index.html','prompts/index.html']){
  const html=await read(route);
- assert(/\/assets\/bundle-blog\.css\?v=20261205-unified-ui/.test(html) ||
+ assert(/\/assets\/bundle-blog\.css\?v=20261205-design-system/.test(html) ||
         /\/assets\/bundle-home\.css\?v=[\w.-]+/.test(html) ||
-        /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261205-unified-ui/.test(html),
+        /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261205-design-system/.test(html),
    'Glass material stylesheet missing from '+route);
 }
 const homeStyle = await read('assets/bundle-home.css');

@@ -1,0 +1,6 @@
+---
+import '../../styles/ui.css';
+interface Props { id?:string; hidden?:boolean; status?:boolean }
+const {id,hidden=false,status=false}=Astro.props;
+---
+<div class="licat-notice" {id} {hidden} role={status?'status':undefined}><slot/></div>

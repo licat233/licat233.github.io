@@ -1,0 +1,6 @@
+---
+import '../../styles/ui.css';
+interface Props { value:number; max?:number; label:string }
+const {value,max=100,label}=Astro.props;
+---
+<progress class="licat-progress" {value} {max} aria-label={label}>{value}/{max}</progress>

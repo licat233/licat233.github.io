@@ -48,7 +48,7 @@
   }
 }
 
-.site-section-page :is(.tools-card,.learning-section,.personal-section,.skill-content,.skill-files) {
+.site-section-page :is(.tools-card:not(.licat-card),.learning-section,.personal-section,.skill-content,.skill-files) {
   background:var(--glass-card);border:1px solid var(--glass-line);border-radius:14px;
   box-shadow:var(--glass-control-shadow);
 }
@@ -56,7 +56,7 @@
 .site-section-page .personal-section {padding:18px;margin-bottom:12px;}
 .site-section-page .updates-list {border:1px solid var(--glass-line);border-radius:14px;background:var(--glass-quiet);padding:0 18px;box-shadow:var(--glass-control-shadow);}
 .site-section-page .updates-list li:last-child {border-bottom:0;}
-.site-section-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button,select,textarea,input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),.learning-links a,.skill-actions-row a) {
+.site-section-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button:not(.licat-button),select,textarea,input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),.learning-links a,.skill-actions-row a) {
   border:1px solid var(--glass-line);background:var(--glass-control);color:var(--text);
   box-shadow:var(--glass-control-shadow);
 }
@@ -66,7 +66,7 @@
 .site-section-page :is(.tools-main,.skill-detail) :is(input,textarea)::placeholder {color:var(--glass-ink-muted);}
 .site-section-page :is(.tools-lead,.tools-category,.tools-privacy,.personal-lead,.skill-note,.skill-kicker,.learning-main>p,.updates-main>p,.updates-list time,.updates-list small,.updates-list p,.learning-section small,.learning-section [data-learning-state]) {color:var(--glass-ink-muted);opacity:1;}
 .site-section-page .tools-card p {color:var(--glass-ink-muted);opacity:1;}
-.site-section-page .tools-card:hover {border-color:var(--blue);background:var(--glass-card);}
+.site-section-page .tools-card:not(.licat-card):hover {border-color:var(--blue);background:var(--glass-card);}
 .site-section-page .skill-files a {line-height:1.55;}
 @media(max-width:1050px) {.site-section-page .learning-section{scroll-margin-top:150px;}}
 @media(max-width:760px) {.site-section-page .personal-section{padding:14px;}.site-section-page .updates-list{padding:0 12px;}}
@@ -79,3 +79,5 @@
 @media(prefers-reduced-transparency:reduce) {
  .site-section-card.liquid-demo > .lg-glass-overlay {background:var(--glass-card);}
 }
+
+.site-section-card.licat-card .licat-card-content{display:flex;flex-direction:column;align-items:flex-start;min-height:100%;height:100%}
