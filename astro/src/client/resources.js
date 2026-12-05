@@ -27,7 +27,7 @@
         collectionSubtitle:'Editorially curated shortlists. Choose one to see its resources.',
         savedSubtitle:'Resources you have saved in this browser.',
         clearCollection:'Clear collection',
-        importSuccess:'Saved resources imported.', importError:'Choose a valid Licat Resources JSON export.',
+        importSuccess:'Saved resources imported.', importError:'Choose a valid Licat Resources JSON or browser bookmarks HTML file.',
         importSkipped:'Some unknown resources were skipped.', exportEmpty:'Save at least one resource before exporting.',
         storageError:'Browser storage is unavailable.',
         footerMotto:'Turn complex problems into systems.',
@@ -48,7 +48,7 @@
         collectionSubtitle:'经过编辑整理的主题资源清单，选择合集即可查看其中资源。',
         savedSubtitle:'保存在当前浏览器中的资源。',
         clearCollection:'清除合集',
-        importSuccess:'收藏数据已导入。', importError:'请选择有效的 Licat Resources 收藏 JSON 文件。',
+        importSuccess:'收藏数据已导入。', importError:'请选择有效的 Licat 收藏 JSON 或浏览器书签 HTML 文件。',
         importSkipped:'部分无法识别的资源已跳过。', exportEmpty:'至少收藏一个资源后才能导出。',
         storageError:'浏览器存储不可用。',
         footerMotto:'将复杂问题转化为系统。',
@@ -449,12 +449,33 @@
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
       const anchor=document.createElement('a');anchor.href=url;anchor.download='licat-resources-favorites.json';anchor.click();URL.revokeObjectURL(url);
     });
+    $('rd-export-html').addEventListener('click',()=>{
+      if(!saved.size){toast(tr('exportEmpty'));return;}
+      const links=resources.filter(item=>saved.has(item.id)).map(item=>'<DT><A HREF="'+escapeHtml(item.url)+'">'+escapeHtml(localName(item))+'</A>').join('\n');
+      const html='<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Licat Resources</TITLE>\n<H1>Licat Resources</H1>\n<DL><p>\n'+links+'\n</DL><p>';
+      const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+      const anchor=document.createElement('a');anchor.href=url;anchor.download='licat-bookmarks.html';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    });
     $('rd-import-trigger').addEventListener('click',()=>$('rd-import-file').click());
     $('rd-import-file').addEventListener('change',async()=>{
       const file=$('rd-import-file').files?.[0];$('rd-import-file').value='';if(!file)return;
       try{
         if(file.size>1024*1024)throw new Error('large');
-        const payload=JSON.parse(await file.text());
+        const raw=await file.text();
+        if(/\.html?$/i.test(file.name)){
+          // Only recognize URLs already in the curated catalogue. Never render imported HTML.
+          const parsed=new DOMParser().parseFromString(raw,'text/html');
+          const normalize=value=>{try{const url=new URL(value);if(!['http:','https:'].includes(url.protocol))return '';url.hash='';return url.href.replace(/\/$/,'')}catch{return ''}};
+          const known=new Map(resources.map(item=>[normalize(item.url),item.id]));
+          const links=[...parsed.querySelectorAll('a[href]')];
+          let matched=0;
+          for(const link of links){const id=known.get(normalize(link.getAttribute('href')));if(id){saved.add(id);matched++;}}
+          if(!matched){toast(state.lang==='en'?'No bookmarks match the current catalogue.':'没有找到与当前资源库匹配的书签。');return;}
+          persistSaved();syncSavedButtons();syncLibraryControls();renderResults();
+          toast((state.lang==='en'?'Matched bookmarks: ':'匹配书签：')+matched+(matched<links.length?' · '+tr('importSkipped'):''));
+          return;
+        }
+        const payload=JSON.parse(raw);
         if(payload?.format!=='licat-resources-favorites'||payload.version!==1||!Array.isArray(payload.resourceIds))throw new Error('format');
         const known=new Set(resources.map(item=>item.id));const ids=payload.resourceIds.filter(id=>typeof id==='string'&&known.has(id));
         saved=new Set(ids);persistSaved();syncSavedButtons();syncLibraryControls();renderResults();toast(ids.length===payload.resourceIds.length?tr('importSuccess'):tr('importSuccess')+' '+tr('importSkipped'));

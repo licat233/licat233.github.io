@@ -97,14 +97,14 @@
 | PROJECT-001 | 项目目录、精选项目、双语项目详情、GitHub 入口 | 已实现 | `src/lib/catalog.ts`、`src/content/projects/`、`src/components/projects/`、`src/pages/[...locale]/projects/` |
 | PROJECT-002 | EAF、EAO、ToolScout、armor-memory、AI Writing Audit、GreenRAM、OpenCore H81、macOS 自动更新等项目页面 | 已实现 | `src/pages/[...locale]/`、`src/components/projects/` |
 | PROJECT-003 | 独立演示与彩票资金分配/赔率计算器 | 已实现 | `public-sites/demo/`、`public-sites/lottery-calculate/`、`src/pages/[...locale]/lottery-calculate/`；计算器仅中文路由，内部算法未核验 |
-| PROJECT-004 | 在线演示、快速开始、命令复制、Release 下载、版本更新 | 部分实现 | 项目存在独立内容和演示；逐项目复用、补齐 |
+| PROJECT-004 | 在线演示、快速开始、命令复制、Release 下载、版本更新 | 部分实现 | 现有项目页面提供文档和演示，ToolScout 已有安装及 Releases；独立项目的 pre.code 增加快捷复制；其他项目逐项补齐 |
 | PROJECT-005 | 项目文档导航、截图视频、兼容性、维护状态、许可证、FAQ、GitHub Star/Fork、问题反馈 | 部分实现 | 项目详情已有部分说明；逐项目核实，不为展示制造数据 |
 | RESOURCE-001 | 双语资源目录、分类/子分类、合集、快速入口 | 已实现 | `src/components/resources/ResourcesPage.astro`、`src/lib/resources.ts`、`src/data/resource*.json` |
 | RESOURCE-002 | 本地模糊搜索、标签/价格/平台筛选、排序 | 已实现 | `src/client/resources.js` |
 | RESOURCE-003 | 收藏、收藏筛选、JSON 导入导出 | 已实现 | `src/client/resources.js`；浏览器本地存储 |
 | RESOURCE-004 | 管理者浏览器书签导入和候选审核 | 已实现 | `scripts/import-bookmarks.mjs`；仅后台整理，不是访客 HTML 书签导入 |
 | RESOURCE-005 | 用户自定义书签、分组、置顶、拖拽、最近访问 | 未实现 | 扩展 RESOURCE-003，不建新系统 |
-| RESOURCE-006 | 网格/列表切换、HTML 书签导入导出、开源筛选 | 未实现 | 已有价格筛选，免费筛选优先复用 |
+| RESOURCE-006 | 网格/列表切换、HTML 书签导入导出、开源筛选 | 部分实现 | 收藏 HTML 浏览器书签导出与导入（仅匹配现有资源，合并收藏）；保留 JSON 格式；网格/列表切换待开发，价格筛选已有开源选项 |
 | RESOURCE-007 | 同类工具对比、替代推荐、新资源、失效链接反馈、搜索引擎入口 | 未实现 | 按实际资源数据补充 |
 
 ## 在线工具中心（候选）

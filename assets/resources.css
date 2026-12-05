@@ -603,7 +603,7 @@
     .rd-side-action:hover,.rd-side-action.is-active { color:var(--blue); background:var(--apple-glass-bg-regular); }
     .rd-side-action span:last-child { margin-left:auto; color:var(--muted); font-size:.6rem; }
     .rd-side-action svg { width:.9rem; height:.9rem; flex:0 0 auto; }
-    .rd-side-file-actions { display:flex; gap:.35rem; padding:.35rem .45rem .1rem; }
+    .rd-side-file-actions { display:flex; flex-wrap:wrap; gap:.35rem; padding:.35rem .45rem .1rem; }
     .rd-side-file-actions button { min-height:1.8rem; padding:.3rem .5rem; border:1px solid var(--line); border-radius:.5rem; color:var(--muted); background:var(--apple-glass-bg-regular); font:650 .58rem/1 var(--apple-font-family); cursor:pointer; }
     .rd-side-file-actions button:hover { color:var(--blue); border-color:var(--blue); }
     .rd-content { min-width:0; }
