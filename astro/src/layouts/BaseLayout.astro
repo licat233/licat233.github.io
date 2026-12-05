@@ -3,6 +3,7 @@ import Button from "../components/ui/Button.astro";
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteUtilities from '../components/SiteUtilities.astro';
+import Toast from '../components/ui/Toast.astro';
 import { localeUrl, type Lang, type NavKey } from '../lib/site';
 import { dictionary } from '../lib/translation';
 import { blogRssPath, defaultBlogSocialImage, type BlogSeo } from '../lib/blog-seo';
@@ -370,5 +371,6 @@ if (Astro.currentLocale !== lang) {
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
   {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261112-nav-defer1"></script>}
 
+  <Toast {lang} />
 </body>
 </html>

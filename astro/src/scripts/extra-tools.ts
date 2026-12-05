@@ -1,3 +1,4 @@
+import {toast} from '../lib/toast';
 export function initExtraTool() {
   const root = document.querySelector<HTMLElement>('[data-extra-tool]');
   if (!root) return;
@@ -286,7 +287,7 @@ export function initExtraTool() {
           if(el.type==='range'||el.type==='color'||el.dataset.extra==='limit'||el.dataset.extra==='quality'||el.dataset.extra==='divisor')el.value=el.defaultValue;else el.value='';
         });
         files=[];renderFiles();clearDownloads();setOutput('');if(qrCanvas)qrCanvas.hidden=true;live();break;
-      case 'copy': if(output?.value){try{await navigator.clipboard.writeText(output.value);status.textContent=t.copied;}catch{status.textContent=t.failed;}}break;
+      case 'copy': if(output?.value){try{await navigator.clipboard.writeText(output.value);toast.success(t.copied);}catch{toast.error(t.failed);}}break;
       case 'download':
         if(qrCanvas&&!qrCanvas.hidden){qrCanvas.toBlob(blob=>{if(blob)download(blob,'licat-qrcode.png');},'image/png');}
         else if(output?.value&&!qrCanvas)download(new Blob([output.value],{type:'text/plain;charset=utf-8'}),slug+(slug==='glass-designer'?'.css':slug==='json-yaml'?(get('mode')==='json-yaml'?'.yaml':'.json'):'.txt'));

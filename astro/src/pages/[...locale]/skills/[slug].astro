@@ -69,7 +69,6 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
       <Button variant="quiet" href={skill.source} download>{t.download}</Button>
       {zip&&<Button variant="quiet" href={'/skills/'+skill.name+'.zip'} download>{t.zip}</Button>}
       <Button variant="quiet" href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</Button>
-      <span data-skill-status data-copied={t.copied} role="status"></span>
     </div>
     <div class="skill-columns">
       <Card as="article" class="skill-content" material="ultra-thin">
@@ -84,6 +83,7 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
   </main>
 </BaseLayout>
 <script>
+  import {toast} from '../../../lib/toast';
   const root=document.querySelector<HTMLElement>('[data-skill-detail]');
   if(root){
     const search=root.querySelector<HTMLInputElement>('[data-skill-file-search]')!;
@@ -99,9 +99,8 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
       root.querySelectorAll<HTMLElement>('[data-skill-panel]').forEach(panel=>panel.hidden=panel.dataset.skillPanel!==button.dataset.skillTab);
     }));
     root.querySelector('[data-skill-copy]')?.addEventListener('click',async()=>{
-      const status=root.querySelector<HTMLElement>('[data-skill-status]')!;
-      try{await navigator.clipboard.writeText(root.querySelector('[data-skill-raw]')?.textContent||'');status.textContent=status.dataset.copied||''}
-      catch{tabs[1]?.click();root.querySelector('[data-skill-panel="raw"]')?.scrollIntoView({block:'nearest'});}
+      try{await navigator.clipboard.writeText(root.querySelector('[data-skill-raw]')?.textContent||'');toast.success(document.documentElement.lang.startsWith('en')?'Copied':'已复制')}
+      catch{toast.error(document.documentElement.lang.startsWith('en')?'Copy failed. Copy manually.':'复制失败，请手动复制');tabs[1]?.click();root.querySelector('[data-skill-panel="raw"]')?.scrollIntoView({block:'nearest'});}
     });
   }
 </script>

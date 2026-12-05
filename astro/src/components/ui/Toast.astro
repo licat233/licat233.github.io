@@ -1,0 +1,53 @@
+---
+import GlassSurface from '../GlassSurface.astro';
+import '../../styles/ui.css';
+import type { Lang } from '../../lib/site';
+const {lang}=Astro.props as {lang:Lang};
+const en=lang==='en';
+---
+<div class="licat-toast-stack" data-toast-stack data-close-label={en?'Dismiss notification':'关闭通知'} aria-label={en?'Notifications':'通知'}></div>
+<template id="licat-toast-template">
+  <GlassSurface material="regular" class="licat-toast">
+    <div class="licat-toast-content">
+      <span class="licat-toast-icon" aria-hidden="true"></span>
+      <div class="licat-toast-copy">
+        <strong data-toast-title></strong>
+        <span data-toast-message></span>
+      </div>
+      <button type="button" class="licat-toast-close" data-toast-close aria-label={en?'Dismiss notification':'关闭通知'}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </GlassSurface>
+</template>
+<style is:global>
+.licat-toast-stack{position:fixed;z-index:110;top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:min(350px,calc(100vw - 32px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.licat-toast.liquid-demo{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--apple-glass-border);border-radius:18px;background:transparent;box-shadow:var(--apple-glass-shadow);color:var(--ui-ink);pointer-events:auto;animation:licat-toast-in .24s var(--ui-ease) both}
+.licat-toast.liquid-demo>.lg-glass-filter{backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%)}
+.licat-toast.liquid-demo>.lg-glass-overlay{background:var(--crystal-reflection),color-mix(in srgb,var(--bg) 38%,var(--apple-glass-bg-regular))}
+.licat-toast-content{position:relative;z-index:3;display:grid;grid-template-columns:26px minmax(0,1fr) 32px;gap:11px;align-items:center;padding:14px}
+.licat-toast-icon{display:grid;place-items:center;color:var(--toast-color)}
+.licat-toast-icon svg{width:24px;height:24px}
+.licat-toast-copy{display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere;line-height:1.45}
+.licat-toast-copy strong{font-size:.88rem;font-weight:650;color:var(--ui-ink)}
+.licat-toast-copy span{font-size:.84rem;color:var(--ui-ink)}
+.licat-toast-close{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ui-ink);cursor:pointer}
+.licat-toast-close:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 12%,transparent)}
+.licat-toast-close:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-2px}
+.licat-toast[data-type="success"]{--toast-color:#08783e}
+.licat-toast[data-type="info"]{--toast-color:#075da8}
+.licat-toast[data-type="warning"]{--toast-color:#9a5700}
+.licat-toast[data-type="error"]{--toast-color:#b91c32}
+:root[data-theme="dark"] .licat-toast[data-type="success"]{--toast-color:#57e298}
+:root[data-theme="dark"] .licat-toast[data-type="info"]{--toast-color:#8bc5ff}
+:root[data-theme="dark"] .licat-toast[data-type="warning"]{--toast-color:#ffd074}
+:root[data-theme="dark"] .licat-toast[data-type="error"]{--toast-color:#ff9aa8}
+.licat-toast[data-closing]{pointer-events:none;animation:licat-toast-out .18s ease-in both}
+@keyframes licat-toast-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes licat-toast-out{to{opacity:0;transform:translateX(12px)}}
+@media(max-width:600px){.licat-toast-stack{right:50%;transform:translateX(50%);top:max(12px,env(safe-area-inset-top))}.licat-toast.liquid-demo{animation-name:licat-toast-mobile-in}.licat-toast[data-closing]{animation-name:licat-toast-mobile-out}}
+@keyframes licat-toast-mobile-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes licat-toast-mobile-out{to{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.licat-toast.liquid-demo,.licat-toast[data-closing]{animation:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.licat-toast.liquid-demo>.lg-glass-overlay{background:var(--bg)}}
+@media(forced-colors:active){.licat-toast.liquid-demo{background:Canvas;color:CanvasText;border-color:CanvasText}.licat-toast-copy strong,.licat-toast-copy span,.licat-toast-icon,.licat-toast-close{color:CanvasText}}
+@media print{.licat-toast-stack{display:none}}
+</style>

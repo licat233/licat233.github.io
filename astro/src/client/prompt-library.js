@@ -1,3 +1,4 @@
+import {toast as notify} from '../lib/toast';
 (() => {
   'use strict';
   const isEnglish=document.documentElement.lang.toLowerCase().startsWith('en');
@@ -47,7 +48,6 @@
   let currentId=null;
   let currentCopyContent='';
   let loadToken=0;
-  let toastTimer;
 
   function esc(value){
     return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,7 +200,7 @@
   }
 
   async function copy(text,message){
-    if(!text){toast(t('内容尚未载入，请稍后重试','Content has not loaded yet'));return;}
+    if(!text){notify.warning(t('内容尚未载入，请稍后重试','Content has not loaded yet'));return;}
     try{
       if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text);}
       else{
@@ -208,12 +208,8 @@
         box.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(box);
         box.select();if(!document.execCommand('copy'))throw new Error('Copy failed');box.remove();
       }
-      toast(message);
-    }catch(_){toast(t('复制失败，请手动选择文字复制','Could not copy; select the text manually'));}
-  }
-  function toast(message){
-    const el=$('#toast');clearTimeout(toastTimer);el.textContent=message;el.classList.add('show');
-    toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+      notify.success(message);
+    }catch(_){notify.error(t('复制失败，请手动选择文字复制','Could not copy; select the text manually'));}
   }
 
   // Shared header theme and selection: /assets/site-nav.js
