@@ -1,6 +1,7 @@
 ---
 import GlassSurface from './GlassSurface.astro';
 import { dictionary } from '../lib/translation';
+import { blogRssPath } from '../lib/blog-seo';
 import { localeUrl, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; homeAnchors?: boolean }
@@ -10,20 +11,30 @@ const labels = dictionary(lang).navigation;
 const projectsHref = homeAnchors ? '#projects' : localeUrl(lang, 'projects');
 const skillsHref = homeAnchors ? '#skills' : localeUrl(lang, 'skills');
 ---
-<GlassSurface as="footer" class="site-footer" material="ultra-thin">
+<GlassSurface as="footer" class="site-footer" material="regular">
   <div class="shell footer-row">
-    <div class="footer-brand">
-      <img src="/assets/licat-logo.svg" alt="" />
+    <a class="footer-brand" href={localeUrl(lang,'home')}>
+      <img src="/assets/licat-logo.svg" alt="" width="44" height="44" />
       <div><strong>LICAT</strong><small>{t.motto}</small></div>
-    </div>
+    </a>
     <nav class="footer-links" aria-label={lang === 'en' ? 'Footer navigation' : '页脚导航'}>
-      <a href={homeAnchors ? '#contact' : localeUrl(lang, 'home') + '#contact'}>{t.contactTitle}</a>
-      <a href="https://github.com/licat233" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href={projectsHref}>{t.footerProjects}</a>
-      <a href={skillsHref}>{labels.skills}</a>
-      <a href={localeUrl(lang, 'resources')}>{labels.resources}</a>
-      <a href={localeUrl(lang, 'prompts')}>{t.footerPrompts}</a>
+      <div><strong>{lang === 'en' ? 'Explore' : '网站导航'}</strong>
+        <a href={localeUrl(lang,'tools')}>{labels.tools}</a>
+        <a href={projectsHref}>{t.footerProjects}</a>
+        <a href={localeUrl(lang,'blog')}>{labels.blog}</a>
+      </div>
+      <div><strong>{lang === 'en' ? 'AI & resources' : 'AI 与资源'}</strong>
+        <a href={localeUrl(lang,'ai')}>{labels.ai}</a>
+        <a href={skillsHref}>{labels.skills}</a>
+        <a href={localeUrl(lang,'prompts')}>{t.footerPrompts}</a>
+        <a href={localeUrl(lang, 'resources')}>{labels.resources}</a>
+      </div>
+      <div><strong>{lang === 'en' ? 'Connect' : '相关链接'}</strong>
+        <a href={homeAnchors ? '#contact' : localeUrl(lang,'home')+'#contact'}>{t.contactTitle}</a>
+        <a href="https://github.com/licat233" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href={blogRssPath(lang)}>RSS</a>
+      </div>
     </nav>
-    <div class="footer-note">{t.footerNote}</div>
+    <div class="footer-note"><span>© {new Date().getUTCFullYear()} Licat</span><span>{t.footerNote}</span></div>
   </div>
 </GlassSurface>

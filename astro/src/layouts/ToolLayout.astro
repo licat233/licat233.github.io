@@ -9,9 +9,9 @@ const seo = tool ? toolSeo[tool.slug]?.[lang] : undefined;
 const parts = tool ? ['tools', tool.slug] : ['tools'];
 ---
 <BaseLayout {lang} active="tools" title={seo?.title ?? title} description={seo?.description ?? description} breadcrumbTitle={title} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
-  <main class="tools-main">
+  <main id="content" class="tools-main">
     {tool && <div class="tools-detail-actions"><a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a><BookmarkAction {lang} url={localizedPath(lang,...parts)} {title}/></div>}
-    <h1>{title}</h1><p class="tools-lead">{description}</p>
+    <header class="site-page-heading"><h1>{title}</h1><p class="tools-lead site-page-lead">{description}</p></header>
     <slot />
     {!tool && <div class="tools-pwa"><button type="button" data-install-tools hidden>{lang==='en'?'Install tools app':'安装工具应用'}</button><p>{lang==='en'?'On supported browsers, previously visited tools can be available offline after the service worker has started. Some features require a connection.':'在支持的浏览器中，离线功能启用后访问过的工具可离线打开；部分功能仍需要联网。'}</p></div>}
     <script>

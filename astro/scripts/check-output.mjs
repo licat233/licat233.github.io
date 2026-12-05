@@ -484,10 +484,10 @@ console.log('ASTRO_DEMO_PRESERVED: public demos remain noindex and reachable');
 
 for(const route of ['blog/index.html','en/blog/index.html','blog/website-seo-geo-basics/index.html']){
  const html=await read(route);
- assert(html.includes('class="blog-footer"'),'Jekyll Blog footer missing from '+route);
- assert(html.includes('/assets/bundle-blog.css?v=20261205-blog-ui'),'Blog stylesheet URL missing or stale in '+route);
+ assert(/<footer[^>]*class="[^"]*\bsite-footer\b/.test(html),'Shared site footer missing from '+route);
+ assert(html.includes('/assets/bundle-blog.css?v=20261205-unified-ui'),'Blog stylesheet URL missing or stale in '+route);
 }
-console.log('ASTRO_BLOG_SHELL_PARITY_PASS: original footer and styles present');
+console.log('ASTRO_BLOG_SHELL_PARITY_PASS: shared footer and styles present');
 
 const tocArticle = await read('blog/website-seo-geo-basics/index.html');
 const articleHeadingIds = [...tocArticle.matchAll(/<h[23]\b[^>]*id="([^"]+)"/g)].map(match => match[1]);
@@ -575,9 +575,9 @@ await inspectAstroTemplates(sourceDir);
 for(const route of ['index.html','en/index.html','projects/index.html','en/projects/index.html',
                     'skills/index.html','en/skills/index.html','ai/index.html','en/ai/index.html','blog/index.html','prompts/index.html']){
  const html=await read(route);
- assert(/\/assets\/bundle-blog\.css\?v=20261205-blog-ui/.test(html) ||
+ assert(/\/assets\/bundle-blog\.css\?v=20261205-unified-ui/.test(html) ||
         /\/assets\/bundle-home\.css\?v=[\w.-]+/.test(html) ||
-        /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261110-nav-bookmark-perf1/.test(html),
+        /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261205-unified-ui/.test(html),
    'Glass material stylesheet missing from '+route);
 }
 const homeStyle = await read('assets/bundle-home.css');

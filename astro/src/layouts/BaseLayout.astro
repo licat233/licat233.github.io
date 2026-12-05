@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import SiteUtilities from '../components/SiteUtilities.astro';
 import { localeUrl, type Lang, type NavKey } from '../lib/site';
 import { dictionary } from '../lib/translation';
@@ -49,7 +50,7 @@ const {
   ogType = 'website',
 } = Astro.props;
 const defaultStyles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgframe20261205'];
-const styles = Astro.props.styles ?? defaultStyles;
+const styles = (Astro.props.styles ?? defaultStyles).map(href => href.replace(/(bundle-(?:home|content|prompts|blog|resources)\.css)(?:\?[^#]*)?$/, "$1?v=20261205-unified-ui"));
 const deferredStyles = Astro.props.deferredStyles ?? [];
 const alternateZh = Astro.props.alternateZh !== undefined
   ? Astro.props.alternateZh : (zhHref || (lang === 'zh' ? canonical : null));
@@ -98,6 +99,7 @@ const breadcrumbSchema = breadcrumbItems.length ? JSON.stringify({
   })),
 }).replace(/</g,'\\u003c') : null;
 const { projectNavigation = false, projectIdentity, projectThemeColor, projectFavicon } = Astro.props;
+const standardPage = !projectNavigation && active !== 'home' && pageClass !== 'eaf-page';
 const fullTitle = exactTitle ? title : `${title} · Licat`;
 const resolvedSocialTitle = Astro.props.socialTitle ?? fullTitle;
 const resolvedSocialDescription = Astro.props.socialDescription ?? description;
@@ -195,7 +197,7 @@ if (Astro.currentLocale !== lang) {
   </style>
   <slot name="head" />
 </head>
-<body class={pageClass}>
+<body class:list={[pageClass, { "site-standard-page": standardPage }]}>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W68HGFLR" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
@@ -347,6 +349,7 @@ if (Astro.currentLocale !== lang) {
     </nav>
   )}
   <slot />
+  {standardPage && <SiteFooter {lang} />}
   {projectNavigation && <script is:inline>
     (() => {
       const en=document.documentElement.lang==='en';

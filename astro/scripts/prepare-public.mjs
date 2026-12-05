@@ -40,7 +40,8 @@ const styleBundles = {
     'site-header.css','portfolio-liquid-glass.css','site-sections.css','resources.css'],
 };
 for (const [name, files] of Object.entries(styleBundles)) {
-  const chunks = await Promise.all(files.map(async file =>
+  const shared = name === "home-deferred" || name === "contact" ? files : [...files, "site-layout.css"];
+  const chunks = await Promise.all(shared.map(async file =>
     '/* Source: '+file+' */\n'+await readFile(path.join(publicDir,
       file === 'prompt-library.css' ? 'prompts/prompt-library.css':'assets/'+file),'utf8')));
   const css = chunks.join('\n');

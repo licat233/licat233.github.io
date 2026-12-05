@@ -22,7 +22,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
 ---
 <BaseLayout {lang} active="me" title={t.title} description={t.description} canonical={localizedPath(lang,'me')} zhHref={localizedPath('zh','me')} enHref={localizedPath('en','me')} pageClass="site-section-page">
   <main class="personal-main" data-personal-page data-labels={JSON.stringify(t)}>
-    <h1>{t.title}</h1><p class="personal-lead">{t.description}</p>
+    <header class="site-page-heading"><h1>{t.title}</h1><p class="personal-lead site-page-lead">{t.description}</p></header>
     <script type="application/json" data-personal-resources set:html={JSON.stringify(resources).replace(/</g,'\\u003c')}></script>
     <section class="personal-section"><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></section>
     <section class="personal-section"><h2>{t.saved}</h2><ul data-list="saved"></ul></section>

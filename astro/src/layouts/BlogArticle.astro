@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import BlogFooter from '../components/BlogFooter.astro';
 import { buildBlogSeo } from '../lib/blog-seo';
 import { blogStyles, getReadingStats, getAdjacentPosts, getRelatedPosts, getSeriesPosts, getPostUrl, getCategoryLabel, getTagLabel, getSeriesLabel } from '../lib/blog';
 import { dictionary } from '../lib/translation';
@@ -232,7 +231,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
     {hasToc && <button type="button" class="blog-toc-float" aria-controls="blog-toc-mobile" aria-expanded="false" hidden data-blog-toc-float>{tocLabel}</button>}
     <slot name="reading-tools" />
   </main>
-  <BlogFooter {lang} />
+
   <script is:inline>
     // Markdown task-list checkboxes are read-only but still need accessible names.
     document.querySelectorAll('.blog-prose li.task-list-item').forEach(item => {

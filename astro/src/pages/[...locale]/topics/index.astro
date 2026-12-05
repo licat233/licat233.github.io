@@ -18,7 +18,7 @@ const related:Record<string,string[]>={'seo-geo':['seo-preview','slug-generator'
 ---
 <BaseLayout {lang} active="blog" title={seoTitle} breadcrumbTitle={title} {description} canonical={localizedPath(lang,'topics')} zhHref={localizedPath('zh','topics')} enHref={localizedPath('en','topics')} pageClass="site-section-page">
  <main class="learning-main" data-learning-page data-read={en?'Read':'已读'} data-unread={en?'Not read':'未读'} data-progress={en?'complete':'已完成'}>
-  <h1>{title}</h1><p>{description}</p>
+  <header class="site-page-heading"><h1>{title}</h1><p class="site-page-lead">{description}</p></header>
   <nav class="learning-links" aria-label={en?'Topics':'专题'}>{groups.map(g=><a href={'#'+g.key}>{g.label} ({g.posts.length})</a>)}</nav>
   {series.map(group=><section class="learning-section"><h2>{group.label}</h2><p data-series-progress></p><ol>{group.posts.map(post=><li data-learning-article={getPostUrl(post)}><a href={getPostUrl(post)}>{post.data.title}</a><small>{getReadingStats(post).readingMinutes} {en?'min':'分钟'}</small><span data-learning-state></span></li>)}</ol></section>)}
   {groups.map(group=><section class="learning-section" id={group.key}><h2>{group.label}</h2><ul>{group.posts.map(post=><li data-learning-article={getPostUrl(post)}><a href={getPostUrl(post)}>{post.data.title}</a><small>{getReadingStats(post).readingMinutes} {en?'min':'分钟'}</small><span data-learning-state></span></li>)}</ul>
