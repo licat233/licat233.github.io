@@ -14,8 +14,8 @@ const t=en?{
 const icons:Record<string,string>={
  tools:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
  close:'M6 6l12 12M18 6 6 18',save:'M6 4h12v16l-6-4-6 4z',
- copy:'M10 13l4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0',
- share:'M12 15V3m-4 4 4-4 4 4M7 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2',
+ copy:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
+ share:'M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M18 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M8.6 10.5l6.8-4 M8.6 13.5l6.8 4',
  print:'M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z M18 12h1',
  background:'M3 5h18v14H3z M8 5l3 4m5-4 3 4M10 11l5 3-5 3z',
  top:'M12 20V4m-7 7 7-7 7 7',
@@ -42,17 +42,14 @@ const rows=[
 <div class="site-utilities floating-tools" data-site-utilities data-labels={JSON.stringify(t)} hidden>
   <GlassSurface class="floating-tools-panel" material="regular" id="floating-page-tools" hidden>
     <div class="floating-tools-content" role="group" aria-label={t.title}>
-      <div class="floating-tools-heading">{t.title}</div>
-      {rows.map(row=><button class="floating-tool-action" type="button" data-utility={row.key} data-utility-save={row.key==='save'?true:undefined} data-utility-background={row.key==='background'?true:undefined} data-utility-top={row.key==='top'?true:undefined} hidden={row.hidden} aria-pressed={row.pressed?'false':undefined}>
+      {rows.map(row=><button class="floating-tool-action" type="button" data-utility={row.key} data-utility-save={row.key==='save'?true:undefined} data-utility-background={row.key==='background'?true:undefined} data-utility-top={row.key==='top'?true:undefined} hidden={row.hidden} aria-label={row.label} title={row.label} aria-pressed={row.pressed?'false':undefined}>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[row.key]}/></svg>
-        <span data-utility-label>{row.label}</span>
-        {row.pressed&&<span class="floating-tool-state" aria-hidden="true"></span>}
       </button>)}
     </div>
   </GlassSurface>
   <span class="floating-tools-status" data-utility-status role="status" aria-live="polite"></span>
-  <Button variant="quiet" class="floating-tools-trigger" type="button" data-utility-toggle aria-label={t.open} title={t.open} aria-expanded="false" aria-controls="floating-page-tools">
-    <svg class="floating-trigger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons.tools}/></svg><span>{t.title}</span>
+  <Button variant="quiet" iconOnly class="floating-tools-trigger" type="button" data-utility-toggle aria-label={t.open} title={t.open} aria-expanded="false" aria-controls="floating-page-tools">
+    <svg class="floating-trigger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="floating-trigger-open" d={icons.tools}/><path class="floating-trigger-close" d={icons.close}/></svg>
   </Button>
 </div>
 <script>
@@ -82,7 +79,7 @@ const rows=[
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setOpen(false,true)}});
     const save=action('save');
     const updateSaved=()=>{
-      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.querySelector('[data-utility-label]')!.textContent=saved?t.saved:t.save;save.title=saved?t.unsave:t.save;
+      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?t.unsave:t.save);save.title=saved?t.unsave:t.save;
     };
     if(/^\/(?:en\/)?me\/$/.test(location.pathname))save.hidden=true;
     else {updateSaved();save.addEventListener('click',()=>{const saved=toggleSavedPage(pageUrl(),pageTitle());updateSaved();announce(saved?t.savedNotice:t.removed)})}
@@ -143,28 +140,27 @@ const rows=[
   }
 </script>
 <style is:global>
-.site-utilities.floating-tools{position:fixed;z-index:91;right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:var(--ui-ink);font:600 13px/1.4 system-ui,sans-serif;max-width:calc(100vw - 36px)}
+.site-utilities.floating-tools{position:fixed;z-index:91;right:max(22px,env(safe-area-inset-right));bottom:max(72px,calc(env(safe-area-inset-bottom) + 56px));display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-ink);font:600 13px/1.4 system-ui,sans-serif;--floating-material:var(--apple-glass-bg-regular)}
 .floating-tools[hidden],.floating-tools [hidden]{display:none!important}
-.floating-tools-panel.liquid-demo{position:relative;isolation:isolate;overflow:hidden;width:208px;max-width:100%;padding:0;border-radius:20px;border:1px solid var(--apple-glass-border);background:transparent;box-shadow:var(--apple-glass-shadow)}
-.floating-tools-panel>.lg-glass-overlay{background:linear-gradient(145deg,var(--lg-demo-reflection),transparent 55%),var(--ui-surface-regular)}
-.floating-tools-content{position:relative;z-index:3;display:grid;gap:2px;padding:8px;max-height:calc(100dvh - 140px);overflow-y:auto;overscroll-behavior:contain}
-.floating-tools-heading{padding:8px 10px 7px;font-size:11px;letter-spacing:.06em;color:var(--ui-muted);border-bottom:1px solid color-mix(in srgb,currentColor 13%,transparent);margin-bottom:3px}
-.floating-tool-action{display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--ui-ink);font:inherit;text-align:left;cursor:pointer;white-space:nowrap}
-.floating-tool-action svg{flex:none}
-.floating-tool-action:hover,.floating-tool-action:focus-visible{background:color-mix(in srgb,currentColor 9%,transparent)}
-.floating-tool-action[aria-pressed="true"]{color:var(--ui-accent)}
+.floating-tools-panel.liquid-demo{position:relative;isolation:isolate;overflow:hidden;width:46px;padding:0;border-radius:999px;border:1px solid var(--apple-glass-border);background:transparent;box-shadow:var(--apple-glass-shadow)}
+.floating-tools .floating-tools-panel.liquid-demo>.lg-glass-overlay,.floating-tools .floating-tools-trigger.liquid-demo>.lg-glass-overlay{background:var(--crystal-reflection),var(--floating-material)}
+.floating-tools .liquid-demo>.lg-glass-filter{backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%)}
+.floating-tools-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.floating-tools-content::-webkit-scrollbar{display:none}
+.floating-tool-action{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ui-body);cursor:pointer}
+.floating-tool-action svg{width:19px;height:19px;flex:none}
+.floating-tool-action:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 10%,transparent)}
+.floating-tool-action[aria-pressed="true"]{color:var(--ui-accent);background:var(--color-status-fill)}
 .floating-tool-action[data-utility="save"][aria-pressed="true"] svg{fill:currentColor}
-.floating-tool-state{margin-left:auto;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.2}
-.floating-tool-action[aria-pressed="true"] .floating-tool-state{opacity:1}
-.floating-tool-action[data-utility="top"]{border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:0 0 10px 10px;margin-top:3px}
-.floating-tools-trigger.licat-button{min-height:44px;padding:0 14px;font-size:13px;gap:6px}
-.floating-tools-trigger[aria-expanded="true"]{color:var(--ui-accent)}
-.floating-tools-trigger[aria-expanded="true"] .floating-trigger-icon{transform:rotate(45deg)}
-.floating-trigger-icon{transition:transform .18s ease}
-.floating-tools-status{max-width:208px;padding:7px 12px;border-radius:12px;background:var(--glass-floating);color:var(--ui-ink);font-size:12px;box-shadow:var(--ui-raised-shadow)}
+.floating-tool-action[data-utility="top"]{position:relative;margin-top:8px}
+.floating-tool-action[data-utility="top"]::before{content:'';position:absolute;top:-5px;left:6px;right:6px;height:1px;background:color-mix(in srgb,var(--ui-body) 18%,transparent);pointer-events:none}
+.floating-tools-trigger.licat-button{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;color:var(--ui-body)}
+.floating-trigger-close,.floating-tools-trigger[aria-expanded="true"] .floating-trigger-open{display:none}
+.floating-tools-trigger[aria-expanded="true"] .floating-trigger-close{display:block}
+.floating-tools-status{position:absolute;right:calc(100% + 10px);bottom:10px;width:max-content;max-width:min(220px,calc(100vw - 100px));padding:7px 12px;border-radius:12px;background:var(--glass-floating);color:var(--ui-ink);font-size:12px;box-shadow:var(--ui-raised-shadow)}
 .floating-tools-status:empty{display:none}
-@media(max-width:600px){.site-utilities.floating-tools{right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.floating-tool-action{min-height:42px}.floating-tools-panel.liquid-demo{width:198px}.floating-tools-trigger.licat-button{min-height:42px;padding:0 12px}}
-@media(prefers-reduced-motion:no-preference){.floating-tools-panel:not([hidden]){animation:floating-tools-enter .18s ease-out both;transform-origin:bottom right}@keyframes floating-tools-enter{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}}
-@media(prefers-reduced-motion:reduce){.floating-trigger-icon{transition:none}}
+@media(max-width:600px){.site-utilities.floating-tools{right:max(12px,env(safe-area-inset-right));bottom:max(56px,calc(env(safe-area-inset-bottom) + 42px))}.floating-tools-panel.liquid-demo{width:48px}.floating-tool-action{width:42px;height:42px}.floating-tools-trigger.licat-button{width:48px;height:48px;min-height:48px}.floating-tools-content{padding:4px 2px;max-height:calc(100dvh - 164px)}}
+@media(prefers-reduced-motion:no-preference){.floating-tools-panel:not([hidden]){animation:floating-tools-enter .18s ease-out both;transform-origin:bottom center}@keyframes floating-tools-enter{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.site-utilities.floating-tools{--floating-material:var(--bg)}}
 @media print{.floating-tools{display:none!important}}
 </style>

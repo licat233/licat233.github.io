@@ -50,3 +50,21 @@ test('public footer reaches the document bottom and retains page options', async
     }
   }
 });
+
+test('floating toolbar uses a narrow icon rail with accessible tool names',async ({page})=>{
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:850});
+    await page.goto('/');
+    const root=page.locator('[data-site-utilities]');
+    const toggle=root.locator('[data-utility-toggle]');
+    await toggle.click();
+    const panel=root.locator('.floating-tools-panel');
+    await expect(panel).toBeVisible();
+    const rect=await panel.boundingBox();
+    expect(rect!.width).toBeLessThanOrEqual(50);
+    await expect(root.locator('[data-utility-save]')).toHaveAttribute('aria-label','收藏页面');
+    await expect(root.locator('.floating-trigger-close')).toBeVisible();
+    await toggle.click();
+    await expect(panel).toBeHidden();
+  }
+});
