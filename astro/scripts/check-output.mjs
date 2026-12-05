@@ -484,7 +484,7 @@ console.log('ASTRO_DEMO_PRESERVED: public demos remain noindex and reachable');
 for(const route of ['blog/index.html','en/blog/index.html','blog/website-seo-geo-basics/index.html']){
  const html=await read(route);
  assert(html.includes('class="blog-footer"'),'Jekyll Blog footer missing from '+route);
- assert(html.includes('/assets/bundle-blog.css?v=20261110-blog-toc3'),'Blog stylesheet URL missing or stale in '+route);
+ assert(html.includes('/assets/bundle-blog.css?v=20261205-blog-ui'),'Blog stylesheet URL missing or stale in '+route);
 }
 console.log('ASTRO_BLOG_SHELL_PARITY_PASS: original footer and styles present');
 
@@ -574,7 +574,7 @@ await inspectAstroTemplates(sourceDir);
 for(const route of ['index.html','en/index.html','projects/index.html','en/projects/index.html',
                     'skills/index.html','en/skills/index.html','ai/index.html','en/ai/index.html','blog/index.html','prompts/index.html']){
  const html=await read(route);
- assert(/\/assets\/bundle-blog\.css\?v=20261110-blog-toc3/.test(html) ||
+ assert(/\/assets\/bundle-blog\.css\?v=20261205-blog-ui/.test(html) ||
         /\/assets\/bundle-home\.css\?v=[\w.-]+/.test(html) ||
         /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261110-nav-bookmark-perf1/.test(html),
    'Glass material stylesheet missing from '+route);

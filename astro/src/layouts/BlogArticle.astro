@@ -68,7 +68,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
           <a class="blog-category" href={categoryUrl}>{getCategoryLabel(post.data.category, lang)}</a>
           <h1>{post.data.title}</h1>
           <div class="blog-article-meta">
-            <a class="blog-author" href={localeUrl(lang, 'home')}>Licat</a>
+            <a class="blog-author" href={localeUrl(lang, 'home')}><span class="blog-author-mark" aria-hidden="true">L</span>Licat</a>
             <span>{en ? 'Published' : '发布于'} <time datetime={post.data.date.toISOString()}>{date}</time></span>
             {updated && <span>{en ? 'Updated' : '更新于'} <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
             <span>{en ? `${readingMinutes} min read` : `约 ${readingMinutes} 分钟阅读`}</span>
@@ -154,7 +154,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
               {post.data.tags.map(tag => <a href={tagUrl(tag)}>#{getTagLabel(tag, lang)}</a>)}
             </nav>
           )}
-          {Astro.slots.has('share') && <div class="blog-article-share"><slot name="share" /></div>}
+          {Astro.slots.has('share') && <div class="blog-article-share"><span>{en ? "Share this article" : "分享本文"}</span><slot name="share" /></div>}
           {(previous || next) && (
             <nav class="blog-adjacent" aria-label={en ? 'Previous and next articles' : '上一篇和下一篇'}>
               {previous && <a class="blog-adjacent-prev" href={getPostUrl(previous)}><span>← {en ? 'Previous article' : '上一篇'}</span><strong>{previous.data.title}</strong></a>}
@@ -165,7 +165,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
             <section class="blog-related" aria-label={en ? 'Related articles' : '相关文章'}>
               <h2>{en ? 'Related articles' : '相关文章'}</h2>
               <ul>
-                {related.map(item => <li><a href={getPostUrl(item)}><strong>{item.data.title}</strong>{item.data.description && <span>{item.data.description}</span>}</a></li>)}
+                {related.map(item => <li><a href={getPostUrl(item)}><span class="blog-related-category">{getCategoryLabel(item.data.category,lang)}</span><strong>{item.data.title}</strong>{item.data.description && <span class="blog-related-description">{item.data.description}</span>}<span class="blog-related-read">{en ? "Read article" : "阅读全文"} ↗</span></a></li>)}
               </ul>
             </section>
           )}
@@ -365,11 +365,21 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
       const mobileToc = document.getElementById('blog-toc-mobile');
       const floatingToggle = document.querySelector('[data-blog-toc-float]');
       if (mobileToc && floatingToggle) {
-        floatingToggle.hidden = false;
+        const updateFloatingVisibility = () => {
+          if (mobileToc.classList.contains('is-floating')) {
+            floatingToggle.hidden = false;
+          } else {
+            floatingToggle.hidden = mobileToc.getBoundingClientRect().bottom > 100;
+          }
+        };
+        window.addEventListener('scroll', updateFloatingVisibility, { passive: true });
+        window.addEventListener('resize', updateFloatingVisibility);
+        updateFloatingVisibility();
         const closeFloating = () => {
           mobileToc.open = false;
           mobileToc.classList.remove('is-floating');
           floatingToggle.setAttribute('aria-expanded', 'false');
+          updateFloatingVisibility();
         };
         floatingToggle.addEventListener('click', () => {
           if (mobileToc.classList.contains('is-floating') && mobileToc.open) {

@@ -119,3 +119,16 @@
 @media print {
   .blog-page .seo-breadcrumbs, .blog-article-toolbar, .blog-toc-float, .article-actions, .article-share-root, .site-background-video { display: none !important; }
 }
+
+/* Header controls look like the other article actions, then become icon-only when floating. */
+.brt-control-label { display:none; }
+.blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls { padding:0; gap:.35rem; background:none; border:0; backdrop-filter:none; }
+.blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button { display:flex; align-items:center; justify-content:center; gap:.35rem; width:auto; min-height:38px; padding:.35rem .65rem; border:1px solid var(--line); border-radius:.65rem; font-size:.8rem; background:color-mix(in srgb,var(--bg-2) 68%,transparent); }
+.blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button[hidden]{display:none!important}
+.blog-article-toolbar .brt:not(.brt-scrolled) .brt-control-label { display:inline; white-space:nowrap; }
+.blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls svg { width:17px; height:17px; }
+.brt-scrolled .brt-controls { box-shadow:0 4px 18px #0002; }
+@media(max-width:600px){
+  .blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button { min-height:36px; padding:.3rem .5rem; font-size:.76rem; }
+  .blog-article-toolbar .brt:not(.brt-scrolled) .brt-panel{bottom:calc(4.5rem + env(safe-area-inset-bottom));}
+}

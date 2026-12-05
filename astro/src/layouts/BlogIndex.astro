@@ -35,7 +35,7 @@ const blogSchema = JSON.stringify({
 }).replace(/</g, '\\u003c');
 const intro=t.intro;
 ---
-<BaseLayout {lang} active="blog" {title} description={desc} canonical={localeUrl(lang,'blog')} zhHref={localeUrl('zh','blog')} enHref={localeUrl('en','blog')} styles={blogStyles} pageClass="blog-page">
+<BaseLayout {lang} active="blog" {title} description={desc} canonical={localeUrl(lang,'blog')} zhHref={localeUrl('zh','blog')} enHref={localeUrl('en','blog')} styles={blogStyles} pageClass="blog-page blog-index-page">
   <script slot="head" type="application/ld+json" set:html={blogSchema}></script>
 <main id="content" class="blog-main">
  <section class="blog-intro" aria-labelledby="blog-heading">
@@ -49,31 +49,32 @@ const intro=t.intro;
       <input type="search" aria-label={labels.search} placeholder={labels.placeholder} data-search autocomplete="off" />
       <kbd title={labels.shortcut}>⌘ / Ctrl K</kbd>
     </div>
+    <div class="blog-index-category-tabs" role="group" aria-label={labels.category}>
+      <button type="button" data-category-tab="" aria-pressed="true">{labels.all}</button>
+      {categories.map(category => <button type="button" data-category-tab={category} aria-pressed="false">{getCategoryLabel(category,lang)}</button>)}
+    </div>
     <div class="blog-index-filters">
-      <label>{labels.category}<select data-category><option value="">{labels.all}</option>{categories.map(category => <option value={category}>{getCategoryLabel(category,lang)}</option>)}</select></label>
+      <label hidden>{labels.category}<select data-category><option value="">{labels.all}</option>{categories.map(category => <option value={category}>{getCategoryLabel(category,lang)}</option>)}</select></label>
       <label>{labels.tag}<select data-tag><option value="">{labels.all}</option>{tags.map(tag => <option value={tag}>{getTagLabel(tag,lang)}</option>)}</select></label>
       <label>{labels.sort}<select data-sort><option value="relevance">{labels.relevance}</option><option value="published">{labels.newest}</option><option value="updated">{labels.updated}</option></select></label>
       <button type="button" data-random>{labels.random} ↗</button>
     </div>
   </div>
-  <div class="blog-archive-heading"><h2>{t.all}</h2><div class="blog-index-heading-actions"><span data-count role="status">{posts.length} {labels.results}</span><a class="blog-index-rss" href={blogRssPath(lang)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
-  <div class="blog-index-views" role="group" aria-label={en ? 'Article views' : '文章视图'} hidden>
+  <div class="blog-archive-heading"><h2 class="blog-visually-hidden">{t.all}</h2><div class="blog-index-views" role="group" aria-label={en ? 'Article views' : '文章视图'} hidden>
     <button type="button" data-view="all" aria-pressed="true">{t.all}</button>
     <button type="button" data-view="favorites" aria-pressed="false">{labels.favorites} <span data-favorite-count></span></button>
     <button type="button" data-view="recent" aria-pressed="false">{labels.recent} <span data-recent-count></span></button>
-  </div>
+  </div><div class="blog-index-heading-actions"><span data-count role="status">{posts.length} {labels.results}</span><a class="blog-index-rss" href={blogRssPath(lang)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
   <p data-search-error class="blog-index-notice" hidden>{labels.error}</p>
   <div class="blog-list" data-post-list>
-    {posts.map(post => <article class="blog-list-item blog-index-item" data-post data-url={getPostUrl(post)} data-category={post.data.category} data-tags={post.data.tags.join(' ')} data-published={post.data.date.getTime()} data-updated={(post.data.updated ?? post.data.date).getTime()}>
-      <a class="blog-index-cover" href={getPostUrl(post)} tabindex="-1" aria-hidden="true">
-        {post.data.cover ? <img src={post.data.cover} alt="" width="240" height="150" loading="lazy" decoding="async" /> : <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 120 85 47l48 45 41-38 66 66v30H0Z" fill="currentColor" opacity=".09"/><g transform="translate(90 42)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="0" y="0" width="60" height="66" rx="6"/><path d="M13 17h34M13 29h34M13 41h25M13 53h18"/></g></svg>}
-      </a>
+    {posts.map(post => <article class:list={["blog-list-item","blog-index-item",{"has-cover":!!post.data.cover}]} data-post data-url={getPostUrl(post)} data-category={post.data.category} data-tags={post.data.tags.join(' ')} data-published={post.data.date.getTime()} data-updated={(post.data.updated ?? post.data.date).getTime()}>
+      {post.data.cover && <a class="blog-index-cover" href={getPostUrl(post)} tabindex="-1" aria-hidden="true"><img src={post.data.cover} alt="" width="240" height="150" loading="lazy" decoding="async" /></a>}
       <div class="blog-index-copy">
-        <div class="blog-list-meta"><span data-category-label>{getCategoryLabel(post.data.category,lang)}</span><span aria-hidden="true">·</span><time datetime={post.data.date.toISOString()}>{date(post.data.date)}</time><span aria-hidden="true">·</span><span>{getReadingStats(post).readingMinutes} {labels.minutes}</span><span class="blog-index-read" data-read hidden>{labels.read}</span></div>
+        <div class="blog-list-meta"><span data-category-label>{getCategoryLabel(post.data.category,lang)}</span><span aria-hidden="true">·</span><time datetime={post.data.date.toISOString()}>{date(post.data.date)}</time><span aria-hidden="true">·</span><span>{getReadingStats(post).readingMinutes} {labels.minutes}</span><span class="blog-index-read" data-read hidden>{labels.read}</span><button class="blog-index-bookmark" type="button" data-bookmark aria-label={en ? 'Save article' : '收藏文章'} aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg></button></div>
         <h3><a data-title href={getPostUrl(post)}>{post.data.title}</a></h3>
         {post.data.description && <p data-description>{post.data.description}</p>}
         <p class="blog-index-snippet" data-snippet hidden></p>
-        <div class="blog-index-item-bottom"><a class="blog-read-link" href={getPostUrl(post)}>{t.read} ↗</a><button class="blog-index-bookmark" type="button" data-bookmark aria-label={en ? 'Save article' : '收藏文章'} aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg></button><div class="blog-index-tags">{post.data.tags.map(tag => <a data-tag-link={tag} href={localeUrl(lang,'blog') + '?tag=' + encodeURIComponent(tag)}>{getTagLabel(tag,lang)}</a>)}</div></div>
+        <div class="blog-index-item-bottom"><a class="blog-read-link" href={getPostUrl(post)}>{t.read} ↗</a><div class="blog-index-tags">{post.data.tags.map(tag => <a data-tag-link={tag} href={localeUrl(lang,'blog') + '?tag=' + encodeURIComponent(tag)}>{getTagLabel(tag,lang)}</a>)}</div></div>
       </div>
     </article>)}
   </div>
