@@ -26,19 +26,19 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
 ---
 <BaseLayout {lang} active="resources" {title} {description} canonical={localizedPath(lang,'design-system')} zhHref={localizedPath('zh','design-system')} enHref={localizedPath('en','design-system')} pageClass="site-section-page">
   <main id="content" class="ds-main">
-    <header class="site-page-heading"><Badge accent>LICAT / UI</Badge><h1>{title}</h1><p class="site-page-lead">{description}</p></header>
+    <header class="site-page-heading"><Card as="div" size="panel" class="ds-intro"><Badge accent>LICAT / UI</Badge><h1>{title}</h1><p class="site-page-lead">{description}</p></Card></header>
     <div class="ds-layout">
-      <aside class="ds-sidebar"><nav aria-label={t('组件索引','Component index')}><p class="ds-eyebrow">{t('组件索引','COMPONENT INDEX')}</p>{sections.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav></aside>
+      <aside class="ds-sidebar"><Card as="div" size="panel" material="ultra-thin" class="ds-index"><nav aria-label={t('组件索引','Component index')}><p class="ds-eyebrow">{t('组件索引','COMPONENT INDEX')}</p>{sections.map(([id,label],i)=><a href={'#'+id} data-ds-section={id}><span class="ds-index-number">{String(i+1).padStart(2,'0')}</span><span>{label}</span><span class="ds-index-arrow" aria-hidden="true">›</span></a>)}</nav></Card></aside>
       <div class="ds-content">
-        <section id="tokens"><div class="ds-heading"><p class="ds-eyebrow">01 / FOUNDATIONS</p><h2>{sections[0][1]}</h2><p>{t('使用网站现有主题变量。切换顶部主题按钮可查看所有组件的另一种主题。','Uses the existing site theme. Toggle the site theme in the header to inspect every component in the other mode.')}</p></div>
-          <Grid>{[['--ui-ink',t('标题','Heading')],['--ui-muted',t('辅助文字','Muted')],['--ui-accent',t('强调色','Accent')],['--bg',t('背景','Background')]].map(([token,label])=><div class="ds-swatch"><span style={'background:var('+token+')'}></span><div><strong>{label}</strong><code>{token}</code></div></div>)}</Grid>
-          <div class="ds-radius"><span style="border-radius:var(--ui-control-radius)">Control</span><span style="border-radius:var(--ui-card-radius)">Card</span><span style="border-radius:var(--ui-panel-radius)">Panel</span><span style="border-radius:999px">Pill</span></div>
+        <section id="tokens"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">01 / FOUNDATIONS</p><h2>{sections[0][1]}</h2><p>{t('使用网站现有主题变量。切换顶部主题按钮可查看所有组件的另一种主题。','Uses the existing site theme. Toggle the site theme in the header to inspect every component in the other mode.')}</p></Card>
+          <Grid>{[['--ui-ink',t('标题','Heading')],['--ui-muted',t('辅助文字','Muted')],['--ui-accent',t('强调色','Accent')],['--bg',t('背景','Background')]].map(([token,label])=><Card as="div" material="ultra-thin" size="compact" class="ds-swatch"><span style={'background:var('+token+')'}></span><div><strong>{label}</strong><code>{token}</code></div></Card>)}</Grid>
+          <Card as="div" size="compact" material="ultra-thin" class="ds-radius"><span style="border-radius:var(--ui-control-radius)">Control</span><span style="border-radius:var(--ui-card-radius)">Card</span><span style="border-radius:var(--ui-panel-radius)">Panel</span><span style="border-radius:999px">Pill</span></Card>
         </section>
-        <section id="cards"><div class="ds-heading"><p class="ds-eyebrow">02 / MATERIAL</p><h2>{sections[1][1]}</h2><p>{t('相同的三层玻璃结构，不同的材质层级。链接卡片自带悬浮、按压和焦点反馈。','One three-layer glass structure, different material roles. Link cards include hover, press and focus states.')}</p></div>
+        <section id="cards"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">02 / MATERIAL</p><h2>{sections[1][1]}</h2><p>{t('相同的三层玻璃结构，不同的材质层级。链接卡片自带悬浮、按压和焦点反馈。','One three-layer glass structure, different material roles. Link cards include hover, press and focus states.')}</p></Card>
           <Grid>{(['ultra-thin','regular','thick'] as const).map((material,i)=><Card {material} interactive={true}><Badge>{material}</Badge><h3 class="licat-card-title">{[t('轻薄玻璃','Ultra-thin'),t('标准玻璃','Regular'),t('厚玻璃','Thick')][i]}</h3><p class="licat-card-description">{[t('密集信息与轻量表面','Dense content and quiet surfaces'),t('通用内容与交互卡片','Everyday content and interactive cards'),t('高层级面板与重要信息','Elevated panels and important content')][i]}</p></Card>)}</Grid>
           <Grid><Card as="a" href={localizedPath(lang,'blog')}><Badge>{t('博客','Blog')}</Badge><h3 class="licat-card-title">{t('文章卡片','Article card')} ↗</h3><p class="licat-card-description">{t('阅读文章与知识分享','Read articles and shared knowledge')}</p></Card><Card as="a" href={localizedPath(lang,'tools')}><Badge accent>{t('工具','Tools')}</Badge><h3 class="licat-card-title">{t('工具卡片','Tool card')} ↗</h3><p class="licat-card-description">{t('直接进入可用的工具','Open a practical utility')}</p></Card></Grid>
         </section>
-        <section id="controls"><div class="ds-heading"><p class="ds-eyebrow">03 / ACTIONS</p><h2>{sections[2][1]}</h2><p>{t('悬浮、按压、键盘焦点和选中状态使用同一套玻璃材质。','Hover, press, keyboard focus and selected states share a glass material.')}</p></div>
+        <section id="controls"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">03 / ACTIONS</p><h2>{sections[2][1]}</h2><p>{t('悬浮、按压、键盘焦点和选中状态使用同一套玻璃材质。','Hover, press, keyboard focus and selected states share a glass material.')}</p></Card>
           <Card><h3 class="licat-card-title">{t('操作按钮','Action buttons')}</h3><div class="ds-examples">
             <div><Button variant="primary">{t('主要操作','Primary')}</Button><small>Primary</small></div>
             <div><Button>{t('玻璃按钮','Glass button')}</Button><small>Glass</small></div>
@@ -48,7 +48,7 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
             <div><Button disabled>{t('禁用','Disabled')}</Button><small>Disabled</small></div>
           </div></Card>
         </section>
-        <section id="forms"><div class="ds-heading"><p class="ds-eyebrow">04 / FORMS</p><h2>{sections[3][1]}</h2><p>{t('输入区域采用内凹材质，选择控件采用独立的玻璃透镜。','Recessed input surfaces and individually sculpted selection lenses.')}</p></div>
+        <section id="forms"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">04 / FORMS</p><h2>{sections[3][1]}</h2><p>{t('输入区域采用内凹材质，选择控件采用独立的玻璃透镜。','Recessed input surfaces and individually sculpted selection lenses.')}</p></Card>
           <Grid>
             <Card><h3 class="licat-card-title">{t('文本与搜索','Text & search')}</h3><div class="ds-stack"><Field label={t('文本输入','Text input')} hint={t('支持键盘焦点及输入状态。','Keyboard focus and typing supported.')}><input type="text" placeholder={t('输入名称…','Enter a name…')}/></Field><Field label={t('搜索','Search')}><input type="search" placeholder={t('搜索组件…','Search components…')}/></Field><Field label={t('禁用输入','Disabled input')}><input disabled value={t('不可编辑','Read only')}/></Field></div></Card>
             <Card><h3 class="licat-card-title">{t('下拉选择与多行输入','Select & textarea')}</h3><div class="ds-stack"><Field label={t('材质','Material')}><select><option>Regular</option><option>Ultra-thin</option><option>Thick</option></select></Field><Field label={t('备注','Notes')}><textarea placeholder={t('输入内容…','Write something…')}></textarea></Field></div></Card>
@@ -58,20 +58,20 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
             <Card><h3 class="licat-card-title">{t('滑块','Slider')}</h3><div class="ds-stack"><Field label={t('可调节滑块','Adjustable slider')}><Range value={40}/></Field><Field label={t('禁用滑块','Disabled slider')}><Range value={68} disabled/></Field></div></Card>
           </Grid>
         </section>
-        <section id="feedback"><div class="ds-heading"><p class="ds-eyebrow">05 / FEEDBACK</p><h2>{sections[4][1]}</h2></div>
+        <section id="feedback"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">05 / FEEDBACK</p><h2>{sections[4][1]}</h2></Card>
           <Grid><Card><h3 class="licat-card-title">{t('弹窗','Dialog')}</h3><p class="licat-card-description">{t('具有独立光学材质的浮动面板。','Floating panel with its own optical material.')}</p><Button variant="glass" data-ds-dialog>{t('打开弹窗','Open dialog')}</Button><Dialog id="ds-dialog" title={t('对话框','Dialog')} closeLabel={t('关闭','Close')}><p>{t('支持键盘焦点与 Escape 关闭。','Supports keyboard focus and Escape to close.')}</p></Dialog></Card>
           <Card><h3 class="licat-card-title">{t('消息反馈','Notice')}</h3><div class="ds-stack"><Notice>{t('这是一条信息提示。','An informational notice.')}</Notice><Notice id="ds-notice" status hidden>{t('操作已完成。','Action completed.')}</Notice><div><Button variant="quiet" data-ds-notice aria-expanded="false" aria-controls="ds-notice">{t('切换反馈','Toggle notice')}</Button></div></div></Card>
           <Card><h3 class="licat-card-title">{t('进度条','Progress')}</h3><div class="ds-stack">{[24,68,100].map(value=><div class="ds-progress-example"><span>{value}%</span><Progress {value} label={t('完成进度','Completion')+' '+value+'%'}/></div>)}</div></Card></Grid>
         </section>
-        <section id="navigation"><div class="ds-heading"><p class="ds-eyebrow">06 / NAVIGATION</p><h2>{sections[5][1]}</h2></div>
+        <section id="navigation"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">06 / NAVIGATION</p><h2>{sections[5][1]}</h2></Card>
           <Grid><Card><h3 class="licat-card-title">{t('标签页','Tabs')}</h3><Tabs id="ds-tabs" label={t('材质示例','Material examples')} items={[{label:t('轻薄','Thin'),text:t('轻薄材质适合背景清晰的场景。','Thin material lets the backdrop show through.')},{label:t('标准','Regular'),text:t('标准材质适合通用内容。','Regular material for everyday content.')},{label:t('厚玻璃','Thick'),text:t('厚玻璃用于强调重点。','Thick glass emphasizes important content.')}]}/></Card>
           <Card><h3 class="licat-card-title">{t('浮动菜单','Floating menu')}</h3><Menu id="ds-menu" label={t('打开菜单','Open menu')} items={[{label:t('表单控件','Form controls'),href:'#forms'},{label:t('反馈组件','Feedback'),href:'#feedback'},{label:t('动画示例','Motion'),href:'#motion'}]}/></Card>
           <Card><h3 class="licat-card-title">{t('折叠面板','Accordion')}</h3><div class="ds-stack"><Accordion title={t('展开更多信息','Expand details')}>{t('使用原生折叠组件，内容不会被动画阻碍。','Native disclosure; content remains accessible.')}</Accordion><Accordion title={t('已展开','Expanded')} open>{t('点击标题收起内容。','Click the heading to collapse the content.')}</Accordion></div></Card></Grid>
         </section>
-        <section id="motion"><div class="ds-heading"><p class="ds-eyebrow">07 / MOTION</p><h2>{sections[6][1]}</h2><p>{t('滚动驱动的空间变化，支持反向播放和手动拖动。内容始终可读。','Scroll-driven spatial motion with reverse playback and manual scrubbing. Content stays readable.')}</p></div>
-          <div class="ds-motion-example"><h3 class="licat-card-title">{t('卡片组合','Card assembly')}</h3><p class="licat-card-description">{t('来源与结果向处理中心归位，表达组成关系。','Source and result align around the process.')}</p><MotionScene recipe="assemble" {lang}/></div>
-          <div class="ds-motion-example"><h3 class="licat-card-title">{t('空间展开','Spatial unfolding')}</h3><p class="licat-card-description">{t('面板沿左侧轴展开，表达信息展开。','A panel unfolds around its left edge.')}</p><MotionScene recipe="unfold" {lang}/></div>
-          <div class="ds-motion-example"><h3 class="licat-card-title">{t('路径连接','Path connection')}</h3><p class="licat-card-description">{t('连接线逐步建立从起点到终点的关系。','A line progressively connects origin and destination.')}</p><MotionScene recipe="path" {lang}/></div>
+        <section id="motion"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">07 / MOTION</p><h2>{sections[6][1]}</h2><p>{t('滚动驱动的空间变化，支持反向播放和手动拖动。内容始终可读。','Scroll-driven spatial motion with reverse playback and manual scrubbing. Content stays readable.')}</p></Card>
+          <div class="ds-motion-example"><Card as="div" material="ultra-thin" size="compact" class="ds-motion-caption"><h3 class="licat-card-title">{t('卡片组合','Card assembly')}</h3><p class="licat-card-description">{t('来源与结果向处理中心归位，表达组成关系。','Source and result align around the process.')}</p></Card><MotionScene recipe="assemble" {lang}/></div>
+          <div class="ds-motion-example"><Card as="div" material="ultra-thin" size="compact" class="ds-motion-caption"><h3 class="licat-card-title">{t('空间展开','Spatial unfolding')}</h3><p class="licat-card-description">{t('面板沿左侧轴展开，表达信息展开。','A panel unfolds around its left edge.')}</p></Card><MotionScene recipe="unfold" {lang}/></div>
+          <div class="ds-motion-example"><Card as="div" material="ultra-thin" size="compact" class="ds-motion-caption"><h3 class="licat-card-title">{t('路径连接','Path connection')}</h3><p class="licat-card-description">{t('连接线逐步建立从起点到终点的关系。','A line progressively connects origin and destination.')}</p></Card><MotionScene recipe="path" {lang}/></div>
         </section>
       </div>
     </div>
@@ -81,6 +81,16 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
   <script is:inline defer src="/assets/ui-motion.js?v=2"></script>
 </BaseLayout>
 <script>
+const indexLinks=Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-ds-section]'));
+const syncIndex=()=>{
+  const id=location.hash.slice(1);
+  for(const link of indexLinks){
+    if(link.dataset.dsSection===(id||'tokens')) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+};
+syncIndex();
+window.addEventListener('hashchange',syncIndex);
 const dialog=document.querySelector<HTMLDialogElement>('#ds-dialog');
 document.querySelector('[data-ds-dialog]')?.addEventListener('click',()=>dialog?.showModal());
 const notice=document.querySelector<HTMLElement>('#ds-notice');
@@ -89,19 +99,39 @@ document.querySelector('[data-ds-toggle]')?.addEventListener('click',event=>{con
 </script>
 <style>
 .ds-main{width:min(1190px,calc(100% - 48px));margin:0 auto 72px;color:var(--ui-ink)}
-.ds-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:36px;align-items:start}
-.ds-sidebar{position:sticky;top:110px}.ds-sidebar nav{display:grid;gap:4px}.ds-sidebar a{padding:9px 12px;border-radius:var(--ui-control-radius);text-decoration:none;color:var(--ui-ink);font-size:.9rem}.ds-sidebar a:hover{background:var(--ui-action-tint);color:var(--ui-primary-ink)}
-.ds-content{display:grid;gap:44px;min-width:0}.ds-content section{display:grid;gap:16px;scroll-margin-top:115px}
-.ds-main .site-page-heading,.ds-sidebar nav,.ds-heading,.ds-motion-example>h3,.ds-motion-example>p,.ds-swatch>div,.ds-radius span{color:var(--ui-ink);background:var(--ui-surface-thin);border-radius:var(--ui-control-radius)}
-.ds-main .site-page-heading{padding:12px 16px!important;width:fit-content;max-width:100%}
+.ds-layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:28px;align-items:start}
+.ds-sidebar{position:sticky;top:110px;min-width:0}
+.ds-sidebar :global(.ds-index){padding:10px}
+.ds-sidebar nav{display:grid;gap:3px}
+.ds-sidebar .ds-eyebrow{padding:8px 10px 5px}
+.ds-sidebar a{display:grid;grid-template-columns:23px minmax(0,1fr) 12px;align-items:center;gap:6px;min-height:42px;padding:8px 10px;border:1px solid transparent;border-radius:var(--ui-control-radius);text-decoration:none;color:var(--ui-ink);font-size:.9rem;line-height:1.4;transition:transform var(--ui-fast) var(--ui-ease)}
+.ds-index-number{font-size:.68rem;font-variant-numeric:tabular-nums;color:var(--ui-muted)}
+.ds-index-arrow{font-size:1.15rem;text-align:right;line-height:1;color:var(--ui-muted)}
+.ds-sidebar a:is(:hover,[aria-current="location"]){background:var(--ui-action-tint);color:var(--ui-primary-ink);border-color:var(--ui-control-line);box-shadow:inset 0 1px 0 var(--ui-lens-rim)}
+.ds-sidebar a:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.ds-sidebar a:active{transform:scale(.98)}
+.ds-content{display:grid;gap:44px;min-width:0}
+.ds-content section{display:grid;gap:16px;scroll-margin-top:115px}
+.ds-main .site-page-heading{width:fit-content;max-width:100%}
 .ds-main .site-page-heading .site-page-lead{color:var(--ui-body)}
-.ds-sidebar nav{padding:8px}
-.ds-heading{border-bottom:1px solid var(--ui-line);padding:12px 16px}
-.ds-motion-example>h3,.ds-motion-example>p{width:fit-content;padding:4px 10px}
-.ds-swatch>div{padding:5px 8px}.ds-heading h2{font-size:clamp(1.35rem,2vw,1.9rem);margin:.25rem 0}.ds-heading p:last-child{color:var(--ui-muted);margin:.4rem 0 0}.ds-eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--ui-muted);margin:0}
-.ds-swatch{display:flex;gap:12px;align-items:center;min-width:0}.ds-swatch>span{width:42px;height:42px;border-radius:10px;border:1px solid var(--ui-line)}.ds-swatch div{display:grid;gap:3px;font-size:.85rem}.ds-swatch code{color:var(--ui-muted);font-size:.75rem}
-.ds-radius{display:flex;gap:12px;flex-wrap:wrap}.ds-radius span{border:1px solid var(--ui-control-line);padding:12px 16px;font-size:.8rem}
+.ds-main :global(.ds-intro){padding:18px 22px}
+.ds-main :global(.ds-heading){padding:12px 16px}
+.ds-heading h2{font-size:clamp(1.35rem,2vw,1.9rem);margin:.25rem 0}
+.ds-heading p:last-child{color:var(--ui-muted);margin:.4rem 0 0}
+.ds-eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--ui-muted);margin:0}
+.ds-swatch :global(.licat-card-content){display:flex;gap:12px;align-items:center;min-width:0}
+.ds-swatch :global(.licat-card-content)>span{width:42px;height:42px;border-radius:10px;border:1px solid var(--ui-control-line);flex:none}
+.ds-swatch :global(.licat-card-content)>div{display:grid;gap:3px;font-size:.85rem}
+.ds-swatch code{color:var(--ui-muted);font-size:.75rem}
+.ds-radius :global(.licat-card-content){display:flex;gap:12px;flex-wrap:wrap}
+.ds-radius span{border:1px solid var(--ui-control-line);padding:12px 16px;font-size:.8rem;box-shadow:inset 0 1px 0 var(--ui-lens-rim)}
 .ds-motion-example{padding:16px 0;border-bottom:1px solid var(--ui-line)}
-.ds-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:14px}.ds-examples>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.ds-examples small{color:var(--ui-muted);font-size:.75rem}.ds-stack{display:grid;gap:14px;margin-top:12px}.ds-stack :global(.licat-choice){width:fit-content}.ds-progress-example{display:grid;gap:5px;color:var(--ui-muted);font-size:.8rem}
-@media(max-width:760px){.ds-main{width:calc(100% - 36px)}.ds-layout{grid-template-columns:1fr;gap:18px}.ds-sidebar{position:static}.ds-sidebar nav{display:flex;flex-wrap:wrap;align-items:center}.ds-sidebar .ds-eyebrow{width:100%}.ds-form{grid-template-columns:1fr}}
+.ds-motion-example :global(.ds-motion-caption){width:fit-content;max-width:100%}
+.ds-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:14px}
+.ds-examples>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ds-examples small{color:var(--ui-muted);font-size:.75rem}
+.ds-stack{display:grid;gap:14px;margin-top:12px}.ds-stack :global(.licat-choice){width:fit-content}
+.ds-progress-example{display:grid;gap:5px;color:var(--ui-muted);font-size:.8rem}
+@media(max-width:760px){.ds-main{width:calc(100% - 36px)}.ds-layout{grid-template-columns:1fr;gap:18px}.ds-sidebar{position:static}.ds-sidebar nav{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:center}.ds-sidebar .ds-eyebrow{grid-column:1/-1}.ds-sidebar a{min-height:42px}.ds-index-arrow{display:none}.ds-sidebar a{grid-template-columns:23px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ds-sidebar a{transition:none;transform:none}}
 </style>
