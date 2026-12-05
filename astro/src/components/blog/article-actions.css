@@ -17,3 +17,15 @@
 .article-action-status{font-size:.78rem;color:var(--text-2)}
 .article-actions [hidden],.article-share-root [hidden],.article-action-menu [hidden]{display:none!important}
 @media(max-width:600px){.article-action-panel{position:fixed;left:1rem!important;right:1rem!important;top:auto;bottom:1rem;max-width:none;width:auto;max-height:70vh;overflow:auto;z-index:80}.article-actions{gap:.35rem}.article-action-menu summary{padding:.45rem .5rem;font-size:.8rem}}
+
+/* Common visual rhythm with the reading tools; group secondary actions by purpose. */
+.article-actions{margin:0;gap:.35rem}
+.article-action-menu summary{height:38px;box-sizing:border-box;border-radius:.65rem;padding:.4rem .65rem;font-size:.8rem;white-space:nowrap}
+.article-action-menu summary:hover{border-color:var(--blue);color:var(--blue)}
+.article-action-panel{z-index:100;padding:.4rem;min-width:13.5rem;border-radius:.8rem;font-size:.84rem}
+.article-action-panel a,.article-action-panel button{min-height:38px;box-sizing:border-box}
+.action-menu-divider{height:1px;background:var(--line);margin:.3rem .4rem}
+.action-menu-label{font-size:.7rem;color:var(--text-2);padding:.35rem .65rem .1rem;font-weight:650}
+.article-action-status:empty{display:none}
+.blog-article-share .article-action-menu summary{background:transparent}
+@media(max-width:600px){.article-actions{gap:.3rem}.article-action-menu summary{height:36px;padding:.3rem .5rem;font-size:.76rem}.article-action-panel{bottom:calc(4.5rem + env(safe-area-inset-bottom));z-index:110}.article-selection{bottom:calc(4.5rem + env(safe-area-inset-bottom));z-index:110}}

@@ -6,13 +6,15 @@ const { post, canonical } = Astro.props;
 const a = articleSharing(post, canonical);
 ---
 <ArticleActionMenu label={a.en ? 'Read with AI' : '使用 AI 阅读'} icon="ai">
+  <button type="button" data-copy-markdown={a.markdownPath}><span class="action-menu-icon" aria-hidden="true">▤</span>{a.en ? 'Copy full Markdown' : '复制完整 Markdown'}</button>
+  <a href={a.markdownPath} target="_blank" rel="noopener">{a.en ? 'View Markdown source' : '查看 Markdown 原文'}</a>
+  <a href={a.markdownPath} download={a.slug + '.md'}>{a.en ? 'Download Markdown' : '下载 Markdown'}</a>
+  <div class="action-menu-divider" aria-hidden="true"></div>
+  <span class="action-menu-label">{a.en ? 'Open in AI' : '在 AI 中打开'}</span>
   <a href={'https://chatgpt.com/?q=' + encodeURIComponent(a.prompt)} target="_blank" rel="noopener noreferrer">Open in ChatGPT</a>
   <a href={'https://claude.ai/new?q=' + encodeURIComponent(a.prompt)} target="_blank" rel="noopener noreferrer">Open in Claude</a>
   <a href="https://gemini.google.com/app" data-copy-open={a.prompt} target="_blank" rel="noopener noreferrer">Open in Gemini · {a.en ? 'Copy prompt' : '复制指令'}</a>
   <button type="button" data-copy={a.prompt}>{a.en ? 'Copy AI learning prompt' : '复制 AI 学习指令'}</button>
-  <button type="button" data-copy-markdown={a.markdownPath}>{a.en ? 'Copy full Markdown' : '复制完整 Markdown'}</button>
-  <a href={a.markdownPath} download={a.slug + '.md'}>{a.en ? 'Download Markdown' : '下载 Markdown'}</a>
-  <a href={a.markdownPath} target="_blank" rel="noopener">{a.en ? 'View Markdown source' : '查看 Markdown 原文'}</a>
 </ArticleActionMenu>
 <script>
   import './article-actions';

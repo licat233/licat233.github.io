@@ -1,5 +1,5 @@
 // Original Jekyll blog cascade is preserved in the build-generated blog bundle.
-export const blogStyles = ['/assets/bundle-blog.css?v=20261110-blog-toc3'] as const;
+export const blogStyles = ['/assets/bundle-blog.css?v=20261205-blog-ui'] as const;
 
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { blogSlug, localizedPath, type Lang } from './site';

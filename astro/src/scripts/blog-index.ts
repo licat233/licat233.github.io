@@ -14,6 +14,7 @@ export function initBlogIndex() {
   const error = root.querySelector<HTMLElement>('[data-search-error]')!;
   const pagination = root.querySelector<HTMLElement>('[data-pagination]');
   const random = root.querySelector<HTMLButtonElement>('[data-random]')!;
+  const categoryTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-category-tab]'));
   const views = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-view]'));
   let view = 'all';
   let favorites = new Map<string, number>();
@@ -108,6 +109,7 @@ export function initBlogIndex() {
     empty.querySelector<HTMLElement>('[data-empty-favorites]')!.hidden = !noRecords || view !== 'favorites';
     empty.querySelector<HTMLElement>('[data-empty-recent]')!.hidden = !noRecords || view !== 'recent';
     empty.querySelector<HTMLButtonElement>('[data-clear]')!.hidden = noRecords;
+    categoryTabs.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.categoryTab === category.value)));
     views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     random.disabled = visible.length === 0;
     if (pagination) {
@@ -165,6 +167,7 @@ export function initBlogIndex() {
   }
   let timer: ReturnType<typeof setTimeout>;
   search.addEventListener('input', () => { clearTimeout(timer); generation++; timer = setTimeout(() => void apply(), 150); });
+  categoryTabs.forEach(button => button.addEventListener("click", () => { category.value = button.dataset.categoryTab ?? ""; void apply(); }));
   [category,tag,sort].forEach(control => control.addEventListener('change', () => { clearTimeout(timer); void apply(); }));
   list.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

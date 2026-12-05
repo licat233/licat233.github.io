@@ -14,12 +14,12 @@ interface Props {
 const { lang, canonical, title, proseSelector = '.blog-prose', speech = true } = Astro.props;
 const en = lang === 'en';
 const t = en ? {
-  tools: 'Reading tools', favorite: 'Save article', top: 'Back to top', progress: 'Reading progress',
+  tools: 'Reading tools', save: 'Save', favorite: 'Save article', top: 'Back to top', progress: 'Reading progress',
   settings: 'Reading settings', font: 'Text size', spacing: 'Line spacing', focus: 'Focus mode',
   reset: 'Restore defaults', resume: 'Continue reading', dismiss: 'Dismiss', clear: 'Clear reading history',
   voice: 'Read aloud', play: 'Play', pause: 'Pause', stop: 'Stop', rate: 'Speed', close: 'Close',
 } : {
-  tools: '阅读工具', favorite: '收藏文章', top: '回到顶部', progress: '阅读进度',
+  tools: '阅读工具', save: '收藏', favorite: '收藏文章', top: '回到顶部', progress: '阅读进度',
   settings: '阅读设置', font: '正文字号', spacing: '正文行距', focus: '专注阅读',
   reset: '恢复默认', resume: '继续阅读', dismiss: '关闭提示', clear: '清除阅读记录',
   voice: '文章朗读', play: '播放', pause: '暂停', stop: '停止', rate: '语速', close: '关闭',
@@ -40,9 +40,11 @@ const previews = Object.fromEntries(posts.map(post => [
     <div class="brt-controls brt-glass">
       <button type="button" data-brt="favorite" aria-label={t.favorite} title={t.favorite} aria-pressed="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg>
+        <span class="brt-control-label">{t.save}</span>
       </button>
       <button type="button" data-brt="settings" aria-label={t.settings} title={t.settings} aria-expanded="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 18 9 5l6 13M5 14h8m2 4 3-7 3 7m-5-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brt-control-label">{t.settings}</span>
       </button>
       <button type="button" data-brt="top" aria-label={t.top} title={t.top} hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
