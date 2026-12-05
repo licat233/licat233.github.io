@@ -12,12 +12,14 @@ const labels=recipe==='assemble'?(en?['Source','Process','Result']:['来源','�
     {recipe==='path'&&<svg viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true"><path data-motion-path d="M8 20 H312" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>}
     {labels.map(label=><Card size="compact" material="thick" backdropBlur={false} data-motion-actor>{label}</Card>)}
   </div>
-  <div class="licat-row motion-controls">
-    <Button variant="quiet" data-motion-replay>{en?'Play':'正向播放'}</Button>
-    <Button variant="quiet" data-motion-reverse>{en?'Reverse':'反向播放'}</Button>
-    <Button variant="quiet" data-motion-resume>{en?'Follow scroll':'跟随滚动'}</Button>
+  <Card as="div" material="ultra-thin" size="compact" class="motion-controls">
+  <div class="licat-row motion-controls-row">
+    <Button variant="glass" data-motion-replay>{en?'Play':'正向播放'}</Button>
+    <Button variant="glass" data-motion-reverse>{en?'Reverse':'反向播放'}</Button>
+    <Button variant="glass" data-motion-resume>{en?'Follow scroll':'跟随滚动'}</Button>
     <label class="motion-range"><span>{en?'Progress':'进度'}</span> <Range value={100} data-motion-range /></label>
   </div>
+  </Card>
 </div>
 <style>
 .ui-motion-stage{display:flex;align-items:center;justify-content:center;position:relative;gap:12px;min-height:160px;padding:38px 30px;overflow:hidden}
@@ -25,7 +27,7 @@ const labels=recipe==='assemble'?(en?['Source','Process','Result']:['来源','�
 .ui-motion-stage--path svg{position:absolute;inset:calc(50% - 20px) 15%;width:70%;height:40px;color:var(--ui-accent)}
 .ui-motion-stage--path{justify-content:space-between}
 .ui-motion-stage--unfold{perspective:650px}
-.motion-controls{display:none;justify-content:flex-start}.ui-motion-scene[data-motion-ready] .motion-controls{display:flex}.motion-range{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;font-size:.82rem;color:var(--ui-ink)}.motion-range span{background:var(--ui-surface-regular);padding:4px 9px;border-radius:var(--ui-control-radius)}.motion-range :global(.licat-range){min-width:0;flex:1}
+.ui-motion-scene :global(.motion-controls){display:none}.ui-motion-scene[data-motion-ready] :global(.motion-controls){display:block}.motion-controls-row{justify-content:flex-start;gap:8px}.motion-range{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;font-size:.82rem;color:var(--ui-ink)}.motion-range span{font-weight:600;white-space:nowrap}.motion-range :global(.licat-range){min-width:0;flex:1}
 @media(max-width:500px){.ui-motion-stage{gap:6px;padding-inline:18px}.ui-motion-stage :global(.licat-card){font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){.ui-motion-scene[data-motion-ready] .motion-controls{display:none}}
+@media(prefers-reduced-motion:reduce){.ui-motion-scene[data-motion-ready] :global(.motion-controls){display:none}}
 </style>

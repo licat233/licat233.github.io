@@ -31,3 +31,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - Design system showcase must itself use shared Card/GlassSurface for visible panel carriers (index, intro, section headings, token samples and motion captions). Local page CSS owns layout and navigation state only; do not create flat translucent panel backgrounds in place of the shared optical stack.
 
 - Tabs selection reuses the header navigation convex glass indicator (same material, rim, reflection, ink and sliding easing), not a separate blue-filled or dark-bordered selected button.
+
+- Four material roles: raised glass (all button variants, slider and switch thumbs), container glass (cards, dialogs, menus and notices), recessed glass (fields and tracks with readable boundaries), and selected glass (reuse the navigation selection lens). Never use a recessed-control outline for a floating surface. Quiet buttons retain the optical layers; only explicitly requested dense/static surfaces may omit live backdrop sampling. Native check/radio marks keep solid-enough contrast; disabled controls keep the same rim.
