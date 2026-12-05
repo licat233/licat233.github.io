@@ -1,0 +1,13 @@
+# Licat UI 规范 / UI guidelines
+
+常规栏目与详情页继承 `BaseLayout.astro`，使用 `site-standard-page` 和 `assets/site-layout.css`。
+首页与独立项目保留自己的内容布局；网站公共导航、页脚仍复用现有组件。
+Normal sections and detail pages inherit BaseLayout and the shared layout stylesheet. Keep the homepage and independent project layouts intact.
+
+- 不在栏目 CSS 里重新设置导航安全间距、面包屑或页脚；公共页脚由 BaseLayout 输出，首页与独立项目已有的 SiteFooter 实例保留。 / One shared navigation clearance, breadcrumb and footer; no duplicate section overrides.
+- 页头使用 `site-page-heading`、`site-page-lead`；同级 H1、边距、内容宽度与移动端规则一致。长文章可保留舒适的正文阅读宽度。 / Use the shared heading and lead classes. Reading columns may be narrower.
+- 浅底深字、深底浅字，正文与辅助文字在实际合成背景上的对比度至少 4.5:1（大字 3:1）；不要依赖文字阴影弥补低对比度。动态背景下使用足够的玻璃遮罩。 / Text contrast ≥4.5:1 (large text ≥3:1) against the composited background; use adequate material tint.
+- 优先复用现有 GlassSurface、主题变量、控件、焦点与交互状态；禁止为同类功能另造组件。 / Reuse existing components, theme tokens and interaction states.
+- 网格使用等宽列、min-width:0，文本可换行；封面按比例填充，Logo 与技术图完整显示。 / Equal grid columns, wrap text, cover photos without distortion; contain logos and diagrams.
+- 检查桌面和手机、中文和英文、浅色和深色，包含长标题、搜索、操作反馈、悬浮元素遮挡和键盘焦点。 / Check desktop/mobile, both languages and themes, long text, feedback, overlay collisions and keyboard focus.
+- 不增加不必要的动画、运行时依赖或阻塞 LCP 的资源；仅修改任务所需部分。 / No unnecessary animation, dependencies or render-blocking assets.

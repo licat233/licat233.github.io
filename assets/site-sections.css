@@ -48,14 +48,6 @@
   }
 }
 
-/* Compact content pages use the same header clearance on all viewports. */
-.site-section-page:has(> :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail)) > .seo-breadcrumbs {
-  position:relative;z-index:1;margin-top:112px;
-}
-.site-section-page > :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) { margin-top:24px; }
-@media(max-width:1050px) {
-  .site-section-page:has(> :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail)) > .seo-breadcrumbs {margin-top:148px;}
-}
 .site-section-page :is(.tools-card,.learning-section,.personal-section,.skill-content,.skill-files) {
   background:var(--glass-card);border:1px solid var(--glass-line);border-radius:14px;
   box-shadow:var(--glass-control-shadow);

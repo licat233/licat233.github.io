@@ -23,10 +23,11 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
   zhHref={localeUrl('zh','ai')} enHref={localeUrl('en','ai')} {styles} pageClass="site-section-page">
   <main id="content" class="site-section-main">
     <div class="shell">
-      <p class="site-section-kicker">REUSABLE AI PRACTICE</p>
+      <header class="site-page-heading"><p class="site-section-kicker">REUSABLE AI PRACTICE</p>
       <h1>{title}</h1>
-      <p class="site-section-lead">{t.lead}</p>
-      <p class="site-section-meta">{t.meta}</p>
+      <p class="site-section-lead site-page-lead">{t.lead}</p>
+      </header>
+     <p class="site-section-meta">{t.meta}</p>
       <div class="site-section-grid" aria-label={t.aria}>
         {cards.map((card, i) => <GlassSurface as="a" class="site-section-card" material="regular"
           href={card.href}>

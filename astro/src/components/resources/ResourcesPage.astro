@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteFooter from '../SiteFooter.astro';
 import ResourceCard from './ResourceCard.astro';
 import { localeUrl, localizedPath, type Lang } from '../../lib/site';
 import { dictionary } from '../../lib/translation';
@@ -127,9 +126,9 @@ const itemListSchema = JSON.stringify({
 
   <main id="resources-main" class="rd-main-shell">
     <section class="rd-page-head">
-      <div>
+      <div class="site-page-heading">
         <p class="rd-page-kicker">LICAT / CURATED DIGITAL RESOURCES</p>
-        <h1 class="rd-page-title"><span>{uiCopy.pageTitle}</span><small>{uiCopy.pageSubtitle}</small></h1>
+        <h1 class="rd-page-title">{uiCopy.pageTitle}</h1><p class="site-page-lead">{uiCopy.pageSubtitle}</p>
         <a href={localizedPath(lang,'tools')}>{lang === 'en' ? 'Online tools' : '在线工具'} ↗</a>
       </div>
       <div>
@@ -205,7 +204,6 @@ const itemListSchema = JSON.stringify({
     <div class="rd-toast" id="rd-toast" role="status" aria-live="polite"></div>
   </main>
 
-  <SiteFooter {lang} />
   <script>
     import '../../client/resources.js';
   </script>

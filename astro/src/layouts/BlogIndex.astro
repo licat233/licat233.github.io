@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import BlogFooter from '../components/BlogFooter.astro';
 import { blogStyles, getBlogPosts, getPostUrl, getReadingStats, getCategoryLabel, getTagLabel } from '../lib/blog';
 import { blogRssPath } from '../lib/blog-seo';
 import '../styles/blog-index.css';
@@ -38,9 +37,9 @@ const intro=t.intro;
 <BaseLayout {lang} active="blog" {title} description={desc} canonical={localeUrl(lang,'blog')} zhHref={localeUrl('zh','blog')} enHref={localeUrl('en','blog')} styles={blogStyles} pageClass="blog-page blog-index-page">
   <script slot="head" type="application/ld+json" set:html={blogSchema}></script>
 <main id="content" class="blog-main">
- <section class="blog-intro" aria-labelledby="blog-heading">
+ <section class="blog-intro site-page-heading" aria-labelledby="blog-heading">
  <div class="blog-eyebrow">LICAT / WRITING</div>
- <h1 id="blog-heading">{t.title}<span class="blog-title-dot">.</span></h1><p>{intro}</p>
+ <h1 id="blog-heading">{t.title}<span class="blog-title-dot">.</span></h1><p class="site-page-lead">{intro}</p>
  </section>
  <section class="blog-archive blog-index" aria-label={t.listLabel} data-blog-index data-index-url={localeUrl(lang,'blog') + 'search-index.json'} data-unit={labels.results} data-loading={labels.loading} data-save={en ? "Save article" : "收藏文章"} data-unsave={en ? "Remove bookmark" : "取消收藏"}>
   <div class="blog-index-tools" hidden>
@@ -82,7 +81,7 @@ const intro=t.intro;
   {posts.length > 24 && <nav class="blog-index-pagination" aria-label={en ? 'Article pages' : '文章分页'} data-pagination hidden><button type="button" data-prev>{labels.previous}</button><span data-page></span><button type="button" data-next>{labels.next}</button></nav>}
  </section>
 </main>
-<BlogFooter {lang} />
+
 </BaseLayout>
 
 <script>
