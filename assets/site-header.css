@@ -147,6 +147,28 @@
 }
 .site-header .nav-pill:hover { transform: translateY(-1px); }
 .site-header .nav-pill.active { color: var(--nav-active-fg); }
+/* Light only the selected icon, not the label or the selection surface. */
+.site-header .nav-pill > .nav-icon {
+  transition: color .24s ease, filter .24s ease;
+}
+.site-header .nav-pill.active > .nav-icon {
+  color: #007c9c;
+  filter: drop-shadow(0 0 3px rgba(0, 170, 210, .38));
+}
+:root[data-theme="dark"] .site-header .nav-pill.active > .nav-icon {
+  color: #69dfff;
+  filter: drop-shadow(0 0 4px rgba(73, 201, 242, .65));
+}
+@media (forced-colors: active) {
+  .site-header .nav-pill.active > .nav-icon,
+  :root[data-theme="dark"] .site-header .nav-pill.active > .nav-icon {
+    color: HighlightText;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-pill > .nav-icon { transition: none; }
+}
 
 
 /* AI is one primary navigation item with two accessible child links. */
