@@ -14,7 +14,7 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 
 ## Shared component library / 公共组件库
 
-- `src/components/ui/` is the shared Astro component source; `src/styles/ui.css` aliases the existing Open Props-backed site tokens, not a second theme. Use Card (GlassSurface), Button, Badge, Field, Choice, Accordion, Dialog, Notice, Progress, Grid and MotionScene before writing new equivalents.
+- `src/components/ui/` is the shared Astro component source; `src/styles/ui.css` reuses the Open Props scale and existing theme with semantic component ink and material tokens. Use Card (GlassSurface), Button, Badge, Field, Choice, Accordion, Dialog, Notice, Progress, Grid and MotionScene before writing new equivalents.
 - 实际组件示例 / Live components: `/design-system/`, `/en/design-system/`. The footer links to the catalogue. It renders the production components, not mock copies.
 - Card: use regular/ultra-thin/thick according to hierarchy; disable live blur for dense repeated cards. Use semantic links or articles; do not nest links or glass surfaces unnecessarily. Button: glass/primary/quiet; icon-only buttons need accessible labels. Native controls retain their keyboard behavior.
 - Animation: use the CSS interaction states for functional feedback. `assets/ui-motion.js` uses the existing vendored GSAP + ScrollTrigger and opts in via data-ui-motion. Assemble, unfold, path are reusable spatial recipes; choose motion by content meaning, leave ordinary reading static, and preserve custom narrative scenes. Load GSAP only on pages that actually use these recipes. Honor reduced motion.
@@ -23,3 +23,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - Dialogs use the same three-layer GlassSurface as cards and buttons, not a solid background panel. All Button variants use the shared optical structure; the primary action uses accent-tinted glass and quiet controls use restrained optics. Native inputs remain legible recessed controls. Do not bypass the material for floating dialogs or action controls.
 
 - 背景视频保留可辨识的景物与运动细节：常规页面浅色遮罩 30%、深色遮罩 50%，首帧和视频使用同一遮罩。优先通过前景文字和局部材质保证可读性，不以高不透明度全屏遮罩掩盖场景；系统辅助功能模式保留原有回退。 / Keep the scenic video visible; use foreground ink and local materials rather than an opaque full-page wash. Match poster and video tint. Preserve accessibility fallbacks.
+
+- UI library contrast: use its semantic ink/body/muted/accent tokens, not independent weak gray or browser-default placeholder colors. Normal/secondary/placeholder text ≥4.5:1; large text ≥3:1; meaningful control boundaries and state indicators ≥3:1. Check the composited result over bright and dark video frames and interactive states. Preserve the existing page video tint; use local material hierarchy where foreground ink alone is insufficient. Disabled controls remain distinguishable. Moving glass actors use the thicker translucent material without live backdrop sampling to keep transformed surfaces stable.
