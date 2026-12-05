@@ -1,0 +1,73 @@
+---
+import type { Lang } from '../lib/site';
+interface Props { lang: Lang; article?: boolean }
+const { lang, article = false } = Astro.props;
+const t = lang === 'en' ? {
+  tools: 'Page options', copy: 'Copy page link', share: 'Share', background: 'Animated background',
+  top: 'Back to top', copied: 'Link copied', failed: 'Could not copy the link',
+} : {
+  tools: '页面选项', copy: '复制页面链接', share: '分享', background: '动态背景',
+  top: '回到顶部', copied: '链接已复制', failed: '复制链接失败',
+};
+---
+<div class="site-utilities" data-site-utilities data-copied={t.copied} data-failed={t.failed} hidden>
+  <div class="site-utility-options" role="group" aria-label={t.tools}>
+    {!article && <button type="button" data-utility-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m10 13 4-4m-7 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m4 4a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(2 2) scale(.83)"/></svg>{t.copy}</button>}
+    {!article && <button type="button" data-utility-share hidden>{t.share}</button>}
+    <label class="site-utility-preference"><input type="checkbox" data-utility-background />{t.background}</label>
+    <span data-utility-status role="status" aria-live="polite"></span>
+  </div>
+  {!article && <button class="site-utility-top" type="button" data-utility-top title={t.top} aria-label={t.top} hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>}
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-site-utilities]');
+  if (root) {
+    const status = root.querySelector<HTMLElement>('[data-utility-status]')!;
+    const top = root.querySelector<HTMLButtonElement>('[data-utility-top]');
+    const share = root.querySelector<HTMLButtonElement>('[data-utility-share]');
+    const preference = root.querySelector<HTMLInputElement>('[data-utility-background]')!;
+    const pageUrl = () => document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.href;
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(pageUrl());
+        status.textContent = root.dataset.copied!;
+      } catch {
+        status.textContent = root.dataset.failed!;
+      }
+    };
+    root.querySelector('[data-utility-copy]')?.addEventListener('click', copy);
+    if (share && typeof navigator.share === 'function') {
+      share.hidden = false;
+      share.addEventListener('click', async () => {
+        try { await navigator.share({ title: document.title, url: pageUrl() }); }
+        catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) await copy(); }
+      });
+    }
+    try { preference.checked = localStorage.getItem('licat-background') !== 'off'; }
+    catch { preference.checked = true; }
+    preference.addEventListener('change', () => {
+      try { localStorage.setItem('licat-background', preference.checked ? 'on' : 'off'); } catch {}
+      window.dispatchEvent(new CustomEvent('licat:background-change', { detail: preference.checked }));
+    });
+    if (top) {
+      const update = () => { top.hidden = window.scrollY < 500; };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
+    }
+    root.hidden = false;
+  }
+</script>
+<style>
+  .site-utilities {width:min(1190px,calc(100% - 40px));margin:0 auto;padding:8px 0 20px;color:var(--muted,var(--ink2,#6b7b85))}
+  .site-utility-options {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 20px;font-size:12px}
+  .site-utility-options button {display:inline-flex;align-items:center;gap:6px;font:inherit;background:none;border:0;padding:5px 0;color:inherit;cursor:pointer}
+  .site-utility-options button:hover {text-decoration:underline}
+  .site-utility-preference {display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .site-utility-preference input {accent-color:#087ac2}
+  .site-utility-top {position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:20;display:grid;place-items:center;width:43px;height:43px;border:1px solid #cdd6dd;border-radius:50%;background:#f9fbfc;color:#23333f;box-shadow:0 4px 18px #0001;cursor:pointer}
+  :global(html[data-theme="dark"]) .site-utility-top {background:#222b33;border-color:#53606b;color:#edf2f6}
+  .site-utility-top:hover {transform:translateY(-2px)}
+  .site-utilities[hidden],.site-utilities [hidden] {display:none!important}
+  @media print {.site-utilities{display:none!important}}
+</style>

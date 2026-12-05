@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteFooter from '../SiteFooter.astro';
 import ResourceCard from './ResourceCard.astro';
-import { localeUrl, type Lang } from '../../lib/site';
+import { localeUrl, localizedPath, type Lang } from '../../lib/site';
 import { dictionary } from '../../lib/translation';
 import { getPublishedCollections, getPublishedResources, resourceCategories } from '../../lib/resources';
 
@@ -130,6 +130,7 @@ const itemListSchema = JSON.stringify({
       <div>
         <p class="rd-page-kicker">LICAT / CURATED DIGITAL RESOURCES</p>
         <h1 class="rd-page-title"><span>{uiCopy.pageTitle}</span><small>{uiCopy.pageSubtitle}</small></h1>
+        <a href={localizedPath(lang,'tools')}>{lang === 'en' ? 'Online tools' : '在线工具'} ↗</a>
       </div>
       <div>
         <label class="rd-search-panel" for="rd-search">

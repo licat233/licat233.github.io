@@ -16,11 +16,11 @@
 | NAV-001 | 公共导航、AI 子菜单、页脚链接 | 已实现 | `src/components/SiteHeader.astro`、`SiteFooter.astro`、`assets/site-nav.js` |
 | NAV-002 | 面包屑、所属栏目及返回入口 | 部分实现 | `src/layouts/BaseLayout.astro`、`src/layouts/Category.astro`；公共布局及部分项目已有，扩展前检查特殊页面 |
 | UI-001 | 浅色/深色模式、默认跟随系统、主题记忆 | 已实现 | `src/layouts/BaseLayout.astro`、`assets/site-nav.js` |
-| UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客已有 `src/components/BlogReadingTools.astro`，其他栏目按需复用 |
-| UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客 `src/components/blog/`；提示词 `src/client/prompt-library.js` |
+| UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客 `src/components/BlogReadingTools.astro`；公共非文章页面新增 `src/components/SiteUtilities.astro` 回到顶部，待验收 |
+| UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客、提示词已有；公共页面新增 `src/components/SiteUtilities.astro` 复制链接和支持设备上的原生分享，待验收 |
 | UI-004 | 图片放大、链接预览、标题锚点复制、打印友好 | 部分实现 | 博客 `src/scripts/blog-reading.ts`、`src/components/blog/ArticleFeedback.astro` |
 | UI-005 | 移动端快捷工具栏、公共返回操作、撤销、无结果建议 | 未实现 | 部分栏目有对应局部操作；按需扩展 |
-| UI-006 | 视频背景开关、减少动态效果、全站无障碍阅读偏好 | 待核实 | `src/layouts/BaseLayout.astro`、公共样式与各页面；已有部分无障碍标记 |
+| UI-006 | 视频背景开关、减少动态效果、全站无障碍阅读偏好 | 部分实现 | `src/layouts/BaseLayout.astro` 已尊重减少动态效果等系统设置；`src/components/SiteUtilities.astro` 新增动态背景开关及本地记忆，待验收；全站阅读偏好未完成 |
 | UI-007 | 图片下载、页面内搜索、全屏阅读 | 部分实现 | 博客已有专注模式；其他能力待核实、按需扩展 |
 | HOME-001 | 个人介绍、精选项目、Skills、提示词、博客、开发轨迹 | 已实现 | `src/components/home/`、`src/components/HomeSections.astro` |
 | HOME-002 | 图片优先、延迟加载背景视频及循环过渡 | 已实现 | `src/layouts/BaseLayout.astro` |
@@ -41,13 +41,13 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| SEARCH-001 | 全站全文搜索、分类结果、快捷命令面板（Ctrl/⌘+K） | 部分实现 | `src/components/SiteSearch.astro`、`src/scripts/site-search.ts`、`src/pages/[...locale]/site-search.json.ts`：公共导航入口、博客/提示词正文、项目/Skills/资源元数据；尚待构建及浏览器验收，独立项目局部导航未接入 |
+| SEARCH-001 | 全站全文搜索、分类结果、快捷命令面板（Ctrl/⌘+K） | 部分实现 | `src/components/SiteSearch.astro`、`src/scripts/site-search.ts`、`src/pages/[...locale]/site-search.json.ts`：公共导航入口、博客/提示词正文、项目/Skills/资源/在线工具元数据；尚待构建及浏览器验收，独立项目局部导航未接入 |
 | SEARCH-002 | 搜索历史、关键词高亮、无结果推荐 | 部分实现 | `src/scripts/site-search.ts` 已有本地历史、搜索高亮和空状态建议；尚待验收 |
 | SEARCH-003 | 键盘快捷操作 | 部分实现 | `src/scripts/site-search.ts` 新增 Ctrl/⌘+K、方向键、Enter、Esc；资源目录局部搜索改用 /，避免快捷键冲突，尚待验收 |
-| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | 博客 `src/lib/blog-reading.ts`、资源 `src/client/resources.js` 分别实现 |
-| USER-002 | 最近访问、阅读历史及继续阅读 | 部分实现 | 博客 `src/lib/blog-reading.ts`、`src/scripts/blog-reading.ts` |
-| USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 未实现 | 统一入口；复用已有主题/阅读设置 |
-| USER-004 | 个人数据导入、导出、清除 | 部分实现 | 资源已有 JSON 收藏导入导出，博客可清除历史；无统一管理 |
+| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`：复用博客收藏，补充普通页面收藏；个人空间聚合已有资源收藏，待验收 |
+| USER-002 | 最近访问、阅读历史及继续阅读 | 部分实现 | `src/lib/site-personal.ts` 聚合普通页面访问及现有博客阅读历史，待验收；博客续读仍复用原组件 |
+| USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 部分实现 | `src/pages/[...locale]/me/index.astro` 新增双语收藏、资源、历史集中入口，待验收；其他偏好和工具清单后续完善 |
+| USER-004 | 个人数据导入、导出、清除 | 部分实现 | 资源已有 JSON 导入导出；个人空间新增汇总导出和历史清除，待验收；统一导入未完成 |
 | USER-005 | 语言及布局偏好记忆 | 部分实现 | 主题和阅读偏好已有；语言路由与布局记忆待核实 |
 
 ## 博客 /blog/
@@ -113,17 +113,17 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 未实现 | /tools/ 候选 |
-| TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 未实现 | 按工具实际需求共用 |
+| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 部分实现 | 双语 `/tools/` 目录、名称搜索、分类与公共详情布局已编写；`src/lib/tool-catalog.ts`、`src/layouts/ToolLayout.astro`，待验收 |
+| TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 部分实现 | `src/scripts/tools.ts` 首批工具支持示例、清空、实时处理、复制及下载（按用途提供）；文件与批处理后续 |
 | TOOL-003 | 参数记忆、预设、非敏感配置分享、交换输入输出、统计、关联结果传递、本地处理标识 | 未实现 | 不建设独立工作流引擎 |
 | TOOL-AI-001 | Prompt Builder、变量填充、提示词对比 | 未实现 | 复用 PROMPT-003 |
 | TOOL-AI-002 | Token 计算、Custom Instructions 字符检测、上下文编辑 | 未实现 | Token 按具体模型说明 |
 | TOOL-AI-003 | JSON Schema 编辑、任务指令模板、Skill 编辑/检测/打包 | 未实现 | 复用 AGENT-003 |
-| TOOL-SEO-001 | SEO Title、Description 长度及像素估算、SERP 预览 | 未实现 | 合并为一个页面优化工具 |
-| TOOL-SEO-002 | Slug、UTM 链接生成 | 未实现 | |
+| TOOL-SEO-001 | SEO Title、Description 长度及像素估算、SERP 预览 | 部分实现 | `/tools/seo-preview/` 中英文字符区间、标题像素宽度估算及搜索摘要预览；待验收 |
+| TOOL-SEO-002 | Slug、UTM 链接生成 | 部分实现 | `/tools/utm-builder/` UTM 生成已编写，Slug 工具待开发 |
 | TOOL-SEO-003 | robots.txt、Sitemap、JSON-LD、OG、hreflang 生成 | 未实现 | 面向用户的工具；不重复 SEO-003 网站自身功能 |
 | TOOL-SEO-004 | 关键词去重/分类、产品 SEO 命名 | 未实现 | |
-| TOOL-DEV-001 | JSON 格式化/校验、JSON/YAML、JSON/CSV 转换 | 未实现 | |
+| TOOL-DEV-001 | JSON 格式化/校验、JSON/YAML、JSON/CSV 转换 | 部分实现 | `/tools/json-formatter/` JSON 格式化、压缩、校验已编写；其他转换待开发 |
 | TOOL-DEV-002 | Base64、URL 编解码、JWT 解析、Hash、UUID | 未实现 | JWT 仅本地解析 |
 | TOOL-DEV-003 | 正则、Cron、Unix 时间戳、文本/代码差异 | 未实现 | |
 | TOOL-DEV-004 | HTML/CSS/JS 实时预览、Mermaid、SVG 编辑预览与压缩 | 未实现 | |
@@ -139,7 +139,7 @@
 | TOOL-PDF-003 | PDF 压缩、文本提取 | 未实现 | 按实际能力评估 |
 | TOOL-FILE-001 | ZIP 打包/解压、文件重命名、文件大小计算 | 未实现 | |
 | TOOL-FILE-002 | Excel/CSV 转换与 CSV 预览 | 未实现 | |
-| TOOL-TEXT-001 | 字数统计、去重、排序、批量替换 | 未实现 | 共用文本工作台 |
+| TOOL-TEXT-001 | 字数统计、去重、排序、批量替换 | 部分实现 | `/tools/text-tools/` 字符/字数/行数统计、去重、排序、去空行；批量替换待开发 |
 | TOOL-TEXT-002 | Markdown 编辑预览、表格生成 | 未实现 | |
 | TOOL-OFFICE-001 | 二维码生成及识别 | 部分实现 | 博客已有二维码分享；独立工具待开发 |
 | TOOL-OFFICE-002 | 日期/工作日、单位换算、百分比、随机选择 | 未实现 | |

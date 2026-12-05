@@ -1,0 +1,72 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import { localePaths } from '../../../lib/locale-routes';
+import { tools, type Tool } from '../../../lib/tool-catalog';
+import { localizedPath, type Lang } from '../../../lib/site';
+export const getStaticPaths = () => localePaths().flatMap(({params,props}) => tools.map(tool => ({params:{...params,slug:tool.slug},props:{...props,tool}})));
+interface Props { lang: Lang; tool: Tool }
+const { lang, tool } = Astro.props;
+const en = lang === 'en', slug = tool.slug;
+const t = en ? {
+ input:'Input', output:'Result', copy:'Copy result', download:'Download', clear:'Clear', example:'Example',
+ format:'Format', minify:'Minify', dedupe:'Remove duplicate lines', sort:'Sort lines', blanks:'Remove blank lines',
+ title:'HTML title', description:'Meta description', language:'Content language', website:'Page URL', source:'Source',
+ medium:'Medium', campaign:'Campaign', term:'Term (optional)', content:'Content (optional)',
+ copied:'Copied', failed:'Could not copy', invalid:'Invalid input', valid:'Valid JSON', required:'Enter a URL, source, medium and campaign.',
+ short:'Below recommended range', good:'Within recommended range', long:'Above recommended range',
+ chars:'characters', han:'Han characters', words:'words', lines:'lines', pixels:'estimated title width',
+ privacy:'Processed locally in your browser. Your input is not uploaded.',
+ note:'Editorial ranges, not Google ranking rules. Search results may be rewritten or truncated.', guide:'Read the SEO/GEO guide'
+} : {
+ input:'输入内容', output:'处理结果', copy:'复制结果', download:'下载', clear:'清空', example:'示例',
+ format:'格式化', minify:'压缩', dedupe:'删除重复行', sort:'排序', blanks:'删除空行',
+ title:'HTML Title', description:'Meta Description', language:'内容语言', website:'网页 URL', source:'来源（utm_source）',
+ medium:'媒介（utm_medium）', campaign:'活动（utm_campaign）', term:'关键词（可选）', content:'广告内容（可选）',
+ copied:'已复制', failed:'复制失败', invalid:'输入有误', valid:'JSON 格式有效', required:'请填写 URL、来源、媒介与活动名称。',
+ short:'低于建议区间', good:'位于建议区间', long:'高于建议区间',
+ chars:'字符', han:'汉字', words:'非汉字单词', lines:'行', pixels:'标题预估像素宽度',
+ privacy:'数据在当前浏览器本地处理，不上传输入内容。',
+ note:'字符区间为编辑建议，并非 Google 排名门槛；实际搜索结果可能被截断或改写。', guide:'阅读 SEO/GEO 基础教程'
+};
+---
+<ToolLayout {lang} {tool} title={tool[lang].title} description={tool[lang].description}>
+  <div class="tools-form" data-tool={slug} data-labels={JSON.stringify(t)}>
+    {(slug === 'json-formatter' || slug === 'text-tools') && <>
+      <label>{t.input}<textarea data-input spellcheck="false"></textarea></label>
+      <div class="tools-actions">
+        <button type="button" data-action="example">{t.example}</button>
+        {slug === 'json-formatter' ? <><button type="button" data-action="format">{t.format}</button><button type="button" data-action="minify">{t.minify}</button></> : <><button type="button" data-action="dedupe">{t.dedupe}</button><button type="button" data-action="sort">{t.sort}</button><button type="button" data-action="blanks">{t.blanks}</button></>}
+        <button type="button" data-action="clear">{t.clear}</button>
+      </div>
+      <label>{t.output}<textarea readonly data-output spellcheck="false"></textarea></label>
+    </>}
+    {slug === 'utm-builder' && <>
+      <label>{t.website}<input type="url" data-url placeholder="https://example.com/" /></label>
+      <div class="tools-grid">
+        <label>{t.source}<input data-utm="source" placeholder="newsletter" /></label>
+        <label>{t.medium}<input data-utm="medium" placeholder="email" /></label>
+        <label>{t.campaign}<input data-utm="campaign" placeholder="winter_sale" /></label>
+        <label>{t.term}<input data-utm="term" /></label>
+        <label>{t.content}<input data-utm="content" /></label>
+      </div>
+      <div class="tools-actions"><button type="button" data-action="example">{t.example}</button><button type="button" data-action="clear">{t.clear}</button></div>
+      <label>{t.output}<textarea readonly data-output></textarea></label>
+    </>}
+    {slug === 'seo-preview' && <>
+      <label>{t.language}<select data-content-lang><option value="zh" selected={!en}>中文</option><option value="en" selected={en}>English</option></select></label>
+      <label>{t.website}<input data-preview-url placeholder="https://example.com/" /></label>
+      <label>{t.title}<input data-title /><small data-title-count></small></label>
+      <label>{t.description}<textarea data-description></textarea><small data-description-count></small></label>
+      <div class="tools-serp"><small data-serp-url></small><strong data-serp-title></strong><p data-serp-description></p></div>
+      <p class="tools-status">{t.note} <a href={localizedPath(lang,'blog','website-seo-geo-basics')}>{t.guide} ↗</a></p>
+      <div class="tools-actions"><button type="button" data-action="example">{t.example}</button><button type="button" data-action="clear">{t.clear}</button></div>
+    </>}
+    {slug !== 'seo-preview' && <div class="tools-actions"><button type="button" data-action="copy">{t.copy}</button><button type="button" data-action="download">{t.download}</button></div>}
+    <p class="tools-status" data-status role="status"></p>
+    <p class="tools-privacy">{t.privacy}</p>
+  </div>
+</ToolLayout>
+<script>
+  import { initTool } from '../../../scripts/tools';
+  initTool();
+</script>

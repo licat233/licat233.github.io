@@ -1,0 +1,44 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { localizedPath, type Lang } from '../lib/site';
+import type { Tool } from '../lib/tool-catalog';
+interface Props { lang: Lang; title: string; description: string; tool?: Tool }
+const { lang, title, description, tool } = Astro.props;
+const parts = tool ? ['tools', tool.slug] : ['tools'];
+---
+<BaseLayout {lang} active="resources" {title} {description} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
+  <main class="tools-main">
+    {tool && <a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a>}
+    <h1>{title}</h1><p class="tools-lead">{description}</p>
+    <slot />
+  </main>
+</BaseLayout>
+<style is:global>
+.tools-main{width:min(980px,calc(100% - 40px));margin:40px auto 80px;color:inherit}
+.tools-main h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}
+.tools-lead{font-size:16px;line-height:1.6;opacity:.8;margin:0 0 26px}
+.tools-back{font-size:13px;color:inherit;text-decoration:none;opacity:.8}
+.tools-main button,.tools-main select,.tools-main input,.tools-main textarea{font:inherit;color:inherit}
+.tools-main input,.tools-main select,.tools-main textarea{box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 24%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);border-radius:9px;padding:10px 12px;min-width:0;width:100%}
+.tools-main textarea{min-height:150px;resize:vertical}
+.tools-main button{border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:9px;background:color-mix(in srgb,currentColor 6%,transparent);padding:9px 13px;cursor:pointer}
+.tools-main button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.tools-main label{display:grid;gap:7px;font-size:14px}
+.tools-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tools-form{display:grid;gap:14px;max-width:760px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tools-card{padding:20px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;text-decoration:none}
+.tools-card:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.tools-card h2{font-size:18px;margin:7px 0}
+.tools-card p{font-size:14px;line-height:1.5;opacity:.8;margin:0}
+.tools-category{font-size:12px;opacity:.7}
+.tools-main [hidden]{display:none!important}
+.tools-result{display:grid;gap:10px;margin-top:12px}
+.tools-status{font-size:13px;min-height:1.5em;margin:0}
+.tools-privacy{font-size:12px;opacity:.7;margin-top:20px}
+.tools-serp{background:#fff;color:#202124;border-radius:12px;padding:18px;max-width:620px;border:1px solid #dadce0;overflow-wrap:anywhere}
+.tools-serp small{display:block;color:#4d5156;margin-bottom:6px}
+.tools-serp strong{display:block;font-size:20px;font-weight:400;color:#1a0dab;margin-bottom:7px}
+.tools-serp p{font-size:14px;line-height:1.55;margin:0}
+@media(max-width:600px){.tools-main{margin-top:25px}.tools-grid{grid-template-columns:1fr}}
+</style>

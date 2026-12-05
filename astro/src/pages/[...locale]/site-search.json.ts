@@ -7,6 +7,7 @@ import { getBlogPosts, getPostUrl, getCategoryLabel, getTagLabel } from '../../l
 import { getProjects, getSkills } from '../../lib/catalog';
 import { getPublishedResources } from '../../lib/resources';
 import prompts from '../../data/prompts.json';
+import { tools } from '../../lib/tool-catalog';
 
 export const getStaticPaths = localePaths;
 const clean = (value: string) => value.replace(/<!--[\s\S]*?-->/g, ' ')
@@ -30,6 +31,8 @@ export const GET: APIRoute = async ({ props }) => {
       url: getPostUrl(post), body: clean([getCategoryLabel(post.data.category, lang), ...post.data.tags.map(tag => getTagLabel(tag, lang)), post.body ?? ''].join(' ')),
     })),
     ...promptEntries,
+    ...tools.map(tool => ({ type: 'tool', title: tool[lang].title, description: tool[lang].description,
+      url: localizedPath(lang, 'tools', tool.slug), body: tool.category })),
     ...projects.map(project => ({
       type: 'project', title: project.name, description: en ? project.en_description : project.zh_description,
       url: en ? project.en_url : project.zh_url, body: (project.featured_tags ?? []).join(' '),

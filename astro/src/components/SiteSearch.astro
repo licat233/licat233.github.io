@@ -6,17 +6,17 @@ const en = lang === 'en';
 const t = en ? {
   open: 'Search website', title: 'Search Licat', placeholder: 'Search articles, prompts, projects…',
   close: 'Close', all: 'All', blog: 'Articles', prompt: 'Prompts', project: 'Projects', skill: 'Skills',
-  resource: 'Resources', page: 'Pages', recent: 'Recent searches', clear: 'Clear', quick: 'Quick links',
+  resource: 'Resources', tool: 'Tools', page: 'Pages', recent: 'Recent searches', clear: 'Clear', quick: 'Quick links',
   empty: 'No results. Try a different keyword or category.', loading: 'Searching…',
   error: 'Search is unavailable. Try again.', count: 'results', keys: '↑ ↓ Navigate · Enter Open · Esc Close',
 } : {
   open: '搜索网站', title: '搜索 Licat', placeholder: '搜索文章、提示词、项目…',
   close: '关闭', all: '全部', blog: '文章', prompt: '提示词', project: '项目', skill: 'Skills',
-  resource: '资源', page: '页面', recent: '最近搜索', clear: '清除', quick: '快捷入口',
+  resource: '资源', tool: '工具', page: '页面', recent: '最近搜索', clear: '清除', quick: '快捷入口',
   empty: '没有找到结果，试试其他关键词或分类。', loading: '搜索中…',
   error: '暂时无法搜索，请重试。', count: '条结果', keys: '↑ ↓ 选择 · Enter 打开 · Esc 关闭',
 };
-const types = ['all','blog','prompt','project','skill','resource','page'] as const;
+const types = ['all','blog','prompt','project','skill','resource','tool','page'] as const;
 const shortcuts = [
   { title: en ? 'Home' : '首页', url: localeUrl(lang, 'home') },
   { title: t.blog, url: localeUrl(lang, 'blog') },
@@ -24,6 +24,8 @@ const shortcuts = [
   { title: t.skill, url: localeUrl(lang, 'skills') },
   { title: t.project, url: localeUrl(lang, 'projects') },
   { title: t.resource, url: localeUrl(lang, 'resources') },
+  { title: en ? 'Online tools' : '在线工具', url: localizedPath(lang, 'tools') },
+  { title: en ? 'My space' : '我的空间', url: localizedPath(lang, 'me') },
 ];
 ---
 <div class="site-search" data-site-search data-index={localizedPath(lang, 'site-search.json').replace(/\/$/, '')} data-labels={JSON.stringify(t)}>
