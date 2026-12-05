@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { dictionaries, type Lang } from './translation';
 export type { Lang } from './translation';
 
-export type NavKey = 'home' | 'projects' | 'ai' | 'skills' | 'blog' | 'resources' | 'prompts' | 'me';
+export type NavKey = 'home' | 'projects' | 'ai' | 'skills' | 'blog' | 'resources' | 'prompts' | 'me' | 'tools';
 export const origin = 'https://licat.xyz';
 
 // Astro's configured i18n router owns all Astro page paths. Keep this

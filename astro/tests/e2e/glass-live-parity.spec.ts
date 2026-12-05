@@ -77,6 +77,9 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
    });
    const usefulHeightOffset=(c.url==='/'||c.url==='/en/')
      ? await usefulOffset(page)-await usefulOffset(live):0;
+   // The home directory now includes a direct tools link; allow its actual wrapped height.
+   const homeNavHeight=async(p:typeof page)=>p.locator('.home-section-nav').evaluate(el=>Math.round(el.getBoundingClientRect().height));
+   const homeNavOffset=(c.url==='/'||c.url==='/en/')?await homeNavHeight(page)-await homeNavHeight(live):0;
    for(const selector of c.items){
      const reference=(old as any)[selector],after=(cur as any)[selector];
      if(reference.missing||after.missing){errors.push(c.url+': missing '+selector);continue}
@@ -86,6 +89,7 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
       const expected=reference[dim]+
        (dim==='top'&&selector==='.site-section-card'?breadcrumbOffset:0)+
        (dim==='top'&&followsHomepageProjects?projectHeightOffset:0)+
+       (dim==='top'&&['#projects .project','#skills .skill-card','.phase-glass','.principle','.site-footer'].includes(selector)?homeNavOffset:0)+
        (dim==='top'&&['.phase-glass','.principle','.site-footer'].includes(selector)?usefulHeightOffset:0);
       if(Math.abs(expected-after[dim])>5)
        errors.push(c.url+': layout drift '+selector+' '+dim+' expected='+expected+' new='+after[dim]);

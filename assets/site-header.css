@@ -331,7 +331,9 @@
  .site-header .brand img{width:2.125rem;height:2.125rem}
  .site-header .nav-links{margin-top:.125rem;padding-inline:.1875rem;gap:.125rem;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding-inline:34%}
  .site-header .nav-links:has(.nav-submenu-trigger[aria-expanded="true"]){overflow:visible}
- .site-header .nav-pill{padding:.5rem .5rem;font-size:.75rem}
+ .site-header .nav-pill{padding:.5rem .375rem;font-size:.75rem;white-space:nowrap}
+ .site-header .nav-pill > span:first-child{display:none}
+ .site-header .nav-submenu-trigger{width:1.375rem}
  .site-header .theme-toggle{width:2.375rem;height:2.375rem;flex-basis:2.375rem}
  .site-header .theme-toggle-track,.site-header .theme-icon{width:1.0625rem;height:1.0625rem}
  .site-header .github-cta span,.site-header .github-mark{display:none}
