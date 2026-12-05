@@ -67,7 +67,7 @@ test('floating toolbar uses a narrow icon rail with accessible tool names',async
     const expanded=await toggle.boundingBox();
     expect(Math.abs(expanded!.y-before!.y)).toBeLessThan(2);
     expect(Math.abs(expanded!.x-before!.x)).toBeLessThan(2);
-    expect(Math.abs(expanded!.y+expanded!.height/2-425)).toBeLessThan(3);
+    expect(Math.abs(expanded!.y+expanded!.height/2-850*2/3)).toBeLessThan(3);
     await expect(root.locator('[data-utility-save]')).toHaveAttribute('aria-label','收藏页面');
     await expect(root.locator('.floating-trigger-close')).toBeVisible();
     await toggle.click();
