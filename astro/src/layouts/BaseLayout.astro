@@ -48,7 +48,7 @@ const {
   includeLensFilter = true,
   ogType = 'website',
 } = Astro.props;
-const defaultStyles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1'];
+const defaultStyles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bg20261205'];
 const styles = Astro.props.styles ?? defaultStyles;
 const deferredStyles = Astro.props.deferredStyles ?? [];
 const alternateZh = Astro.props.alternateZh !== undefined
@@ -173,8 +173,8 @@ if (Astro.currentLocale !== lang) {
   <link rel="icon" href={projectFavicon || "/assets/licat-logo.svg"} type={projectFavicon?.endsWith(".ico") ? "image/x-icon" : "image/svg+xml"} />
   <link rel="alternate icon" href="/favicon.ico" />
   <script is:inline>(()=>{try{const t=localStorage.getItem('licat-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(_){document.documentElement.dataset.theme='light'}})();</script>
-  {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-mobile.webp" media="(max-width: 760px)" fetchpriority="high" />}
-  {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero.webp" media="(min-width: 761px)" fetchpriority="high" />}
+  {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-background-image-20261205-mobile.webp" media="(max-width: 760px)" fetchpriority="high" />}
+  {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-background-image-20261205.webp" media="(min-width: 761px)" fetchpriority="high" />}
   {styles.map(href => <link rel="stylesheet" href={href} />)}
   {deferredStyles.map(href => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
   {deferredStyles.map(href => <noscript><link rel="stylesheet" href={href} /></noscript>)}

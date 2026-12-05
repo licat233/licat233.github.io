@@ -74,7 +74,7 @@ const cardProps = (item: (typeof resources)[number]) => ({
 const directoryResources = [...resources].sort((a, b) =>
   Number(b.featured) - Number(a.featured) || a.name[locale].localeCompare(b.name[locale]));
 const canonical = localeUrl(lang, 'resources');
-const styles = ['/assets/bundle-resources.css?v=20261110-render-perf1'];
+const styles = ['/assets/bundle-resources.css?v=20261110-render-perf1-bg20261205'];
 const publicCatalogue = resources.map(item => ({
   id: item.id, slug: item.slug, name: item.name, aliases: item.aliases,
   description: item.description, url: item.url, category: item.category,
