@@ -4,7 +4,8 @@ interface Props { id:string; label:string; items:{label:string;text:string}[] }
 const {id,label,items}=Astro.props;
 ---
 <div class="licat-tabs" data-licat-tabs>
-  <div class="licat-tab-list" role="tablist" aria-label={label}>
+  <div class="licat-tab-list" role="tablist" aria-label={label} style={'--tab-count:'+items.length+';--tab-index:0'}>
+    <span class="licat-tab-indicator" aria-hidden="true"></span>
     {items.map((item,i)=><button type="button" role="tab" id={id+'-tab-'+i} aria-controls={id+'-panel-'+i} aria-selected={String(i===0)} tabindex={i===0?0:-1}>{item.label}</button>)}
   </div>
   {items.map((item,i)=><div role="tabpanel" id={id+'-panel-'+i} aria-labelledby={id+'-tab-'+i} tabindex="0" hidden={i!==0}>{item.text}</div>)}
@@ -12,7 +13,9 @@ const {id,label,items}=Astro.props;
 <script>
   for(const root of document.querySelectorAll<HTMLElement>('[data-licat-tabs]')){
     const tabs=Array.from(root.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const list=root.querySelector<HTMLElement>('.licat-tab-list');
     function select(index:number,focus=false){
+      list?.style.setProperty('--tab-index',String(index));
       tabs.forEach((tab,i)=>{
         tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;
         const panel=document.getElementById(tab.getAttribute('aria-controls')||'');
