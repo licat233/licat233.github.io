@@ -7,8 +7,8 @@ const {id,label,items}=Astro.props;
 ---
 <div class="licat-menu">
   <Button variant="glass" popovertarget={id} class="licat-menu-trigger">{label}<span class="licat-menu-chevron" aria-hidden="true"></span></Button>
-  <GlassSurface as="div" material="thick" class="licat-menu-popover" {id} popover="auto">
-    <nav class="licat-menu-items" aria-label={label}>{items.map(item=><a href={item.href}>{item.label}<span aria-hidden="true">↗</span></a>)}</nav>
+  <GlassSurface as="div" material="regular" class="licat-menu-popover" {id} popover="auto">
+    <nav class="licat-menu-items" aria-label={label}>{items.map(item=><a href={item.href}>{item.label}<span class="licat-menu-item-chevron" aria-hidden="true"></span></a>)}</nav>
   </GlassSurface>
 </div>
 <script>
