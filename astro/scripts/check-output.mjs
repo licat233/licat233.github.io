@@ -494,7 +494,7 @@ const articleHeadingIds = [...tocArticle.matchAll(/<h[23]\b[^>]*id="([^"]+)"/g)]
 const tocHeadingIds = new Set([...tocArticle.matchAll(/data-blog-toc-link="([^"]+)"/g)].map(match => match[1]));
 assert(articleHeadingIds.length > 1, 'TOC fixture needs multiple H2/H3 headings');
 assert(articleHeadingIds.every(id => tocHeadingIds.has(id)), 'Blog TOC does not cover every H2/H3 heading');
-assert(tocArticle.includes('class="blog-toc-desktop"') && tocArticle.includes('class="blog-toc-mobile"'),
+assert(/class="[^"]*\bblog-toc-desktop\b[^"]*"/.test(tocArticle) && tocArticle.includes('class="blog-toc-mobile"'),
   'Blog TOC must render desktop and mobile navigation');
 const tocToggleCount = [...tocArticle.matchAll(/data-blog-toc-toggle="([^"]+)"/g)].length;
 const collapsedChildListCount = [...tocArticle.matchAll(/<ol\b(?=[^>]*class="blog-toc-children")(?=[^>]*hidden)[^>]*>/g)].length;

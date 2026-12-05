@@ -213,12 +213,12 @@ test.describe('Resources compact bookmark directory', () => {
     expect(maxConcurrentFaviconRequests).toBeLessThanOrEqual(6);
 
     await expect(firstCard).toHaveClass(/is-near-viewport/);
-    await expect(firstCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(12px) saturate(1.3)');
+    await expect(firstCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(8px) saturate(1.42) brightness(1.055)');
     await expect(lastCard).not.toHaveClass(/is-near-viewport/);
     await expect(lastCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'none');
     await lastCard.scrollIntoViewIfNeeded();
     await expect(lastCard).toHaveClass(/is-near-viewport/);
-    await expect(lastCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(12px) saturate(1.3)');
+    await expect(lastCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(8px) saturate(1.42) brightness(1.055)');
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(lastCard).not.toHaveClass(/is-near-viewport/);
 

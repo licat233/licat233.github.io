@@ -8,7 +8,7 @@ const en=lang==='en';
 const t=dictionary(lang).homeSkills;
 const skills=await getSkills();
 const github='https://github.com/licat233/licat233.github.io';
-import GlassSurface from '../GlassSurface.astro';
+import Card from '../ui/Card.astro';
 ---
 <section class="section skills-section" id="skills" aria-labelledby="skills-heading">
   <div class="shell">
@@ -18,9 +18,9 @@ import GlassSurface from '../GlassSurface.astro';
     </div>
     <div class="skills-grid">
       {skills.map((skill,i) => (
-        <GlassSurface as="article" class="skill-card" material="regular">
-          
-          <div class="skill-card-content">
+        <Card as="article" class="skill-card" material="regular" contentClass="skill-card-content">
+
+
             <div class="skill-card-top"><span class="skill-index">{String(i+1).padStart(2,'0')}</span><span class="skill-domain">{en?skill.featured_en_domain:skill.featured_zh_domain}</span></div>
             <h3>{skill.name}</h3>
             <p class="skill-summary">{en?skill.featured_en_summary:skill.featured_zh_summary}</p>
@@ -31,8 +31,7 @@ import GlassSurface from '../GlassSurface.astro';
               <a class="skill-link" href={localizedPath(lang,'skills',skill.name)}>{t.read} <span aria-hidden="true">↗</span></a>
               <a class="skill-source" href={github+'/tree/main'+skill.source.replace(/\/SKILL\.md$/,'')} target="_blank" rel="noopener noreferrer">{t.browse} <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-        </GlassSurface>
+        </Card>
       ))}
     </div>
     <a class="skills-directory-link" href={github+'/tree/main/skills'} target="_blank" rel="noopener noreferrer">{t.browseAll} <span aria-hidden="true">↗</span></a>

@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import GlassSurface from '../GlassSurface.astro';
+import Card from '../ui/Card.astro';
 import { blogSlug, localizedPath, type Lang } from '../../lib/site';
 import { dictionary } from '../../lib/translation';
 
@@ -41,7 +41,7 @@ const featured = posts[0];
 
       <div class={posts.length === 1 ? 'home-blog-grid is-solo' : 'home-blog-grid'}>
         {featured && (
-          <GlassSurface as="a" class="home-blog-feature" material="bare"
+          <Card as="a" class="home-blog-feature" size="panel" material="regular" contentClass="home-blog-feature-layout"
             href={articleHref(featured)}>
             <div class="home-blog-feature__top">
               <span class="home-blog-label">{t.blogLatest}</span>
@@ -53,13 +53,13 @@ const featured = posts[0];
               {featured.data.description && <p>{featured.data.description}</p>}
             </div>
             <span class="home-blog-read">{t.blogRead}<span aria-hidden="true">↗</span></span>
-          </GlassSurface>
+          </Card>
         )}
 
         {posts.length > 1 && (
           <div class="home-blog-list">
             {posts.slice(1).map((post, index) => (
-              <a class="home-blog-item" href={articleHref(post)}>
+              <Card as="a" class="home-blog-item" contentClass="home-blog-item-layout" href={articleHref(post)}>
                 <div class="home-blog-item__meta">
                   <span>{String(index + 2).padStart(2, '0')}</span>
                   <time datetime={formatDateValue(post.data.date)}>{formatDate(post.data.date)}</time>
@@ -67,7 +67,7 @@ const featured = posts[0];
                 <h3>{post.data.title}</h3>
                 {post.data.description && <p>{post.data.description}</p>}
                 <span class="home-blog-item__arrow" aria-hidden="true">↗</span>
-              </a>
+              </Card>
             ))}
           </div>
         )}

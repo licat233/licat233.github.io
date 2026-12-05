@@ -10,8 +10,8 @@
   padding:clamp(1.375rem,2.7vw,2.125rem);border-radius:var(--radius-card);overflow:hidden;
   transition:translate .36s cubic-bezier(.16,1,.3,1),box-shadow .36s ease,border-color .36s ease;
 }
-.skill-card > .lg-glass-filter {-webkit-backdrop-filter:blur(10px) saturate(135%);backdrop-filter:blur(10px) saturate(135%)}
-.skill-card > .lg-glass-overlay {background:linear-gradient(140deg,rgba(255,255,255,.24),transparent 56%),var(--lg-demo-overlay)}
+.skill-card:not(.licat-card) > .lg-glass-filter {-webkit-backdrop-filter:blur(10px) saturate(135%);backdrop-filter:blur(10px) saturate(135%)}
+.skill-card:not(.licat-card) > .lg-glass-overlay {background:linear-gradient(140deg,rgba(255,255,255,.24),transparent 56%),var(--lg-demo-overlay)}
 .skill-card > .skill-card-content {position:relative;z-index:3;display:flex;flex-direction:column;flex:1;min-width:0}
 .skill-card-top {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem}
 .skill-index {color:var(--text-2);font-size:1.0625rem;font-weight:740;font-variant-numeric:tabular-nums}
@@ -39,10 +39,10 @@
 .skills-directory-link {display:inline-flex;gap:.75rem;align-items:center;margin-top:1.625rem;padding-block:.375rem;color:var(--text-2);font-size:.8125rem;font-weight:700;text-underline-offset:.25rem}
 .skills-directory-link:hover,.skills-directory-link:focus-visible {text-decoration:underline}
 @media (hover:hover) and (pointer:fine) {
-  .skill-card:hover {translate:0 -.3125rem;border-color:rgba(255,255,255,.88);box-shadow:0 17px 36px var(--lg-demo-depth),inset 0 1px 0 var(--lg-demo-rim)}
+  .skill-card:not(.licat-card):hover {translate:0 -.3125rem;border-color:rgba(255,255,255,.88);box-shadow:0 17px 36px var(--lg-demo-depth),inset 0 1px 0 var(--lg-demo-rim)}
   .skill-link:hover {transform:translateY(-1px)}
 }
-:root[data-theme="dark"] .skill-card > .lg-glass-overlay {background:linear-gradient(140deg,rgba(218,242,252,.065),transparent 60%),var(--lg-demo-overlay)}
+:root[data-theme="dark"] .skill-card:not(.licat-card) > .lg-glass-overlay {background:linear-gradient(140deg,rgba(218,242,252,.065),transparent 60%),var(--lg-demo-overlay)}
 :root[data-theme="dark"] .skill-index {color:#e3edf1}
 :root[data-theme="dark"] .skill-domain {color:#b8c8d0}
 :root[data-theme="dark"] .skill-summary {color:#cbd8de}
@@ -56,19 +56,19 @@
 @media (max-width:760px) {
   .skills-grid {grid-template-columns:1fr;gap:1rem}
   .skill-card {min-height:0;padding:1.5rem}
-  .skill-card > .lg-glass-filter {-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(249,252,255,.65)}
-  :root[data-theme="dark"] .skill-card > .lg-glass-filter {background:rgba(27,39,48,.67)}
+  .skill-card:not(.licat-card) > .lg-glass-filter {-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(249,252,255,.65)}
+  :root[data-theme="dark"] .skill-card:not(.licat-card) > .lg-glass-filter {background:rgba(27,39,48,.67)}
   .skill-link {-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
-  .skill-card > .lg-glass-filter {-webkit-backdrop-filter:none;backdrop-filter:none}
-  .skill-card > .lg-glass-overlay {background:#f5f9fc}
-  :root[data-theme="dark"] .skill-card > .lg-glass-overlay {background:#202d35}
+  .skill-card:not(.licat-card) > .lg-glass-filter {-webkit-backdrop-filter:none;backdrop-filter:none}
+  .skill-card:not(.licat-card) > .lg-glass-overlay {background:#f5f9fc}
+  :root[data-theme="dark"] .skill-card:not(.licat-card) > .lg-glass-overlay {background:#202d35}
   .skill-link {-webkit-backdrop-filter:none;backdrop-filter:none;background:#eff7fa}
   :root[data-theme="dark"] .skill-link {background:#2b3f49}
 }
 @media (forced-colors:active) {
-  .skill-card > .lg-glass-filter,.skill-card > .lg-glass-overlay,.skill-card > .lg-glass-specular {display:none}
+  .skill-card:not(.licat-card) > .lg-glass-filter,.skill-card:not(.licat-card) > .lg-glass-overlay,.skill-card:not(.licat-card) > .lg-glass-specular {display:none}
   .skill-card,.skill-link {background:Canvas;border-color:CanvasText;box-shadow:none}
   .skill-domain,.skill-summary,.skill-usage h4,.skill-usage li,.skill-index,.skill-link,.skill-source {color:CanvasText}
   .skill-usage li::before {background:CanvasText}
@@ -77,3 +77,5 @@
   .skill-card,.skill-link {transition:none}
   .skill-card:hover,.skill-link:hover {transform:none}
 }
+
+.skill-card.licat-card{display:flex;flex-direction:column}.skill-card.licat-card > .skill-card-content{height:100%}

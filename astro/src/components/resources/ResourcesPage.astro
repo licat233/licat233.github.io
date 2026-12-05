@@ -140,7 +140,7 @@ const itemListSchema = JSON.stringify({
       </div>
     </section>
 
-    <section class="rd-quick" aria-label={lang === 'en' ? 'Quick paths' : '快速入口'}>
+    <Card as="section" material="ultra-thin" size="compact" class="rd-quick" contentClass="rd-quick-content" aria-label={lang === 'en' ? 'Quick paths' : '快速入口'}>
       <div class="rd-quick-label">
         <div class="rd-quick-title"><strong>{uiCopy.quickTitle}</strong><span>{uiCopy.quickNote}</span></div>
         <div class="rd-quick-actions">
@@ -149,10 +149,10 @@ const itemListSchema = JSON.stringify({
         </div>
       </div>
       <div class="rd-quick-list" id="rd-quick-list"></div>
-    </section>
+    </Card>
 
     <div class="rd-workspace">
-      <aside class="rd-sidebar" aria-label={lang === 'en' ? 'Resource categories' : '资源分类'}>
+      <Card as="aside" material="ultra-thin" size="compact" class="rd-sidebar" contentClass="rd-sidebar-content" aria-label={lang === 'en' ? 'Resource categories' : '资源分类'}>
         <p class="rd-side-label">{uiCopy.browseLabel}</p>
         <nav id="rd-category-nav"></nav>
         <div class="rd-side-divider"></div>
@@ -173,7 +173,7 @@ const itemListSchema = JSON.stringify({
           <Button variant="quiet" id="rd-import-trigger" type="button">{uiCopy.import}</Button>
           <input id="rd-import-file" type="file" accept="application/json,text/html,.json,.html,.htm" hidden />
         </div>
-      </aside>
+      </Card>
 
       <section class="rd-content">
         <div class="rd-content-head">
@@ -196,7 +196,7 @@ const itemListSchema = JSON.stringify({
         <div class="rd-results-grid" id="rd-results" aria-live="polite">
           {directoryResources.map((item, index) => <ResourceCard {...cardProps(item)} isInitiallyNearViewport={index < 15} />)}
         </div>
-        <div class="rd-collections" id="rd-collections" hidden></div>
+        <div class="rd-collections" id="rd-collections" hidden>{collections.map((collection,index)=><Card as="button" type="button" size="compact" class="rd-collection" data-collection={collection.slug}><small>{String(index+1).padStart(2,'0')} / {collection.resourceIds.filter(id=>resources.some(item=>item.id===id)).length} {uiCopy.resultSuffix}</small><strong>{collection.name[locale]}</strong><span class="rd-collection-description">{collection.description[locale]}</span><span>{lang==='en'?'Explore collection ↗':'查看合集 ↗'}</span></Card>)}</div>
         <div class="rd-empty" id="rd-empty" hidden><strong>{uiCopy.noResults}</strong><p>{uiCopy.noResultsHelp}</p></div>
       </section>
     </div>

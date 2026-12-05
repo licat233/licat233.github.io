@@ -31,7 +31,7 @@ const description = en ? 'Practical utilities for everyday tasks. Run them direc
     </div>
     <p class="tool-library-count" data-tools-count role="status">{tools.length} {en?'tools':'款工具'}</p>
     <div class="tools-grid" data-tool-grid>
-      {tools.map(tool=><div class="tool-library-item" data-tool-item><Card as="a" class="tools-card" backdropBlur={false} data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><Badge>{categories[tool.category]}</Badge><h2 class="licat-card-title">{tool[lang].title} ↗</h2><p class="licat-card-description">{tool[lang].description}</p></Card><BookmarkAction {lang} url={localizedPath(lang,'tools',tool.slug)} title={tool[lang].title} compact/></div>)}
+      {tools.map(tool=><div class="tool-library-item" data-tool-item><Card as="a" class="tools-card" data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><Badge>{categories[tool.category]}</Badge><h2 class="licat-card-title">{tool[lang].title} ↗</h2><p class="licat-card-description">{tool[lang].description}</p></Card><BookmarkAction {lang} url={localizedPath(lang,'tools',tool.slug)} title={tool[lang].title} compact/></div>)}
     </div>
     <div class="tool-library-empty" data-tools-empty hidden><p data-tools-empty-message></p><Button variant="quiet" data-tool-reset>{en?'Show all tools':'查看全部工具'}</Button></div>
   </div>
