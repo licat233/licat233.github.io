@@ -643,9 +643,10 @@ for(const route of ['index.html','en/index.html']){
  assert(count===skillSources.length,
   'Skills catalogue/visible card count drift: '+route+' ('+count+'/'+skillSources.length+')');
 }
-const githubSVG=await source('src/components/SiteHeader.astro');
-assert(githubSVG.includes('M12 .297a12 12 0 0 0-3.793'),
- 'Known valid GitHub SVG path must be used');
-assert(!githubSVG.includes('7.75-10.76C23.25'),
- 'Previously broken GitHub SVG path has reappeared');
-console.log('ASTRO_CONSOLE_ERRORS_GUARD_PASS: valid GitHub icon; '+skillSources.length+' build-time Skills; no browser REST dependency');
+const headerSource=await source('src/components/SiteHeader.astro');
+const footerSource=await source('src/components/SiteFooter.astro');
+assert(!headerSource.includes('class="github-cta"') && !headerSource.includes('https://github.com/licat233'),
+ 'GitHub account link must not occupy the main navigation');
+assert(footerSource.includes('href="https://github.com/licat233"'),
+ 'GitHub account link must remain available in the footer');
+console.log('ASTRO_CONSOLE_ERRORS_GUARD_PASS: compact header; '+skillSources.length+' build-time Skills; no browser REST dependency');
