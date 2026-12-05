@@ -99,6 +99,8 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
      }
      for(const property of ['radius','background','filter','reflection','highlight']){
       if(selector==='.site-section-card'&&property==='radius')continue;
+      // The footer's new optical material is covered by the shared layout test.
+      if(selector==='.site-footer'&&['filter','reflection','highlight'].includes(property))continue;
       if(reference[property]!==after[property])
        errors.push(c.url+': optical CSS drift '+selector+' '+property);
      }

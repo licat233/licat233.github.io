@@ -17,10 +17,14 @@ test('standard pages share clear breadcrumbs, aligned content and footer in both
       for (const theme of ['light','dark']) {
         await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
         const fg=await footer.locator('.footer-note').evaluate(el=>getComputedStyle(el).color);
-        const bg=await footer.locator('.lg-glass-overlay').evaluate(el=>getComputedStyle(el).backgroundColor);
+        const material=await footer.locator('.lg-glass-overlay').evaluate(el=>({color:getComputedStyle(el).backgroundColor,reflection:getComputedStyle(el).backgroundImage}));
+        const bg=material.color;
+        expect(material.reflection).toContain('linear-gradient');
         const luminance=(channels:number[])=>channels.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
         const rgb=(s:string)=>s.match(/[\d.]+/g)!.map(Number);
         const b=rgb(bg), a=b[3]??1;
+        expect(a).toBeLessThan(.75);
+        expect(a).toBeGreaterThan(.5);
         // Worst-case black behind light glass; white behind dark glass.
         const back=b.slice(0,3).map(v=>v*a+(theme==='dark'?255:0)*(1-a));
         const l=[luminance(rgb(fg)),luminance(back)].sort((a,b)=>b-a);
