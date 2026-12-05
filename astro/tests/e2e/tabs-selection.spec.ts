@@ -12,9 +12,14 @@ test('tabs use the navigation selection glass and sliding motion',async({page})=
     return {header:read(document.querySelector('.site-header .nav-indicator')!),tab:read(document.querySelector('.licat-tab-indicator')!),ink:getComputedStyle(document.querySelector('.licat-tab-list [aria-selected=true]')!).color,headerInk:getComputedStyle(document.querySelector('.site-header .nav-pill.active')!).color};
    });
    expect(styles.tab).toEqual(styles.header);expect(styles.ink).toEqual(styles.headerInk);
+   await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()});
+   const card=page.locator('#navigation .licat-card:has(.licat-tab-list)');
+   const border=await card.evaluate(e=>getComputedStyle(e).borderColor);
    await tabs.first().click();await tabs.last().click();await expect(tabs.last()).toHaveAttribute('aria-selected','true');
+   await expect(card).toHaveCSS('border-color',border);
    await expect.poll(async()=>{const a=await indicator.boundingBox(),b=await tabs.last().boundingBox();return a&&b?Math.max(Math.abs(a.x-b.x),Math.abs(a.width-b.width)):99}).toBeLessThan(2);
    await tabs.last().press('Home');await expect(tabs.first()).toHaveAttribute('aria-selected','true');
+   await expect(tabs.first()).toHaveCSS('outline-style','solid');await expect(card).toHaveCSS('border-color',border);
    await expect.poll(async()=>{const a=await indicator.boundingBox(),b=await tabs.first().boundingBox();return a&&b?Math.abs(a.x-b.x):99}).toBeLessThan(2);
   }
  }

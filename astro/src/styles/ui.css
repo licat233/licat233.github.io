@@ -202,7 +202,7 @@
 @media(max-width:640px) { .licat-card.liquid-demo { padding:var(--space-4,16px); } .licat-card--compact.liquid-demo { padding:var(--space-3,12px); } }
 @media(prefers-reduced-motion:reduce) { .licat-card,.licat-button,.licat-dialog { transition:none!important; animation:none!important; transform:none!important; } }
 
-.licat-card:focus-within { border-color:var(--ui-accent); }
+/* Focus feedback belongs to the focused control, not its glass container. */
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   .licat-card--ultra-thin > .lg-glass-overlay { opacity:1; }
   .licat-card.liquid-demo > .lg-glass-overlay,.licat-card--ultra-thin.liquid-demo > .lg-glass-overlay,.licat-card--thick.liquid-demo > .lg-glass-overlay,.licat-button--glass.liquid-demo > .lg-glass-overlay,.licat-dialog.liquid-demo > .lg-glass-overlay,.licat-button--primary > .lg-glass-overlay,.licat-button--quiet > .lg-glass-overlay { background:var(--bg); }
