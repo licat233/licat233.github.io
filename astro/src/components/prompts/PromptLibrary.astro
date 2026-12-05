@@ -104,6 +104,8 @@ const cataloguePayload=JSON.stringify({items,translatedEnglish:translatedIds}).r
         <div class="detail-actions">
           <button id="copy-btn" class="action-primary" type="button">{t.copy} <span aria-hidden="true">↗</span></button>
           <button id="share-btn" class="action-secondary" type="button">{t.share} <span aria-hidden="true">↗</span></button>
+          {selected && <a class="action-secondary" href={localizedPath(lang,'tools','prompt-template')+'?prompt='+encodeURIComponent(selected.id)}>{en?'Open workbench':'打开工作台'} ↗</a>}
+          {selected && <a class="action-text" href={(en?'/en':'')+'/prompts/content/'+selected.id+'.md'} download>{en?'Download Markdown':'下载 Markdown'}</a>}
           <a id="source-btn" class="action-text" target="_blank" rel="noopener noreferrer" href="https://github.com/licat233/licat233.github.io/tree/main/prompts/content">{t.source}</a>
         </div>
       </div>

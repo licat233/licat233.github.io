@@ -10,6 +10,7 @@
 - [AI Tools](https://licat.xyz/ai/): Agent Skills, prompts and AI-related projects.
 - [Agent Skills](https://licat.xyz/skills/): Reusable instructions with linked source files.
 - [Prompt Library](https://licat.xyz/prompts/): Practical prompts with dedicated pages and copyable content.
+- [Online tools](https://licat.xyz/tools/): Browser-based utilities for AI, SEO, development, images, PDF and business.
 - [Resources](https://licat.xyz/resources/): Curated public digital resources across AI, development, design and other topics.
 - [Blog](https://licat.xyz/blog/): Chinese tutorials and technical writing.
 - [Blog (English)](https://licat.xyz/en/blog/): English-language tutorials.
@@ -40,6 +41,13 @@
 - [SEO Keyword Research Guide (English)](https://licat.xyz/en/blog/seo-keyword-research-guide/): English version.
 - [GA4 Lead Tracking with GTM](https://licat.xyz/blog/ga4-gtm-lead-tracking/): Chinese inquiry conversion tracking tutorial.
 - [GA4 Lead Tracking with GTM (English)](https://licat.xyz/en/blog/ga4-gtm-lead-tracking/): English version.
+
+## Public machine-readable discovery
+
+- [Chinese site index](https://licat.xyz/site-search.json): Public blog and prompt text, tool, project, skill and resource metadata with URLs.
+- [English site index](https://licat.xyz/en/site-search.json): Equivalent English-language discovery index.
+- [Liquid Glass skill](https://licat.xyz/skills/design-liquid-glass-ui/): Read the skill and access its files.
+- [Reversible scroll motion skill](https://licat.xyz/skills/reversible-scroll-motion/): Read the skill and access its files.
 
 ## Source and discovery
 

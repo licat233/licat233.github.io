@@ -16,6 +16,10 @@ export function initExtraTool() {
   const fileInput = field('files') as HTMLInputElement|null;
   const variables = root.querySelector<HTMLElement>('[data-extra-variables]');
   const qrCanvas = root.querySelector<HTMLCanvasElement>('[data-extra-qr]');
+  const promptId = new URLSearchParams(location.search).get('prompt') || '';
+  const draftKey = 'licat.prompt-draft.' + (en?'en':'zh') + '.' + promptId;
+  let originalPrompt = '';
+  const draftActions = root.querySelector<HTMLElement>('[data-prompt-draft-actions]');
   const runButton = root.querySelector<HTMLButtonElement>('[data-extra-action="run"]')!;
   let files: File[] = [];
   let urls: string[] = [];
@@ -259,6 +263,10 @@ export function initExtraTool() {
   root.querySelectorAll<HTMLButtonElement>('[data-extra-action]').forEach(button=>button.addEventListener('click',async()=>{
     if(busy)return;
     switch(button.dataset.extraAction){
+      case 'save-draft':
+        try { localStorage.setItem(draftKey,JSON.stringify({template:get('input'),values:Object.fromEntries([...variables?.querySelectorAll<HTMLInputElement>('input')??[]].map(el=>[el.dataset.variable!,el.value]))}));status.textContent=en?'Draft saved in this browser.':'草稿已保存在当前浏览器。'; } catch { status.textContent=t.failed; }break;
+      case 'restore-original':
+        put('input',originalPrompt);variables?.replaceChildren();syncVariables();try{localStorage.removeItem(draftKey)}catch{};status.textContent=en?'Original restored.':'已恢复原文。';break;
       case 'run': await run();break;
       case 'example': example();break;
       case 'clear':
@@ -275,4 +283,18 @@ export function initExtraTool() {
   }));
   window.addEventListener('pagehide',clearDownloads);
   live();
+  if(slug==='prompt-template' && /^[a-z0-9][a-z0-9.-]{0,100}$/.test(promptId)){
+    const source=(en?'/en':'')+'/prompts/content/'+encodeURIComponent(promptId)+'.md';
+    fetch(source).then(async response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.text()}).then(markdown=>{
+      const start='<!-- prompt:begin -->',end='<!-- prompt:end -->';
+      const a=markdown.indexOf(start),b=markdown.indexOf(end);
+      if(a<0||b<=a)throw Error('Missing prompt boundaries');
+      originalPrompt=markdown.slice(a+start.length,b).trim();
+      let draft:{template?:string;values?:Record<string,string>}={};
+      try{draft=JSON.parse(localStorage.getItem(draftKey)||'{}')}catch{}
+      put('input',typeof draft.template==='string'?draft.template:originalPrompt);syncVariables();
+      for(const el of variables?.querySelectorAll<HTMLInputElement>('input')??[]){const value=draft.values?.[el.dataset.variable!];if(typeof value==='string')el.value=value;}
+      renderPrompt();if(draftActions)draftActions.hidden=false;
+    }).catch(()=>{status.textContent=en?'Unable to load the source prompt. You can still paste a template.':'无法加载原提示词，仍可手动粘贴模板。';});
+  }
 }

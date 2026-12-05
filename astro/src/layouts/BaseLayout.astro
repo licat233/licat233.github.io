@@ -87,6 +87,7 @@ const breadcrumbItems = active === 'home' ? [] : [
   ...(active === 'projects' && !isSectionIndex ? [{name:labels.projects,url:localeUrl(lang,'projects')}] : []),
   ...(active === 'blog' && !isSectionIndex ? [{name:labels.blog,url:localeUrl(lang,'blog')}] : []),
   ...(active === 'prompts' && !isSectionIndex ? [{name:labels.prompts,url:localeUrl(lang,'prompts')}] : []),
+  ...(active === 'skills' && !isSectionIndex ? [{name:labels.skills,url:localeUrl(lang,'skills')}] : []),
   {name:isSectionIndex ? labels[active] : (breadcrumbTitle || title.replace(/ — Licat Prompts$/, '')),url:canonical},
 ];
 const breadcrumbSchema = breadcrumbItems.length ? JSON.stringify({

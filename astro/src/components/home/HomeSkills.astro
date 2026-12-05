@@ -1,5 +1,5 @@
 ---
-import type { Lang } from '../../lib/site';
+import { localizedPath, type Lang } from '../../lib/site';
 import { getSkills } from '../../lib/catalog';
 import { dictionary } from '../../lib/translation';
 interface Props {lang:Lang}
@@ -28,7 +28,7 @@ import GlassSurface from '../GlassSurface.astro';
               <ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(text=><li>{text}</li>)}</ul>
             </div>
             <div class="skill-actions">
-              <a class="skill-link" href={github+'/blob/main'+skill.source} target="_blank" rel="noopener noreferrer">{t.read} <span aria-hidden="true">↗</span></a>
+              <a class="skill-link" href={localizedPath(lang,'skills',skill.name)}>{t.read} <span aria-hidden="true">↗</span></a>
               <a class="skill-source" href={github+'/tree/main'+skill.source.replace(/\/SKILL\.md$/,'')} target="_blank" rel="noopener noreferrer">{t.browse} <span aria-hidden="true">↗</span></a>
             </div>
           </div>

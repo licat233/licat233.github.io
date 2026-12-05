@@ -78,15 +78,15 @@
 | --- | --- | --- | --- |
 | PROMPT-001 | 双语提示词目录、独立详情页、分类、搜索及重置 | 已实现 | `src/components/prompts/PromptLibrary.astro`、`src/client/prompt-library.js`、`src/data/prompts.json` |
 | PROMPT-002 | Markdown 阅读、原文复制、分享链接、源文件、配套提示词 | 已实现 | 同上；原始文件 `prompts/content/`、`en/prompts/content/` |
-| PROMPT-003 | 变量填充、实时预览、在线编辑、恢复原文及字符统计 | 未实现 | 提示词工作台 |
-| PROMPT-004 | 我的提示词、收藏、最近使用、多个提示词组合 | 未实现 | 复用个人空间 |
-| PROMPT-005 | Markdown 下载、AI 平台快捷入口、案例、更新记录 | 部分实现 | 已有原文链接及复制；增强使用入口 |
+| PROMPT-003 | 变量填充、实时预览、在线编辑、恢复原文及字符统计 | 部分实现 | 提示词详情页进入 `/tools/prompt-template/?prompt=…`，载入原文、编辑、变量替换、实时预览及恢复；待验收 |
+| PROMPT-004 | 我的提示词、收藏、最近使用、多个提示词组合 | 部分实现 | 工作台支持每个提示词和语言的本地草稿及变量保存；普通页面收藏与访问历史复用 SITE-03；草稿集中管理和组合待开发 |
+| PROMPT-005 | Markdown 下载、AI 平台快捷入口、案例、更新记录 | 部分实现 | 详情提供原始 Markdown 下载及工作台入口；AI 平台入口、示例与更新记录待补充 |
 | SKILL-001 | 双语技能目录、描述、GitHub 源文件入口 | 已实现 | `src/layouts/Category.astro`、`src/lib/catalog.ts`、`src/content/skills/`、`skills/` |
-| SKILL-002 | 站内详情、Markdown/原文切换、目录树及一键复制 | 未实现 | 复用实际公开技能目录 |
-| SKILL-003 | SKILL.md 下载、完整 ZIP 下载、安装命令 | 部分实现 | 已有 GitHub 源文件入口，尚无确认站内获取功能 |
-| SKILL-004 | 分类搜索、兼容平台、案例、版本、关联 Skills/教程 | 部分实现 | 已有目录介绍；扩展实际元数据 |
-| AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | `llms.txt`、`scripts/prepare-public.mjs`、BLOG-013 |
-| AGENT-002 | 公开机器可读资源、Skills、提示词索引 | 部分实现 | 已有目录数据和页面 JSON；公开统一索引待实现 |
+| SKILL-002 | 站内详情、Markdown/原文切换、目录树及一键复制 | 部分实现 | 双语 `/skills/{slug}/` 详情、正文渲染、原文切换、复制和文件清单；源文件语言保留，待验收 |
+| SKILL-003 | SKILL.md 下载、完整 ZIP 下载、安装命令 | 部分实现 | 站内 SKILL.md 与各文件下载；已存在的 ZIP 提供直接下载，其他技能的完整 ZIP 和安装指令待补 |
+| SKILL-004 | 分类搜索、兼容平台、案例、版本、关联 Skills/教程 | 部分实现 | 详情复用技能适用场景与其他 Skills 链接；分类搜索、版本、平台兼容性和教程待完善 |
+| AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | llms.txt、llms-full.txt、博客 Markdown 及公开搜索索引入口；复用现有构建流程 |
+| AGENT-002 | 公开机器可读资源、Skills、提示词索引 | 部分实现 | 双语 `/site-search.json`、`/en/site-search.json` 已包含公开文章、提示词、Skills、项目、工具和资源的检索数据；llms.txt 增加入口；独立资源专用索引后续按需增加 |
 | AGENT-003 | Skill 规范检测、编辑及打包工具 | 部分实现 | `/tools/skill-checker/` 基础检查已编写；完整规范验证、编辑与打包待开发 |
 | AGENT-004 | AI 阅读入口、内容引用信息跨栏目共享 | 部分实现 | BLOG-014、BLOG-015 已实现博客能力 |
 

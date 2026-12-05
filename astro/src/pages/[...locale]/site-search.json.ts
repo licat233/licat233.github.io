@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ props }) => {
     })),
     ...skills.map(skill => ({
       type: 'skill', title: skill.name, description: en ? skill.en_description : skill.zh_description,
-      url: 'https://github.com/licat233/licat233.github.io/blob/main' + skill.source, body: '',
+      url: localizedPath(lang, 'skills', skill.name), body: '',
     })),
     ...getPublishedResources().map(resource => ({
       type: 'resource', title: resource.name[locale], description: resource.description[locale],
