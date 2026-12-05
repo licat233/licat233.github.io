@@ -23,3 +23,28 @@ test('global toast supports types, deduplication, dismiss and expiry',async({pag
   expect(bounds).not.toBeNull();
   expect(Math.abs(bounds!.x+bounds!.width/2-195)).toBeLessThan(2);
 });
+
+test('Toast regular material is identical on prompt and other content pages',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const theme of ['light','dark']){
+    let reference: {tint:string;blur:string;ink:string}|undefined;
+    for(const route of ['/design-system/','/prompts/ai-natural-communication/','/en/prompts/ai-natural-communication/','/blog/customer-centric-product-marketing/','/resources/','/greenram/']){
+      await page.goto(route);
+      await page.evaluate(theme=>{
+        document.documentElement.dataset.theme=theme;
+        document.dispatchEvent(new CustomEvent('licat:toast',{detail:{type:'success',message:'Material check'}}));
+      },theme);
+      const notice=page.locator('[data-toast-stack] .licat-toast');
+      await expect(notice).toBeVisible();
+      await expect(notice).toHaveClass(/apple-glass-regular/);
+      const actual=await notice.evaluate(el=>({
+        tint:getComputedStyle(el.querySelector('.lg-glass-overlay')!).backgroundColor,
+        blur:getComputedStyle(el.querySelector('.lg-glass-filter')!).backdropFilter,
+        ink:getComputedStyle(el.querySelector('[data-toast-message]')!).color
+      }));
+      expect(actual.tint).not.toBe('rgba(0, 0, 0, 0)');
+      expect(actual.blur).toContain('blur(14px)');
+      if(reference)expect(actual,theme+' '+route).toEqual(reference);else reference=actual;
+    }
+  }
+});
