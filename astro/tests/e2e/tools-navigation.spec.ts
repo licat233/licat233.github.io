@@ -6,7 +6,11 @@ test('online tools are directly discoverable from the main navigation at every s
   for(const prefix of ['','/en']){
    for(const section of ['/','/resources/','/blog/']){
     await page.goto(prefix+section);
+    const pills=page.locator('.site-header .nav-pill');
+    await expect(pills.locator('svg.nav-icon')).toHaveCount(6);
+    await expect(pills.locator('> span:empty')).toHaveCount(0);
     const link=page.locator('.site-header .nav-pill[href="'+prefix+'/tools/"]');
+    await expect(link.locator('svg.nav-icon')).toBeVisible();
     await expect(link).toBeVisible();
     await expect.poll(()=>link.evaluate(el=>{
      const r=el.getBoundingClientRect(), nav=el.closest('.nav-links')!.getBoundingClientRect();

@@ -175,7 +175,7 @@ if (Astro.currentLocale !== lang) {
   <script is:inline>(()=>{try{const t=localStorage.getItem('licat-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(_){document.documentElement.dataset.theme='light'}})();</script>
   {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-background-image-20261205-mobile.webp" media="(max-width: 760px)" fetchpriority="high" />}
   {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-background-image-20261205.webp" media="(min-width: 761px)" fetchpriority="high" />}
-  {styles.map(href => <link rel="stylesheet" href={href} />)}
+  {styles.map(href => <link rel="stylesheet" href={/^\/assets\/bundle-(?:home|prompts|content|blog|resources)\.css(?:\?|$)/.test(href) ? href + (href.includes('?') ? '&' : '?') + 'nav=icons1' : href} />)}
   {deferredStyles.map(href => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
   {deferredStyles.map(href => <noscript><link rel="stylesheet" href={href} /></noscript>)}
   {homeSchema && <script type="application/ld+json" set:html={homeSchema}></script>}
