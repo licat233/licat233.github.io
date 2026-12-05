@@ -10,6 +10,19 @@ test('live design system shares real glass and reversible controls',async({page}
       await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
       const state=await regular.evaluate(el=>({color:getComputedStyle(el).color,blur:getComputedStyle(el.querySelector('.lg-glass-filter')!).backdropFilter,overflow:document.documentElement.scrollWidth>innerWidth+1}));
       expect(state.blur).toContain('blur(');expect(state.overflow).toBe(false);
+      await page.locator('[data-ds-dialog]').click();
+      const dialog=page.locator('#ds-dialog');
+      await expect(dialog).toBeVisible();
+      for(const layer of ['filter','overlay','specular']) await expect(dialog.locator(':scope > .lg-glass-'+layer)).toHaveCount(1);
+      const optical=await dialog.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,blur:getComputedStyle(el.querySelector(':scope > .lg-glass-filter')!).backdropFilter,tint:getComputedStyle(el.querySelector(':scope > .lg-glass-overlay')!).backgroundColor,rim:getComputedStyle(el.querySelector(':scope > .lg-glass-specular')!).boxShadow}));
+      expect(optical.bg).toBe('rgba(0, 0, 0, 0)');
+      expect(optical.blur).toContain('blur(');
+      expect(optical.tint).toMatch(/rgba\(/);
+      expect(optical.rim).toContain('inset');
+      await expect(dialog.locator('button.liquid-demo')).toHaveCount(1);
+      if(route==='/design-system/') await page.screenshot({path:testInfo.outputPath('glass-dialog-'+theme+'.png'),animations:'disabled'});
+      await dialog.locator('button[type=submit]').click();
+      await expect(dialog).not.toBeVisible();
       if(route==='/design-system/') await page.screenshot({path:testInfo.outputPath('design-system-'+theme+'.png'),fullPage:true,animations:'disabled'});
     }
     await page.locator('[data-ds-dialog]').click();

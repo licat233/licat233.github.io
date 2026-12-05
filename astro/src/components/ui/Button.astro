@@ -1,11 +1,10 @@
 ---
 import GlassSurface from '../GlassSurface.astro';
 import '../../styles/ui.css';
-interface Props { href?:string; variant?:'glass'|'primary'|'quiet'; iconOnly?:boolean; type?:'button'|'submit'|'reset'; class?:string; [attr:string]:unknown }
-const {href,variant='glass',iconOnly=false,type='button',class:extra='',...attrs}=Astro.props;
+interface Props { href?:string; variant?:'glass'|'primary'|'quiet'; iconOnly?:boolean; backdropBlur?:boolean; type?:'button'|'submit'|'reset'; class?:string; [attr:string]:unknown }
+const {href,variant='glass',iconOnly=false,backdropBlur=variant==='glass',type='button',class:extra='',...attrs}=Astro.props;
 const as=href?'a':'button';
-const Tag=as;
 const classes=['licat-button','licat-button--'+variant,iconOnly?'licat-button--icon':'',extra].filter(Boolean).join(' ');
 const attributes=href?{href,...attrs}:{type,...attrs};
 ---
-{variant==='glass'?<GlassSurface {as} material="regular" class={classes} {...attributes}><span class="licat-button-content"><slot /></span></GlassSurface>:<Tag class={classes} {...attributes}><span class="licat-button-content"><slot /></span></Tag>}
+<GlassSurface {as} material={variant==='quiet'?'ultra-thin':'regular'} {backdropBlur} class={classes} {...attributes}><span class="licat-button-content"><slot /></span></GlassSurface>
