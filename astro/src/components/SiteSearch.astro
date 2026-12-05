@@ -26,6 +26,8 @@ const shortcuts = [
   { title: t.resource, url: localeUrl(lang, 'resources') },
   { title: en ? 'Online tools' : '在线工具', url: localizedPath(lang, 'tools') },
   { title: en ? 'My space' : '我的空间', url: localizedPath(lang, 'me') },
+  { title: en ? 'Learning topics' : '学习专题', url: localizedPath(lang, 'topics') },
+  { title: en ? 'Latest updates' : '最新动态', url: localizedPath(lang, 'updates') },
 ];
 ---
 <div class="site-search" data-site-search data-index={localizedPath(lang, 'site-search.json').replace(/\/$/, '')} data-labels={JSON.stringify(t)}>

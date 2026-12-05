@@ -1,0 +1,19 @@
+{
+  "id": "/tools/",
+  "name": "Licat Online Tools",
+  "short_name": "Licat Tools",
+  "lang": "en",
+  "start_url": "/en/tools/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f7fa",
+  "theme_color": "#f2f7fa",
+  "icons": [
+    {
+      "src": "/assets/licat-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -10,6 +10,8 @@
 - [AI Tools](https://licat.xyz/ai/): Agent Skills, prompts and AI-related projects.
 - [Agent Skills](https://licat.xyz/skills/): Reusable instructions with linked source files.
 - [Prompt Library](https://licat.xyz/prompts/): Practical prompts with dedicated pages and copyable content.
+- [Learning topics](https://licat.xyz/topics/): Topic-based article series and related utilities.
+- [Latest updates](https://licat.xyz/updates/): Dated articles, prompt revisions and resource updates, with RSS.
 - [Online tools](https://licat.xyz/tools/): Browser-based utilities for AI, SEO, development, images, PDF and business.
 - [Resources](https://licat.xyz/resources/): Curated public digital resources across AI, development, design and other topics.
 - [Blog](https://licat.xyz/blog/): Chinese tutorials and technical writing.

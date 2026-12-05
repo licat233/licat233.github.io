@@ -46,6 +46,8 @@ export const GET: APIRoute = async ({ props }) => {
       url: resource.url, body: [...resource.aliases, ...resource.tags].join(' '),
     })),
     { type: 'page', title: en ? 'AI tools and resources' : 'AI 工具与资源', description: '', url: localeUrl(lang, 'ai'), body: '' },
+    { type: 'page', title: en ? 'Learning topics' : '学习专题', description: en?'Article series, tutorials and related tools':'系列文章、教程和关联工具',url:localizedPath(lang,'topics'),body:'' },
+    { type: 'page', title: en ? 'Latest updates' : '最新动态', description: en?'Recent articles, prompts and resources':'近期文章、提示词及资源更新',url:localizedPath(lang,'updates'),body:'' },
   ];
   return new Response(JSON.stringify(entries), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

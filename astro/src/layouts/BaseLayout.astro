@@ -142,6 +142,7 @@ if (Astro.currentLocale !== lang) {
   {projectThemeColor ? <meta name="theme-color" content={projectThemeColor} id={projectFavicon === "/eao/eao-logo.svg" ? "eao-theme-color" : undefined} /> : <><meta name="theme-color" content="#f2f7fa" media="(prefers-color-scheme:light)" /><meta name="theme-color" content="#111416" media="(prefers-color-scheme:dark)" /></>}
   <meta name="description" content={description} />
   <meta name="author" content="Licat" />
+  {/^\/(?:en\/)?tools\//.test(canonical) && <link rel="manifest" href={lang==='en'?'/tools-en.webmanifest':'/tools.webmanifest'} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={resolvedSocialTitle} />
   <meta name="twitter:description" content={resolvedSocialDescription} />

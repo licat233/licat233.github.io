@@ -3,6 +3,7 @@ import HomeSections from '../HomeSections.astro';
 import FeaturedProjects from './FeaturedProjects.astro';
 import HomeSkills from './HomeSkills.astro';
 import HomeBlog from './HomeBlog.astro';
+import HomeUseful from './HomeUseful.astro';
 import GlassSurface from '../GlassSurface.astro';
 import SiteFooter from '../SiteFooter.astro';
 import HeroFreedomScript from './HeroFreedomScript.astro';
@@ -271,6 +272,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
     </section>
 
     <HomeBlog lang={lang} />
+    <HomeUseful {lang} />
 
     <section class="section journey" id="journey">
       <div class="shell">

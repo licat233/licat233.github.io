@@ -25,7 +25,7 @@
 | HOME-001 | 个人介绍、精选项目、Skills、提示词、博客、开发轨迹 | 已实现 | `src/components/home/`、`src/components/HomeSections.astro` |
 | HOME-002 | 图片优先、延迟加载背景视频及循环过渡 | 已实现 | `src/layouts/BaseLayout.astro` |
 | HOME-003 | 联系入口、联系表单及 Turnstile | 已实现 | `src/components/home/Home.astro`；未测试实际提交 |
-| HOME-004 | 首页工具入口、常用工具、继续上次使用、最新动态 | 未实现 | 待整合全站能力 |
+| HOME-004 | 首页工具入口、常用工具、继续上次使用、最新动态 | 部分实现 | `src/components/home/HomeUseful.astro` 新增首页工具快捷入口、专题、更新、个人空间、最近访问与近期更新；保留原有首页设计 |
 | SEO-001 | Title、description、canonical、hreflang、OG、Twitter 标签 | 已实现 | `src/layouts/BaseLayout.astro`；独立页面覆盖情况另查 |
 | SEO-002 | 结构化数据（主页、内容、面包屑、博客、资源） | 已实现 | `src/layouts/BaseLayout.astro`、`src/lib/blog-seo.ts`、`src/components/resources/ResourcesPage.astro` |
 | SEO-003 | XML Sitemap、robots.txt、非 canonical/noindex 排除 | 已实现 | `astro/astro.config.mjs`、`scripts/prepare-public.mjs` |
@@ -34,7 +34,7 @@
 | CORE-002 | 人类可读站点地图、帮助与快捷键说明 | 未实现 | 候选辅助栏目 |
 | CORE-003 | 智能 404 推荐 | 待核实 | 检查现有 404/错误页面后再决定 |
 | FEEDBACK-001 | 内容纠错、GitHub 源文件和编辑建议 | 部分实现 | 博客 `src/components/blog/ArticleFeedback.astro`；统一反馈入口尚待建设 |
-| PWA-001 | 安装、独立窗口、应用快捷入口、常用工具离线 | 未实现 | 无全站 PWA 入口 |
+| PWA-001 | 安装、独立窗口、应用快捷入口、常用工具离线 | 部分实现 | 工具区 manifest、支持浏览器的安装入口、已访问工具的有限离线缓存；`tools-sw.js`；初次访问及未缓存依赖仍需联网，待验收 |
 | PWA-002 | 系统分享接收、离线收藏、文件关联 | 未实现 | 按浏览器支持情况后续评估 |
 
 ## 搜索及个人空间
@@ -152,13 +152,13 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| KNOWLEDGE-001 | 跨栏目统一主题、关联文章/工具/提示词/Skills/资源 | 部分实现 | BLOG-006、PROMPT-002 已有局部关联 |
-| KNOWLEDGE-002 | 反向链接、跨栏目链接预览、专题索引及学习路径 | 未实现 | 复用 BLOG-010 预览及 BLOG-006 系列 |
+| KNOWLEDGE-001 | 跨栏目统一主题、关联文章/工具/提示词/Skills/资源 | 部分实现 | `/topics/` 按现有博客分类关联工具、AI 提示词与 Skills；更细粒度统一标签尚未完成 |
+| KNOWLEDGE-002 | 反向链接、跨栏目链接预览、专题索引及学习路径 | 部分实现 | `/topics/` 系列学习路径及分类索引，复用 BLOG-006；反向链接、跨栏目链接预览待开发 |
 | KNOWLEDGE-003 | 知识笔记、术语库、术语解释 | 未实现 | 可先复用 Content Collections |
-| KNOWLEDGE-004 | 学习进度、阅读清单、交互案例、练习答案、实操检查清单及个人笔记 | 未实现 | 关联 BLOG-017、USER-003 |
+| KNOWLEDGE-004 | 学习进度、阅读清单、交互案例、练习答案、实操检查清单及个人笔记 | 部分实现 | 专题学习页复用 BLOG-007 已读记录，显示系列完成进度；练习、笔记、检查清单待开发 |
 | KNOWLEDGE-005 | 模板及公开下载中心 | 未实现 | 与现有公开资源共享索引 |
-| SUBSCRIBE-001 | 全站最新动态、新内容标识、更新筛选 | 未实现 | /updates/ 候选；按真实发布日期/更新时间生成 |
-| SUBSCRIBE-002 | 全站 RSS、分类 RSS、OPML | 部分实现 | BLOG-016 已有双语博客 RSS |
+| SUBSCRIBE-001 | 全站最新动态、新内容标识、更新筛选 | 部分实现 | 双语 `/updates/` 依据内容真实记录日期汇总博客、提示词、资源更新及分类筛选；工具/项目版本记录未纳入 |
+| SUBSCRIBE-002 | 全站 RSS、分类 RSS、OPML | 部分实现 | BLOG-016 双语博客 RSS；新增 `/updates/rss.xml` 双语综合 RSS 及 subscriptions.opml；细分类 RSS 待开发 |
 | SUBSCRIBE-003 | 网站功能更新日志、项目版本日志 | 部分实现 | 项目已有开发轨迹或历史内容；统一展示待建设 |
 | CORE-004 | 实验室、Now、Uses 等辅助栏目 | 未实现 | 内容有实际价值再建设 |
 
