@@ -96,7 +96,7 @@ body.site-standard-page .reading-margin { top:var(--site-nav-clearance); }
 body.site-standard-page .site-header { z-index:80; }
 body.site-standard-page .site-section-card { min-height:12rem; border-radius:1rem; }
 body.site-standard-page .site-section-card h2 { font-size:1.35rem; }
-body.site-standard-page .site-section-card.liquid-demo > .lg-glass-overlay { background:var(--site-surface); }
+body.site-standard-page .site-section-card.liquid-demo > .lg-glass-overlay { background-color:var(--site-surface); }
 body.site-standard-page :is(.tools-card,.personal-section,.learning-section,.skill-content,.skill-files,.updates-list) { border-radius:1rem; }
 body.site-standard-page :is(.rd-card-description,.rd-search-hint,.rd-mini-tag,.rd-side-label,.rd-card-title) { font-size:.8125rem; line-height:1.45; }
 body.site-standard-page .rd-card-title { font-size:.9375rem; }
@@ -113,7 +113,7 @@ body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-m
 body .site-header.liquid-demo > .lg-glass-overlay,
 body .site-footer.liquid-demo > .lg-glass-overlay,
 :root[data-theme="dark"] body .site-header.liquid-demo > .lg-glass-overlay,
-:root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-overlay { background:var(--site-surface); }
+:root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-overlay { background-color:var(--site-surface); }
 body .site-footer.liquid-demo > .lg-glass-filter,
 :root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-filter { backdrop-filter:blur(14px) saturate(120%); -webkit-backdrop-filter:blur(14px) saturate(120%); }
 body .site-footer .footer-row,

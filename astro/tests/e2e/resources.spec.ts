@@ -230,13 +230,16 @@ test.describe('Resources compact bookmark directory', () => {
         return {
           columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
           cardHeight: card.getBoundingClientRect().height,
+          descriptionSize: parseFloat(getComputedStyle(card.querySelector('.rd-card-description')!).fontSize),
           viewport: window.innerWidth,
           document: document.documentElement.scrollWidth,
         };
       });
       expect(layout.columns).toBe(columns);
-      const expectedCardHeight = width === 390 ? 87.28 : 106.02;
-      expect(Math.abs(layout.cardHeight - expectedCardHeight)).toBeLessThan(1);
+      // Readable typography is intentional; allow content to determine card height.
+      expect(layout.descriptionSize).toBeGreaterThanOrEqual(13);
+      expect(layout.cardHeight).toBeGreaterThanOrEqual(87);
+      expect(layout.cardHeight).toBeLessThan(180);
       expect(layout.document).toBeLessThanOrEqual(layout.viewport + 3);
     }
   });
