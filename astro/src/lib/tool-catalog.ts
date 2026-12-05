@@ -44,7 +44,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   },
   "skill-checker": {
     "zh": {
-      "title": "Agent Skills 文件元数据与基础格式检测工具",
+      "title": "Skills 文件元数据与基础格式检测工具",
       "description": "粘贴 SKILL.md 文件内容，检查 YAML 元数据、技能名称、描述长度及正文是否符合基础格式要求。此工具仅检查格式，不执行技能。"
     },
     "en": {
@@ -64,7 +64,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   },
   "encoding": {
     "zh": {
-      "title": "在线 Base64 与 URL 文本双向编解码工具",
+      "title": "Base64 与 URL 文本双向编解码工具",
       "description": "在浏览器内对普通文本进行 Base64 编码和解码，支持 UTF-8 文本以及 URL 参数的百分号编解码，处理结果可直接复制下载。"
     },
     "en": {
@@ -74,7 +74,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   },
   "hash-uuid": {
     "zh": {
-      "title": "在线 SHA 哈希计算与随机 UUID 生成工具",
+      "title": "SHA 哈希计算与随机 UUID 生成工具",
       "description": "使用浏览器原生加密能力计算文本的 SHA-256、SHA-384 和 SHA-512 哈希值，或生成随机 UUID，结果可复制和下载。"
     },
     "en": {
@@ -84,7 +84,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   },
   "regex-tester": {
     "zh": {
-      "title": "JavaScript 正则表达式在线匹配测试工具",
+      "title": "JavaScript 正则表达式匹配测试工具",
       "description": "输入 JavaScript 正则表达式、匹配标志及测试文本，查看匹配到的内容、字符位置和捕获分组，方便调试文本提取与匹配规则。"
     },
     "en": {
@@ -94,7 +94,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   },
   "json-yaml": {
     "zh": {
-      "title": "在线 JSON 与 YAML 格式双向转换工具",
+      "title": "JSON 与 YAML 格式双向转换工具",
       "description": "将结构化数据在 JSON 和 YAML 两种格式之间双向转换，帮助开发者整理配置文件和接口数据，在浏览器中查看并复制或下载结果。"
     },
     "en": {
@@ -145,7 +145,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   "profit-calculator": {
     "zh": {
       "title": "产品报价、毛利率与成本加价率在线计算工具",
-      "description": "输入产品单位成本和售价，计算实际利润、毛利率及成本加价率，也可根据目标毛利率或加价率反算建议销售价格，辅助日常报价。"
+      "description": "输入产品单位成本和售价，计算实际利润、毛利率及成本加价率，也可根据目标毛利率或加价率反算建议销售价格，辅助日常报价，结果可复制。"
     },
     "en": {
       "title": "Product Price, Gross Margin & Profit Calculator",
@@ -155,7 +155,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   "marketing-calculator": {
     "zh": {
       "title": "广告投入回报率与获客成本在线计算工具",
-      "description": "输入广告支出、归因收入、获客数量及扣除广告成本前的毛利率，估算广告回报、投入回报率、获客成本和盈亏平衡所需的回报率。"
+      "description": "输入广告支出、归因收入、获客数量及扣除广告成本前的毛利率，估算广告回报、投入回报率、获客成本和盈亏平衡所需的回报率，结果可复制。"
     },
     "en": {
       "title": "Advertising ROAS, ROI & Acquisition Cost Calculator",
@@ -165,7 +165,7 @@ export const toolSeo: Partial<Record<Tool['slug'], Record<'zh'|'en', {title:stri
   "cbm-calculator": {
     "zh": {
       "title": "外贸货物包装体积与物流体积重量计算工具",
-      "description": "输入纸箱的长度、宽度、高度、箱数和承运商体积重量计费系数，计算单箱体积、货物总体积与估算体积重量，辅助外贸物流报价。"
+      "description": "输入纸箱的长度、宽度、高度、箱数和承运商体积重量计费系数，计算单箱体积、货物总体积与估算体积重量，辅助外贸物流报价，结果可复制。"
     },
     "en": {
       "title": "Shipping CBM & Volumetric Weight Calculator",
