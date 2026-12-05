@@ -48,8 +48,13 @@ test.describe('Resources compact bookmark directory', () => {
       expect(schemaTypes.some(value => value.includes('"@type":"ItemList"'))).toBe(true);
 
       await page.keyboard.press('Control+k');
-      await expect(page.locator('#rd-search')).toBeFocused();
+      await expect(page.locator('.site-search-dialog')).toBeVisible();
+      await page.locator('[data-search-query]').fill('ChatGPT');
+      await page.locator('[data-search-type="resource"]').click();
+      await expect(page.locator('.site-search-results a').filter({ hasText: 'ChatGPT' }).first()).toBeVisible();
       await page.keyboard.press('Escape');
+      await page.keyboard.press('/');
+      await expect(page.locator('#rd-search')).toBeFocused();
     });
   }
 

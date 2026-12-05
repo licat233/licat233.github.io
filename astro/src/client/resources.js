@@ -441,7 +441,7 @@
     $('rd-mobile-favorites').addEventListener('click',()=>$('rd-favorites-button').click());
     $('rd-mobile-collections').addEventListener('click',()=>$('rd-collections-button').click());
     document.addEventListener('keydown',event=>{
-      if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('rd-search').focus();$('rd-search').select();}
+      if(event.key==='/'&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.defaultPrevented&&!event.target?.closest?.('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')){event.preventDefault();$('rd-search').focus();$('rd-search').select();}
     });
     $('rd-export').addEventListener('click',()=>{
       if(!saved.size){toast(tr('exportEmpty'));return;}

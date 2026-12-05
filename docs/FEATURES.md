@@ -43,7 +43,7 @@
 | --- | --- | --- | --- |
 | SEARCH-001 | 全站全文搜索、分类结果、快捷命令面板（Ctrl/⌘+K） | 部分实现 | `src/components/SiteSearch.astro`、`src/scripts/site-search.ts`、`src/pages/[...locale]/site-search.json.ts`：公共导航入口、博客/提示词正文、项目/Skills/资源元数据；尚待构建及浏览器验收，独立项目局部导航未接入 |
 | SEARCH-002 | 搜索历史、关键词高亮、无结果推荐 | 部分实现 | `src/scripts/site-search.ts` 已有本地历史、搜索高亮和空状态建议；尚待验收 |
-| SEARCH-003 | 键盘快捷操作 | 部分实现 | `src/scripts/site-search.ts` 新增 Ctrl/⌘+K、方向键、Enter、Esc；其他页面已有局部快捷操作，尚待验收 |
+| SEARCH-003 | 键盘快捷操作 | 部分实现 | `src/scripts/site-search.ts` 新增 Ctrl/⌘+K、方向键、Enter、Esc；资源目录局部搜索改用 /，避免快捷键冲突，尚待验收 |
 | USER-001 | 全站收藏及统一收藏入口 | 部分实现 | 博客 `src/lib/blog-reading.ts`、资源 `src/client/resources.js` 分别实现 |
 | USER-002 | 最近访问、阅读历史及继续阅读 | 部分实现 | 博客 `src/lib/blog-reading.ts`、`src/scripts/blog-reading.ts` |
 | USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 未实现 | 统一入口；复用已有主题/阅读设置 |
