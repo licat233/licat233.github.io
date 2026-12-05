@@ -853,7 +853,7 @@ html[lang="zh-CN"] .hero-title {
 .project:last-child:nth-child(odd) { grid-column: 4 / span 6; }
 .project:nth-child(1),
 .project:nth-child(4) { min-height: 20.625rem; }
-.project::before {
+.project:not(.licat-card)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -873,8 +873,8 @@ html[lang="zh-CN"] .hero-title {
   letter-spacing: -.08em;
 }
 .project::after { content: counter(featured-project, decimal-leading-zero); }
-.project > * { position: relative; z-index: 1; }
-.project:hover {
+.project:not(.licat-card) > * { position: relative; z-index: 1; }
+.project:not(.licat-card):hover {
   border-color: rgba(255,255,255,.95);
   box-shadow: 0 23px 49px rgba(29,66,86,.17), var(--apple-glass-inner-rim);
 }
@@ -1301,7 +1301,7 @@ html[lang="zh-CN"] .hero-title {
   .projects { grid-template-columns:1fr; }
   /* Repeated content cards stay readable without sampling many backdrops on small GPUs. */
   .project,
-  .principle { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--apple-glass-bg-thick); }
+  .principle:not(.licat-card) { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--apple-glass-bg-thick); }
   .project:nth-child(n) { grid-column:1; min-height:17.1875rem; }
   .projects > .project:last-child:nth-child(odd) { grid-column:1; }
   /* Preserve the Chinese flagship card's visual hierarchy across CJK font fallbacks. */
@@ -1412,3 +1412,11 @@ html[lang="zh-CN"] .hero-title {
 @media (max-width: 760px) {
   .hero-wrap .hero-subtitle { max-width: 100%; margin: 1rem 0 0; font-size: .9375rem; line-height: 1.65; }
 }
+
+/* Homepage cards retain their spatial layout, not an independent glass material. */
+.project.licat-card{display:flex;flex-direction:column;padding:1.5625rem}
+.project-card-content{display:flex;flex-direction:column;flex:1;min-height:100%}
+.project.licat-card::after{z-index:2;pointer-events:none}
+.principle.licat-card{padding:1.625rem 1.5625rem 1.5rem 4.875rem}
+.principle.licat-card .principle-icon{left:-3.625rem;top:0}
+.principle.licat-card .principle-no{right:0;top:0}

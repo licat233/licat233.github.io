@@ -1,4 +1,5 @@
 ---
+import Card from "../components/ui/Card.astro";
 import BaseLayout from './BaseLayout.astro';
 import { buildBlogSeo } from '../lib/blog-seo';
 import { blogStyles, getReadingStats, getAdjacentPosts, getRelatedPosts, getSeriesPosts, getPostUrl, getCategoryLabel, getTagLabel, getSeriesLabel } from '../lib/blog';
@@ -78,14 +79,14 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
         </header>
         {post.data.cover && <img class="blog-article-cover" src={post.data.cover} alt={post.data.title} decoding="async" />}
         {post.data.series && seriesPosts.length > 0 && (
-          <nav class="blog-series" aria-label={en ? 'Article series' : '系列文章'}>
+          <Card as="nav" size="compact" material="ultra-thin" class="blog-series" aria-label={en ? 'Article series' : '系列文章'}>
             <h2>{getSeriesLabel(post.data.series, lang)}</h2>
             <ol>
               {seriesPosts.map(item => <li>{item.id === post.id
                 ? <span aria-current="page">{item.data.title}</span>
                 : <a href={getPostUrl(item)}>{item.data.title}</a>}</li>)}
             </ol>
-          </nav>
+          </Card>
         )}
 
         {hasToc && (
@@ -156,15 +157,15 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
           {Astro.slots.has('share') && <div class="blog-article-share"><span>{en ? "Share this article" : "分享本文"}</span><slot name="share" /></div>}
           {(previous || next) && (
             <nav class="blog-adjacent" aria-label={en ? 'Previous and next articles' : '上一篇和下一篇'}>
-              {previous && <a class="blog-adjacent-prev" href={getPostUrl(previous)}><span>← {en ? 'Previous article' : '上一篇'}</span><strong>{previous.data.title}</strong></a>}
-              {next && <a class="blog-adjacent-next" href={getPostUrl(next)}><span>{en ? 'Next article' : '下一篇'} →</span><strong>{next.data.title}</strong></a>}
+              {previous && <Card as="a" size="compact" class="blog-adjacent-prev" href={getPostUrl(previous)}><span>← {en ? 'Previous article' : '上一篇'}</span><strong>{previous.data.title}</strong></Card>}
+              {next && <Card as="a" size="compact" class="blog-adjacent-next" href={getPostUrl(next)}><span>{en ? 'Next article' : '下一篇'} →</span><strong>{next.data.title}</strong></Card>}
             </nav>
           )}
           {related.length > 0 && (
             <section class="blog-related" aria-label={en ? 'Related articles' : '相关文章'}>
               <h2>{en ? 'Related articles' : '相关文章'}</h2>
               <ul>
-                {related.map(item => <li><a href={getPostUrl(item)}><span class="blog-related-category">{getCategoryLabel(item.data.category,lang)}</span><strong>{item.data.title}</strong>{item.data.description && <span class="blog-related-description">{item.data.description}</span>}<span class="blog-related-read">{en ? "Read article" : "阅读全文"} ↗</span></a></li>)}
+                {related.map(item => <li><Card as="a" size="compact" href={getPostUrl(item)}><span class="blog-related-category">{getCategoryLabel(item.data.category,lang)}</span><strong>{item.data.title}</strong>{item.data.description && <span class="blog-related-description">{item.data.description}</span>}<span class="blog-related-read">{en ? "Read article" : "阅读全文"} ↗</span></Card></li>)}
               </ul>
             </section>
           )}
@@ -174,7 +175,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
       </article>
 
       {hasToc && (
-        <aside class="blog-toc-desktop">
+        <Card as="aside" size="compact" material="thick" class="blog-toc-desktop" contentClass="blog-toc-scroll">
           <div class="blog-toc-heading">
             <p class="blog-toc-title">{tocLabel}</p>
             <button
@@ -225,7 +226,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
               ))}
             </ol>
           </nav>
-        </aside>
+        </Card>
       )}
     </div>
     {hasToc && <button type="button" class="blog-toc-float" aria-controls="blog-toc-mobile" aria-expanded="false" hidden data-blog-toc-float>{tocLabel}</button>}
@@ -319,7 +320,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
               link.getAttribute('data-blog-toc-link') === activeLinkId &&
               link.getClientRects().length > 0
             );
-            const scroller = visibleActiveLink?.closest('.blog-toc-desktop, .blog-toc-mobile nav');
+            const scroller = visibleActiveLink?.closest('.blog-toc-scroll, .blog-toc-mobile nav');
             if (scroller && (!scroller.closest('details') || scroller.closest('details').open)) {
               const linkRect = visibleActiveLink.getBoundingClientRect();
               const bounds = scroller.getBoundingClientRect();

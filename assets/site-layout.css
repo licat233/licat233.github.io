@@ -95,10 +95,10 @@ body.site-standard-page .learning-section { scroll-margin-top:1rem; }
 html:has(body.site-standard-page) { scroll-padding-top:var(--site-nav-clearance); }
 body.site-standard-page .reading-margin { top:var(--site-nav-clearance); }
 body.site-standard-page .site-header { z-index:80; }
-body.site-standard-page .site-section-card { min-height:12rem; border-radius:1rem; }
+body.site-standard-page .site-section-card { min-height:12rem; }
 body.site-standard-page .site-section-card h2 { font-size:1.35rem; }
-body.site-standard-page .site-section-card.liquid-demo > .lg-glass-overlay { background-color:var(--site-surface); }
-body.site-standard-page :is(.tools-card:not(.licat-card),.personal-section,.learning-section,.skill-content,.skill-files,.updates-list) { border-radius:1rem; }
+
+body.site-standard-page :is(.tools-card:not(.licat-card),.personal-section:not(.licat-card),.learning-section:not(.licat-card),.skill-content:not(.licat-card),.skill-files:not(.licat-card),.updates-list) { border-radius:1rem; }
 body.site-standard-page :is(.rd-card-description,.rd-search-hint,.rd-mini-tag,.rd-side-label,.rd-card-title) { font-size:.8125rem; line-height:1.45; }
 body.site-standard-page .rd-card-title { font-size:.9375rem; }
 body.site-standard-page .rd-mini-tag { font-size:.75rem; }

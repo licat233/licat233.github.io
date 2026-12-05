@@ -1,4 +1,5 @@
 ---
+import Card from "../ui/Card.astro";
 import HomeSections from '../HomeSections.astro';
 import FeaturedProjects from './FeaturedProjects.astro';
 import HomeSkills from './HomeSkills.astro';
@@ -208,7 +209,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
           </div>
 
           <GlassSurface class="hero-resources" aria-label={t.focusAria}>
-    
+
             <a class="hero-resource active" href={projectHref('Enterprise AI Foundation')}><span>{t.focusFlagship}</span><strong>Enterprise AI Foundation</strong><b>↗</b></a>
             <a class="hero-resource" href={projectHref('ToolScout')}><span>{t.focusAgentTools}</span><strong>ToolScout</strong><b>↗</b></a>
             <a class="hero-resource" href={projectHref('armor-memory')}><span>{t.focusAgentMemory}</span><strong>armor-memory</strong><b>↗</b></a>
@@ -271,10 +272,10 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
 
     <HomeSkills lang={lang} />
 
-    
+
     <section class="section prompt-showcase" id="prompts">
       <div class="shell">
-        <a class="prompt-showcase-card" href={localeUrl(lang, 'prompts')} aria-label={t.promptBrowseAria}>
+        <Card as="a" size="panel" class="prompt-showcase-card" contentClass="prompt-showcase-layout" href={localeUrl(lang, 'prompts')} aria-label={t.promptBrowseAria}>
           <div>
             <span class="prompt-showcase-kicker">THE PROMPT LIBRARY / {t.promptKicker}</span>
             <h2>{t.promptTitle}</h2>
@@ -282,7 +283,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
             <span class="prompt-showcase-cta">{t.promptCtaBefore}{lang === 'en' ? promptCatalogue.length : ''}{t.promptCtaAfter}</span>
           </div>
           <div class="prompt-showcase-art" aria-hidden="true"><span>{'{ / }'}</span></div>
-        </a>
+        </Card>
       </div>
     </section>
 
@@ -355,7 +356,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
           <article class="phase">
             <div class="phase-dot">01</div>
             <GlassSurface class="phase-glass">
-    
+
               <time>2019 — 2022</time>
             <h3>Go / Web / {t.backendTitle}</h3>
             <p>{t.backendDescription}</p>
@@ -364,7 +365,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
           <article class="phase">
             <div class="phase-dot">02</div>
             <GlassSurface class="phase-glass">
-    
+
               <time>2023 — 2024</time>
             <h3>{t.automationTitle}</h3>
             <p>{t.automationDescription}</p>
@@ -373,7 +374,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
           <article class="phase">
             <div class="phase-dot">03</div>
             <GlassSurface class="phase-glass">
-    
+
               <time>2026 → NOW</time>
             <h3>AI Agent{t.agentsTitle}</h3>
             <p>{t.agentsDescription}</p>
@@ -394,24 +395,24 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
           <p class="section-note">{t.principlesNote}</p>
         </div>
         <div class="principles">
-          <GlassSurface as="article" class="principle" material="regular">
-    
+          <Card as="article" class="principle" material="regular">
+
             <span class="principle-icon">◎</span><span class="principle-no">01</span>
             <h3>{t.realTitle}</h3>
             <p>{t.realDescription}</p>
-          </GlassSurface>
-          <GlassSurface as="article" class="principle" material="regular">
-    
+          </Card>
+          <Card as="article" class="principle" material="regular">
+
             <span class="principle-icon">◇</span><span class="principle-no">02</span>
             <h3>{t.minimalTitle}</h3>
             <p>{t.minimalDescription}</p>
-          </GlassSurface>
-          <GlassSurface as="article" class="principle" material="regular">
-    
+          </Card>
+          <Card as="article" class="principle" material="regular">
+
             <span class="principle-icon">↻</span><span class="principle-no">03</span>
             <h3>{t.maintenanceTitle}</h3>
             <p>{t.maintenanceDescription}</p>
-          </GlassSurface>
+          </Card>
         </div>
       </div>
     </section>
