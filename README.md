@@ -45,6 +45,12 @@ Retired Jekyll page templates, duplicate HTML entry pages, and obsolete Jekyll C
 
 See [PUBLISHING.md](PUBLISHING.md) for the Markdown template, bilingual naming rules and publishing steps.
 
+## Website feature maintenance
+
+- [Website feature registry](docs/FEATURES.md): check existing functionality and source locations before adding or changing features. Reuse existing implementations.
+- [Feature roadmap](docs/FEATURE-ROADMAP.md): planned work and priorities.
+- Update the relevant registry entry in the same commit or PR as the feature change. Record actual scope and status; do not mark unimplemented or unverified functionality as complete. Keep maintenance simple: ordinary Markdown is sufficient.
+
 ## Develop and verify
 
 Node.js 24 is used in GitHub Actions. From the repository root:
