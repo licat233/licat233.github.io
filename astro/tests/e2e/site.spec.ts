@@ -55,8 +55,9 @@ test('fixed background video loops without revealing the static image', async ({
  const video=page.locator('.site-background-video video');
  await expect(layer).toBeAttached();
 
- // The video source is assigned only after the page-load/idle gate has passed.
- await expect.poll(()=>video.getAttribute('src'),{timeout:10000}).toBe('/assets/licat-hero_background_video_20261205.mp4');
+ // The versioned resource is fetched once and played from its local bytes.
+ await expect(video).toHaveAttribute('data-src','/assets/licat-hero_background_video_20261205.mp4');
+ await expect(video).toHaveAttribute('src',/^blob:/,{timeout:15000});
  await expect(video).toHaveJSProperty('loop',true);
  await expect(layer).toHaveClass(/is-ready/,{timeout:15000});
  await video.evaluate(element=>{

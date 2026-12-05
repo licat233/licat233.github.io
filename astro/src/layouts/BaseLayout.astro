@@ -214,6 +214,124 @@ if (Astro.currentLocale !== lang) {
     </div>
   )}
 
+  {!projectNavigation && <script is:inline>
+    (() => {
+      const layer = document.querySelector('.site-background-video');
+      const video = layer?.querySelector('video');
+      if (!layer || !video) return;
+
+      const staticPreference = [
+        '(prefers-reduced-motion: reduce)',
+        '(prefers-reduced-transparency: reduce)',
+        '(prefers-contrast: more)',
+        '(forced-colors: active)',
+      ].some(query => window.matchMedia(query).matches);
+      if (staticPreference || navigator.connection?.saveData) return;
+
+      let enabled = true;
+      try { enabled = localStorage.getItem('licat-background') !== 'off'; } catch {}
+      const source = video.dataset.src;
+      if (!source) return;
+      let started = false;
+      let objectUrl;
+      const readVideo = async cache => {
+        try {
+          const response = await fetch(source, { cache, mode: 'same-origin' });
+          if (response.status === 200) {
+            const blob = await response.blob();
+            if (blob.size && blob.type.startsWith('video/')) return blob;
+          }
+        } catch {}
+        return null;
+      };
+      const releaseVideo = () => {
+        layer.classList.remove('is-ready');
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = undefined;
+      };
+      const startVideo = async (cachedBlob = null) => {
+        if (started || !enabled) return;
+        started = true;
+        const blob = cachedBlob || await readVideo('force-cache');
+        if (!enabled) {
+          started = false;
+          return;
+        }
+        video.preload = 'auto';
+
+        video.addEventListener('loadeddata', async () => {
+          if (!enabled) return;
+          try {
+            await video.play();
+            const reveal = () => {
+              if (!enabled) return;
+              if (cachedBlob) {
+                // A cached frame is already available: skip the initial crossfade.
+                layer.style.transitionDuration = '0s';
+              }
+              layer.classList.add('is-ready');
+              if (cachedBlob) {
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                  layer.style.removeProperty('transition-duration');
+                }));
+              }
+            };
+            if (typeof video.requestVideoFrameCallback === 'function') {
+              video.requestVideoFrameCallback(reveal);
+            } else {
+              window.requestAnimationFrame(reveal);
+            }
+          } catch {
+            if (enabled) releaseVideo();
+          }
+        }, { once: true });
+        video.addEventListener('error', releaseVideo, { once: true });
+        // A full response populates the normal HTTP cache; the object URL
+        // lets the media element reuse those bytes without a second request.
+        if (blob) objectUrl = URL.createObjectURL(blob);
+        video.src = objectUrl || source;
+        video.load();
+      };
+      window.addEventListener('licat:background-change', event => {
+        enabled = event.detail === true;
+        if (!enabled) {
+          layer.classList.remove('is-ready');
+          video.pause();
+        } else if (!started) {
+          startVideo();
+        } else if (video.readyState >= 2) {
+          video.play().then(() => { if (enabled) layer.classList.add('is-ready'); }).catch(() => {});
+        }
+      });
+      const scheduleVideo = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => startVideo(), { timeout: 3000 });
+        } else {
+          window.setTimeout(() => startVideo(), 1200);
+        }
+      };
+      const afterPageLoad = () => {
+        Promise.resolve(document.fonts?.ready).then(scheduleVideo);
+      };
+
+      // Probe the existing HTTP cache only; on a miss, do not start a
+      // network video download until the original page-load/idle gate.
+      if (enabled) readVideo('only-if-cached').then(blob => {
+        if (!enabled || started) return;
+        if (blob) {
+          startVideo(blob);
+        } else if (document.readyState === 'complete') {
+          afterPageLoad();
+        } else {
+          window.addEventListener('load', afterPageLoad, { once: true });
+        }
+      });
+    })();
+  </script>}
+
   {!projectNavigation && <SiteHeader {lang} {active} {zhHref} {enHref} />}
   {!projectNavigation && breadcrumbItems.length > 0 && (
     <nav class="seo-breadcrumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑导航'}>
@@ -247,86 +365,6 @@ if (Astro.currentLocale !== lang) {
   {!projectNavigation && <SiteUtilities {lang} article={active === 'blog' && !isSectionIndex} />}
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
   {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261112-nav-defer1"></script>}
-  {!projectNavigation && <script is:inline>
-    (() => {
-      const layer = document.querySelector('.site-background-video');
-      const video = layer?.querySelector('video');
-      if (!layer || !video) return;
 
-      const staticPreference = [
-        '(prefers-reduced-motion: reduce)',
-        '(prefers-reduced-transparency: reduce)',
-        '(prefers-contrast: more)',
-        '(forced-colors: active)',
-      ].some(query => window.matchMedia(query).matches);
-      if (staticPreference || navigator.connection?.saveData) return;
-
-      let enabled = true;
-      try { enabled = localStorage.getItem('licat-background') !== 'off'; } catch {}
-      let started = false;
-      const startVideo = () => {
-        if (started || !enabled) return;
-        started = true;
-        const source = video.dataset.src;
-        if (!source) return;
-
-        video.preload = 'auto';
-
-        video.addEventListener('loadeddata', async () => {
-          if (!enabled) return;
-          try {
-            await video.play();
-            const reveal = () => { if (enabled) layer.classList.add('is-ready'); };
-            if (typeof video.requestVideoFrameCallback === 'function') {
-              video.requestVideoFrameCallback(reveal);
-            } else {
-              window.requestAnimationFrame(reveal);
-            }
-          } catch {
-            if (!enabled) return;
-            // Keep the static image and release the video request if autoplay is blocked.
-            video.pause();
-            video.removeAttribute('src');
-            video.load();
-          }
-        }, { once: true });
-        video.addEventListener('error', () => {
-          layer.classList.remove('is-ready');
-          video.pause();
-          video.removeAttribute('src');
-          video.load();
-        }, { once: true });
-        video.src = source;
-        video.load();
-      };
-      window.addEventListener('licat:background-change', event => {
-        enabled = event.detail === true;
-        if (!enabled) {
-          layer.classList.remove('is-ready');
-          video.pause();
-        } else if (!started) {
-          startVideo();
-        } else if (video.readyState >= 2) {
-          video.play().then(() => { if (enabled) layer.classList.add('is-ready'); }).catch(() => {});
-        }
-      });
-      const scheduleVideo = () => {
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(startVideo, { timeout: 3000 });
-        } else {
-          window.setTimeout(startVideo, 1200);
-        }
-      };
-      const afterPageLoad = () => {
-        Promise.resolve(document.fonts?.ready).then(scheduleVideo);
-      };
-
-      if (document.readyState === 'complete') {
-        afterPageLoad();
-      } else {
-        window.addEventListener('load', afterPageLoad, { once: true });
-      }
-    })();
-  </script>}
 </body>
 </html>
