@@ -1,6 +1,6 @@
-import {toast as notify} from '../lib/toast';
 (() => {
   'use strict';
+  const notify=Object.fromEntries(['success','warning','error'].map(type=>[type,message=>document.dispatchEvent(new CustomEvent('licat:toast',{detail:{type,message}}))]));
   const isEnglish=document.documentElement.lang.toLowerCase().startsWith('en');
   const t=(zh,en)=>isEnglish?en:zh;
 

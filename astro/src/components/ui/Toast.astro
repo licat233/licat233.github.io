@@ -18,6 +18,13 @@ const en=lang==='en';
     </div>
   </GlassSurface>
 </template>
+<script>
+  import {toast,type ToastType} from '../../lib/toast';
+  document.addEventListener('licat:toast',event=>{
+    const {type,message}=(event as CustomEvent<{type:ToastType;message:string}>).detail;
+    if(Object.hasOwn(toast,type)&&typeof message==='string')toast[type](message);
+  });
+</script>
 <style is:global>
 .licat-toast-stack{position:fixed;z-index:110;top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:min(350px,calc(100vw - 32px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .licat-toast.liquid-demo{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--apple-glass-border);border-radius:18px;background:transparent;box-shadow:var(--apple-glass-shadow);color:var(--ui-ink);pointer-events:auto;animation:licat-toast-in .24s var(--ui-ease) both}

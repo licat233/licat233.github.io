@@ -11,6 +11,7 @@ test('global toast supports types, deduplication, dismiss and expiry',async({pag
   await expect(stack.locator('.licat-toast')).toHaveCount(3);
   await expect(stack.locator('[data-type="success"]')).toHaveCount(0);
   await stack.locator('[data-type="error"] [data-toast-close]').click();
+  await page.mouse.move(0,400);
   await expect(stack.locator('[data-type="error"]')).toHaveCount(0);
   await expect(stack.locator('[data-type="info"]')).toHaveCount(0,{timeout:5000});
   await page.setViewportSize({width:390,height:844});
