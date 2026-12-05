@@ -1,0 +1,25 @@
+import {test,expect} from '@playwright/test';
+test('global toast supports types, deduplication, dismiss and expiry',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/design-system/');
+  const stack=page.locator('[data-toast-stack]');
+  const notify=(type:string)=>page.locator('[data-ds-toast="'+type+'"]').click();
+  await notify('success');await notify('success');
+  await expect(stack.locator('.licat-toast')).toHaveCount(1);
+  await expect(stack.locator('[data-toast-message]')).toHaveText('链接已复制到剪贴板');
+  await notify('info');await notify('warning');await notify('error');
+  await expect(stack.locator('.licat-toast')).toHaveCount(3);
+  await expect(stack.locator('[data-type="success"]')).toHaveCount(0);
+  await stack.locator('[data-type="error"] [data-toast-close]').click();
+  await page.mouse.move(0,400);
+  await expect(stack.locator('[data-type="error"]')).toHaveCount(0);
+  await expect(stack.locator('[data-type="info"]')).toHaveCount(0,{timeout:5000});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/en/design-system/');
+  await page.evaluate(()=>document.documentElement.dataset.theme='dark');
+  await notify('success');
+  await expect(stack.locator('[data-toast-title]')).toHaveText('Success');
+  const bounds=await stack.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(Math.abs(bounds!.x+bounds!.width/2-195)).toBeLessThan(2);
+});

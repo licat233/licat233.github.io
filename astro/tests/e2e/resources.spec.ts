@@ -167,7 +167,7 @@ test.describe('Resources compact bookmark directory', () => {
       name: 'licat-resources-favorites.json', mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(exported)),
     });
-    await expect(page.locator('#rd-toast')).toContainText(/imported|导入/);
+    await expect(page.locator('[data-toast-stack]')).toContainText(/imported|导入/);
     await page.reload();
     await page.waitForFunction(() => document.documentElement.dataset.resourcesReady === 'true');
     await expect(page.locator('#rd-favorite-count')).toHaveText('1');

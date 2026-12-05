@@ -76,6 +76,7 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
         </section>
         <section id="feedback"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">05 / FEEDBACK</p><h2>{sections[4][1]}</h2></Card>
           <Grid><Card><h3 class="licat-card-title">{t('弹窗','Dialog')}</h3><p class="licat-card-description">{t('具有独立光学材质的浮动面板。','Floating panel with its own optical material.')}</p><Button variant="glass" data-ds-dialog>{t('打开弹窗','Open dialog')}</Button><Dialog id="ds-dialog" title={t('对话框','Dialog')} closeLabel={t('关闭','Close')}><p>{t('支持键盘焦点与 Escape 关闭。','Supports keyboard focus and Escape to close.')}</p></Dialog></Card>
+          <Card><h3 class="licat-card-title">{t('全局通知','Toast Notification')}</h3><p class="licat-card-description">{t('全站统一的即时操作反馈，可自动或手动关闭。','Global action feedback with automatic or manual dismissal.')}</p><div class="ds-stack">{(['success','info','warning','error'] as const).map((type,i)=><Button variant="quiet" data-ds-toast={type} data-toast-demo-message={[t('链接已复制到剪贴板','Link copied to clipboard'),t('阅读设置已更新','Reading settings updated'),t('当前内容暂时不可用','Content temporarily unavailable'),t('复制失败，请重试','Copy failed. Try again.')][i]}>{[t('成功通知','Success'),t('普通通知','Info'),t('警告通知','Warning'),t('错误通知','Error')][i]}</Button>)}</div></Card>
           <Card><h3 class="licat-card-title">{t('消息反馈','Notice')}</h3><div class="ds-stack"><Notice>{t('这是一条信息提示。','An informational notice.')}</Notice><Notice id="ds-notice" status hidden>{t('操作已完成。','Action completed.')}</Notice><div><Button variant="quiet" data-ds-notice aria-expanded="false" aria-controls="ds-notice">{t('切换反馈','Toggle notice')}</Button></div></div></Card>
           <Card><h3 class="licat-card-title">{t('进度条','Progress')}</h3><div class="ds-stack">{[24,68,100].map(value=><div class="ds-progress-example"><span>{value}%</span><Progress {value} label={t('完成进度','Completion')+' '+value+'%'}/></div>)}</div></Card></Grid>
         </section>
@@ -123,6 +124,8 @@ dockDemo?.querySelectorAll('[aria-pressed]').forEach(el=>el.addEventListener('cl
 dockDemo?.querySelector('[data-dock-demo-reset]')?.addEventListener('click',()=>dockDemo.querySelectorAll('[aria-pressed]').forEach(el=>el.setAttribute('aria-pressed','false')));
 const dialog=document.querySelector<HTMLDialogElement>('#ds-dialog');
 document.querySelector('[data-ds-dialog]')?.addEventListener('click',()=>dialog?.showModal());
+import {toast,type ToastType} from '../../../lib/toast';
+for(const button of document.querySelectorAll<HTMLElement>('[data-ds-toast]'))button.addEventListener('click',()=>toast[button.dataset.dsToast as ToastType](button.dataset.toastDemoMessage!));
 const notice=document.querySelector<HTMLElement>('#ds-notice');
 document.querySelector('[data-ds-notice]')?.addEventListener('click',event=>{if(!notice)return;notice.hidden=!notice.hidden;(event.currentTarget as HTMLElement).setAttribute('aria-expanded',String(!notice.hidden));});
 document.querySelector('[data-ds-toggle]')?.addEventListener('click',event=>{const el=event.currentTarget as HTMLElement;el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));});

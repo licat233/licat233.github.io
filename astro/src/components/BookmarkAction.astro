@@ -12,6 +12,7 @@ const remove=lang==='en'?'Remove bookmark':'取消收藏';
  {!compact&&<span data-bookmark-label>{save}</span>}
 </Button>
 <script>
+ import {toast} from '../lib/toast';
  import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
  const buttons=[...document.querySelectorAll<HTMLButtonElement>('[data-bookmark-url]')];
  function update(){
@@ -23,7 +24,7 @@ const remove=lang==='en'?'Remove bookmark':'取消收藏';
    const text=button.querySelector('[data-bookmark-label]');if(text)text.textContent=(saved?button.dataset.bookmarkSaved:button.dataset.bookmarkSave)!;
   }
  }
- buttons.forEach(button=>button.addEventListener('click',()=>{toggleSavedPage(button.dataset.bookmarkUrl!,button.dataset.bookmarkTitle!);update()}));
+ buttons.forEach(button=>button.addEventListener('click',()=>{const saved=toggleSavedPage(button.dataset.bookmarkUrl!,button.dataset.bookmarkTitle!);update();toast.success((saved?button.dataset.bookmarkSaved:button.dataset.bookmarkRemove)!)}));
  window.addEventListener(PERSONAL_CHANGE_EVENT,update);
  window.addEventListener('storage',update);
  window.addEventListener('pageshow',update);

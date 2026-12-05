@@ -606,3 +606,18 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
   .hero-primary-brush-glyph { display: block; width: .96em; height: .98em; overflow: visible; }
   .hero-primary-brush-punctuation { width: .30em; }
 </style>
+
+<script>
+  import {toast} from '../../lib/toast';
+  const showContactResult=()=>{
+    const hash=location.hash;
+    if(hash!=='#contact-sent'&&hash!=='#contact-error')return;
+    const result=document.getElementById(hash.slice(1));
+    if(!result)return;
+    const message=[result.querySelector('strong')?.textContent,result.querySelector('p')?.textContent].filter(Boolean).join(' · ');
+    result.removeAttribute('role');
+    (hash==='#contact-sent'?toast.success:toast.error)(message,5000);
+  };
+  showContactResult();
+  window.addEventListener('hashchange',showContactResult);
+</script>

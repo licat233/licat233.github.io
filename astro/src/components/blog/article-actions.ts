@@ -1,12 +1,8 @@
+import {toast} from '../../lib/toast';
 function setupActions() {
   const menus = [...document.querySelectorAll<HTMLDetailsElement>('.article-action-menu')];
   const en = document.documentElement.lang.startsWith('en');
-  let statusTimer: ReturnType<typeof setTimeout>;
-  function status(message: string) {
-    const roots = document.querySelectorAll<HTMLElement>('[data-action-status]');
-    roots.forEach(root => { root.textContent = message; });
-    clearTimeout(statusTimer); statusTimer = setTimeout(() => { roots.forEach(root => { root.textContent = ''; }); }, 5000);
-  }
+  function status(message: string) { (message===copied?toast.success:toast.error)(message); }
   const copied = en ? 'Copied' : '已复制';
   const failed = en ? 'Copy failed. Please select and copy manually.' : '复制失败，请手动选择并复制。';
   async function copy(value: string) {

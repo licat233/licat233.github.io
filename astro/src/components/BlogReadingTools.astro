@@ -76,7 +76,6 @@ const previews = Object.fromEntries(posts.map(post => [
     <img alt="" />
   </Dialog>
   <div class="brt-preview brt-glass" role="status" hidden></div>
-  <span class="brt-status" role="status" aria-live="polite"></span>
   <script type="application/json" data-brt-previews set:html={JSON.stringify(previews).replace(/</g, '\\u003c')}></script>
 </div>
 <script>

@@ -1,4 +1,5 @@
 import { articleKey, clearReadingHistory, getReadingPreferences, getReadingRecord, isFavorite, recordVisit, resetReadingPreferences, setReadingPreferences, subscribeReadingState, toggleFavorite, updateReadingPosition } from '../lib/blog-reading';
+import {toast} from '../lib/toast';
 import type { ReadingPreferences } from '../lib/blog-reading';
 
 export function initBlogReadingTools() {
@@ -27,7 +28,6 @@ export function initBlogReadingTools() {
   const panel = find('.brt-panel');
   const resume = find('.brt-resume');
   const progress = find<HTMLProgressElement>('.brt-progress');
-  const status = find('.brt-status');
   const dialog = find<HTMLDialogElement>('.brt-dialog');
   const preview = find('.brt-preview');
   const prefs = () => getReadingPreferences();
@@ -36,7 +36,7 @@ export function initBlogReadingTools() {
   let resumePosition = previous?.position || 0;
   let lastScroll = window.scrollY;
   let frame = 0, saveTimer = 0, lastSaved = 0, dirty = false, historyCleared = false;
-  const announce = (message: string) => { status.textContent = message; };
+  const announce = (message: string) => { (message===t.failed||message===t.unavailable?toast.error:toast.success)(message); };
   recordVisit(url, title);
   resume.hidden = !pendingResume;
   function renderFavorite() {

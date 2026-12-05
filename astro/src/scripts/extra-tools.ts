@@ -1,3 +1,4 @@
+import {toast} from '../lib/toast';
 export function initExtraTool() {
   const root = document.querySelector<HTMLElement>('[data-extra-tool]');
   if (!root) return;
@@ -229,8 +230,8 @@ export function initExtraTool() {
       else if(slug==='pdf-tools')await processPDF();
       else if(slug==='qr-generator')await qr();
       else calculate();
-      status.textContent=t.success;
-    }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));}
+      status.textContent='';toast.success(t.success);
+    }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));toast.error(t.failed);}
     finally{busy=false;runButton.disabled=false;}
   }
   function live(){
@@ -266,19 +267,19 @@ export function initExtraTool() {
     if(busy)return;
     switch(button.dataset.extraAction){
       case 'save-draft':
-        try { localStorage.setItem(draftKey,JSON.stringify({template:get('input'),values:Object.fromEntries([...variables?.querySelectorAll<HTMLInputElement>('input')??[]].map(el=>[el.dataset.variable!,el.value]))}));status.textContent=en?'Draft saved in this browser.':'草稿已保存在当前浏览器。'; } catch { status.textContent=t.failed; }break;
+        try { localStorage.setItem(draftKey,JSON.stringify({template:get('input'),values:Object.fromEntries([...variables?.querySelectorAll<HTMLInputElement>('input')??[]].map(el=>[el.dataset.variable!,el.value]))}));toast.success(en?'Draft saved in this browser.':'草稿已保存在当前浏览器。'); } catch { toast.error(t.failed); }break;
       case 'restore-original':
-        put('input',originalPrompt);variables?.replaceChildren();syncVariables();try{localStorage.removeItem(draftKey)}catch{};status.textContent=en?'Original restored.':'已恢复原文。';break;
+        put('input',originalPrompt);variables?.replaceChildren();syncVariables();try{localStorage.removeItem(draftKey)}catch{};toast.success(en?'Original restored.':'已恢复原文。');break;
       case 'save-settings':
-        try{localStorage.setItem(settingsKey,JSON.stringify(Object.fromEntries(settingFields.map(el=>[el.dataset.extra!,el.value]))));status.textContent=en?'Settings saved in this browser.':'参数已保存在当前浏览器。';}catch{status.textContent=t.failed;}break;
+        try{localStorage.setItem(settingsKey,JSON.stringify(Object.fromEntries(settingFields.map(el=>[el.dataset.extra!,el.value]))));toast.success(en?'Settings saved in this browser.':'参数已保存在当前浏览器。');}catch{toast.error(t.failed);}break;
       case 'load-settings':
         try{
           const raw=localStorage.getItem(settingsKey);
-          if(!raw){status.textContent=en?'No saved settings yet.':'尚未保存参数。';break;}
+          if(!raw){toast.info(en?'No saved settings yet.':'尚未保存参数。');break;}
           const settings=JSON.parse(raw);
           for(const el of settingFields){const value=settings[el.dataset.extra!];if(typeof value==='string')el.value=value;}
-          live();status.textContent=en?'Settings restored.':'已恢复参数。';
-        }catch{status.textContent=t.failed;}break;
+          live();toast.success(en?'Settings restored.':'已恢复参数。');
+        }catch{toast.error(t.failed);}break;
       case 'run': await run();break;
       case 'example': example();break;
       case 'clear':
@@ -286,7 +287,7 @@ export function initExtraTool() {
           if(el.type==='range'||el.type==='color'||el.dataset.extra==='limit'||el.dataset.extra==='quality'||el.dataset.extra==='divisor')el.value=el.defaultValue;else el.value='';
         });
         files=[];renderFiles();clearDownloads();setOutput('');if(qrCanvas)qrCanvas.hidden=true;live();break;
-      case 'copy': if(output?.value){try{await navigator.clipboard.writeText(output.value);status.textContent=t.copied;}catch{status.textContent=t.failed;}}break;
+      case 'copy': if(output?.value){try{await navigator.clipboard.writeText(output.value);toast.success(t.copied);}catch{toast.error(t.failed);}}break;
       case 'download':
         if(qrCanvas&&!qrCanvas.hidden){qrCanvas.toBlob(blob=>{if(blob)download(blob,'licat-qrcode.png');},'image/png');}
         else if(output?.value&&!qrCanvas)download(new Blob([output.value],{type:'text/plain;charset=utf-8'}),slug+(slug==='glass-designer'?'.css':slug==='json-yaml'?(get('mode')==='json-yaml'?'.yaml':'.json'):'.txt'));

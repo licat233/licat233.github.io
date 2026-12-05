@@ -447,7 +447,7 @@ test('prompt copy and cross-language sharing preserve the selected prompt', asyn
  await expect(page.locator('.site-header .lang a[data-locale="en"]'))
    .toHaveAttribute('href','/en/prompts/codex-workflow-tips/');
  await page.locator('#copy-btn').click();
- await expect(page.locator('#toast')).toContainText(/已复制/);
+ await expect(page.locator('[data-toast-stack]')).toContainText(/已复制/);
  const copied=await page.evaluate(() => navigator.clipboard.readText());
  expect(copied.length).toBeGreaterThan(100);
 });

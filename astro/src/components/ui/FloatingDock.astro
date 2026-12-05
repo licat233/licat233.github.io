@@ -101,8 +101,6 @@ body:has(> main#top){--dock-content-max:var(--max,77.5rem)}
 .floating-trigger-close,.floating-tools-trigger[aria-expanded="true"] .floating-trigger-open{display:none}
 .floating-tools-trigger[aria-expanded="true"] .floating-trigger-close{display:block}
 .floating-dock-tooltip{position:absolute;z-index:6;transform:translateY(-50%);width:max-content;max-width:min(210px,calc(100vw - 110px));padding:6px 10px;border:1px solid var(--apple-glass-border);border-radius:9px;background:var(--apple-glass-bg-thick);box-shadow:var(--ui-raised-shadow);color:var(--ui-ink);pointer-events:none;white-space:normal;font-size:12px}
-.floating-tools-status{position:absolute;right:calc(100% + 10px);bottom:10px;width:max-content;max-width:min(220px,calc(100vw - 100px));padding:7px 12px;border-radius:12px;background:var(--glass-floating);color:var(--ui-ink);font-size:12px;box-shadow:var(--ui-raised-shadow);z-index:7}
-.floating-tools-status:empty{display:none}
 /* Short screens have less usable space above the fixed anchor; open beside it. */
 @media(max-height:760px),(max-width:600px){
   .floating-dock-fixed{--dock-panel-max:min(calc(100dvh - 250px),calc(66.6667dvh - 32px))}

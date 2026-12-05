@@ -1,3 +1,4 @@
+import {toast} from '../lib/toast';
 export function initTool() {
   const root = document.querySelector<HTMLElement>('[data-tool]');
   if (!root) return;
@@ -85,8 +86,8 @@ export function initTool() {
     }
     if(!output?.value) return;
     if(action === 'copy') {
-      try { await navigator.clipboard.writeText(output.value);status.textContent=t.copied; }
-      catch { status.textContent=t.failed; }
+      try { await navigator.clipboard.writeText(output.value);toast.success(t.copied); }
+      catch { toast.error(t.failed); }
     }
     if(action === 'download') {
       const jsonFile = mode === 'json-formatter';
