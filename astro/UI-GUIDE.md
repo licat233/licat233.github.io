@@ -29,3 +29,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - 交互控件不得仅保留 HTML 默认外观或使用 accent-color 作为设计。Choice 使用原生输入与独立玻璃视觉层；Field 使用内凹表面；Range、Progress 使用定制轨道及透镜；Tabs、Menu、Accordion 使用同一光学材质及状态。浏览器不支持自定义 select picker 时保留原生选项菜单，关闭状态仍为定制外观。展示页按组件展示可操作示例与禁用、选中状态，不将未实现的状态当作完成。 / Keep native semantics with custom optical controls, role-based materials and real interactive examples. Customizable select is progressive enhancement with a native picker fallback.
 
 - Design system showcase must itself use shared Card/GlassSurface for visible panel carriers (index, intro, section headings, token samples and motion captions). Local page CSS owns layout and navigation state only; do not create flat translucent panel backgrounds in place of the shared optical stack.
+
+- Tabs selection reuses the header navigation convex glass indicator (same material, rim, reflection, ink and sliding easing), not a separate blue-filled or dark-bordered selected button.

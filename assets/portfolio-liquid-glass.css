@@ -223,7 +223,8 @@
  * Keep the existing JS indicator geometry and spring-like slide transition;
  * only replace the former opaque black/white active material.
  */
-.site-header .nav-links .nav-indicator {
+.site-header .nav-links .nav-indicator,
+.licat-tab-indicator {
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(255, 255, 255, .82);
@@ -241,7 +242,8 @@
   -webkit-backdrop-filter: blur(12px) saturate(155%);
   backdrop-filter: blur(12px) saturate(155%);
 }
-.site-header .nav-links .nav-indicator::before {
+.site-header .nav-links .nav-indicator::before,
+.licat-tab-indicator::before {
   content: "";
   position: absolute;
   inset: 1px;
@@ -251,7 +253,8 @@
     linear-gradient(0deg, rgba(255, 255, 255, .12), transparent 48%);
   pointer-events: none;
 }
-.site-header .nav-links .nav-indicator::after {
+.site-header .nav-links .nav-indicator::after,
+.licat-tab-indicator::after {
   content: "";
   position: absolute;
   left: 20%;
@@ -261,7 +264,8 @@
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .92), transparent);
   pointer-events: none;
 }
-.site-header .nav-pill.active {
+.site-header .nav-pill.active,
+.licat-tab-list button[aria-selected="true"] {
   color: #173240;
   font-weight: 730;
 }
@@ -286,7 +290,8 @@
   background: transparent;
   box-shadow: none;
 }
-:root[data-theme="dark"] .site-header .nav-links .nav-indicator {
+:root[data-theme="dark"] .site-header .nav-links .nav-indicator,
+:root[data-theme="dark"] .licat-tab-indicator {
   border-color: rgba(227, 244, 255, .39);
   background:
     linear-gradient(153deg,
@@ -299,10 +304,12 @@
     inset 0 1px 0 rgba(247, 254, 255, .40),
     inset 0 -1px 0 rgba(0, 0, 0, .28);
 }
-:root[data-theme="dark"] .site-header .nav-links .nav-indicator::before {
+:root[data-theme="dark"] .site-header .nav-links .nav-indicator::before,
+:root[data-theme="dark"] .licat-tab-indicator::before {
   background: linear-gradient(150deg, rgba(237, 250, 255, .21), transparent 58%);
 }
-:root[data-theme="dark"] .site-header .nav-pill.active { color: #f1fbff; }
+:root[data-theme="dark"] .site-header .nav-pill.active,
+:root[data-theme="dark"] .licat-tab-list button[aria-selected="true"] { color: #f1fbff; }
 :root[data-theme="dark"] .site-header .nav-group:has(.nav-pill.active) .nav-submenu-trigger { color: #f1fbff; }
 :root[data-theme="dark"] .site-header .nav-links:not(.nav-ready) .nav-pill.active,
 :root[data-theme="dark"] .site-header .nav-links:not(.nav-ready) .nav-group:has(.nav-pill.active) {
@@ -315,30 +322,36 @@
 }
 /* Accessibility overrides retain the same contrast and forced-color semantics. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .site-header .nav-links .nav-indicator {
+  .site-header .nav-links .nav-indicator,
+  .licat-tab-indicator {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: #f5f9fc;
     border-color: #526b7d;
     box-shadow: none;
   }
-  :root[data-theme="dark"] .site-header .nav-links .nav-indicator {
+  :root[data-theme="dark"] .site-header .nav-links .nav-indicator,
+  :root[data-theme="dark"] .licat-tab-indicator {
     background: #263a45;
     border-color: #c6e1f0;
     box-shadow: none;
   }
   .site-header .nav-links .nav-indicator::before,
-  .site-header .nav-links .nav-indicator::after { display: none; }
+  .licat-tab-indicator::before,
+  .site-header .nav-links .nav-indicator::after,
+  .licat-tab-indicator::after { display: none; }
 }
 @media (forced-colors: active) {
-  .site-header .nav-links .nav-indicator {
+  .site-header .nav-links .nav-indicator,
+  .licat-tab-indicator {
     background: Highlight;
     border-color: Highlight;
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .site-header .nav-pill.active { color: HighlightText; }
+  .site-header .nav-pill.active,
+  .licat-tab-list button[aria-selected="true"] { color: HighlightText; }
   .site-header .nav-group:has(.nav-pill.active) .nav-submenu-trigger { color: HighlightText; }
   .site-header .nav-links:not(.nav-ready) .nav-pill.active,
   .site-header .nav-links:not(.nav-ready) .nav-group:has(.nav-pill.active) {
