@@ -32,7 +32,22 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
       <div class="ds-content">
         <section id="tokens"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">01 / FOUNDATIONS</p><h2>{sections[0][1]}</h2><p>{t('使用网站现有主题变量。切换顶部主题按钮可查看所有组件的另一种主题。','Uses the existing site theme. Toggle the site theme in the header to inspect every component in the other mode.')}</p></Card>
           <Grid>{[['--ui-ink',t('标题','Heading')],['--ui-muted',t('辅助文字','Muted')],['--ui-accent',t('强调色','Accent')],['--bg',t('背景','Background')]].map(([token,label])=><Card as="div" material="ultra-thin" size="compact" class="ds-swatch"><span style={'background:var('+token+')'}></span><div><strong>{label}</strong><code>{token}</code></div></Card>)}</Grid>
-          <Card as="div" size="compact" material="ultra-thin" class="ds-radius"><span style="border-radius:var(--ui-control-radius)">Control</span><span style="border-radius:var(--ui-card-radius)">Card</span><span style="border-radius:var(--ui-panel-radius)">Panel</span><span style="border-radius:999px">Pill</span></Card>
+          <Card as="div" size="compact" material="ultra-thin" class="ds-radius" backdropBlur={false}>
+            <h3 class="ds-radius-title">{t('圆角规范','Corner radii')}</h3>
+            <div class="ds-radius-grid">
+              {[
+                {name:'Control',label:t('控件','Control'),token:'--ui-control-radius',radius:'var(--ui-control-radius)'},
+                {name:'Card',label:t('卡片','Card'),token:'--ui-card-radius',radius:'var(--ui-card-radius)'},
+                {name:'Panel',label:t('面板','Panel'),token:'--ui-panel-radius',radius:'var(--ui-panel-radius)'},
+                {name:'Pill',label:t('胶囊','Pill'),token:'999px',radius:'999px'},
+              ].map(({name,label,token,radius})=><figure class="ds-radius-item">
+                <Card as="div" size="compact" material="regular" class="ds-radius-sample" style={'border-radius:'+radius} data-radius-sample={name}>
+                  <strong>{label}</strong>
+                </Card>
+                <figcaption><code>{token}</code></figcaption>
+              </figure>)}
+            </div>
+          </Card>
         </section>
         <section id="cards"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">02 / MATERIAL</p><h2>{sections[1][1]}</h2><p>{t('相同的三层玻璃结构，不同的材质层级。链接卡片自带悬浮、按压和焦点反馈。','One three-layer glass structure, different material roles. Link cards include hover, press and focus states.')}</p></Card>
           <Grid>{(['ultra-thin','regular','thick'] as const).map((material,i)=><Card {material} interactive={true}><Badge>{material}</Badge><h3 class="licat-card-title">{[t('轻薄玻璃','Ultra-thin'),t('标准玻璃','Regular'),t('厚玻璃','Thick')][i]}</h3><p class="licat-card-description">{[t('密集信息与轻量表面','Dense content and quiet surfaces'),t('通用内容与交互卡片','Everyday content and interactive cards'),t('高层级面板与重要信息','Elevated panels and important content')][i]}</p></Card>)}</Grid>
@@ -123,8 +138,13 @@ document.querySelector('[data-ds-toggle]')?.addEventListener('click',event=>{con
 .ds-swatch :global(.licat-card-content)>span{width:42px;height:42px;border-radius:10px;border:1px solid var(--ui-control-line);flex:none}
 .ds-swatch :global(.licat-card-content)>div{display:grid;gap:3px;font-size:.85rem}
 .ds-swatch code{color:var(--ui-muted);font-size:.75rem}
-.ds-radius :global(.licat-card-content){display:flex;gap:12px;flex-wrap:wrap}
-.ds-radius span{border:1px solid var(--ui-control-line);padding:12px 16px;font-size:.8rem;box-shadow:inset 0 1px 0 var(--ui-lens-rim)}
+.ds-radius-title{margin:2px 0 12px;font-size:.9rem;font-weight:650;color:var(--ui-ink)}
+.ds-radius-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:16px 12px;align-items:start}
+.ds-radius-item{display:grid;gap:8px;min-width:0;margin:0;text-align:center}
+.ds-radius-item :global(.ds-radius-sample.liquid-demo){display:grid;place-items:center;min-height:64px;aspect-ratio:2/1;padding:8px;cursor:default}
+.ds-radius-item strong{font-size:.92rem;font-weight:600}
+.ds-radius-item figcaption{font-size:.72rem;line-height:1.4;color:var(--ui-muted);overflow-wrap:anywhere}
+.ds-radius-item code{font:inherit}
 .ds-motion-example{padding:16px 0;border-bottom:1px solid var(--ui-line)}
 .ds-motion-example :global(.ds-motion-caption){width:fit-content;max-width:100%}
 .ds-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:14px}
