@@ -1,5 +1,6 @@
 ---
 import ToolLayout from '../../../layouts/ToolLayout.astro';
+import ExtraTool from '../../../components/tools/ExtraTool.astro';
 import { localePaths } from '../../../lib/locale-routes';
 import { tools, type Tool } from '../../../lib/tool-catalog';
 import { localizedPath, type Lang } from '../../../lib/site';
@@ -7,6 +8,7 @@ export const getStaticPaths = () => localePaths().flatMap(({params,props}) => to
 interface Props { lang: Lang; tool: Tool }
 const { lang, tool } = Astro.props;
 const en = lang === 'en', slug = tool.slug;
+const legacy = ['json-formatter','text-tools','seo-preview','utm-builder'].includes(slug);
 const t = en ? {
  input:'Input', output:'Result', copy:'Copy result', download:'Download', clear:'Clear', example:'Example',
  format:'Format', minify:'Minify', dedupe:'Remove duplicate lines', sort:'Sort lines', blanks:'Remove blank lines',
@@ -30,7 +32,7 @@ const t = en ? {
 };
 ---
 <ToolLayout {lang} {tool} title={tool[lang].title} description={tool[lang].description}>
-  <div class="tools-form" data-tool={slug} data-labels={JSON.stringify(t)}>
+  {legacy ? <div class="tools-form" data-tool={slug} data-labels={JSON.stringify(t)}>
     {(slug === 'json-formatter' || slug === 'text-tools') && <>
       <label>{t.input}<textarea data-input spellcheck="false"></textarea></label>
       <div class="tools-actions">
@@ -64,7 +66,7 @@ const t = en ? {
     {slug !== 'seo-preview' && <div class="tools-actions"><button type="button" data-action="copy">{t.copy}</button><button type="button" data-action="download">{t.download}</button></div>}
     <p class="tools-status" data-status role="status"></p>
     <p class="tools-privacy">{t.privacy}</p>
-  </div>
+  </div> : <ExtraTool {lang} {tool} />}
 </ToolLayout>
 <script>
   import { initTool } from '../../../scripts/tools';

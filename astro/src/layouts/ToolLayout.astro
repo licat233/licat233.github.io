@@ -1,16 +1,18 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { localizedPath, type Lang } from '../lib/site';
-import type { Tool } from '../lib/tool-catalog';
+import { tools, toolSeo, type Tool } from '../lib/tool-catalog';
 interface Props { lang: Lang; title: string; description: string; tool?: Tool }
 const { lang, title, description, tool } = Astro.props;
+const seo = tool ? toolSeo[tool.slug]?.[lang] : undefined;
 const parts = tool ? ['tools', tool.slug] : ['tools'];
 ---
-<BaseLayout {lang} active="resources" {title} {description} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
+<BaseLayout {lang} active="resources" title={seo?.title ?? title} description={seo?.description ?? description} breadcrumbTitle={title} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
   <main class="tools-main">
     {tool && <a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a>}
     <h1>{title}</h1><p class="tools-lead">{description}</p>
     <slot />
+    {tool && <section class="tools-related"><h2>{lang === 'en' ? 'Related tools' : '相关工具'}</h2><div class="tools-grid">{tools.filter(item => item.slug !== tool.slug && item.category === tool.category).slice(0, 4).map(item => <a class="tools-card" href={localizedPath(lang,'tools',item.slug)}>{item[lang].title} ↗</a>)}</div></section>}
   </main>
 </BaseLayout>
 <style is:global>
@@ -32,6 +34,7 @@ const parts = tool ? ['tools', tool.slug] : ['tools'];
 .tools-card h2{font-size:18px;margin:7px 0}
 .tools-card p{font-size:14px;line-height:1.5;opacity:.8;margin:0}
 .tools-category{font-size:12px;opacity:.7}
+.tools-related{margin-top:40px}.tools-related h2{font-size:19px;margin-bottom:12px}
 .tools-main [hidden]{display:none!important}
 .tools-result{display:grid;gap:10px;margin-top:12px}
 .tools-status{font-size:13px;min-height:1.5em;margin:0}

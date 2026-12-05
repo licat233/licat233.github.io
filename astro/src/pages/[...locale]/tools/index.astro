@@ -7,8 +7,8 @@ export const getStaticPaths = localePaths;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const categories = en ? { all: 'All categories', dev: 'Development', office: 'Office', seo: 'SEO & marketing' }
-  : { all: '全部分类', dev: '开发工具', office: '办公工具', seo: 'SEO 与营销' };
+const categories = en ? { all: 'All categories', dev: 'Development', office: 'Office', seo: 'SEO & marketing', ai: 'AI', design: 'Design', image: 'Images', pdf: 'PDF', business: 'Business' }
+  : { all: '全部分类', dev: '开发工具', office: '办公工具', seo: 'SEO 与营销', ai: 'AI 工具', design: '设计工具', image: '图片处理', pdf: 'PDF 处理', business: '外贸与商业' };
 const title = en ? 'Online tools' : '在线工具';
 const description = en ? 'Practical utilities for everyday tasks. Run them directly in your browser.' : '处理日常工作中的文本、数据和营销链接。无需安装，在浏览器中直接使用。';
 ---
