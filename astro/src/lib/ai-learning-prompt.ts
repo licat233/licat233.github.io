@@ -5,6 +5,7 @@ export function aiLearningPrompt({lang,kind,title,url,source}:AIShareContent):st
   const en=lang==='en';
   const page=new URL(url,origin);page.search='';page.hash='';
   const raw=source?new URL(source,origin).href:'';
+  const markdown=new URL(page.pathname.replace(/\/$/,'')+'.md',origin).href;
   const instructions=en?{
     article:'Please read the complete article below and learn its ideas, methods, principles, examples and practical applications. Use what you learn as a reference for subsequent relevant tasks, rather than merely summarizing its conclusions. Distinguish the author’s views from your own analysis.',
     skill:'Please read the complete AI Skill below, including SKILL.md. Understand its purpose, applicable scenarios, instructions, workflow and constraints. Read relevant reference documents, templates or examples as needed for the task. When a subsequent task falls within this Skill’s scope, apply its instructions and methods in practice, rather than merely summarizing them.',
@@ -18,7 +19,8 @@ export function aiLearningPrompt({lang,kind,title,url,source}:AIShareContent):st
     instructions[kind],
     (en?'Title: ':'标题：')+title,
     (en?'Original page: ':'原文地址：')+page.href,
-    raw&&(en?'Markdown source: ':'Markdown 原文：')+raw,
+    (en?'Markdown source: ':'Markdown 原文：')+markdown,
+    raw&&raw!==markdown&&(en?'Original source file: ':'原始文件：')+raw,
     en?'After reading, briefly confirm what you understood and how you will apply it. If you cannot access the complete source, ask me to paste or upload it; do not guess or claim that you have read it.':'完成阅读后，请简要说明你理解了哪些核心内容以及如何应用。如果无法访问完整原文，请让我粘贴或上传内容，不要猜测或声称已经阅读。',
   ].filter(Boolean).join('\n\n');
 }

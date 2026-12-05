@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { siteMarkdown } from './scripts/site-markdown.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = 'https://licat.xyz';
@@ -112,6 +113,7 @@ export default defineConfig({
       customPages: collectPublicPages(),
       filter: filterSitemapPage,
     }),
+    siteMarkdown(),
   ],
   experimental: { redirectPage: true },
   trailingSlash: 'always',

@@ -146,16 +146,21 @@ for (const url of urls) {
 const orphans = [...inbound].filter(([_, count]) => count === 0).map(([url]) => url);
 ensure(orphans.length === 0, 'orphaned Sitemap page(s): ' + orphans.join(', '));
 const full = await text('llms-full.txt');
-ensure(full.startsWith('# Licat — Published Blog Full Text') &&
-  full.includes('https://licat.xyz/blog/website-seo-geo-basics/'),
-  'missing/invalid published blog Markdown bundle');
+ensure(full.startsWith('# Licat — Published Knowledge Full Text'), 'missing knowledge bundle');
 const articleUrls = urls.filter(url => /\/blog\/[^/]+\/$/.test(url));
-const bundleUrls = [...full.matchAll(/^Canonical: (https:\/\/licat\.xyz\/[^\n]+)$/gm)].map(m => m[1]);
-ensure(articleUrls.length === bundleUrls.length &&
-  articleUrls.every(url => bundleUrls.includes(url)),
-  'llms-full.txt must match only the published blog URLs');
+const bundleUrls = [...full.matchAll(/^Canonical: (https:\/\/licat\.xyz\/[^\n]*)$/gm)].map(m => m[1]);
+ensure(articleUrls.every(url => bundleUrls.includes(url)), 'missing blog in llms-full.txt');
 const llms = await text('llms.txt');
 ensure(llms.includes('https://licat.xyz/llms-full.txt'), 'llms.txt full bundle link missing');
+for (const url of urls) {
+  const pathname = new URL(url).pathname;
+  const mdPath = pathname === '/' || pathname === '/en/' ? pathname + 'index.md' : pathname.replace(/\/$/,'') + '.md';
+  const markdown = await text(mdPath.slice(1));
+  const html = await text(pathname.slice(1) + 'index.html');
+  ensure(markdown.includes(url) && markdown.length > 100, 'invalid Markdown: ' + mdPath);
+  ensure(html.includes('rel="alternate" type="text/markdown" href="' + origin + mdPath + '"'), 'missing Markdown alternate: ' + url);
+  ensure(llms.includes(origin+mdPath), 'missing llms index entry: ' + mdPath);
+}
 const socialJpeg = await readFile(path.join(dist, 'assets/licat-social.jpg'));
 ensure(socialJpeg.length > 10000 && socialJpeg[0] === 0xFF && socialJpeg[1] === 0xD8,
   'Social image is missing or not a valid JPEG');
@@ -163,6 +168,6 @@ console.log('SEO_SITEWIDE_AUDIT_PASS ' + JSON.stringify({
   pages: urls.length, canonical: urls.length, oneH1: urls.length, socialCards: urls.length,
   visibleBreadcrumbs: urls.length - 2, jsonLdScripts: structuredCount, contentSchemas: contentSchemaCount,
   imageAlts: imageCount, localLinks: linkCount, orphanPages: 0,
-  publishedMarkdownArticles: bundleUrls.length,
+  publishedMarkdownArticles: articleUrls.length, markdownPages: urls.length, knowledgeBundleEntries: bundleUrls.length,
 }));
 
