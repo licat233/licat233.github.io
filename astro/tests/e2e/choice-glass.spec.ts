@@ -18,3 +18,25 @@ test('choice controls preserve a neutral glass lens and a distinct selection mar
   }
  }
 });
+
+test('switch reverses track and thumb lightness with theme and state',async({page})=>{
+ test.setTimeout(60000);
+ const lum=(rgb:string)=>{const channels=rgb.match(/[\d.]+/g)!.slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;};
+ for(const route of ['/design-system/','/en/design-system/']){
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  for(const theme of ['light','dark']){
+   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   for(const scope of ['#forms','[data-site-utilities]']){
+    const sw=page.locator(scope+' .licat-switch').first(),track=sw.locator('+ .licat-choice-glass'),thumb=track.locator('.licat-choice-mark');
+    for(const checked of [false,true]){
+     await sw.setChecked(checked);
+     const read=()=>track.evaluate(e=>({track:getComputedStyle(e).backgroundColor,thumb:getComputedStyle(e.querySelector('.licat-choice-mark')!).backgroundColor}));
+     const lightTrack=(theme==='light')!==checked;
+     await expect.poll(async()=>{const r=await read();return lightTrack?lum(r.track)>lum(r.thumb):lum(r.thumb)>lum(r.track)}).toBe(true);
+     await expect.poll(async()=>{const r=await read(),a=lum(r.track),b=lum(r.thumb);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}).toBeGreaterThan(3);
+     await expect(thumb).toHaveCSS('transform',checked?'matrix(1, 0, 0, 1, 23, 0)':'none');
+    }
+   }
+  }
+ }
+});

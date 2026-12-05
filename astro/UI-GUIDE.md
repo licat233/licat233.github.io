@@ -40,4 +40,4 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 
 - The design-system index uses the same convex selection material as header navigation, tabs and pressed buttons. Selected text and icons inherit the shared active ink; hover must not introduce a dark control outline.
 
-- Choice: checkbox and radio retain a neutral convex glass lens when selected. Use a separate high-contrast check or luminous center gem instead of a solid accent-filled outer ring. Switch retains the same rim and a distinct tinted on-track. Focus strengthens one inset edge; disabled controls preserve shape and legible labels.
+- Choice: checkbox and radio retain a neutral convex glass lens when selected. Use a separate high-contrast check or luminous center gem instead of a solid accent-filled outer ring. Switch retains the same rim and reverses track/thumb lightness with state: light off (light/dark), light on (dark/light), dark off (dark/light), dark on (light/dark). Use separate switch colors; maintain contrast and animate the thumb position and both colors together. Focus strengthens one inset edge; disabled controls preserve shape and legible labels.
