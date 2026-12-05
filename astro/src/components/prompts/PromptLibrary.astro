@@ -1,5 +1,6 @@
 ---
 import { localeUrl, localizedPath, type Lang } from '../../lib/site';
+import BookmarkAction from '../BookmarkAction.astro';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
@@ -103,6 +104,7 @@ const cataloguePayload=JSON.stringify({items,translatedEnglish:translatedIds}).r
         <div class="detail-tags" id="detail-tags"></div>
         <div class="detail-actions">
           <button id="copy-btn" class="action-primary" type="button">{t.copy} <span aria-hidden="true">↗</span></button>
+          {selected && selectedMeta && <BookmarkAction {lang} url={localizedPath(lang,'prompts',selected.slug)} title={selectedMeta.title}/>}
           <button id="share-btn" class="action-secondary" type="button">{t.share} <span aria-hidden="true">↗</span></button>
           {selected && <a class="action-secondary" href={localizedPath(lang,'tools','prompt-template')+'?prompt='+encodeURIComponent(selected.id)}>{en?'Open workbench':'打开工作台'} ↗</a>}
           {selected && <a class="action-text" href={(en?'/en':'')+'/prompts/content/'+selected.id+'.md'} download>{en?'Download Markdown':'下载 Markdown'}</a>}

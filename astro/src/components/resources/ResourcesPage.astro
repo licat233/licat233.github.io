@@ -190,6 +190,10 @@ const itemListSchema = JSON.stringify({
             <option value="featured">{uiCopy.sortFeatured}</option><option value="newest">{uiCopy.sortNewest}</option><option value="name">{uiCopy.sortName}</option>
           </select>
           <button id="rd-clear" type="button">{uiCopy.clear}</button>
+          <div class="rd-view-controls" role="group" aria-label={lang==='en'?'Resource layout':'资源布局'}>
+            <button type="button" data-rd-layout="grid" aria-pressed="true" aria-label={lang==='en'?'Grid view':'卡片视图'} title={lang==='en'?'Grid view':'卡片视图'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+            <button type="button" data-rd-layout="list" aria-pressed="false" aria-label={lang==='en'?'List view':'列表视图'} title={lang==='en'?'List view':'列表视图'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg></button>
+          </div>
         </div>
         <div class="rd-results-grid" id="rd-results" aria-live="polite">
           {directoryResources.map((item, index) => <ResourceCard {...cardProps(item)} isInitiallyNearViewport={index < 15} />)}
@@ -206,3 +210,8 @@ const itemListSchema = JSON.stringify({
     import '../../client/resources.js';
   </script>
 </BaseLayout>
+
+<style is:global>
+.rd-view-controls{display:inline-flex;gap:3px;align-items:center}.rd-view-controls button{display:grid;place-items:center;padding:6px;min-width:28px}.rd-view-controls button[aria-pressed="true"]{color:var(--blue);border-color:var(--blue)}
+.rd-results-grid[data-layout="list"]{grid-template-columns:1fr}.rd-results-grid[data-layout="list"] .rd-card{min-height:0;align-items:center;padding:.6rem .7rem}.rd-results-grid[data-layout="list"] .rd-card-description{-webkit-line-clamp:1}.rd-results-grid[data-layout="list"] .rd-card-title{font-size:.78rem}
+</style>

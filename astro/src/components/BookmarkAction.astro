@@ -1,0 +1,37 @@
+---
+import type { Lang } from '../lib/site';
+interface Props {lang:Lang; url:string; title:string; compact?:boolean}
+const {lang,url,title,compact=false}=Astro.props;
+const save=lang==='en'?'Save':'收藏';
+const saved=lang==='en'?'Saved':'已收藏';
+const remove=lang==='en'?'Remove bookmark':'取消收藏';
+---
+<button type="button" class:list={['bookmark-action',{'bookmark-compact':compact}]} data-bookmark-url={url} data-bookmark-title={title} data-bookmark-save={save} data-bookmark-saved={saved} data-bookmark-remove={remove} aria-pressed="false" aria-label={save+' · '+title} title={save+' · '+title}>
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+ {!compact&&<span data-bookmark-label>{save}</span>}
+</button>
+<script>
+ import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
+ const buttons=[...document.querySelectorAll<HTMLButtonElement>('[data-bookmark-url]')];
+ function update(){
+  for(const button of buttons){
+   const saved=savedPage(button.dataset.bookmarkUrl!);
+   button.setAttribute('aria-pressed',String(saved));
+   const label=(saved?button.dataset.bookmarkRemove:button.dataset.bookmarkSave)+' · '+button.dataset.bookmarkTitle;
+   button.setAttribute('aria-label',label);button.title=label;
+   const text=button.querySelector('[data-bookmark-label]');if(text)text.textContent=(saved?button.dataset.bookmarkSaved:button.dataset.bookmarkSave)!;
+  }
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>{toggleSavedPage(button.dataset.bookmarkUrl!,button.dataset.bookmarkTitle!);update()}));
+ window.addEventListener(PERSONAL_CHANGE_EVENT,update);
+ window.addEventListener('storage',update);
+ window.addEventListener('pageshow',update);
+ update();
+</script>
+<style is:global>
+button.bookmark-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 11px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:9px;background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+button.bookmark-action:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+button.bookmark-action[aria-pressed="true"]{color:var(--blue,#087ac2)}
+button.bookmark-action[aria-pressed="true"] svg{fill:currentColor}
+button.bookmark-action.bookmark-compact{padding:6px;min-width:36px;min-height:36px;border-color:transparent;background:transparent}
+</style>

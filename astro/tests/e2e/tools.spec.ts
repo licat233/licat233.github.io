@@ -55,3 +55,28 @@ test('image converter and QR generator produce local output',async ({page})=>{
   await expect(page.locator('[data-extra-qr]')).toBeVisible();
   await expect(page.locator('[data-extra-status]')).toHaveText('Done');
 });
+
+test('tool favorites and recent visits are shared with personal space; settings can be restored',async({page})=>{
+ await page.goto('/en/tools/');
+ const card=page.locator('[data-tool-item]').filter({has:page.locator('a[href="/en/tools/profit-calculator/"]')});
+ await card.locator('[data-bookmark-url]').click();
+ await expect(card.locator('[data-bookmark-url]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('[data-tool-view="saved"]').click();
+ await expect(page.locator('[data-tool-card]:visible')).toHaveCount(1);
+ await card.locator('a').click();
+ await expect(page.locator('[data-bookmark-url]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('[data-extra="mode"]').selectOption('margin');
+ await page.locator('[data-extra="target"]').fill('25');
+ await page.locator('[data-extra-action="save-settings"]').click();
+ await page.reload();
+ await page.locator('[data-extra-action="load-settings"]').click();
+ await expect(page.locator('[data-extra="mode"]')).toHaveValue('margin');
+ await expect(page.locator('[data-extra="target"]')).toHaveValue('25');
+ await page.goto('/en/me/');
+ await expect(page.locator('[data-list="tools"] a[href$="/tools/profit-calculator/"]')).toBeVisible();
+ await page.goto('/en/tools/');
+ await page.locator('[data-tool-view="recent"]').click();
+ await expect(page.locator('[data-tool-card]:visible').first()).toHaveAttribute('href','/en/tools/profit-calculator/');
+ await page.locator('[data-tool-reset]').first().click();
+ await expect(page.locator('[data-tool-card]:visible')).toHaveCount(19);
+});

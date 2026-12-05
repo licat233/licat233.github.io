@@ -259,3 +259,15 @@ test('homepage keeps its existing section anchors and exposes the shared Resourc
     await expect(footer.locator('.footer-links a[href="' + route.prompts + '"]')).toBeVisible();
   }
 });
+
+test('resource grid and list preference persists',async({page})=>{
+ await page.goto('/en/resources/');
+ await page.waitForFunction(()=>document.documentElement.dataset.resourcesReady==='true');
+ await page.locator('[data-rd-layout="list"]').click();
+ await expect(page.locator('#rd-results')).toHaveAttribute('data-layout','list');
+ await page.reload();
+ await page.waitForFunction(()=>document.documentElement.dataset.resourcesReady==='true');
+ await expect(page.locator('[data-rd-layout="list"]')).toHaveAttribute('aria-pressed','true');
+ await page.locator('[data-rd-layout="grid"]').click();
+ await expect(page.locator('#rd-results')).toHaveAttribute('data-layout','grid');
+});

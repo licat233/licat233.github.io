@@ -1,5 +1,6 @@
 ---
 import ToolLayout from '../../../layouts/ToolLayout.astro';
+import BookmarkAction from '../../../components/BookmarkAction.astro';
 import { localePaths } from '../../../lib/locale-routes';
 import { localizedPath, type Lang } from '../../../lib/site';
 import { tools } from '../../../lib/tool-catalog';
@@ -13,26 +14,59 @@ const title = en ? 'Online tools' : '在线工具';
 const description = en ? 'Practical utilities for everyday tasks. Run them directly in your browser.' : '处理日常工作中的文本、数据和营销链接。无需安装，在浏览器中直接使用。';
 ---
 <ToolLayout {lang} {title} {description}>
-  <div class="tools-form" data-tools-index>
-    <label>{en ? 'Search tools' : '搜索工具'}<input type="search" data-tool-search placeholder={en ? 'Search by name or purpose…' : '按名称或用途搜索…'} /></label>
-    <label>{en ? 'Category' : '分类'}<select data-tool-category>{Object.entries(categories).map(([value,name])=><option value={value}>{name}</option>)}</select></label>
-    <div class="tools-grid">
-      {tools.map(tool=><a class="tools-card" data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><span class="tools-category">{categories[tool.category]}</span><h2>{tool[lang].title} ↗</h2><p>{tool[lang].description}</p></a>)}
+  <div class="tool-library" data-tools-index data-count-label={en?'tools':'款工具'} data-no-saved={en?'Save a tool using its bookmark icon.':'点击工具旁的收藏图标，即可在这里快速找到它。'} data-no-recent={en?'Recently opened tools will appear here.':'打开工具后，最近使用的工具会显示在这里。'} data-no-match={en?'No matching tools. Try another keyword or reset the filters.':'没有匹配的工具，请尝试其他关键词或重置筛选。'}>
+    <div class="tool-library-tabs" role="group" aria-label={en?'Tool collections':'工具视图'}>
+      <button type="button" data-tool-view="all" aria-pressed="true">{en?'All tools':'全部工具'}</button>
+      <button type="button" data-tool-view="saved" aria-pressed="false">{en?'Favorites':'我的收藏'}</button>
+      <button type="button" data-tool-view="recent" aria-pressed="false">{en?'Recently used':'最近使用'}</button>
     </div>
-    <p data-tools-empty hidden>{en ? 'No matching tools.' : '未找到匹配的工具。'}</p>
+    <div class="tool-library-filters">
+      <label>{en?'Search tools':'搜索工具'}<input type="search" data-tool-search placeholder={en?'Search by name or purpose…':'按名称或用途搜索…'}/></label>
+      <label>{en?'Category':'分类'}<select data-tool-category>{Object.entries(categories).map(([value,name])=><option value={value}>{name}</option>)}</select></label>
+      <button type="button" data-tool-reset>{en?'Reset':'重置'}</button>
+    </div>
+    <p class="tool-library-count" data-tools-count role="status">{tools.length} {en?'tools':'款工具'}</p>
+    <div class="tools-grid" data-tool-grid>
+      {tools.map(tool=><div class="tool-library-item" data-tool-item><a class="tools-card" data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><span class="tools-category">{categories[tool.category]}</span><h2>{tool[lang].title} ↗</h2><p>{tool[lang].description}</p></a><BookmarkAction {lang} url={localizedPath(lang,'tools',tool.slug)} title={tool[lang].title} compact/></div>)}
+    </div>
+    <div class="tool-library-empty" data-tools-empty hidden><p data-tools-empty-message></p><button type="button" data-tool-reset>{en?'Show all tools':'查看全部工具'}</button></div>
   </div>
 </ToolLayout>
 <script>
-  const root = document.querySelector<HTMLElement>('[data-tools-index]');
+  import { savedPage, recentPages, PERSONAL_CHANGE_EVENT } from '../../../lib/site-personal';
+  const root=document.querySelector<HTMLElement>('[data-tools-index]');
   if(root){
-    const query = root.querySelector<HTMLInputElement>('[data-tool-search]')!;
-    const category = root.querySelector<HTMLSelectElement>('[data-tool-category]')!;
-    const cards = [...root.querySelectorAll<HTMLElement>('[data-tool-card]')];
-    const render = () => {
-      const text = query.value.trim().toLowerCase();
-      cards.forEach(card=>{card.hidden = (category.value !== 'all' && category.value !== card.dataset.toolCard) || !(card.textContent || '').toLowerCase().includes(text)});
-      root.querySelector<HTMLElement>('[data-tools-empty]')!.hidden = cards.some(card=>!card.hidden);
+    const query=root.querySelector<HTMLInputElement>('[data-tool-search]')!;
+    const category=root.querySelector<HTMLSelectElement>('[data-tool-category]')!;
+    const grid=root.querySelector<HTMLElement>('[data-tool-grid]')!;
+    const items=[...grid.querySelectorAll<HTMLElement>('[data-tool-item]')].map(item=>({item,link:item.querySelector<HTMLAnchorElement>('[data-tool-card]')!}));
+    const tabs=[...root.querySelectorAll<HTMLButtonElement>('[data-tool-view]')];
+    let view='all';
+    const render=()=>{
+      const text=query.value.trim().toLowerCase();
+      const recent=new Map(recentPages().map(record=>[record.url,record.visitedAt]));
+      const ordered=view==='recent'?[...items].sort((a,b)=>(recent.get(b.link.pathname)||0)-(recent.get(a.link.pathname)||0)):items;
+      const visible=ordered.filter(({link})=>(view==='all'||(view==='saved'?savedPage(link.href):recent.has(link.pathname)))&&(category.value==='all'||category.value===link.dataset.toolCard)&&(link.textContent||'').toLowerCase().includes(text));
+      const matches=new Set(visible.map(entry=>entry.item));
+      const fragment=document.createDocumentFragment();for(const entry of ordered){entry.item.hidden=!matches.has(entry.item);fragment.append(entry.item)}grid.append(fragment);
+      root.querySelector('[data-tools-count]')!.textContent=visible.length+' '+root.dataset.countLabel;
+      root.querySelector<HTMLElement>('[data-tools-empty]')!.hidden=visible.length>0;
+      const filtered=!!text||category.value!=='all';
+      root.querySelector('[data-tools-empty-message]')!.textContent=(filtered||view==='all'?root.dataset.noMatch:view==='saved'?root.dataset.noSaved:root.dataset.noRecent)!;
+      tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.toolView===view)));
     };
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{view=tab.dataset.toolView!;render()}));
+    root.querySelectorAll('[data-tool-reset]').forEach(button=>button.addEventListener('click',()=>{query.value='';category.value='all';view='all';render()}));
     query.addEventListener('input',render);category.addEventListener('change',render);
+    window.addEventListener(PERSONAL_CHANGE_EVENT,render);window.addEventListener('storage',render);window.addEventListener('pageshow',render);
+    document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.defaultPrevented&&!document.querySelector('dialog[open]')&&!(event.target as HTMLElement)?.closest?.('input,textarea,select,[contenteditable]')){event.preventDefault();query.focus()}});
+    render();
   }
 </script>
+<style>
+.tool-library-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.tool-library-tabs button[aria-pressed="true"]{color:var(--blue,#087ac2);border-color:currentColor;background:color-mix(in srgb,currentColor 7%,transparent)}
+.tool-library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.4fr) auto;gap:10px;align-items:end}
+.tool-library-count{font-size:13px;opacity:.7;margin:14px 0}.tool-library-item{position:relative;min-width:0;display:flex}.tool-library-item .tools-card{display:block;flex:1;padding-right:54px;min-width:0}
+.tool-library-item :global(.bookmark-compact){position:absolute;right:9px;top:9px}.tool-library-empty{padding:24px;text-align:center;border:1px dashed color-mix(in srgb,currentColor 24%,transparent);border-radius:12px}
+@media(max-width:600px){.tool-library-filters{grid-template-columns:minmax(0,1fr) auto}.tool-library-filters label:first-child{grid-column:1/-1}}
+</style>

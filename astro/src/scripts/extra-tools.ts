@@ -21,6 +21,8 @@ export function initExtraTool() {
   let originalPrompt = '';
   const draftActions = root.querySelector<HTMLElement>('[data-prompt-draft-actions]');
   const runButton = root.querySelector<HTMLButtonElement>('[data-extra-action="run"]')!;
+  const settingsKey='licat.tool-settings.'+slug;
+  const settingFields=[...root.querySelectorAll<HTMLInputElement|HTMLSelectElement>('select[data-extra],input[type="number"][data-extra],input[type="range"][data-extra],input[type="color"][data-extra]')];
   let files: File[] = [];
   let urls: string[] = [];
   let busy = false;
@@ -267,6 +269,16 @@ export function initExtraTool() {
         try { localStorage.setItem(draftKey,JSON.stringify({template:get('input'),values:Object.fromEntries([...variables?.querySelectorAll<HTMLInputElement>('input')??[]].map(el=>[el.dataset.variable!,el.value]))}));status.textContent=en?'Draft saved in this browser.':'草稿已保存在当前浏览器。'; } catch { status.textContent=t.failed; }break;
       case 'restore-original':
         put('input',originalPrompt);variables?.replaceChildren();syncVariables();try{localStorage.removeItem(draftKey)}catch{};status.textContent=en?'Original restored.':'已恢复原文。';break;
+      case 'save-settings':
+        try{localStorage.setItem(settingsKey,JSON.stringify(Object.fromEntries(settingFields.map(el=>[el.dataset.extra!,el.value]))));status.textContent=en?'Settings saved in this browser.':'参数已保存在当前浏览器。';}catch{status.textContent=t.failed;}break;
+      case 'load-settings':
+        try{
+          const raw=localStorage.getItem(settingsKey);
+          if(!raw){status.textContent=en?'No saved settings yet.':'尚未保存参数。';break;}
+          const settings=JSON.parse(raw);
+          for(const el of settingFields){const value=settings[el.dataset.extra!];if(typeof value==='string')el.value=value;}
+          live();status.textContent=en?'Settings restored.':'已恢复参数。';
+        }catch{status.textContent=t.failed;}break;
       case 'run': await run();break;
       case 'example': example();break;
       case 'clear':

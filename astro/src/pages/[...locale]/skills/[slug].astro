@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BookmarkAction from '../../../components/BookmarkAction.astro';
 import { getSkills, type Skill } from '../../../lib/catalog';
 import { localePaths } from '../../../lib/locale-routes';
 import { localizedPath, type Lang } from '../../../lib/site';
@@ -59,6 +60,7 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
     {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
     <div class="skill-actions-row">
       <button type="button" data-skill-copy>{t.copy}</button>
+      <BookmarkAction {lang} url={canonical} {title}/>
       <a href={skill.source} download>{t.download}</a>
       {zip&&<a href={'/skills/'+skill.name+'.zip'} download>{t.zip}</a>}
       <a href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</a>
@@ -71,7 +73,7 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
         <div data-skill-panel="read" class="skill-markdown" set:html={rendered}></div>
         <pre data-skill-panel="raw" hidden><code data-skill-raw>{raw}</code></pre>
       </article>
-      <aside class="skill-files"><h2>{t.files} ({files.length})</h2><ul>{files.map(file=><li><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></aside>
+      <aside class="skill-files"><h2>{t.files} ({files.length})</h2><label class="skill-file-search">{en?'Find a file':'查找文件'}<input type="search" data-skill-file-search placeholder={en?'File name…':'输入文件名…'}/></label><p data-skill-file-empty hidden>{en?'No matching files.':'没有匹配的文件。'}</p><ul>{files.map(file=><li data-skill-file={file}><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></aside>
     </div>
     <section class="skill-related"><h2>{t.other}</h2>{related.map(item=><p><a href={localizedPath(lang,'skills',item.name)}>{item.name}</a></p>)}</section>
   </main>
@@ -79,6 +81,13 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
 <script>
   const root=document.querySelector<HTMLElement>('[data-skill-detail]');
   if(root){
+    const search=root.querySelector<HTMLInputElement>('[data-skill-file-search]')!;
+    search.addEventListener('input',()=>{
+      const query=search.value.trim().toLowerCase();
+      const files=[...root.querySelectorAll<HTMLElement>('[data-skill-file]')];
+      for(const file of files)file.hidden=!file.dataset.skillFile!.toLowerCase().includes(query);
+      root.querySelector<HTMLElement>('[data-skill-file-empty]')!.hidden=files.some(file=>!file.hidden);
+    });
     const tabs=[...root.querySelectorAll<HTMLButtonElement>('[data-skill-tab]')];
     tabs.forEach(button=>button.addEventListener('click',()=>{
       tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
@@ -105,7 +114,7 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
 .skill-markdown{line-height:1.8;overflow-wrap:anywhere}.skill-markdown h2{font-size:24px;margin:28px 0 12px}.skill-markdown h3{font-size:19px;margin-top:20px}
 .skill-markdown a,.skill-related a{color:inherit;text-decoration:underline}.skill-markdown pre,.skill-content pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,currentColor 7%,transparent);padding:14px;border-radius:8px;font-size:13px;line-height:1.6}
 .skill-markdown table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.skill-markdown th,.skill-markdown td{padding:8px;border:1px solid color-mix(in srgb,currentColor 16%,transparent)}.skill-markdown img{max-width:100%;height:auto}
-.skill-files{align-self:start}.skill-files h2{font-size:16px;margin:0 0 15px}.skill-files ul{list-style:none;padding:0;margin:0}.skill-files li{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.skill-files a{color:inherit}
+.skill-file-search{display:grid;gap:6px;font-size:12px;margin-bottom:12px}.skill-file-search input{width:100%;min-width:0;padding:8px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;color:inherit;background:transparent;font:inherit}.skill-files{align-self:start}.skill-files h2{font-size:16px;margin:0 0 15px}.skill-files ul{list-style:none;padding:0;margin:0}.skill-files li{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.skill-files a{color:inherit}
 .skill-related{margin-top:32px}.skill-detail [hidden]{display:none!important}
 @media(max-width:760px){.skill-columns{grid-template-columns:1fr}.skill-content,.skill-files{padding:14px}}
 </style>
