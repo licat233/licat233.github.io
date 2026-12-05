@@ -224,11 +224,39 @@
 .licat-choice-control input:checked + .licat-choice-glass .licat-choice-mark { opacity:1; transform:scale(1); }
 .licat-choice--checkbox input:checked + .licat-choice-glass .licat-choice-mark { transform:rotate(-45deg) scale(1); }
 .licat-choice--checkbox input:indeterminate + .licat-choice-glass .licat-choice-mark { opacity:1; transform:none; width:12px; height:3px; margin:0; border:0; border-radius:2px; background:var(--ui-choice-mark-ink); }
+/* Off follows the theme; on reverses it. The thumb always opposes the track. */
+.licat-choice--switch {
+  --switch-track-off:#dce7ee;
+  --switch-thumb-off:#263e50;
+  --switch-track-on:#08476c;
+  --switch-thumb-on:#d9f2ff;
+}
+:root[data-theme="dark"] .licat-choice--switch {
+  --switch-track-off:#213747;
+  --switch-thumb-off:#e4edf3;
+  --switch-track-on:#bce7fa;
+  --switch-thumb-on:#153d59;
+}
 .licat-choice--switch .licat-choice-control { width:52px; height:29px; }
-.licat-choice--switch .licat-choice-glass { display:block; border-radius:999px; box-shadow:var(--ui-recessed-shadow); }
-.licat-choice--switch input:checked + .licat-choice-glass { background:linear-gradient(150deg,rgb(255 255 255 / .17),transparent 55%,rgb(0 0 0 / .12)),var(--ui-selected-core); border-color:var(--ui-choice-rim); }
-.licat-choice--switch .licat-choice-mark { position:absolute; left:3px; top:3px; width:21px; height:21px; opacity:1; transform:none; border-radius:50%; background:var(--ui-thumb-fill); border:1px solid var(--ui-lens-rim); box-shadow:0 2px 5px var(--ui-lens-shadow),inset 0 1px 0 #fff; }
-.licat-choice--switch input:checked + .licat-choice-glass .licat-choice-mark { transform:translateX(23px); }
+.licat-choice--switch .licat-choice-glass {
+  display:block; border-radius:999px; box-shadow:var(--ui-recessed-shadow);
+  background:linear-gradient(180deg,rgb(255 255 255 / .12),transparent 48%,rgb(0 0 0 / .08)),var(--switch-track-off);
+  transition:background-color var(--ui-normal) var(--ui-ease),transform var(--ui-fast) var(--ui-ease),box-shadow var(--ui-fast);
+}
+.licat-choice--switch input:checked + .licat-choice-glass {
+  background:linear-gradient(180deg,rgb(255 255 255 / .12),transparent 48%,rgb(0 0 0 / .08)),var(--switch-track-on);
+  border-color:var(--ui-choice-rim);
+}
+.licat-choice--switch .licat-choice-mark {
+  position:absolute; left:3px; top:3px; width:21px; height:21px; opacity:1; transform:none; border-radius:50%;
+  background:radial-gradient(circle at 32% 22%,rgb(255 255 255 / .27),transparent 55%,rgb(0 0 0 / .10)),var(--switch-thumb-off);
+  border:1px solid rgb(255 255 255 / .55);
+  box-shadow:0 2px 5px rgb(0 0 0 / .24),inset 0 1px 0 rgb(255 255 255 / .55);
+  transition:transform var(--ui-normal) var(--ui-ease),background-color var(--ui-normal) var(--ui-ease);
+}
+.licat-choice--switch input:checked + .licat-choice-glass .licat-choice-mark {
+  transform:translateX(23px); background-color:var(--switch-thumb-on);
+}
 /* Inset focus strengthens the existing edge instead of drawing a second rim. */
 .licat-choice-control input:focus-visible + .licat-choice-glass { outline:2px solid var(--ui-accent); outline-offset:-2px; box-shadow:var(--ui-raised-shadow),0 0 9px color-mix(in srgb,var(--ui-accent) 22%,transparent); }
 .licat-choice:has(input:disabled) { cursor:not-allowed; }
@@ -308,7 +336,10 @@
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
  .licat-choice-glass,.licat-choice-control input:checked + .licat-choice-glass,.licat-field-shell > :is(input,textarea,select),.licat-accordion,.licat-notice{background:var(--bg)}
  .licat-choice--radio .licat-choice-mark{background:var(--ui-choice-mark-ink)}
- .licat-choice--switch input:checked + .licat-choice-glass{background:var(--ui-selected-core)}
+ .licat-choice--switch .licat-choice-glass{background:var(--switch-track-off)}
+ .licat-choice--switch input:checked + .licat-choice-glass{background:var(--switch-track-on)}
+ .licat-choice--switch .licat-choice-mark{background:var(--switch-thumb-off)}
+ .licat-choice--switch input:checked + .licat-choice-glass .licat-choice-mark{background:var(--switch-thumb-on)}
 }
 @media(forced-colors:active){.licat-choice-control input{opacity:1;appearance:auto}.licat-choice-glass{visibility:hidden}.licat-range{appearance:auto}.licat-field-shell > select{appearance:auto}.licat-field-shell:has(> select)::after{display:none}}
 
