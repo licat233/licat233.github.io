@@ -1,12 +1,13 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { localizedPath, type Lang } from '../lib/site';
-import { tools, type Tool } from '../lib/tool-catalog';
+import { tools, toolSeo, type Tool } from '../lib/tool-catalog';
 interface Props { lang: Lang; title: string; description: string; tool?: Tool }
 const { lang, title, description, tool } = Astro.props;
+const seo = tool ? toolSeo[tool.slug]?.[lang] : undefined;
 const parts = tool ? ['tools', tool.slug] : ['tools'];
 ---
-<BaseLayout {lang} active="resources" {title} {description} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
+<BaseLayout {lang} active="resources" title={seo?.title ?? title} description={seo?.description ?? description} breadcrumbTitle={title} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
   <main class="tools-main">
     {tool && <a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a>}
     <h1>{title}</h1><p class="tools-lead">{description}</p>

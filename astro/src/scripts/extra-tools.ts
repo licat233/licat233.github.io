@@ -167,6 +167,7 @@ export function initExtraTool() {
     const text=get('input');
     if(!text.trim())fail();
     const {default:qrcode}=await import('qrcode-generator');
+    qrcode.stringToBytes = (value: string) => Array.from(new TextEncoder().encode(value));
     const code=qrcode(0,'M');code.addData(text,'Byte');code.make();
     const modules=code.getModuleCount(),scale=Math.max(4,Math.floor(320/(modules+8))),size=(modules+8)*scale;
     qrCanvas.width=size;qrCanvas.height=size;

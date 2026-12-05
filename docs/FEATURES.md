@@ -87,7 +87,7 @@
 | SKILL-004 | 分类搜索、兼容平台、案例、版本、关联 Skills/教程 | 部分实现 | 已有目录介绍；扩展实际元数据 |
 | AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | `llms.txt`、`scripts/prepare-public.mjs`、BLOG-013 |
 | AGENT-002 | 公开机器可读资源、Skills、提示词索引 | 部分实现 | 已有目录数据和页面 JSON；公开统一索引待实现 |
-| AGENT-003 | Skill 规范检测、编辑及打包工具 | 未实现 | 可归入 AI 工具；不重复建立工具 |
+| AGENT-003 | Skill 规范检测、编辑及打包工具 | 部分实现 | `/tools/skill-checker/` 基础检查已编写；完整规范验证、编辑与打包待开发 |
 | AGENT-004 | AI 阅读入口、内容引用信息跨栏目共享 | 部分实现 | BLOG-014、BLOG-015 已实现博客能力 |
 
 ## 项目与资源导航
@@ -113,39 +113,39 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 部分实现 | 双语 `/tools/` 目录、名称搜索、分类与公共详情布局已编写；`src/lib/tool-catalog.ts`、`src/layouts/ToolLayout.astro`，待验收 |
-| TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 部分实现 | `src/scripts/tools.ts` 首批工具支持示例、清空、实时处理、复制及下载（按用途提供）；文件与批处理后续 |
-| TOOL-003 | 参数记忆、预设、非敏感配置分享、交换输入输出、统计、关联结果传递、本地处理标识 | 未实现 | 不建设独立工作流引擎 |
-| TOOL-AI-001 | Prompt Builder、变量填充、提示词对比 | 未实现 | 复用 PROMPT-003 |
-| TOOL-AI-002 | Token 计算、Custom Instructions 字符检测、上下文编辑 | 未实现 | Token 按具体模型说明 |
-| TOOL-AI-003 | JSON Schema 编辑、任务指令模板、Skill 编辑/检测/打包 | 未实现 | 复用 AGENT-003 |
-| TOOL-SEO-001 | SEO Title、Description 长度及像素估算、SERP 预览 | 部分实现 | `/tools/seo-preview/` 中英文字符区间、标题像素宽度估算及搜索摘要预览；待验收 |
-| TOOL-SEO-002 | Slug、UTM 链接生成 | 部分实现 | `/tools/utm-builder/` UTM 生成已编写，Slug 工具待开发 |
+| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 部分实现 | 双语 `/tools/` 目录、分类搜索、工具详情及相关工具；当前 19 款工具，`src/lib/tool-catalog.ts`；首批发布成功，本批待验收 |
+| TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 部分实现 | 工具共用示例、清空、复制、下载；图片/PDF 文件选择、拖拽、批处理与排序；`src/scripts/tools.ts`、`src/scripts/extra-tools.ts` |
+| TOOL-003 | 参数记忆、预设、非敏感配置分享、交换输入输出、统计、关联结果传递、本地处理标识 | 部分实现 | 本地处理提示、输入统计、玻璃样式与部分计算实时预览已有；参数预设、跨工具结果传递等未完成 |
+| TOOL-AI-001 | Prompt Builder、变量填充、提示词对比 | 部分实现 | `/tools/prompt-template/` 变量识别、填写、实时预览与复制下载；提示词对比待开发，待验收 |
+| TOOL-AI-002 | Token 计算、Custom Instructions 字符检测、上下文编辑 | 部分实现 | `/tools/instructions-counter/` Unicode 字符计数、可调整上限；Token 计算及上下文编辑待开发 |
+| TOOL-AI-003 | JSON Schema 编辑、任务指令模板、Skill 编辑/检测/打包 | 部分实现 | `/tools/skill-checker/` SKILL.md 基础元数据检查；编辑打包及 JSON Schema 待开发 |
+| TOOL-SEO-001 | SEO Title、Description 长度及像素估算、SERP 预览 | 部分实现 | `/tools/seo-preview/` 已随首批发布；中英文字符区间、标题像素估算及摘要预览 |
+| TOOL-SEO-002 | Slug、UTM 链接生成 | 部分实现 | `/tools/utm-builder/` 已随首批发布；`/tools/slug-generator/` ASCII/Unicode 路径生成待验收 |
 | TOOL-SEO-003 | robots.txt、Sitemap、JSON-LD、OG、hreflang 生成 | 未实现 | 面向用户的工具；不重复 SEO-003 网站自身功能 |
 | TOOL-SEO-004 | 关键词去重/分类、产品 SEO 命名 | 未实现 | |
-| TOOL-DEV-001 | JSON 格式化/校验、JSON/YAML、JSON/CSV 转换 | 部分实现 | `/tools/json-formatter/` JSON 格式化、压缩、校验已编写；其他转换待开发 |
-| TOOL-DEV-002 | Base64、URL 编解码、JWT 解析、Hash、UUID | 未实现 | JWT 仅本地解析 |
-| TOOL-DEV-003 | 正则、Cron、Unix 时间戳、文本/代码差异 | 未实现 | |
+| TOOL-DEV-001 | JSON 格式化/校验、JSON/YAML、JSON/CSV 转换 | 部分实现 | `/tools/json-formatter/` 已随首批发布；`/tools/json-yaml/` 双向转换待验收；CSV 待开发 |
+| TOOL-DEV-002 | Base64、URL 编解码、JWT 解析、Hash、UUID | 部分实现 | `/tools/encoding/` UTF-8 Base64/URL 双向转换、`/tools/hash-uuid/` SHA-256/384/512 与 UUID；JWT 待开发 |
+| TOOL-DEV-003 | 正则、Cron、Unix 时间戳、文本/代码差异 | 部分实现 | `/tools/regex-tester/` 正则匹配、位置及捕获组；Cron、时间戳和差异待开发 |
 | TOOL-DEV-004 | HTML/CSS/JS 实时预览、Mermaid、SVG 编辑预览与压缩 | 未实现 | |
 | TOOL-DESIGN-001 | 取色、HEX/RGB/HSL、渐变、对比度、配色生成 | 未实现 | |
-| TOOL-DESIGN-002 | CSS 阴影、Glassmorphism/Liquid Glass、圆角及高光 | 未实现 | 结合现有设计 Skill |
+| TOOL-DESIGN-002 | CSS 阴影、Glassmorphism/Liquid Glass、圆角及高光 | 部分实现 | `/tools/glass-designer/` 玻璃质感预览及 CSS 生成；其他阴影、高光工具待开发 |
 | TOOL-DESIGN-003 | Flexbox、Grid、Clamp、CSS 单位、宽高比 | 未实现 | |
 | TOOL-DESIGN-004 | CSS 动画、Cubic Bézier、响应式尺寸预览 | 未实现 | |
 | TOOL-DESIGN-005 | SVG 转 CSS、Favicon、在线白板 | 未实现 | |
-| TOOL-IMAGE-001 | 图片压缩、格式转换、尺寸调整、裁剪及批量处理 | 未实现 | 共用图片工作台 |
+| TOOL-IMAGE-001 | 图片压缩、格式转换、尺寸调整、裁剪及批量处理 | 部分实现 | `/tools/image-tools/` 批量压缩、PNG/JPEG/WebP 转换、尺寸调整；裁剪待开发 |
 | TOOL-IMAGE-002 | EXIF 查看/清除、OCR | 未实现 | 重依赖按需加载 |
-| TOOL-PDF-001 | PDF 合并、拆分、页面提取、排序、删除、旋转 | 未实现 | |
+| TOOL-PDF-001 | PDF 合并、拆分、页面提取、排序、删除、旋转 | 部分实现 | `/tools/pdf-tools/` 合并、提取、重排、删除（排除页码）、旋转；拆为多个文件待开发 |
 | TOOL-PDF-002 | PDF 转图片、图片转 PDF、页码、水印 | 未实现 | |
 | TOOL-PDF-003 | PDF 压缩、文本提取 | 未实现 | 按实际能力评估 |
 | TOOL-FILE-001 | ZIP 打包/解压、文件重命名、文件大小计算 | 未实现 | |
 | TOOL-FILE-002 | Excel/CSV 转换与 CSV 预览 | 未实现 | |
 | TOOL-TEXT-001 | 字数统计、去重、排序、批量替换 | 部分实现 | `/tools/text-tools/` 字符/字数/行数统计、去重、排序、去空行；批量替换待开发 |
 | TOOL-TEXT-002 | Markdown 编辑预览、表格生成 | 未实现 | |
-| TOOL-OFFICE-001 | 二维码生成及识别 | 部分实现 | 博客已有二维码分享；独立工具待开发 |
+| TOOL-OFFICE-001 | 二维码生成及识别 | 部分实现 | `/tools/qr-generator/` 本地生成与 PNG 下载；二维码识别待开发 |
 | TOOL-OFFICE-002 | 日期/工作日、单位换算、百分比、随机选择 | 未实现 | |
-| TOOL-BUSINESS-001 | 利润、报价、毛利率与成本加价率 | 未实现 | |
-| TOOL-BUSINESS-002 | ROI/ROAS、转化率、广告盈亏平衡及获客成本 | 未实现 | |
-| TOOL-BUSINESS-003 | CBM、体积重量、装箱数量、集装箱装载估算 | 未实现 | |
+| TOOL-BUSINESS-001 | 利润、报价、毛利率与成本加价率 | 部分实现 | `/tools/profit-calculator/` 报价、利润、毛利率、加价率；待验收 |
+| TOOL-BUSINESS-002 | ROI/ROAS、转化率、广告盈亏平衡及获客成本 | 部分实现 | `/tools/marketing-calculator/` ROAS、贡献利润口径 ROI、获客成本及盈亏平衡 ROAS；转化率待开发 |
+| TOOL-BUSINESS-003 | CBM、体积重量、装箱数量、集装箱装载估算 | 部分实现 | `/tools/cbm-calculator/` CBM 和体积重量；装箱估算待开发 |
 | TOOL-BUSINESS-004 | 国际时区/会议规划、电话区号、汇率、英制公制 | 未实现 | 汇率须注明来源及时间；单位换算复用 TOOL-OFFICE-002 |
 
 ## 知识、订阅及辅助栏目
