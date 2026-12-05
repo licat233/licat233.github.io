@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteUtilities from '../components/SiteUtilities.astro';
 import { localeUrl, type Lang, type NavKey } from '../lib/site';
 import { dictionary } from '../lib/translation';
 import { blogRssPath, defaultBlogSocialImage, type BlogSeo } from '../lib/blog-seo';
@@ -225,6 +226,7 @@ if (Astro.currentLocale !== lang) {
     </nav>
   )}
   <slot />
+  {!projectNavigation && <SiteUtilities {lang} article={active === 'blog' && !isSectionIndex} />}
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
   {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261112-nav-defer1"></script>}
   {!projectNavigation && <script is:inline>
@@ -241,9 +243,11 @@ if (Astro.currentLocale !== lang) {
       ].some(query => window.matchMedia(query).matches);
       if (staticPreference || navigator.connection?.saveData) return;
 
+      let enabled = true;
+      try { enabled = localStorage.getItem('licat-background') !== 'off'; } catch {}
       let started = false;
       const startVideo = () => {
-        if (started) return;
+        if (started || !enabled) return;
         started = true;
         const source = video.dataset.src;
         if (!source) return;
@@ -284,15 +288,17 @@ if (Astro.currentLocale !== lang) {
         video.addEventListener('timeupdate', handleLoopTimeUpdate);
 
         video.addEventListener('loadeddata', async () => {
+          if (!enabled) return;
           try {
             await video.play();
-            const reveal = () => layer.classList.add('is-ready');
+            const reveal = () => { if (enabled) layer.classList.add('is-ready'); };
             if (typeof video.requestVideoFrameCallback === 'function') {
               video.requestVideoFrameCallback(reveal);
             } else {
               window.requestAnimationFrame(reveal);
             }
           } catch {
+            if (!enabled) return;
             // Keep the static image and release the video request if autoplay is blocked.
             video.pause();
             video.removeAttribute('src');
@@ -308,6 +314,17 @@ if (Astro.currentLocale !== lang) {
         video.src = source;
         video.load();
       };
+      window.addEventListener('licat:background-change', event => {
+        enabled = event.detail === true;
+        if (!enabled) {
+          layer.classList.remove('is-ready');
+          video.pause();
+        } else if (!started) {
+          startVideo();
+        } else if (video.readyState >= 2) {
+          video.play().then(() => { if (enabled) layer.classList.add('is-ready'); }).catch(() => {});
+        }
+      });
       const scheduleVideo = () => {
         if (typeof window.requestIdleCallback === 'function') {
           window.requestIdleCallback(startVideo, { timeout: 3000 });

@@ -16,11 +16,11 @@
 | NAV-001 | 公共导航、AI 子菜单、页脚链接 | 已实现 | `src/components/SiteHeader.astro`、`SiteFooter.astro`、`assets/site-nav.js` |
 | NAV-002 | 面包屑、所属栏目及返回入口 | 部分实现 | `src/layouts/BaseLayout.astro`、`src/layouts/Category.astro`；公共布局及部分项目已有，扩展前检查特殊页面 |
 | UI-001 | 浅色/深色模式、默认跟随系统、主题记忆 | 已实现 | `src/layouts/BaseLayout.astro`、`assets/site-nav.js` |
-| UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客已有 `src/components/BlogReadingTools.astro`，其他栏目按需复用 |
-| UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客 `src/components/blog/`；提示词 `src/client/prompt-library.js` |
+| UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客 `src/components/BlogReadingTools.astro`；公共非文章页面新增 `src/components/SiteUtilities.astro` 回到顶部，待验收 |
+| UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客、提示词已有；公共页面新增 `src/components/SiteUtilities.astro` 复制链接和支持设备上的原生分享，待验收 |
 | UI-004 | 图片放大、链接预览、标题锚点复制、打印友好 | 部分实现 | 博客 `src/scripts/blog-reading.ts`、`src/components/blog/ArticleFeedback.astro` |
 | UI-005 | 移动端快捷工具栏、公共返回操作、撤销、无结果建议 | 未实现 | 部分栏目有对应局部操作；按需扩展 |
-| UI-006 | 视频背景开关、减少动态效果、全站无障碍阅读偏好 | 待核实 | `src/layouts/BaseLayout.astro`、公共样式与各页面；已有部分无障碍标记 |
+| UI-006 | 视频背景开关、减少动态效果、全站无障碍阅读偏好 | 部分实现 | `src/layouts/BaseLayout.astro` 已尊重减少动态效果等系统设置；`src/components/SiteUtilities.astro` 新增动态背景开关及本地记忆，待验收；全站阅读偏好未完成 |
 | UI-007 | 图片下载、页面内搜索、全屏阅读 | 部分实现 | 博客已有专注模式；其他能力待核实、按需扩展 |
 | HOME-001 | 个人介绍、精选项目、Skills、提示词、博客、开发轨迹 | 已实现 | `src/components/home/`、`src/components/HomeSections.astro` |
 | HOME-002 | 图片优先、延迟加载背景视频及循环过渡 | 已实现 | `src/layouts/BaseLayout.astro` |
