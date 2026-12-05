@@ -140,7 +140,7 @@ const rows=[
   }
 </script>
 <style is:global>
-.site-utilities.floating-tools{position:fixed;z-index:91;right:max(22px,env(safe-area-inset-right));bottom:max(72px,calc(env(safe-area-inset-bottom) + 56px));display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-ink);font:600 13px/1.4 system-ui,sans-serif;--floating-material:var(--apple-glass-bg-regular)}
+.site-utilities.floating-tools{position:fixed;z-index:91;right:max(22px,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-ink);font:600 13px/1.4 system-ui,sans-serif;--floating-material:var(--apple-glass-bg-regular)}
 .floating-tools[hidden],.floating-tools [hidden]{display:none!important}
 .floating-tools-panel.liquid-demo{position:relative;isolation:isolate;overflow:hidden;width:46px;padding:0;border-radius:999px;border:1px solid var(--apple-glass-border);background:transparent;box-shadow:var(--apple-glass-shadow)}
 .floating-tools .floating-tools-panel.liquid-demo>.lg-glass-overlay,.floating-tools .floating-tools-trigger.liquid-demo>.lg-glass-overlay{background:var(--crystal-reflection),var(--floating-material)}
@@ -159,7 +159,7 @@ const rows=[
 .floating-tools-trigger[aria-expanded="true"] .floating-trigger-close{display:block}
 .floating-tools-status{position:absolute;right:calc(100% + 10px);bottom:10px;width:max-content;max-width:min(220px,calc(100vw - 100px));padding:7px 12px;border-radius:12px;background:var(--glass-floating);color:var(--ui-ink);font-size:12px;box-shadow:var(--ui-raised-shadow)}
 .floating-tools-status:empty{display:none}
-@media(max-width:600px){.site-utilities.floating-tools{right:max(12px,env(safe-area-inset-right));bottom:max(56px,calc(env(safe-area-inset-bottom) + 42px))}.floating-tools-panel.liquid-demo{width:48px}.floating-tool-action{width:42px;height:42px}.floating-tools-trigger.licat-button{width:48px;height:48px;min-height:48px}.floating-tools-content{padding:4px 2px;max-height:calc(100dvh - 164px)}}
+@media(max-width:600px){.site-utilities.floating-tools{right:max(12px,env(safe-area-inset-right));top:50%;bottom:auto}.floating-tools-panel.liquid-demo{width:48px}.floating-tool-action{width:42px;height:42px}.floating-tools-trigger.licat-button{width:48px;height:48px;min-height:48px}.floating-tools-content{padding:4px 2px;max-height:calc(100dvh - 164px)}}
 @media(prefers-reduced-motion:no-preference){.floating-tools-panel:not([hidden]){animation:floating-tools-enter .18s ease-out both;transform-origin:bottom center}@keyframes floating-tools-enter{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.site-utilities.floating-tools{--floating-material:var(--bg)}}
 @media print{.floating-tools{display:none!important}}
