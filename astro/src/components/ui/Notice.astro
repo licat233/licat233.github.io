@@ -1,6 +1,7 @@
 ---
+import GlassSurface from '../GlassSurface.astro';
 import '../../styles/ui.css';
 interface Props { id?:string; hidden?:boolean; status?:boolean }
 const {id,hidden=false,status=false}=Astro.props;
 ---
-<div class="licat-notice" {id} {hidden} role={status?'status':undefined}><span class="licat-notice-icon" aria-hidden="true">{status?'✓':'i'}</span><span><slot/></span></div>
+<GlassSurface as="div" material="ultra-thin" class="licat-notice" {id} {hidden} role={status?'status':undefined}><div class="licat-notice-content"><span class="licat-notice-icon" aria-hidden="true">{status?'✓':'i'}</span><span><slot/></span></div></GlassSurface>
