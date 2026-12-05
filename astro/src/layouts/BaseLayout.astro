@@ -361,8 +361,8 @@ if (Astro.currentLocale !== lang) {
         button.style.cssText='display:block;margin:8px 0;padding:6px 11px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer';
         pre.before(button);
         button.addEventListener('click',async()=>{
-          try{await navigator.clipboard.writeText(pre.textContent||'');button.textContent=en?'Copied':'已复制';setTimeout(()=>button.textContent=en?'Copy code':'复制代码',1800);}
-          catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);}
+          try{await navigator.clipboard.writeText(pre.textContent||'');document.dispatchEvent(new CustomEvent('licat:toast',{detail:{type:'success',message:en?'Code copied':'代码已复制'}}));}
+          catch{const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);document.dispatchEvent(new CustomEvent('licat:toast',{detail:{type:'error',message:en?'Copy failed. Copy the selected code manually.':'复制失败，请手动复制已选中的代码'}}));}
         });
       });
     })();
