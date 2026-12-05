@@ -13,13 +13,16 @@ import Notice from '../../../components/ui/Notice.astro';
 import Progress from '../../../components/ui/Progress.astro';
 import Grid from '../../../components/ui/Grid.astro';
 import MotionScene from '../../../components/ui/MotionScene.astro';
+import Range from '../../../components/ui/Range.astro';
+import Tabs from '../../../components/ui/Tabs.astro';
+import Menu from '../../../components/ui/Menu.astro';
 export const getStaticPaths=localePaths;
 const {lang}=Astro.props as {lang:Lang};
 const en=lang==='en';
 const t=(zh:string,eng:string)=>en?eng:zh;
 const title=t('UI 设计系统','UI Design System');
 const description=t('Licat 的公共玻璃材质、组件、交互状态与可逆滚动动画。所有示例均使用网站实际组件。','Explore Licat’s shared glass materials, live UI components, interaction states and reversible scroll motion.');
-const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片与材质','Cards & materials')],['controls',t('操作与表单','Controls & forms')],['feedback',t('反馈与导航','Feedback & navigation')],['motion',t('动画','Motion')]];
+const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片与材质','Cards & materials')],['controls',t('操作按钮','Actions')],['forms',t('表单控件','Forms')],['feedback',t('反馈','Feedback')],['navigation',t('导航与折叠','Navigation')],['motion',t('动画','Motion')]];
 ---
 <BaseLayout {lang} active="resources" {title} {description} canonical={localizedPath(lang,'design-system')} zhHref={localizedPath('zh','design-system')} enHref={localizedPath('en','design-system')} pageClass="site-section-page">
   <main id="content" class="ds-main">
@@ -35,14 +38,37 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
           <Grid>{(['ultra-thin','regular','thick'] as const).map((material,i)=><Card {material} interactive={true}><Badge>{material}</Badge><h3 class="licat-card-title">{[t('轻薄玻璃','Ultra-thin'),t('标准玻璃','Regular'),t('厚玻璃','Thick')][i]}</h3><p class="licat-card-description">{[t('密集信息与轻量表面','Dense content and quiet surfaces'),t('通用内容与交互卡片','Everyday content and interactive cards'),t('高层级面板与重要信息','Elevated panels and important content')][i]}</p></Card>)}</Grid>
           <Grid><Card as="a" href={localizedPath(lang,'blog')}><Badge>{t('博客','Blog')}</Badge><h3 class="licat-card-title">{t('文章卡片','Article card')} ↗</h3><p class="licat-card-description">{t('阅读文章与知识分享','Read articles and shared knowledge')}</p></Card><Card as="a" href={localizedPath(lang,'tools')}><Badge accent>{t('工具','Tools')}</Badge><h3 class="licat-card-title">{t('工具卡片','Tool card')} ↗</h3><p class="licat-card-description">{t('直接进入可用的工具','Open a practical utility')}</p></Card></Grid>
         </section>
-        <section id="controls"><div class="ds-heading"><p class="ds-eyebrow">03 / INTERACTION</p><h2>{sections[2][1]}</h2></div>
-          <Card><div class="licat-row"><Button variant="primary">{t('主要操作','Primary')}</Button><Button>{t('玻璃按钮','Glass button')}</Button><Button variant="quiet">{t('次要操作','Secondary')}</Button><Button disabled>{t('禁用','Disabled')}</Button><Button iconOnly aria-label={t('收藏','Bookmark')}>☆</Button></div></Card>
-          <Card><div class="ds-form"><Field label={t('搜索','Search')}><input type="search" placeholder={t('搜索组件…','Search components…')}/></Field><Field label={t('材质','Material')}><select><option>Regular</option><option>Ultra-thin</option><option>Thick</option></select></Field><Field label={t('备注','Notes')}><textarea placeholder={t('输入内容…','Write something…')}></textarea></Field><div class="licat-row"><Choice label={t('复选框','Checkbox')} checked/><Choice type="switch" label={t('开关','Switch')}/><Choice type="radio" name="ds-radio" label="A" checked/><Choice type="radio" name="ds-radio" label="B"/></div></div></Card>
+        <section id="controls"><div class="ds-heading"><p class="ds-eyebrow">03 / ACTIONS</p><h2>{sections[2][1]}</h2><p>{t('悬浮、按压、键盘焦点和选中状态使用同一套玻璃材质。','Hover, press, keyboard focus and selected states share a glass material.')}</p></div>
+          <Card><h3 class="licat-card-title">{t('操作按钮','Action buttons')}</h3><div class="ds-examples">
+            <div><Button variant="primary">{t('主要操作','Primary')}</Button><small>Primary</small></div>
+            <div><Button>{t('玻璃按钮','Glass button')}</Button><small>Glass</small></div>
+            <div><Button variant="quiet">{t('次要操作','Secondary')}</Button><small>Secondary</small></div>
+            <div><Button iconOnly aria-label={t('收藏','Bookmark')}>☆</Button><small>Icon</small></div>
+            <div><Button variant="glass" aria-pressed="true" data-ds-toggle>{t('选中状态','Selected')}</Button><small>Selected</small></div>
+            <div><Button disabled>{t('禁用','Disabled')}</Button><small>Disabled</small></div>
+          </div></Card>
         </section>
-        <section id="feedback"><div class="ds-heading"><p class="ds-eyebrow">04 / STATES</p><h2>{sections[3][1]}</h2></div>
-          <Card><div class="licat-row"><Button variant="quiet" data-ds-dialog>{t('打开弹窗','Open dialog')}</Button><Button variant="quiet" data-ds-notice aria-expanded="false" aria-controls="ds-notice">{t('切换反馈','Toggle notice')}</Button><Button variant="quiet" aria-pressed="true" data-ds-toggle>{t('选中状态','Selected')}</Button></div><Notice id="ds-notice" status hidden>{t('操作已完成。','Action completed.')}</Notice><Dialog id="ds-dialog" title={t('对话框','Dialog')} closeLabel={t('关闭','Close')}><p>{t('支持键盘焦点与 Escape 关闭。','Supports keyboard focus and Escape to close.')}</p></Dialog><Accordion title={t('展开更多信息','Expand details')}>{t('使用原生折叠组件，内容不会被动画阻碍。','Native disclosure; content remains accessible.')}</Accordion><p>{t('进度条','Progress')}</p><Progress value={68} label={t('完成进度','Completion')}/></Card>
+        <section id="forms"><div class="ds-heading"><p class="ds-eyebrow">04 / FORMS</p><h2>{sections[3][1]}</h2><p>{t('输入区域采用内凹材质，选择控件采用独立的玻璃透镜。','Recessed input surfaces and individually sculpted selection lenses.')}</p></div>
+          <Grid>
+            <Card><h3 class="licat-card-title">{t('文本与搜索','Text & search')}</h3><div class="ds-stack"><Field label={t('文本输入','Text input')} hint={t('支持键盘焦点及输入状态。','Keyboard focus and typing supported.')}><input type="text" placeholder={t('输入名称…','Enter a name…')}/></Field><Field label={t('搜索','Search')}><input type="search" placeholder={t('搜索组件…','Search components…')}/></Field><Field label={t('禁用输入','Disabled input')}><input disabled value={t('不可编辑','Read only')}/></Field></div></Card>
+            <Card><h3 class="licat-card-title">{t('下拉选择与多行输入','Select & textarea')}</h3><div class="ds-stack"><Field label={t('材质','Material')}><select><option>Regular</option><option>Ultra-thin</option><option>Thick</option></select></Field><Field label={t('备注','Notes')}><textarea placeholder={t('输入内容…','Write something…')}></textarea></Field></div></Card>
+            <Card><h3 class="licat-card-title">{t('复选框','Checkbox')}</h3><div class="ds-stack"><Choice label={t('未选中','Unchecked')}/><Choice label={t('已选中','Checked')} checked/><Choice label={t('禁用','Disabled')} checked disabled/></div></Card>
+            <Card><h3 class="licat-card-title">{t('单选框','Radio')}</h3><div class="ds-stack"><Choice type="radio" name="ds-radio" label={t('选项 A','Option A')} checked/><Choice type="radio" name="ds-radio" label={t('选项 B','Option B')}/><Choice type="radio" name="ds-radio" label={t('禁用','Disabled')} disabled/></div></Card>
+            <Card><h3 class="licat-card-title">{t('开关','Switch')}</h3><div class="ds-stack"><Choice type="switch" label={t('关闭','Off')}/><Choice type="switch" label={t('开启','On')} checked/><Choice type="switch" label={t('禁用','Disabled')} disabled/></div></Card>
+            <Card><h3 class="licat-card-title">{t('滑块','Slider')}</h3><div class="ds-stack"><Field label={t('可调节滑块','Adjustable slider')}><Range value={40}/></Field><Field label={t('禁用滑块','Disabled slider')}><Range value={68} disabled/></Field></div></Card>
+          </Grid>
         </section>
-        <section id="motion"><div class="ds-heading"><p class="ds-eyebrow">05 / MOTION</p><h2>{sections[4][1]}</h2><p>{t('滚动驱动的空间变化，支持反向播放和手动拖动。内容始终可读。','Scroll-driven spatial motion with reverse playback and manual scrubbing. Content stays readable.')}</p></div>
+        <section id="feedback"><div class="ds-heading"><p class="ds-eyebrow">05 / FEEDBACK</p><h2>{sections[4][1]}</h2></div>
+          <Grid><Card><h3 class="licat-card-title">{t('弹窗','Dialog')}</h3><p class="licat-card-description">{t('具有独立光学材质的浮动面板。','Floating panel with its own optical material.')}</p><Button variant="glass" data-ds-dialog>{t('打开弹窗','Open dialog')}</Button><Dialog id="ds-dialog" title={t('对话框','Dialog')} closeLabel={t('关闭','Close')}><p>{t('支持键盘焦点与 Escape 关闭。','Supports keyboard focus and Escape to close.')}</p></Dialog></Card>
+          <Card><h3 class="licat-card-title">{t('消息反馈','Notice')}</h3><div class="ds-stack"><Notice>{t('这是一条信息提示。','An informational notice.')}</Notice><Notice id="ds-notice" status hidden>{t('操作已完成。','Action completed.')}</Notice><div><Button variant="quiet" data-ds-notice aria-expanded="false" aria-controls="ds-notice">{t('切换反馈','Toggle notice')}</Button></div></div></Card>
+          <Card><h3 class="licat-card-title">{t('进度条','Progress')}</h3><div class="ds-stack">{[24,68,100].map(value=><div class="ds-progress-example"><span>{value}%</span><Progress {value} label={t('完成进度','Completion')+' '+value+'%'}/></div>)}</div></Card></Grid>
+        </section>
+        <section id="navigation"><div class="ds-heading"><p class="ds-eyebrow">06 / NAVIGATION</p><h2>{sections[5][1]}</h2></div>
+          <Grid><Card><h3 class="licat-card-title">{t('标签页','Tabs')}</h3><Tabs id="ds-tabs" label={t('材质示例','Material examples')} items={[{label:t('轻薄','Thin'),text:t('轻薄材质适合背景清晰的场景。','Thin material lets the backdrop show through.')},{label:t('标准','Regular'),text:t('标准材质适合通用内容。','Regular material for everyday content.')},{label:t('厚玻璃','Thick'),text:t('厚玻璃用于强调重点。','Thick glass emphasizes important content.')}]}/></Card>
+          <Card><h3 class="licat-card-title">{t('浮动菜单','Floating menu')}</h3><Menu id="ds-menu" label={t('打开菜单','Open menu')} items={[{label:t('表单控件','Form controls'),href:'#forms'},{label:t('反馈组件','Feedback'),href:'#feedback'},{label:t('动画示例','Motion'),href:'#motion'}]}/></Card>
+          <Card><h3 class="licat-card-title">{t('折叠面板','Accordion')}</h3><div class="ds-stack"><Accordion title={t('展开更多信息','Expand details')}>{t('使用原生折叠组件，内容不会被动画阻碍。','Native disclosure; content remains accessible.')}</Accordion><Accordion title={t('已展开','Expanded')} open>{t('点击标题收起内容。','Click the heading to collapse the content.')}</Accordion></div></Card></Grid>
+        </section>
+        <section id="motion"><div class="ds-heading"><p class="ds-eyebrow">07 / MOTION</p><h2>{sections[6][1]}</h2><p>{t('滚动驱动的空间变化，支持反向播放和手动拖动。内容始终可读。','Scroll-driven spatial motion with reverse playback and manual scrubbing. Content stays readable.')}</p></div>
           <div class="ds-motion-example"><h3 class="licat-card-title">{t('卡片组合','Card assembly')}</h3><p class="licat-card-description">{t('来源与结果向处理中心归位，表达组成关系。','Source and result align around the process.')}</p><MotionScene recipe="assemble" {lang}/></div>
           <div class="ds-motion-example"><h3 class="licat-card-title">{t('空间展开','Spatial unfolding')}</h3><p class="licat-card-description">{t('面板沿左侧轴展开，表达信息展开。','A panel unfolds around its left edge.')}</p><MotionScene recipe="unfold" {lang}/></div>
           <div class="ds-motion-example"><h3 class="licat-card-title">{t('路径连接','Path connection')}</h3><p class="licat-card-description">{t('连接线逐步建立从起点到终点的关系。','A line progressively connects origin and destination.')}</p><MotionScene recipe="path" {lang}/></div>
@@ -52,7 +78,7 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
   </main>
   <script is:inline defer src="/assets/vendor/gsap/3.15.0/gsap.min.js"></script>
   <script is:inline defer src="/assets/vendor/gsap/3.15.0/ScrollTrigger.min.js"></script>
-  <script is:inline defer src="/assets/ui-motion.js?v=1"></script>
+  <script is:inline defer src="/assets/ui-motion.js?v=2"></script>
 </BaseLayout>
 <script>
 const dialog=document.querySelector<HTMLDialogElement>('#ds-dialog');
@@ -76,6 +102,6 @@ document.querySelector('[data-ds-toggle]')?.addEventListener('click',event=>{con
 .ds-swatch{display:flex;gap:12px;align-items:center;min-width:0}.ds-swatch>span{width:42px;height:42px;border-radius:10px;border:1px solid var(--ui-line)}.ds-swatch div{display:grid;gap:3px;font-size:.85rem}.ds-swatch code{color:var(--ui-muted);font-size:.75rem}
 .ds-radius{display:flex;gap:12px;flex-wrap:wrap}.ds-radius span{border:1px solid var(--ui-control-line);padding:12px 16px;font-size:.8rem}
 .ds-motion-example{padding:16px 0;border-bottom:1px solid var(--ui-line)}
-.ds-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ds-form :global(.licat-field:nth-child(3)),.ds-form .licat-row{grid-column:1/-1}
+.ds-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:14px}.ds-examples>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.ds-examples small{color:var(--ui-muted);font-size:.75rem}.ds-stack{display:grid;gap:14px;margin-top:12px}.ds-stack :global(.licat-choice){width:fit-content}.ds-progress-example{display:grid;gap:5px;color:var(--ui-muted);font-size:.8rem}
 @media(max-width:760px){.ds-main{width:calc(100% - 36px)}.ds-layout{grid-template-columns:1fr;gap:18px}.ds-sidebar{position:static}.ds-sidebar nav{display:flex;flex-wrap:wrap;align-items:center}.ds-sidebar .ds-eyebrow{width:100%}.ds-form{grid-template-columns:1fr}}
 </style>

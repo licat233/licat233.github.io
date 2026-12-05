@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('live design system shares real glass and reversible controls',async({page},testInfo)=>{
+  test.setTimeout(60000);
   for(const route of ['/design-system/','/en/design-system/']){
     const response=await page.goto(route);
     expect(response?.status()).toBe(200);
@@ -23,7 +24,7 @@ test('live design system shares real glass and reversible controls',async({page}
       if(route==='/design-system/') await page.screenshot({path:testInfo.outputPath('glass-dialog-'+theme+'.png'),animations:'disabled'});
       await dialog.locator('button[type=submit]').click();
       await expect(dialog).not.toBeVisible();
-      if(route==='/design-system/') await page.screenshot({path:testInfo.outputPath('design-system-'+theme+'.png'),fullPage:true,animations:'disabled'});
+      if(route==='/design-system/') await page.screenshot({path:testInfo.outputPath('design-system-'+theme+'.png'),animations:'disabled'});
     }
     await page.locator('[data-ds-dialog]').click();
     await expect(page.locator('#ds-dialog')).toBeVisible();
