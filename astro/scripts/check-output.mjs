@@ -21,6 +21,7 @@ const core=[
  ['ai/index.html','zh','ai'],['en/ai/index.html','en','ai'],
  ['blog/index.html','zh','blog'],['en/blog/index.html','en','blog'],
  ['resources/index.html','zh','resources'],['en/resources/index.html','en','resources'],
+ ['tools/index.html','zh','tools'],['en/tools/index.html','en','tools'],
  ['prompts/index.html','zh','prompts'],['en/prompts/index.html','en','prompts'],
  ['blog/website-seo-geo-basics/index.html','zh','blog'],
  ['blog/advanced-seo-geo-guide/index.html','zh','blog'],

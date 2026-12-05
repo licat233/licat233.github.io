@@ -77,7 +77,8 @@
     "blog": "博客",
     "resources": "资源导航",
     "prompts": "提示词",
-    "me": "我的空间"
+    "me": "我的空间",
+    "tools": "在线工具"
   },
   "prompts": {
     "heroLead": "好的提示词，",

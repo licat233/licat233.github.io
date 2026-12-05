@@ -13,7 +13,7 @@
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
 | CORE-001 | 中英文语言路由、语言切换、共享模板及界面字典 | 已实现 | `astro/astro.config.mjs`、`src/lib/locale-routes.ts`、`src/i18n/`、`src/components/SiteHeader.astro` |
-| NAV-001 | 公共导航、AI 子菜单、页脚链接 | 已实现 | `src/components/SiteHeader.astro`、`SiteFooter.astro`、`assets/site-nav.js` |
+| NAV-001 | 公共导航、AI 子菜单、页脚链接（在线工具一级入口） | 已实现 | `src/components/SiteHeader.astro`、`SiteFooter.astro`、`assets/site-nav.js` |
 | NAV-002 | 面包屑、所属栏目及返回入口 | 部分实现 | `src/layouts/BaseLayout.astro`、`src/layouts/Category.astro`；公共布局及部分项目已有，扩展前检查特殊页面 |
 | UI-001 | 浅色/深色模式、默认跟随系统、主题记忆 | 已实现 | `src/layouts/BaseLayout.astro`、`assets/site-nav.js` |
 | UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客 `src/components/BlogReadingTools.astro`；公共非文章页面新增 `src/components/SiteUtilities.astro` 回到顶部，待验收 |
@@ -25,7 +25,7 @@
 | HOME-001 | 个人介绍、精选项目、Skills、提示词、博客、开发轨迹 | 已实现 | `src/components/home/`、`src/components/HomeSections.astro` |
 | HOME-002 | 图片优先、延迟加载背景视频及循环过渡 | 已实现 | `src/layouts/BaseLayout.astro` |
 | HOME-003 | 联系入口、联系表单及 Turnstile | 已实现 | `src/components/home/Home.astro`；未测试实际提交 |
-| HOME-004 | 首页工具入口、常用工具、继续上次使用、最新动态 | 部分实现 | `src/components/home/HomeUseful.astro` 新增首页工具快捷入口、专题、更新、个人空间、最近访问与近期更新；保留原有首页设计 |
+| HOME-004 | 首页工具入口、常用工具、继续上次使用、最新动态 | 部分实现 | `src/components/home/HomeUseful.astro` 新增首页工具快捷入口、专题、更新、个人空间、最近访问与近期更新；首页导览直接进入工具中心，保留原有首页设计 |
 | SEO-001 | Title、description、canonical、hreflang、OG、Twitter 标签 | 已实现 | `src/layouts/BaseLayout.astro`；独立页面覆盖情况另查 |
 | SEO-002 | 结构化数据（主页、内容、面包屑、博客、资源） | 已实现 | `src/layouts/BaseLayout.astro`、`src/lib/blog-seo.ts`、`src/components/resources/ResourcesPage.astro` |
 | SEO-003 | XML Sitemap、robots.txt、非 canonical/noindex 排除 | 已实现 | `astro/astro.config.mjs`、`scripts/prepare-public.mjs` |

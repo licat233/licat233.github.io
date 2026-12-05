@@ -77,7 +77,8 @@
     "blog": "Blog",
     "resources": "Resources",
     "prompts": "Prompts",
-    "me": "My space"
+    "me": "My space",
+    "tools": "Tools"
   },
   "prompts": {
     "heroLead": "Better prompts.",

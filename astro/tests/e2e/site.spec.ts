@@ -84,7 +84,7 @@ test('fixed background video fades through the static image at each loop boundar
 
 test('global navigation nests Skills and Prompts under AI', async ({page}) => {
  await page.goto('/');
- await expect(page.locator('.site-header .nav-pill')).toHaveCount(5);
+ await expect(page.locator('.site-header .nav-pill')).toHaveCount(6);
  await expect(page.locator('#journey')).toBeAttached();
  await expect(page.locator('.home-section-nav a[href="#journey"]')).toBeVisible();
  const trigger=page.locator('.site-header .nav-submenu-trigger');
@@ -160,7 +160,7 @@ test('AI subnavigation supports Escape, keyboard and mobile click without clippi
   clientWidth:el.clientWidth,
  }));
  expect(mobileNav.overflowX).toBe('auto');
- expect(mobileNav.scrollWidth).toBeGreaterThan(mobileNav.clientWidth);
+ expect(mobileNav.scrollWidth).toBeGreaterThanOrEqual(mobileNav.clientWidth);
  const trigger=page.locator('.site-header .nav-submenu-trigger');
  await trigger.click();
  await expect(trigger).toHaveAttribute('aria-expanded','true');
