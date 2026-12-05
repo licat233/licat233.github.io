@@ -23,7 +23,7 @@ test('standard pages share clear breadcrumbs, aligned content and footer in both
         const b=bg.match(/[\d.]+/g)!.map(Number), a=b[3]??1;
         expect(a).toBeLessThanOrEqual(.36);
         expect(a).toBeGreaterThanOrEqual(.32);
-        expect(fg).toBe(theme==='dark'?'rgb(240, 246, 251)':'rgb(16, 29, 37)');
+        expect(fg).toBe(theme==='dark'?'rgb(255, 255, 255)':'rgb(11, 20, 32)');
       }
     }
   }

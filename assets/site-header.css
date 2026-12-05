@@ -151,12 +151,12 @@
   transition: filter .24s ease;
 }
 .site-header .nav-pill.active > .nav-icon {
-  color: #007c9c;
-  filter: drop-shadow(0 0 3px rgba(0, 170, 210, .38));
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 3px var(--color-active-glow));
 }
 :root[data-theme="dark"] .site-header .nav-pill.active > .nav-icon {
-  color: #69dfff;
-  filter: drop-shadow(0 0 4px rgba(73, 201, 242, .65));
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 4px var(--color-active-glow));
 }
 @media (forced-colors: active) {
   .site-header .nav-pill.active > .nav-icon,

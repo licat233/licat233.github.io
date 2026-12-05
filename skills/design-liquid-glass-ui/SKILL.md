@@ -1,7 +1,7 @@
 ---
 name: design-liquid-glass-ui
 description: Design, prototype, implement, and visually validate restrained Liquid Glass interfaces for websites and web apps. Use when asked for glassmorphism, frosted/translucent navigation, glass cards, glass buttons, optical edge highlights, brand-based color palettes, or improving an existing glass UI. Guides crystal-clear optical layering, role-based minimal blur, pinned scenic backgrounds, text contrast, brand palettes, single-surface geometry, responsive QA, visual approval, and safe deployment; does not grant code or deployment permissions. Includes native glass infographic reconstruction, quiet neutral carriers, and responsive SVG-to-DOM auditing, contrast-first text repairs without whitening glass, and one shared page background.
-version: 1.5.0
+version: 1.6.0
 author: Enterprise AI Office
 metadata:
   hermes:
@@ -24,6 +24,10 @@ For Licat, the required material is **Crystal Clear Liquid Glass (晶莹剔透)*
 - Use existing shared materials and one coherent lighting direction. Light theme emphasizes clarity and reflection; dark theme emphasizes optical depth. Preserve readable text, control contrast and accessibility fallbacks.
 - Licat starts with light tint 12/20/32%, dark 14/24/36%, blur 2/4/7px for thin/regular/thick; calibrate against actual rendered scenery. These are website settings, not Apple specifications. The approved switch is the state-lighting reference.
 - **Visual rejection:** milky whitening, opaque plastic appearance or substantial backdrop-detail loss fails the material requirement even if functionality passes. Verify real rendered examples in both themes; do not equate code tests with visual approval.
+
+### Licat semantic color
+
+Follow Apple HIG color roles rather than copying OS color values: use readable neutral ink, reserve vivid accent for primary actions and active marks, keep selected navigation optically clear, and distinguish disabled by subdued color and absent glow. Reuse --color-* tokens in the shared theme. Preserve the four-state switch inversion and approved optical lighting. Evaluate 4.5:1 ordinary text, 3:1 large text and essential control marks on the rendered background; do not whiten the entire glass surface to correct contrast.
 
 ## Entry conditions
 

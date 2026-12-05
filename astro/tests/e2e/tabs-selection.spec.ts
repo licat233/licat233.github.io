@@ -6,7 +6,7 @@ test('tabs use the navigation selection glass and sliding motion',async({page})=
   await tabs.first().scrollIntoViewIfNeeded();
   for(const theme of ['light','dark']){
    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-   await expect(page.locator('.site-header .nav-pill.active')).toHaveCSS('color',theme==='dark'?'rgb(241, 251, 255)':'rgb(23, 50, 64)');
+   await expect(page.locator('.site-header .nav-pill.active')).toHaveCSS('color',theme==='dark'?'rgb(169, 229, 255)':'rgb(0, 61, 112)');
    const styles=await page.evaluate(()=>{
     const read=(e:Element)=>{const s=getComputedStyle(e);return [s.backgroundImage,s.borderColor,s.boxShadow,s.backdropFilter,getComputedStyle(e,'::before').backgroundImage,getComputedStyle(e,'::after').backgroundImage]};
     return {header:read(document.querySelector('.site-header .nav-indicator')!),tab:read(document.querySelector('.licat-tab-indicator')!),ink:getComputedStyle(document.querySelector('.licat-tab-list [aria-selected=true]')!).color,headerInk:getComputedStyle(document.querySelector('.site-header .nav-pill.active')!).color};
