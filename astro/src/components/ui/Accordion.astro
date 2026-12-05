@@ -1,0 +1,6 @@
+---
+import '../../styles/ui.css';
+interface Props { title:string; open?:boolean }
+const {title,open=false}=Astro.props;
+---
+<details class="licat-accordion" {open}><summary>{title}</summary><div><slot /></div></details>

@@ -1,0 +1,6 @@
+---
+import '../../styles/ui.css';
+interface Props { class?:string; [attr:string]:unknown }
+const {class:extra='',...attrs}=Astro.props;
+---
+<div class:list={['licat-grid',extra]} {...attrs}><slot/></div>

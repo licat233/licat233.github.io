@@ -1,0 +1,6 @@
+---
+import '../../styles/ui.css';
+interface Props { accent?:boolean; class?:string }
+const {accent=false,class:extra=''}=Astro.props;
+---
+<span class:list={['licat-badge',accent&&'licat-badge--accent',extra]}><slot /></span>

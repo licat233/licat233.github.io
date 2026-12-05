@@ -1,0 +1,3 @@
+# Licat website development
+
+Follow the existing project conventions in astro/UI-GUIDE.md. Reuse the real UI components in astro/src/components/ui and existing GlassSurface, theme tokens, shared layout and GSAP motion recipes. Do not recreate a card, control or generic interaction in page-specific CSS when an existing shared component fits. Extend shared components for genuinely reusable requirements, preserve semantic page-specific layouts and motion, and use design-liquid-glass-ui and reversible-scroll-motion in skills/. Review the live bilingual component catalogue at /design-system/ and /en/design-system/ when changing shared components. No new framework or decorative motion by default.

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import GlassSurface from '../components/GlassSurface.astro';
+import Card from '../components/ui/Card.astro';
 import { getProjects, getSkills } from '../lib/catalog';
 import { dictionary } from '../lib/translation';
 import { localeUrl, localizedPath, type Lang } from '../lib/site';
@@ -26,16 +26,16 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
      </header>
      <p class="site-section-meta">{kind==='projects'?t.projects.meta:(skills.length===2?t.skills.metaTwo:`${t.skills.metaPrefix}${skills.length}${t.skills.metaSuffix}`)}</p>
      <div class="site-section-grid">
-       {projects.map((project,i)=><GlassSurface as="a" class="site-section-card" material="regular" href={en?project.en_url:project.zh_url}>
+       {projects.map((project,i)=><Card as="a" class="site-section-card" material="regular" href={en?project.en_url:project.zh_url}>
          
          <span class="site-section-card__index">{String(i+1).padStart(2,'0')}</span><h2>{project.name}</h2><p>{en?project.en_description:project.zh_description}</p>
          <span class="site-section-card__go">{t.projects.explore} ↗</span>
-       </GlassSurface>)}
-       {skills.map((skill,i)=><GlassSurface as="article" class="site-section-card" material="regular">
+       </Card>)}
+       {skills.map((skill,i)=><Card as="article" class="site-section-card" material="regular">
          
          <span class="site-section-card__index">{String(i+1).padStart(2,'0')}</span><h2>{skill.name}</h2><p>{en?skill.en_description:skill.zh_description}</p>
          <a class="site-section-card__go" href={localizedPath(lang,'skills',skill.name)}>{en?'Read skill':'阅读技能'} ↗</a>
-       </GlassSurface>)}
+       </Card>)}
      </div><p class="site-section-footer-link"><a href={localeUrl(lang,'home')}>{t.back}</a></p>
    </div>
  </main>

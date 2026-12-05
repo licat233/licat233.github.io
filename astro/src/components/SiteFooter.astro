@@ -3,7 +3,7 @@ import GlassSurface from './GlassSurface.astro';
 import SiteUtilities from './SiteUtilities.astro';
 import { dictionary } from '../lib/translation';
 import { blogRssPath } from '../lib/blog-seo';
-import { localeUrl, type Lang } from '../lib/site';
+import { localeUrl, localizedPath, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; homeAnchors?: boolean; article?: boolean }
 const { lang, homeAnchors = false, article = false } = Astro.props;
@@ -34,6 +34,7 @@ const skillsHref = homeAnchors ? '#skills' : localeUrl(lang, 'skills');
         <a href={homeAnchors ? '#contact' : localeUrl(lang,'home')+'#contact'}>{t.contactTitle}</a>
         <a href="https://github.com/licat233" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href={blogRssPath(lang)}>RSS</a>
+        <a href={localizedPath(lang,'design-system')}>{lang==='en'?'Design system':'UI 组件库'}</a>
       </div>
     </nav>
     <SiteUtilities {lang} {article} />

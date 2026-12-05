@@ -49,7 +49,7 @@ const {
   ogType = 'website',
 } = Astro.props;
 const defaultStyles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgframe20261205'];
-const styles = (Astro.props.styles ?? defaultStyles).map(href => href.replace(/(bundle-(?:home|content|prompts|blog|resources)\.css)(?:\?[^#]*)?$/, "$1?v=20261205-unified-ui"));
+const styles = (Astro.props.styles ?? defaultStyles).map(href => href.replace(/(bundle-(?:home|content|prompts|blog|resources)\.css)(?:\?[^#]*)?$/, "$1?v=20261205-design-system"));
 const deferredStyles = Astro.props.deferredStyles ?? [];
 const alternateZh = Astro.props.alternateZh !== undefined
   ? Astro.props.alternateZh : (zhHref || (lang === 'zh' ? canonical : null));

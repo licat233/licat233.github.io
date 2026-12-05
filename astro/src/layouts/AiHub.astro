@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import GlassSurface from '../components/GlassSurface.astro';
+import Card from '../components/ui/Card.astro';
 import { localeUrl, localizedPath, type Lang } from '../lib/site';
 import { dictionary } from '../lib/translation';
 
@@ -29,13 +29,13 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
       </header>
      <p class="site-section-meta">{t.meta}</p>
       <div class="site-section-grid" aria-label={t.aria}>
-        {cards.map((card, i) => <GlassSurface as="a" class="site-section-card" material="regular"
+        {cards.map((card, i) => <Card as="a" class="site-section-card" material="regular"
           href={card.href}>
           <span class="site-section-card__index">{String(i + 1).padStart(2, '0')}</span>
           <h2>{card.name}</h2>
           <p>{t.cards[card.key]}</p>
           <span class="site-section-card__go">{t.explore} ↗</span>
-        </GlassSurface>)}
+        </Card>)}
       </div>
       <p class="site-section-footer-link"><a href={localeUrl(lang,'home')}>
         {t.back}</a></p>

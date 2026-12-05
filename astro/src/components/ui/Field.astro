@@ -1,0 +1,6 @@
+---
+import '../../styles/ui.css';
+interface Props { label:string; hint?:string; class?:string }
+const {label,hint,class:extra=''}=Astro.props;
+---
+<label class:list={['licat-field',extra]}><span>{label}</span><slot />{hint&&<small>{hint}</small>}</label>

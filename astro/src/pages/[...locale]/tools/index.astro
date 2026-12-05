@@ -1,4 +1,8 @@
 ---
+import Card from '../../../components/ui/Card.astro';
+import Button from '../../../components/ui/Button.astro';
+import Field from '../../../components/ui/Field.astro';
+import Badge from '../../../components/ui/Badge.astro';
 import ToolLayout from '../../../layouts/ToolLayout.astro';
 import BookmarkAction from '../../../components/BookmarkAction.astro';
 import { localePaths } from '../../../lib/locale-routes';
@@ -16,20 +20,20 @@ const description = en ? 'Practical utilities for everyday tasks. Run them direc
 <ToolLayout {lang} {title} {description}>
   <div class="tool-library" data-tools-index data-count-label={en?'tools':'款工具'} data-no-saved={en?'Save a tool using its bookmark icon.':'点击工具旁的收藏图标，即可在这里快速找到它。'} data-no-recent={en?'Recently opened tools will appear here.':'打开工具后，最近使用的工具会显示在这里。'} data-no-match={en?'No matching tools. Try another keyword or reset the filters.':'没有匹配的工具，请尝试其他关键词或重置筛选。'}>
     <div class="tool-library-tabs" role="group" aria-label={en?'Tool collections':'工具视图'}>
-      <button type="button" data-tool-view="all" aria-pressed="true">{en?'All tools':'全部工具'}</button>
-      <button type="button" data-tool-view="saved" aria-pressed="false">{en?'Favorites':'我的收藏'}</button>
-      <button type="button" data-tool-view="recent" aria-pressed="false">{en?'Recently used':'最近使用'}</button>
+      <Button variant="quiet" data-tool-view="all" aria-pressed="true">{en?'All tools':'全部工具'}</Button>
+      <Button variant="quiet" data-tool-view="saved" aria-pressed="false">{en?'Favorites':'我的收藏'}</Button>
+      <Button variant="quiet" data-tool-view="recent" aria-pressed="false">{en?'Recently used':'最近使用'}</Button>
     </div>
     <div class="tool-library-filters">
-      <label>{en?'Search tools':'搜索工具'}<input type="search" data-tool-search placeholder={en?'Search by name or purpose…':'按名称或用途搜索…'}/></label>
-      <label>{en?'Category':'分类'}<select data-tool-category>{Object.entries(categories).map(([value,name])=><option value={value}>{name}</option>)}</select></label>
-      <button type="button" data-tool-reset>{en?'Reset':'重置'}</button>
+      <Field label={en?'Search tools':'搜索工具'}><input type="search" data-tool-search placeholder={en?'Search by name or purpose…':'按名称或用途搜索…'}/></Field>
+      <Field label={en?'Category':'分类'}><select data-tool-category>{Object.entries(categories).map(([value,name])=><option value={value}>{name}</option>)}</select></Field>
+      <Button variant="quiet" data-tool-reset>{en?'Reset':'重置'}</Button>
     </div>
     <p class="tool-library-count" data-tools-count role="status">{tools.length} {en?'tools':'款工具'}</p>
     <div class="tools-grid" data-tool-grid>
-      {tools.map(tool=><div class="tool-library-item" data-tool-item><a class="tools-card" data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><span class="tools-category">{categories[tool.category]}</span><h2>{tool[lang].title} ↗</h2><p>{tool[lang].description}</p></a><BookmarkAction {lang} url={localizedPath(lang,'tools',tool.slug)} title={tool[lang].title} compact/></div>)}
+      {tools.map(tool=><div class="tool-library-item" data-tool-item><Card as="a" class="tools-card" backdropBlur={false} data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><Badge>{categories[tool.category]}</Badge><h2 class="licat-card-title">{tool[lang].title} ↗</h2><p class="licat-card-description">{tool[lang].description}</p></Card><BookmarkAction {lang} url={localizedPath(lang,'tools',tool.slug)} title={tool[lang].title} compact/></div>)}
     </div>
-    <div class="tool-library-empty" data-tools-empty hidden><p data-tools-empty-message></p><button type="button" data-tool-reset>{en?'Show all tools':'查看全部工具'}</button></div>
+    <div class="tool-library-empty" data-tools-empty hidden><p data-tools-empty-message></p><Button variant="quiet" data-tool-reset>{en?'Show all tools':'查看全部工具'}</Button></div>
   </div>
 </ToolLayout>
 <script>
@@ -64,9 +68,9 @@ const description = en ? 'Practical utilities for everyday tasks. Run them direc
   }
 </script>
 <style>
-.tool-library-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.tool-library-tabs button[aria-pressed="true"]{color:var(--blue,#087ac2);border-color:currentColor;background:color-mix(in srgb,currentColor 7%,transparent)}
+.tool-library-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.tool-library-tabs :global(button[aria-pressed="true"]){color:var(--blue,#087ac2);border-color:currentColor;background:color-mix(in srgb,currentColor 7%,transparent)}
 .tool-library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.4fr) auto;gap:10px;align-items:end}
-.tool-library-count{font-size:13px;opacity:.7;margin:14px 0}.tool-library-item{position:relative;min-width:0;display:flex}.tool-library-item .tools-card{display:block;flex:1;padding-right:54px;min-width:0}
+.tool-library-count{font-size:13px;opacity:.7;margin:14px 0}.tool-library-item{position:relative;min-width:0;display:flex}.tool-library-item :global(.tools-card){display:block;flex:1;padding-right:54px;min-width:0}
 .tool-library-item :global(.bookmark-compact){position:absolute;right:9px;top:9px}.tool-library-empty{padding:24px;text-align:center;border:1px dashed color-mix(in srgb,currentColor 24%,transparent);border-radius:12px}
-@media(max-width:600px){.tool-library-filters{grid-template-columns:minmax(0,1fr) auto}.tool-library-filters label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.tool-library-filters{grid-template-columns:minmax(0,1fr) auto}.tool-library-filters :global(label:first-child){grid-column:1/-1}}
 </style>
