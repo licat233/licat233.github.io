@@ -213,7 +213,7 @@ test('AI submenu has genuine three-layer Liquid Glass in both themes and languag
     };
    });
    expect(optics.alpha,'Submenu must not carry an opaque white background').toBeLessThan(.1);
-   expect(optics.backdrop).toContain('blur(14px)');
+   expect(optics.backdrop).toContain('blur(6px)');
    expect(optics.reflection).toContain('linear-gradient');
    expect(optics.rim).toContain('inset');
    expect(optics.parentOverflow).toBe('visible');

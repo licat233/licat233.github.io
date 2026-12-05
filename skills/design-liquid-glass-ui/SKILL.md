@@ -1,7 +1,7 @@
 ---
 name: design-liquid-glass-ui
-description: Design, prototype, implement, and visually validate restrained Liquid Glass interfaces for websites and web apps. Use when asked for glassmorphism, frosted/translucent navigation, glass cards, glass buttons, optical edge highlights, brand-based color palettes, or improving an existing glass UI. Guides optical layering, moderate frost, pinned scenic backgrounds, text contrast, brand palettes, single-surface geometry, responsive QA, visual approval, and safe deployment; does not grant code or deployment permissions. Includes native glass infographic reconstruction, quiet neutral carriers, and responsive SVG-to-DOM auditing, contrast-first text repairs without whitening glass, and one shared page background.
-version: 1.4.0
+description: Design, prototype, implement, and visually validate restrained Liquid Glass interfaces for websites and web apps. Use when asked for glassmorphism, frosted/translucent navigation, glass cards, glass buttons, optical edge highlights, brand-based color palettes, or improving an existing glass UI. Guides crystal-clear optical layering, role-based minimal blur, pinned scenic backgrounds, text contrast, brand palettes, single-surface geometry, responsive QA, visual approval, and safe deployment; does not grant code or deployment permissions. Includes native glass infographic reconstruction, quiet neutral carriers, and responsive SVG-to-DOM auditing, contrast-first text repairs without whitening glass, and one shared page background.
+version: 1.5.0
 author: Enterprise AI Office
 metadata:
   hermes:
@@ -14,6 +14,16 @@ Use this Skill for **glass material and visual systems**, not as permission to r
 Be bilingual (中文 / English) as requested. Respect existing design tokens, page structure,
 brand assets, permissions, and tooling. The procedure is portable across agents; tool names
 and repo paths below are illustrative.
+
+## Crystal Clear material — Licat approved direction
+
+For Licat, the required material is **Crystal Clear Liquid Glass (晶莹剔透)**, inspired by iOS 27 clear glass, **not frosted glass or milky Glassmorphism**. This requirement supersedes earlier Licat case-study frost settings where they conflict. For other projects, honor their approved material direction.
+
+- Preserve environmental color, scenery detail and texture through the glass body. Use minimal role-based blur; do not imitate glass by whitening the entire face.
+- Create optical depth with localized directional specular reflection, a bright upper-left bevel, subtle opposite edge darkness/reflection and restrained state-dependent light spill. Avoid hard dark outlines, neon halos, uniform white gradients and unnecessary continuous animation.
+- Use existing shared materials and one coherent lighting direction. Light theme emphasizes clarity and reflection; dark theme emphasizes optical depth. Preserve readable text, control contrast and accessibility fallbacks.
+- Licat starts with light tint 12/20/32%, dark 14/24/36%, blur 2/4/7px for thin/regular/thick; calibrate against actual rendered scenery. These are website settings, not Apple specifications. The approved switch is the state-lighting reference.
+- **Visual rejection:** milky whitening, opaque plastic appearance or substantial backdrop-detail loss fails the material requirement even if functionality passes. Verify real rendered examples in both themes; do not equate code tests with visual approval.
 
 ## Entry conditions
 

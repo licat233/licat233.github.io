@@ -112,12 +112,12 @@ body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-m
 body.site-standard-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(.tools-category,.tools-privacy,.tools-card p,.skill-note,.skill-kicker) { opacity:1; color:var(--site-secondary); }
 /* Keep the footer optically distinct from the denser floating header. */
 body .site-header.liquid-demo > .lg-glass-overlay,
-:root[data-theme="dark"] body .site-header.liquid-demo > .lg-glass-overlay { background-color:var(--site-surface); }
+:root[data-theme="dark"] body .site-header.liquid-demo > .lg-glass-overlay { background:var(--crystal-reflection),var(--crystal-thick); }
 body .site-footer {
   --site-secondary:#101d25;
   --text:#081720;
-  --footer-glass-tint:rgba(235,246,252,.56);
-  --footer-glass-reflection:rgba(255,255,255,.24);
+  --footer-glass-tint:var(--crystal-thick);
+  --footer-glass-reflection:rgba(255,255,255,.12);
   --footer-glass-rim:rgba(255,255,255,.86);
   --footer-glass-depth:rgba(29,65,86,.22);
   position:relative; z-index:1; color:var(--text); width:100%;
@@ -125,8 +125,8 @@ body .site-footer {
 :root[data-theme="dark"] body .site-footer {
   --site-secondary:#f0f6fb;
   --text:#f8fbff;
-  --footer-glass-tint:rgba(15,29,40,.68);
-  --footer-glass-reflection:rgba(217,239,255,.08);
+  --footer-glass-tint:var(--crystal-thick);
+  --footer-glass-reflection:rgba(217,239,255,.06);
   --footer-glass-rim:rgba(222,243,255,.47);
   --footer-glass-depth:rgba(0,9,18,.35);
 }
@@ -136,7 +136,7 @@ body .site-footer.liquid-demo > .lg-glass-overlay,
 }
 body .site-footer.liquid-demo > .lg-glass-filter,
 :root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-filter {
-  backdrop-filter:blur(5px) saturate(125%); -webkit-backdrop-filter:blur(5px) saturate(125%);
+  -webkit-backdrop-filter:blur(4px) saturate(125%); backdrop-filter:blur(4px) saturate(125%);
 }
 body .site-footer.liquid-demo > .lg-glass-specular,
 :root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-specular {
@@ -145,6 +145,7 @@ body .site-footer.liquid-demo > .lg-glass-specular,
 body .site-footer .footer-row,
 :root[data-theme="dark"] body .site-footer .footer-row { text-shadow:none; }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  body .site-header.liquid-demo > .lg-glass-overlay,:root[data-theme="dark"] body .site-header.liquid-demo > .lg-glass-overlay { background:var(--site-surface); }
   body .site-footer { --footer-glass-tint:#f6f9fc; --footer-glass-reflection:transparent; }
   :root[data-theme="dark"] body .site-footer { --footer-glass-tint:#192831; --footer-glass-reflection:transparent; }
   body .site-footer.liquid-demo > .lg-glass-filter,

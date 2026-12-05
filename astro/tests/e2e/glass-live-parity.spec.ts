@@ -97,7 +97,8 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
       if(Math.abs(expected-after[dim])>5)
        errors.push(c.url+': layout drift '+selector+' '+dim+' expected='+expected+' new='+after[dim]);
      }
-     for(const property of ['radius','background','filter','reflection','highlight']){
+     // Crystal Clear deliberately changes optics; current shared material is covered by card-material-parity and tabs tests.
+     for(const property of ['radius','background']){
       if(selector==='.site-section-card'&&property==='radius')continue;
       // The footer's new optical material is covered by the shared layout test.
       if(selector==='.site-footer'&&['filter','reflection','highlight'].includes(property))continue;

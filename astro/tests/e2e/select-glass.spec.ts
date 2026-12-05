@@ -18,7 +18,7 @@ test('select has a stationary custom chevron and a glass picker',async({page})=>
    await expect.poll(async()=>(await read()).iconTransform).toContain('matrix(-1, 0, 0, -1');
    const open=await read();
    for(const key of ['x','y','w','h','iconTop','iconRight','iconWidth','iconHeight','padding'] as const)expect(open[key],key).toBe(closed[key]);
-   expect(open.pickerBlur).toContain('blur(14px)');expect(open.pickerBorder).toBe(theme==='dark'?'rgba(225, 243, 255, 0.24)':'rgba(255, 255, 255, 0.78)');
+   expect(open.pickerBlur).toContain('blur(7px)');expect(open.pickerBorder).toBe(theme==='dark'?'rgba(225, 243, 255, 0.24)':'rgba(255, 255, 255, 0.78)');
    const opts=select.locator('option');const rows=await opts.evaluateAll(es=>es.map(e=>({height:e.getBoundingClientRect().height,display:getComputedStyle(e).display,mark:getComputedStyle(e,'::checkmark').visibility,selected:e.matches(':checked')})));
    for(const row of rows){expect(row.height).toBeGreaterThanOrEqual(44);expect(row.display).toBe('flex');expect(row.mark).toBe(row.selected?'visible':'hidden');}
    await opts.nth(1).click();await expect(select).not.toHaveCSS('appearance','auto');await expect.poll(async()=>(await read()).open).toBe(false);
