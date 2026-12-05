@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+test('choice controls preserve a neutral glass lens and a distinct selection mark',async({page})=>{
+ test.setTimeout(60000);
+ for(const route of ['/design-system/','/en/design-system/']){
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  const radios=page.locator('#forms .licat-choice--radio input'), lens=radios.nth(1).locator('+ .licat-choice-glass'),mark=lens.locator('.licat-choice-mark');
+  for(const theme of ['light','dark']){
+   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   await page.locator('#forms .licat-choice--radio').first().click();
+   const read=()=>lens.evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),m=getComputedStyle(e.querySelector('.licat-choice-mark')!);return {rim:s.borderColor,fill:s.backgroundImage,dot:m.backgroundImage,w:r.width,h:r.height,radius:s.borderRadius,shadow:s.boxShadow};});
+   await expect(mark).toHaveCSS('opacity','0');const off=await read();
+   await page.locator('#forms .licat-choice--radio').nth(1).click();await expect(radios.nth(1)).toBeChecked();await expect(radios.first()).not.toBeChecked();await expect(mark).toHaveCSS('opacity','1');
+   const on=await read();expect(on.rim).toBe(off.rim);expect(on.fill).not.toBe(off.fill);expect(on.fill).toContain('linear-gradient');expect(on.dot).toContain('radial-gradient');expect(on.radius).toBe('50%');expect(on.w).toBeCloseTo(off.w,0);expect(on.h).toBeCloseTo(off.h,0);
+   await expect(radios.nth(2)).toBeDisabled();await expect(radios.nth(2).locator('+ .licat-choice-glass')).toHaveCSS('opacity','0.62');
+   await radios.nth(1).press('ArrowLeft');await expect(radios.first()).toBeChecked();await expect(radios.first().locator('+ .licat-choice-glass')).toHaveCSS('outline-offset','-2px');
+   const cb=page.locator('#forms .licat-choice--checkbox input').first();await cb.uncheck();const cbRim=await cb.locator('+ .licat-choice-glass').evaluate(e=>getComputedStyle(e).borderColor);await cb.check();await expect(cb.locator('+ .licat-choice-glass')).toHaveCSS('border-color',cbRim);await expect(cb.locator('+ .licat-choice-glass .licat-choice-mark')).toHaveCSS('opacity','1');
+   const sw=page.locator('#forms .licat-switch').first();await sw.check();await expect(sw.locator('+ .licat-choice-glass .licat-choice-mark')).toHaveCSS('transform','matrix(1, 0, 0, 1, 23, 0)');await sw.uncheck();await expect(sw.locator('+ .licat-choice-glass .licat-choice-mark')).toHaveCSS('transform','none');
+  }
+ }
+});
