@@ -102,7 +102,8 @@ h1,h2,h3,p{margin-top:0}
 .action-primary:not(.licat-button){background:var(--text);color:var(--paper);border:1px solid var(--text)}
 .action-secondary:not(.licat-button){background:var(--glass);color:var(--text);border:1px solid var(--border)}
 .action-text{padding:10px 12px;color:var(--blue)}
-.action-primary span,.action-secondary span{margin-left:12px}
+/* Legacy plain controls only; shared Button owns its content gap and optical layers. */
+.action-primary:not(.licat-button)>span,.action-secondary:not(.licat-button)>span{margin-left:12px}
 .reading-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:52px;padding:56px 0 24px}
 .reading-margin{position:sticky;top:36px;align-self:start;font-size:11px;color:var(--muted)}
 .reading-margin>span{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--blue)}
