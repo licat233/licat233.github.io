@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import BookmarkAction from '../components/BookmarkAction.astro';
 import { localizedPath, type Lang } from '../lib/site';
 import { tools, toolSeo, type Tool } from '../lib/tool-catalog';
 interface Props { lang: Lang; title: string; description: string; tool?: Tool }
@@ -9,7 +10,7 @@ const parts = tool ? ['tools', tool.slug] : ['tools'];
 ---
 <BaseLayout {lang} active="tools" title={seo?.title ?? title} description={seo?.description ?? description} breadcrumbTitle={title} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
   <main class="tools-main">
-    {tool && <a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a>}
+    {tool && <div class="tools-detail-actions"><a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a><BookmarkAction {lang} url={localizedPath(lang,...parts)} {title}/></div>}
     <h1>{title}</h1><p class="tools-lead">{description}</p>
     <slot />
     {!tool && <div class="tools-pwa"><button type="button" data-install-tools hidden>{lang==='en'?'Install tools app':'安装工具应用'}</button><p>{lang==='en'?'On supported browsers, previously visited tools can be available offline after the service worker has started. Some features require a connection.':'在支持的浏览器中，离线功能启用后访问过的工具可离线打开；部分功能仍需要联网。'}</p></div>}
@@ -27,6 +28,7 @@ const parts = tool ? ['tools', tool.slug] : ['tools'];
 .tools-main{width:min(980px,calc(100% - 40px));margin:40px auto 80px;color:inherit}
 .tools-main h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}
 .tools-lead{font-size:16px;line-height:1.6;opacity:.8;margin:0 0 26px}
+.tools-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .tools-back{font-size:13px;color:inherit;text-decoration:none;opacity:.8}
 .tools-main button,.tools-main select,.tools-main input,.tools-main textarea{font:inherit;color:inherit}
 .tools-main input,.tools-main select,.tools-main textarea{box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 24%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);border-radius:9px;padding:10px 12px;min-width:0;width:100%}

@@ -2,6 +2,7 @@ import { articleKey, getFavorites, getRecentReading, isFavorite, toggleFavorite,
 
 export type SavedPage = { url: string; title: string; savedAt: number };
 export type Visit = { url: string; title: string; visitedAt: number };
+export const PERSONAL_CHANGE_EVENT = 'licat:personal-change';
 const key = 'licat.site.personal.v1';
 const resourceKey = 'licat-resources-favorites-v1';
 type State = { saved: SavedPage[]; visits: Visit[] };
@@ -19,6 +20,7 @@ function read(): State {
 function write(value: State) {
   fallback = value;
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  window.dispatchEvent(new Event(PERSONAL_CHANGE_EVENT));
 }
 export function savedPages(): SavedPage[] {
   return [...read().saved, ...getFavorites()].sort((a,b) => b.savedAt - a.savedAt);

@@ -9,12 +9,12 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const t = en ? {
   title: 'My space', description: 'Your saved pages, resources and recent visits. Data stays in this browser.',
-  saved: 'Saved pages', resources: 'Saved resources', recent: 'Recent visits', empty: 'Nothing here yet.',
+  saved: 'Saved pages', tools: 'Favorite tools', browseTools: 'Browse tools', resources: 'Saved resources', recent: 'Recent visits', empty: 'Nothing here yet.',
   remove: 'Remove', clear: 'Clear history', confirm: 'Clear recent visits and reading history?',
   export: 'Export my data', explore: 'Explore resources',
 } : {
   title: '我的空间', description: '收藏的页面、资源和最近访问记录。数据仅保存在当前浏览器中。',
-  saved: '收藏页面', resources: '收藏资源', recent: '最近访问', empty: '暂时没有记录。',
+  saved: '收藏页面', tools: '常用工具', browseTools: '浏览工具', resources: '收藏资源', recent: '最近访问', empty: '暂时没有记录。',
   remove: '移除', clear: '清除历史', confirm: '清除最近访问及博客阅读记录？',
   export: '导出个人数据', explore: '浏览资源导航',
 };
@@ -24,6 +24,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
   <main class="personal-main" data-personal-page data-labels={JSON.stringify(t)}>
     <h1>{t.title}</h1><p class="personal-lead">{t.description}</p>
     <script type="application/json" data-personal-resources set:html={JSON.stringify(resources).replace(/</g,'\\u003c')}></script>
+    <section class="personal-section"><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></section>
     <section class="personal-section"><h2>{t.saved}</h2><ul data-list="saved"></ul></section>
     <section class="personal-section"><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></section>
     <section class="personal-section"><div class="personal-heading"><h2>{t.recent}</h2><button type="button" data-clear-visits>{t.clear}</button></div><ul data-list="recent"></ul></section>
@@ -58,7 +59,11 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
     }
     function render() {
       const resourceItems = resources.filter(item => resourceFavoriteIds().includes(item.id));
-      renderList('saved', savedPages(), entry => toggleSavedPage(entry.url, entry.title));
+      const isTool=(entry:{url:string})=>/^\/(?:en\/)?tools\/[^/]+\/$/.test(entry.url);
+      const remove=(entry:{url:string;title:string})=>toggleSavedPage(entry.url,entry.title);
+      const pages=savedPages();
+      renderList('tools',pages.filter(isTool),remove);
+      renderList('saved',pages.filter(entry=>!isTool(entry)),remove);
       renderList('resources', resourceItems, (_entry, index) => removeResourceFavorite(resourceItems[index].id));
       renderList('recent', recentPages());
     }

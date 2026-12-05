@@ -44,9 +44,9 @@
 | SEARCH-001 | 全站全文搜索、分类结果、快捷命令面板（Ctrl/⌘+K） | 部分实现 | `src/components/SiteSearch.astro`、`src/scripts/site-search.ts`、`src/pages/[...locale]/site-search.json.ts`：公共导航入口、博客/提示词正文、项目/Skills/资源/在线工具元数据；尚待构建及浏览器验收，独立项目局部导航未接入 |
 | SEARCH-002 | 搜索历史、关键词高亮、无结果推荐 | 部分实现 | `src/scripts/site-search.ts` 已有本地历史、搜索高亮和空状态建议；尚待验收 |
 | SEARCH-003 | 键盘快捷操作 | 部分实现 | `src/scripts/site-search.ts` 新增 Ctrl/⌘+K、方向键、Enter、Esc；资源目录局部搜索改用 /，避免快捷键冲突，尚待验收 |
-| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`：复用博客收藏，补充普通页面收藏；个人空间聚合已有资源收藏，待验收 |
+| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`：复用博客收藏，补充普通页面收藏；个人空间聚合已有资源收藏，待验收； 工具、提示词、Skills 详情一键收藏，工具目录卡片收藏与个人空间使用同一记录；无新增数据系统。 |
 | USER-002 | 最近访问、阅读历史及继续阅读 | 部分实现 | `src/lib/site-personal.ts` 聚合普通页面访问及现有博客阅读历史，待验收；博客续读仍复用原组件 |
-| USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 部分实现 | `src/pages/[...locale]/me/index.astro` 新增双语收藏、资源、历史集中入口，待验收；其他偏好和工具清单后续完善 |
+| USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 部分实现 | `src/pages/[...locale]/me/index.astro` 新增双语收藏、资源、历史集中入口，待验收；其他偏好和工具清单后续完善； 个人空间新增常用工具分组，工具目录提供收藏与最近使用筛选。 |
 | USER-004 | 个人数据导入、导出、清除 | 部分实现 | 资源已有 JSON 导入导出；个人空间新增汇总导出和历史清除，待验收；统一导入未完成 |
 | USER-005 | 语言及布局偏好记忆 | 部分实现 | 主题和阅读偏好已有；语言路由与布局记忆待核实 |
 
@@ -79,10 +79,10 @@
 | PROMPT-001 | 双语提示词目录、独立详情页、分类、搜索及重置 | 已实现 | `src/components/prompts/PromptLibrary.astro`、`src/client/prompt-library.js`、`src/data/prompts.json` |
 | PROMPT-002 | Markdown 阅读、原文复制、分享链接、源文件、配套提示词 | 已实现 | 同上；原始文件 `prompts/content/`、`en/prompts/content/` |
 | PROMPT-003 | 变量填充、实时预览、在线编辑、恢复原文及字符统计 | 部分实现 | 提示词详情页进入 `/tools/prompt-template/?prompt=…`，载入原文、编辑、变量替换、实时预览及恢复；待验收 |
-| PROMPT-004 | 我的提示词、收藏、最近使用、多个提示词组合 | 部分实现 | 工作台支持每个提示词和语言的本地草稿及变量保存；普通页面收藏与访问历史复用 SITE-03；草稿集中管理和组合待开发 |
+| PROMPT-004 | 我的提示词、收藏、最近使用、多个提示词组合 | 部分实现 | 工作台支持每个提示词和语言的本地草稿及变量保存；普通页面收藏与访问历史复用 SITE-03；草稿集中管理和组合待开发； 提示词详情增加可见的收藏按钮。 |
 | PROMPT-005 | Markdown 下载、AI 平台快捷入口、案例、更新记录 | 部分实现 | 详情提供原始 Markdown 下载及工作台入口；AI 平台入口、示例与更新记录待补充 |
 | SKILL-001 | 双语技能目录、描述、GitHub 源文件入口 | 已实现 | `src/layouts/Category.astro`、`src/lib/catalog.ts`、`src/content/skills/`、`skills/` |
-| SKILL-002 | 站内详情、Markdown/原文切换、目录树及一键复制 | 部分实现 | 双语 `/skills/{slug}/` 详情、正文渲染、原文切换、复制和文件清单；源文件语言保留，待验收 |
+| SKILL-002 | 站内详情、Markdown/原文切换、目录树及一键复制 | 部分实现 | 双语 `/skills/{slug}/` 详情、正文渲染、原文切换、复制和文件清单；源文件语言保留，待验收； 技能文件列表增加文件名检索和直接收藏。 |
 | SKILL-003 | SKILL.md 下载、完整 ZIP 下载、安装命令 | 部分实现 | 站内 SKILL.md 与各文件下载；已存在的 ZIP 提供直接下载，其他技能的完整 ZIP 和安装指令待补 |
 | SKILL-004 | 分类搜索、兼容平台、案例、版本、关联 Skills/教程 | 部分实现 | 详情复用技能适用场景与其他 Skills 链接；分类搜索、版本、平台兼容性和教程待完善 |
 | AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | llms.txt、llms-full.txt、博客 Markdown 及公开搜索索引入口；复用现有构建流程 |
@@ -104,7 +104,7 @@
 | RESOURCE-003 | 收藏、收藏筛选、JSON 导入导出 | 已实现 | `src/client/resources.js`；浏览器本地存储 |
 | RESOURCE-004 | 管理者浏览器书签导入和候选审核 | 已实现 | `scripts/import-bookmarks.mjs`；仅后台整理，不是访客 HTML 书签导入 |
 | RESOURCE-005 | 用户自定义书签、分组、置顶、拖拽、最近访问 | 未实现 | 扩展 RESOURCE-003，不建新系统 |
-| RESOURCE-006 | 网格/列表切换、HTML 书签导入导出、开源筛选 | 部分实现 | 收藏 HTML 浏览器书签导出与导入（仅匹配现有资源，合并收藏）；保留 JSON 格式；网格/列表切换待开发，价格筛选已有开源选项 |
+| RESOURCE-006 | 网格/列表切换、HTML 书签导入导出、开源筛选 | 部分实现 | 收藏 HTML 浏览器书签导出与导入（仅匹配现有资源，合并收藏）；保留 JSON 格式；网格/列表切换待开发，价格筛选已有开源选项； 资源目录新增卡片/列表切换，记忆浏览器布局偏好。 |
 | RESOURCE-007 | 同类工具对比、替代推荐、新资源、失效链接反馈、搜索引擎入口 | 未实现 | 按实际资源数据补充 |
 
 ## 在线工具中心（候选）
@@ -113,9 +113,9 @@
 
 | 编号 | 功能 | 状态 | 实现位置或说明 |
 | --- | --- | --- | --- |
-| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 部分实现 | 双语 `/tools/` 目录、分类搜索、工具详情及相关工具；当前 19 款工具，`src/lib/tool-catalog.ts`；首批发布成功，本批待验收 |
+| TOOL-001 | 工具目录、分类、搜索、统一工具页面、相关工具 | 部分实现 | 双语 `/tools/` 目录、分类搜索、工具详情及相关工具；当前 19 款工具，`src/lib/tool-catalog.ts`；首批发布成功，本批待验收； 工具目录增加收藏、最近使用、匹配数量、重置和 / 快捷搜索。 |
 | TOOL-002 | 公共工具操作：粘贴、文件导入/拖拽、批量、示例、实时预览、复制下载、清空重置 | 部分实现 | 工具共用示例、清空、复制、下载；图片/PDF 文件选择、拖拽、批处理与排序；`src/scripts/tools.ts`、`src/scripts/extra-tools.ts` |
-| TOOL-003 | 参数记忆、预设、非敏感配置分享、交换输入输出、统计、关联结果传递、本地处理标识 | 部分实现 | 本地处理提示、输入统计、玻璃样式与部分计算实时预览已有；参数预设、跨工具结果传递等未完成 |
+| TOOL-003 | 参数记忆、预设、非敏感配置分享、交换输入输出、统计、关联结果传递、本地处理标识 | 部分实现 | 本地处理提示、输入统计、玻璃样式与部分计算实时预览已有；参数预设、跨工具结果传递等未完成； 部分工具支持主动保存/恢复数字、下拉、颜色及滑块参数，不保存文件和文本内容。 |
 | TOOL-AI-001 | Prompt Builder、变量填充、提示词对比 | 部分实现 | `/tools/prompt-template/` 变量识别、填写、实时预览与复制下载；提示词对比待开发，待验收 |
 | TOOL-AI-002 | Token 计算、Custom Instructions 字符检测、上下文编辑 | 部分实现 | `/tools/instructions-counter/` Unicode 字符计数、可调整上限；Token 计算及上下文编辑待开发 |
 | TOOL-AI-003 | JSON Schema 编辑、任务指令模板、Skill 编辑/检测/打包 | 部分实现 | `/tools/skill-checker/` SKILL.md 基础元数据检查；编辑打包及 JSON Schema 待开发 |

@@ -436,6 +436,17 @@
       $('rd-'+key).addEventListener('change',event=>{state[key]=event.target.value;renderResults();});
     });
     $('rd-clear').addEventListener('click',clearFilters);
+    const layoutButtons=[...document.querySelectorAll('[data-rd-layout]')];
+    const applyLayout=value=>{
+      const mode=value==='list'?'list':'grid';
+      $('rd-results').dataset.layout=mode;
+      layoutButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.rdLayout===mode)));
+    };
+    try{applyLayout(localStorage.getItem('licat-resources-layout'));}catch{applyLayout('grid');}
+    layoutButtons.forEach(button=>button.addEventListener('click',()=>{
+      applyLayout(button.dataset.rdLayout);
+      try{localStorage.setItem('licat-resources-layout',button.dataset.rdLayout);}catch{}
+    }));
     $('rd-favorites-button').addEventListener('click',()=>{state.favoritesOnly=!state.favoritesOnly;state.collection=null;state.view='resources';if(state.favoritesOnly){state.category='';state.subcategory='';state.tag='';state.pricing='';state.platform='';state.query='';$('rd-search').value='';}render();});
     $('rd-collections-button').addEventListener('click',()=>{state.view='collections';state.favoritesOnly=false;state.collection=null;render();});
     $('rd-mobile-favorites').addEventListener('click',()=>$('rd-favorites-button').click());
