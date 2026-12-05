@@ -272,39 +272,6 @@ if (Astro.currentLocale !== lang) {
 
         video.preload = 'auto';
 
-        // Fade to the existing static background before the native loop resets,
-        // then reveal the video again only after a frame from the new cycle is presented.
-        let loopTransitionActive = false;
-        let waitingForLoopFrame = false;
-        const loopFadeLead = 1.15;
-        const loopRestartWindow = 1.5;
-        const handleLoopTimeUpdate = () => {
-          const duration = video.duration;
-          if (!Number.isFinite(duration) || duration <= 0) return;
-
-          if (!loopTransitionActive && duration - video.currentTime <= loopFadeLead) {
-            loopTransitionActive = true;
-            layer.classList.add('is-loop-transition');
-            return;
-          }
-
-          if (loopTransitionActive && !waitingForLoopFrame && video.currentTime <= loopRestartWindow) {
-            waitingForLoopFrame = true;
-            const revealFirstFrame = () => {
-              waitingForLoopFrame = false;
-              loopTransitionActive = false;
-              layer.classList.remove('is-loop-transition');
-            };
-
-            if (typeof video.requestVideoFrameCallback === 'function') {
-              video.requestVideoFrameCallback(revealFirstFrame);
-            } else {
-              window.requestAnimationFrame(revealFirstFrame);
-            }
-          }
-        };
-        video.addEventListener('timeupdate', handleLoopTimeUpdate);
-
         video.addEventListener('loadeddata', async () => {
           if (!enabled) return;
           try {

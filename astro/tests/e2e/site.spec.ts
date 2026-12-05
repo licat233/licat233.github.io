@@ -49,37 +49,24 @@ test('homepage surfaces the latest blog articles in the active language', async 
  }
 });
 
-test('fixed background video fades through the static image at each loop boundary', async ({page}) => {
+test('fixed background video loops without revealing the static image', async ({page}) => {
  await page.goto('/');
  const layer=page.locator('.site-background-video');
  const video=page.locator('.site-background-video video');
  await expect(layer).toBeAttached();
 
  // The video source is assigned only after the page-load/idle gate has passed.
- await expect.poll(()=>video.getAttribute('src'),{timeout:10000}).toBe('/assets/licat-hero.mp4');
+ await expect.poll(()=>video.getAttribute('src'),{timeout:10000}).toBe('/assets/licat-hero_background_video_20261205.mp4');
+ await expect(video).toHaveJSProperty('loop',true);
+ await expect(layer).toHaveClass(/is-ready/,{timeout:15000});
  await video.evaluate(element=>{
   const media=element as HTMLVideoElement;
-  Object.defineProperty(media,'duration',{configurable:true,value:30});
-  Object.defineProperty(media,'currentTime',{configurable:true,writable:true,value:29});
-  Object.defineProperty(media,'requestVideoFrameCallback',{
-   configurable:true,
-   value:(callback:(now:number,metadata:{mediaTime:number})=>void)=>{
-    callback(0,{mediaTime:0});
-    return 1;
-   }
-  });
-  media.dispatchEvent(new Event('timeupdate'));
+  media.currentTime=Math.max(0,media.duration-0.8);
  });
- await expect(layer).toHaveClass(/is-loop-transition/);
-
- await video.evaluate(element=>{
-  const media=element as HTMLVideoElement;
-  Object.defineProperty(media,'currentTime',{configurable:true,writable:true,value:0.1});
-  media.dispatchEvent(new Event('timeupdate'));
- });
+ await expect.poll(()=>video.evaluate(element=>(element as HTMLVideoElement).currentTime),{timeout:5000}).toBeLessThan(2);
+ await expect(layer).toHaveClass(/is-ready/);
  await expect(layer).not.toHaveClass(/is-loop-transition/);
- const transition=await layer.evaluate(element=>getComputedStyle(element).transitionDuration);
- expect(parseFloat(transition)).toBeGreaterThan(0.5);
+ await expect(layer).toHaveCSS('opacity','1');
 });
 
 test('global navigation nests Skills and Prompts under AI', async ({page}) => {
