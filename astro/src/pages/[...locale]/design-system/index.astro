@@ -28,7 +28,7 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
       <aside class="ds-sidebar"><nav aria-label={t('组件索引','Component index')}><p class="ds-eyebrow">{t('组件索引','COMPONENT INDEX')}</p>{sections.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav></aside>
       <div class="ds-content">
         <section id="tokens"><div class="ds-heading"><p class="ds-eyebrow">01 / FOUNDATIONS</p><h2>{sections[0][1]}</h2><p>{t('使用网站现有主题变量。切换顶部主题按钮可查看所有组件的另一种主题。','Uses the existing site theme. Toggle the site theme in the header to inspect every component in the other mode.')}</p></div>
-          <Grid>{[['--text',t('正文','Text')],['--muted',t('辅助文字','Muted')],['--blue',t('强调色','Accent')],['--bg',t('背景','Background')]].map(([token,label])=><div class="ds-swatch"><span style={'background:var('+token+')'}></span><div><strong>{label}</strong><code>{token}</code></div></div>)}</Grid>
+          <Grid>{[['--ui-ink',t('标题','Heading')],['--ui-muted',t('辅助文字','Muted')],['--ui-accent',t('强调色','Accent')],['--bg',t('背景','Background')]].map(([token,label])=><div class="ds-swatch"><span style={'background:var('+token+')'}></span><div><strong>{label}</strong><code>{token}</code></div></div>)}</Grid>
           <div class="ds-radius"><span style="border-radius:var(--ui-control-radius)">Control</span><span style="border-radius:var(--ui-card-radius)">Card</span><span style="border-radius:var(--ui-panel-radius)">Panel</span><span style="border-radius:999px">Pill</span></div>
         </section>
         <section id="cards"><div class="ds-heading"><p class="ds-eyebrow">02 / MATERIAL</p><h2>{sections[1][1]}</h2><p>{t('相同的三层玻璃结构，不同的材质层级。链接卡片自带悬浮、按压和焦点反馈。','One three-layer glass structure, different material roles. Link cards include hover, press and focus states.')}</p></div>
@@ -64,11 +64,17 @@ document.querySelector('[data-ds-toggle]')?.addEventListener('click',event=>{con
 <style>
 .ds-main{width:min(1190px,calc(100% - 48px));margin:0 auto 72px;color:var(--ui-ink)}
 .ds-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:36px;align-items:start}
-.ds-sidebar{position:sticky;top:110px}.ds-sidebar nav{display:grid;gap:4px}.ds-sidebar a{padding:9px 12px;border-radius:var(--ui-control-radius);text-decoration:none;color:var(--ui-ink);font-size:.9rem}.ds-sidebar a:hover{background:var(--ui-control-bg);color:var(--ui-accent)}
+.ds-sidebar{position:sticky;top:110px}.ds-sidebar nav{display:grid;gap:4px}.ds-sidebar a{padding:9px 12px;border-radius:var(--ui-control-radius);text-decoration:none;color:var(--ui-ink);font-size:.9rem}.ds-sidebar a:hover{background:var(--ui-action-tint);color:var(--ui-primary-ink)}
 .ds-content{display:grid;gap:44px;min-width:0}.ds-content section{display:grid;gap:16px;scroll-margin-top:115px}
-.ds-heading{border-bottom:1px solid var(--ui-line);padding-bottom:12px}.ds-heading h2{font-size:clamp(1.35rem,2vw,1.9rem);margin:.25rem 0}.ds-heading p:last-child{color:var(--ui-muted);margin:.4rem 0 0}.ds-eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--ui-muted);margin:0}
+.ds-main .site-page-heading,.ds-sidebar nav,.ds-heading,.ds-motion-example>h3,.ds-motion-example>p,.ds-swatch>div,.ds-radius span{color:var(--ui-ink);background:var(--ui-surface-thin);border-radius:var(--ui-control-radius)}
+.ds-main .site-page-heading{padding:12px 16px!important;width:fit-content;max-width:100%}
+.ds-main .site-page-heading .site-page-lead{color:var(--ui-body)}
+.ds-sidebar nav{padding:8px}
+.ds-heading{border-bottom:1px solid var(--ui-line);padding:12px 16px}
+.ds-motion-example>h3,.ds-motion-example>p{width:fit-content;padding:4px 10px}
+.ds-swatch>div{padding:5px 8px}.ds-heading h2{font-size:clamp(1.35rem,2vw,1.9rem);margin:.25rem 0}.ds-heading p:last-child{color:var(--ui-muted);margin:.4rem 0 0}.ds-eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:700;color:var(--ui-muted);margin:0}
 .ds-swatch{display:flex;gap:12px;align-items:center;min-width:0}.ds-swatch>span{width:42px;height:42px;border-radius:10px;border:1px solid var(--ui-line)}.ds-swatch div{display:grid;gap:3px;font-size:.85rem}.ds-swatch code{color:var(--ui-muted);font-size:.75rem}
-.ds-radius{display:flex;gap:12px;flex-wrap:wrap}.ds-radius span{border:1px solid var(--ui-line);padding:12px 16px;font-size:.8rem}
+.ds-radius{display:flex;gap:12px;flex-wrap:wrap}.ds-radius span{border:1px solid var(--ui-control-line);padding:12px 16px;font-size:.8rem}
 .ds-motion-example{padding:16px 0;border-bottom:1px solid var(--ui-line)}
 .ds-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ds-form :global(.licat-field:nth-child(3)),.ds-form .licat-row{grid-column:1/-1}
 @media(max-width:760px){.ds-main{width:calc(100% - 36px)}.ds-layout{grid-template-columns:1fr;gap:18px}.ds-sidebar{position:static}.ds-sidebar nav{display:flex;flex-wrap:wrap;align-items:center}.ds-sidebar .ds-eyebrow{width:100%}.ds-form{grid-template-columns:1fr}}
