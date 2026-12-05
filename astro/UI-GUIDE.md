@@ -37,3 +37,5 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - Select: native form semantics, fixed single-line trigger (44px), one custom right-aligned chevron with a fixed center; opening only rotates it. Suppress the built-in picker icon when using customizable select. Match picker surfaces to floating glass menus, use navigation-style selection and an explicit checkmark; preserve native picker fallback where customization is unsupported.
 
 - Text fields, search, textarea and select focus illuminate one edge with a soft optical glow. Keyboard focus strengthens the same edge using an inset outline; do not stack an external focus outline and a colored border. Focus must not alter control geometry or container material. Retain forced-colors focus.
+
+- The design-system index uses the same convex selection material as header navigation, tabs and pressed buttons. Selected text and icons inherit the shared active ink; hover must not introduce a dark control outline.
