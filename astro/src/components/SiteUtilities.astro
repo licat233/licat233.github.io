@@ -4,10 +4,10 @@ interface Props { lang: Lang; article?: boolean }
 const { lang, article = false } = Astro.props;
 const t = lang === 'en' ? {
   tools: 'Page options', copy: 'Copy page link', share: 'Share', background: 'Animated background',
-  top: 'Back to top', copied: 'Link copied', failed: 'Could not copy the link',
+  copied: 'Link copied', failed: 'Could not copy the link',
 } : {
   tools: '页面选项', copy: '复制页面链接', share: '分享', background: '动态背景',
-  top: '回到顶部', copied: '链接已复制', failed: '复制链接失败',
+  copied: '链接已复制', failed: '复制链接失败',
 };
 ---
 <div class="site-utilities" data-site-utilities data-copied={t.copied} data-failed={t.failed} hidden>
@@ -17,13 +17,12 @@ const t = lang === 'en' ? {
     <label class="site-utility-preference"><input type="checkbox" data-utility-background />{t.background}</label>
     <span data-utility-status role="status" aria-live="polite"></span>
   </div>
-  {!article && <button class="site-utility-top" type="button" data-utility-top title={t.top} aria-label={t.top} hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>}
 </div>
 <script>
   const root = document.querySelector<HTMLElement>('[data-site-utilities]');
   if (root) {
     const status = root.querySelector<HTMLElement>('[data-utility-status]')!;
-    const top = root.querySelector<HTMLButtonElement>('[data-utility-top]');
+    const top = document.querySelector<HTMLButtonElement>('[data-utility-top]');
     const share = root.querySelector<HTMLButtonElement>('[data-utility-share]');
     const preference = root.querySelector<HTMLInputElement>('[data-utility-background]')!;
     const pageUrl = () => document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.href;
@@ -59,15 +58,15 @@ const t = lang === 'en' ? {
   }
 </script>
 <style>
-  .site-utilities {width:min(1190px,calc(100% - 40px));margin:0 auto;padding:8px 0 20px;color:var(--muted,var(--ink2,#6b7b85))}
-  .site-utility-options {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 20px;font-size:12px}
+  .site-utilities {grid-column:1/-1;min-width:0;width:100%;margin:0;padding:0;color:var(--site-secondary,var(--text))}
+  .site-utility-options {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;font-size:13px}
   .site-utility-options button {display:inline-flex;align-items:center;gap:6px;font:inherit;background:none;border:0;padding:5px 0;color:inherit;cursor:pointer}
   .site-utility-options button:hover {text-decoration:underline}
   .site-utility-preference {display:inline-flex;align-items:center;gap:6px;cursor:pointer}
   .site-utility-preference input {accent-color:#087ac2}
-  .site-utility-top {position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:20;display:grid;place-items:center;width:43px;height:43px;border:1px solid #cdd6dd;border-radius:50%;background:#f9fbfc;color:#23333f;box-shadow:0 4px 18px #0001;cursor:pointer}
-  :global(html[data-theme="dark"]) .site-utility-top {background:#222b33;border-color:#53606b;color:#edf2f6}
-  .site-utility-top:hover {transform:translateY(-2px)}
-  .site-utilities[hidden],.site-utilities [hidden] {display:none!important}
-  @media print {.site-utilities{display:none!important}}
+  :global(.site-utility-top) {position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:20;display:grid;place-items:center;width:43px;height:43px;border:1px solid #cdd6dd;border-radius:50%;background:#f9fbfc;color:#23333f;box-shadow:0 4px 18px #0001;cursor:pointer}
+  :global(html[data-theme="dark"]) :global(.site-utility-top) {background:#222b33;border-color:#53606b;color:#edf2f6}
+  :global(.site-utility-top):hover {transform:translateY(-2px)}
+  .site-utilities[hidden],.site-utilities [hidden],:global(.site-utility-top[hidden]) {display:none!important}
+  @media print {.site-utilities,:global(.site-utility-top){display:none!important}}
 </style>
