@@ -1,6 +1,5 @@
 ---
 import GlassSurface from './GlassSurface.astro';
-import SiteUtilities from './SiteUtilities.astro';
 import { dictionary } from '../lib/translation';
 import { blogRssPath } from '../lib/blog-seo';
 import { localeUrl, localizedPath, type Lang } from '../lib/site';
@@ -37,7 +36,6 @@ const skillsHref = homeAnchors ? '#skills' : localeUrl(lang, 'skills');
         <a href={localizedPath(lang,'design-system')}>{lang==='en'?'Design system':'UI 组件库'}</a>
       </div>
     </nav>
-    <SiteUtilities {lang} {article} />
     <div class="footer-note"><span>© {new Date().getUTCFullYear()} Licat</span><span>{t.footerNote}</span></div>
   </div>
 </GlassSurface>

@@ -17,7 +17,7 @@
 | NAV-002 | 面包屑、所属栏目及返回入口 | 部分实现 | `src/layouts/BaseLayout.astro`、`src/layouts/Category.astro`；公共布局及部分项目已有，扩展前检查特殊页面 |
 | UI-001 | 浅色/深色模式、默认跟随系统、主题记忆 | 已实现 | `src/layouts/BaseLayout.astro`、`assets/site-nav.js` |
 | UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客 `src/components/BlogReadingTools.astro`；公共非文章页面新增 `src/components/SiteUtilities.astro` 回到顶部，待验收 |
-| UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客、提示词已有；公共页面新增 `src/components/SiteUtilities.astro` 复制链接和支持设备上的原生分享，待验收 |
+| UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客、提示词已有；公共页面新增 `src/components/SiteUtilities.astro` 复制链接和支持设备上的原生分享，待验收；统一右下角悬浮工具窗，收藏、复制、分享、打印、背景及回顶部；按页面提供阅读、正文复制、下载、检索入口 |
 | UI-004 | 图片放大、链接预览、标题锚点复制、打印友好 | 部分实现 | 博客 `src/scripts/blog-reading.ts`、`src/components/blog/ArticleFeedback.astro` |
 | UI-005 | 移动端快捷工具栏、公共返回操作、撤销、无结果建议 | 未实现 | 部分栏目有对应局部操作；按需扩展 |
 | UI-006 | 视频背景开关、减少动态效果、全站无障碍阅读偏好 | 部分实现 | `src/layouts/BaseLayout.astro` 已尊重减少动态效果等系统设置；`src/components/SiteUtilities.astro` 新增动态背景开关及本地记忆，待验收；全站阅读偏好未完成 |
@@ -44,7 +44,7 @@
 | SEARCH-001 | 全站全文搜索、分类结果、快捷命令面板（Ctrl/⌘+K） | 部分实现 | `src/components/SiteSearch.astro`、`src/scripts/site-search.ts`、`src/pages/[...locale]/site-search.json.ts`：公共导航入口、博客/提示词正文、项目/Skills/资源/在线工具元数据；尚待构建及浏览器验收，独立项目局部导航未接入 |
 | SEARCH-002 | 搜索历史、关键词高亮、无结果推荐 | 部分实现 | `src/scripts/site-search.ts` 已有本地历史、搜索高亮和空状态建议；尚待验收 |
 | SEARCH-003 | 键盘快捷操作 | 部分实现 | `src/scripts/site-search.ts` 新增 Ctrl/⌘+K、方向键、Enter、Esc；资源目录局部搜索改用 /，避免快捷键冲突，尚待验收 |
-| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`、`SiteUtilities.astro`：个人空间图标直接跳转，普通页面收藏移至页脚操作区，复用博客收藏；个人空间聚合已有资源收藏，待验收； 工具、提示词、Skills 详情一键收藏，工具目录卡片收藏与个人空间使用同一记录；无新增数据系统。 |
+| USER-001 | 全站收藏及统一收藏入口 | 部分实现 | `src/lib/site-personal.ts`、`src/components/PersonalMenu.astro`、`SiteUtilities.astro`：个人空间图标直接跳转，普通页面收藏移至悬浮工具窗，复用博客收藏；个人空间聚合已有资源收藏，待验收； 工具、提示词、Skills 详情一键收藏，工具目录卡片收藏与个人空间使用同一记录；无新增数据系统。 |
 | USER-002 | 最近访问、阅读历史及继续阅读 | 部分实现 | `src/lib/site-personal.ts` 聚合普通页面访问及现有博客阅读历史，待验收；博客续读仍复用原组件 |
 | USER-003 | 我的空间、常用工具、阅读清单及偏好设置 | 部分实现 | `src/pages/[...locale]/me/index.astro` 新增双语收藏、资源、历史集中入口，待验收；其他偏好和工具清单后续完善； 个人空间新增常用工具分组，工具目录提供收藏与最近使用筛选。 |
 | USER-004 | 个人数据导入、导出、清除 | 部分实现 | 资源已有 JSON 导入导出；个人空间新增汇总导出和历史清除，待验收；统一导入未完成 |

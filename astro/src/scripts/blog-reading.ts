@@ -72,9 +72,15 @@ export function initBlogReadingTools() {
   function setPanel(open: boolean) {
     panel.hidden = !open;
     action('settings').setAttribute('aria-expanded', String(open));
+    if(!open)root.classList.remove('brt-from-utility');
   }
   action('settings').onclick = () => setPanel(panel.hidden);
-  action('close').onclick = () => { setPanel(false); action('settings').focus(); };
+  const closeSettings = () => {
+    const shared=root.classList.contains('brt-from-utility')||root.classList.contains('brt-scrolled');
+    setPanel(false);
+    if(shared)document.querySelector<HTMLButtonElement>('[data-utility-toggle]')?.focus();else action('settings').focus();
+  };
+  action('close').onclick = closeSettings;
   action('reset').onclick = () => { resetReadingPreferences(); applyPreferences(); };
   action('clear').onclick = () => {
     if (!window.confirm(t.clear)) return;
@@ -321,7 +327,7 @@ export function initBlogReadingTools() {
   function onKey(event: KeyboardEvent) {
     if (event.key !== 'Escape') return;
     if (!preview.hidden) hidePreview();
-    if (!panel.hidden) { setPanel(false); action('settings').focus(); }
+    if (!panel.hidden) { closeSettings(); }
     else if (prefs().focus && !dialog.open) { setReadingPreferences({ focus: false }); applyPreferences(); }
   }
   function onOutside(event: PointerEvent) {
