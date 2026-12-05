@@ -5,11 +5,12 @@ interface Props { lang:Lang; article?:boolean }
 const {lang,article=false}=Astro.props;
 const en=lang==='en';
 const t=en?{
- title:'Page tools',open:'Open page tools',close:'Close page tools',save:'Save page',saved:'Saved',unsave:'Remove bookmark',copy:'Copy link',share:'Share',print:'Print / PDF',background:'Animated background',top:'Back to top',settings:'Reading settings',focus:'Focus mode',content:'Copy content',download:'Download source',find:'Find on this page',copied:'Link copied',failed:'Could not copy',savedNotice:'Page saved',removed:'Bookmark removed'
+ title:'Page tools',copyAI:'Copy for AI',aiCopied:'Copied — paste into your AI chat',open:'Open page tools',close:'Close page tools',save:'Save page',saved:'Saved',unsave:'Remove bookmark',copy:'Copy link',share:'Share',print:'Print / PDF',background:'Animated background',top:'Back to top',settings:'Reading settings',focus:'Focus mode',content:'Copy content',download:'Download source',find:'Find on this page',copied:'Link copied',failed:'Could not copy',savedNotice:'Page saved',removed:'Bookmark removed'
 }:{
- title:'页面工具',open:'展开页面工具',close:'收起页面工具',save:'收藏页面',saved:'已收藏',unsave:'取消收藏',copy:'复制链接',share:'分享页面',print:'打印 / PDF',background:'动态背景',top:'回到顶部',settings:'阅读设置',focus:'专注阅读',content:'复制正文',download:'下载原文',find:'页内检索',copied:'链接已复制',failed:'复制失败',savedNotice:'已收藏页面',removed:'已取消收藏'
+ title:'页面工具',copyAI:'复制给 AI',aiCopied:'已复制，可粘贴至 AI 对话',open:'展开页面工具',close:'收起页面工具',save:'收藏页面',saved:'已收藏',unsave:'取消收藏',copy:'复制链接',share:'分享页面',print:'打印 / PDF',background:'动态背景',top:'回到顶部',settings:'阅读设置',focus:'专注阅读',content:'复制正文',download:'下载原文',find:'页内检索',copied:'链接已复制',failed:'复制失败',savedNotice:'已收藏页面',removed:'已取消收藏'
 };
 const icons:Record<string,string>={
+ ai:'M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z',
  tools:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
  close:'M6 6l12 12M18 6 6 18',save:'M6 4h12v16l-6-4-6 4z',
  copy:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
@@ -25,6 +26,7 @@ const icons:Record<string,string>={
 };
 const rows=[
  {key:'save',label:t.save,pressed:true,hidden:false},
+ {key:'ai',label:t.copyAI,hidden:true},
  {key:'share',label:t.share,hidden:false},
  {key:'copy',label:t.copy,hidden:false},
  {key:'content',label:t.content,hidden:true},
@@ -46,6 +48,7 @@ const rows=[
 <script>
   import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
   import { READING_CHANGE_EVENT } from '../lib/blog-reading';
+  import {copyAIInstruction} from '../scripts/copy-ai-instruction';
   const root=document.querySelector<HTMLElement>('[data-site-utilities]');
   if(root){
     const t=JSON.parse(root.dataset.labels!) as Record<string,string>;
@@ -74,6 +77,11 @@ const rows=[
       catch{announce(t.failed)}
     }
     action('copy').addEventListener('click',copyLink);
+    const aiSource=document.querySelector<HTMLButtonElement>('[data-copy-for-ai]');
+    if(aiSource){
+      const ai=action('ai');ai.hidden=false;
+      ai.addEventListener('click',async()=>announce(await copyAIInstruction(aiSource.dataset.copyForAi!)?t.aiCopied:t.failed));
+    }
     action('share').addEventListener('click',async()=>{
       if(typeof navigator.share==='function'){
         try{await navigator.share({title:pageTitle(),url:pageUrl()});return}

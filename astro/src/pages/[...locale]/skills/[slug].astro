@@ -4,6 +4,7 @@ import Button from "../../../components/ui/Button.astro";
 import Card from "../../../components/ui/Card.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BookmarkAction from '../../../components/BookmarkAction.astro';
+import CopyForAI from '../../../components/CopyForAI.astro';
 import { getSkills, type Skill } from '../../../lib/catalog';
 import { localePaths } from '../../../lib/locale-routes';
 import { localizedPath, type Lang } from '../../../lib/site';
@@ -63,6 +64,7 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
     {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
     <div class="skill-actions-row">
       <Button variant="quiet" type="button" data-skill-copy>{t.copy}</Button>
+      <CopyForAI {lang} kind="skill" {title} url={canonical} source={skill.source}/>
       <BookmarkAction {lang} url={canonical} {title}/>
       <Button variant="quiet" href={skill.source} download>{t.download}</Button>
       {zip&&<Button variant="quiet" href={'/skills/'+skill.name+'.zip'} download>{t.zip}</Button>}

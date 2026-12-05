@@ -1,5 +1,6 @@
 import { getPostUrl, type BlogPost } from './blog';
 import { blogSlug, origin } from './site';
+import { aiLearningPrompt } from './ai-learning-prompt';
 
 export type ArticleActionProps = { post: BlogPost; canonical?: string };
 export function articleSharing(post: BlogPost, canonical?: string) {
@@ -19,9 +20,7 @@ export function articleSharing(post: BlogPost, canonical?: string) {
   const source = 'astro/src/content/blog/' + post.id + '.md';
   const repo = 'https://github.com/licat233/licat233.github.io';
   const citation = `${author}. (${date}). ${title}. ${url.href}`;
-  const prompt = en
-    ? `Read the complete article “${title}” at ${markdownUrl} (original: ${url.href}). Explain its key ideas, examples and practical applications in plain language. Distinguish the author's claims from your own analysis. If you cannot access the article, ask me to paste or upload the Markdown rather than guessing.`
-    : `请完整阅读《${title}》：${markdownUrl}（原文：${url.href}）。用通俗语言讲解核心知识、案例及实际应用，区分原文观点和你的分析。如果无法访问文章，请让我粘贴或上传 Markdown，不要猜测文章内容。`;
+  const prompt = aiLearningPrompt({lang,kind:'article',title,url:url.href,source:markdownUrl});
   return { lang, en, slug, title, author, date, updated, url: url.href, markdownPath, markdownUrl, source, repo, citation, prompt };
 }
 

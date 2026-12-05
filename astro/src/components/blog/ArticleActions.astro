@@ -1,13 +1,17 @@
 ---
 import ArticleShare from './ArticleShare.astro';
 import ArticleAI from './ArticleAI.astro';
+import CopyForAI from '../CopyForAI.astro';
+import {articleSharing} from '../../lib/blog-sharing';
 import ArticleFeedback from './ArticleFeedback.astro';
 import type { ArticleActionProps } from '../../lib/blog-sharing';
 type Props = ArticleActionProps;
 const props = Astro.props;
+const a=articleSharing(props.post,props.canonical);
 ---
 <div class="article-actions" data-article-actions lang={props.post.data.lang === 'en' ? 'en' : 'zh-CN'}>
   <ArticleShare {...props} />
+  <CopyForAI lang={a.lang} kind="article" title={a.title} url={a.url} source={a.markdownUrl}/>
   <ArticleAI {...props} />
   <ArticleFeedback {...props} />
   <span class="article-action-status" data-action-status role="status" aria-live="polite"></span>

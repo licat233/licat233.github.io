@@ -88,7 +88,7 @@
 | AGENT-001 | llms.txt、llms-full.txt、博客 Markdown 入口 | 已实现 | llms.txt、llms-full.txt、博客 Markdown 及公开搜索索引入口；复用现有构建流程 |
 | AGENT-002 | 公开机器可读资源、Skills、提示词索引 | 部分实现 | 双语 `/site-search.json`、`/en/site-search.json` 已包含公开文章、提示词、Skills、项目、工具和资源的检索数据；llms.txt 增加入口；独立资源专用索引后续按需增加 |
 | AGENT-003 | Skill 规范检测、编辑及打包工具 | 部分实现 | `/tools/skill-checker/` 基础检查已编写；完整规范验证、编辑与打包待开发 |
-| AGENT-004 | AI 阅读入口、内容引用信息跨栏目共享 | 部分实现 | BLOG-014、BLOG-015 已实现博客能力 |
+| AGENT-004 | AI 阅读入口、内容引用信息跨栏目共享 | 已实现 | 博客、Skills、提示词详情提供统一「复制给 AI」按钮与悬浮工具入口；中英文按内容类型生成学习及应用指令，包含规范链接与 Markdown 原文地址。`src/components/CopyForAI.astro`、`src/lib/ai-learning-prompt.ts` |
 
 ## 项目与资源导航
 

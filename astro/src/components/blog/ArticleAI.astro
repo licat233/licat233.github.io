@@ -14,7 +14,6 @@ const a = articleSharing(post, canonical);
   <a href={'https://chatgpt.com/?q=' + encodeURIComponent(a.prompt)} target="_blank" rel="noopener noreferrer">Open in ChatGPT</a>
   <a href={'https://claude.ai/new?q=' + encodeURIComponent(a.prompt)} target="_blank" rel="noopener noreferrer">Open in Claude</a>
   <a href="https://gemini.google.com/app" data-copy-open={a.prompt} target="_blank" rel="noopener noreferrer">Open in Gemini · {a.en ? 'Copy prompt' : '复制指令'}</a>
-  <button type="button" data-copy={a.prompt}>{a.en ? 'Copy AI learning prompt' : '复制 AI 学习指令'}</button>
 </ArticleActionMenu>
 <script>
   import './article-actions';
