@@ -1,4 +1,7 @@
 ---
+import Range from "../../../components/ui/Range.astro";
+import Field from "../../../components/ui/Field.astro";
+import Button from "../../../components/ui/Button.astro";
 import ToolLayout from '../../../layouts/ToolLayout.astro';
 import ExtraTool from '../../../components/tools/ExtraTool.astro';
 import { localePaths } from '../../../lib/locale-routes';
@@ -34,36 +37,36 @@ const t = en ? {
 <ToolLayout {lang} {tool} title={tool[lang].title} description={tool[lang].description}>
   {legacy ? <div class="tools-form" data-tool={slug} data-labels={JSON.stringify(t)}>
     {(slug === 'json-formatter' || slug === 'text-tools') && <>
-      <label>{t.input}<textarea data-input spellcheck="false"></textarea></label>
+      <Field label={t.input}><textarea data-input spellcheck="false"></textarea></Field>
       <div class="tools-actions">
-        <button type="button" data-action="example">{t.example}</button>
-        {slug === 'json-formatter' ? <><button type="button" data-action="format">{t.format}</button><button type="button" data-action="minify">{t.minify}</button></> : <><button type="button" data-action="dedupe">{t.dedupe}</button><button type="button" data-action="sort">{t.sort}</button><button type="button" data-action="blanks">{t.blanks}</button></>}
-        <button type="button" data-action="clear">{t.clear}</button>
+        <Button variant="glass" type="button" data-action="example">{t.example}</Button>
+        {slug === 'json-formatter' ? <><Button variant="primary" type="button" data-action="format">{t.format}</Button><Button variant="glass" type="button" data-action="minify">{t.minify}</Button></> : <><Button variant="glass" type="button" data-action="dedupe">{t.dedupe}</Button><Button variant="glass" type="button" data-action="sort">{t.sort}</Button><Button variant="glass" type="button" data-action="blanks">{t.blanks}</Button></>}
+        <Button variant="glass" type="button" data-action="clear">{t.clear}</Button>
       </div>
-      <label>{t.output}<textarea readonly data-output spellcheck="false"></textarea></label>
+      <Field label={t.output}><textarea readonly data-output spellcheck="false"></textarea></Field>
     </>}
     {slug === 'utm-builder' && <>
-      <label>{t.website}<input type="url" data-url placeholder="https://example.com/" /></label>
+      <Field label={t.website}><input type="url" data-url placeholder="https://example.com/" /></Field>
       <div class="tools-grid">
-        <label>{t.source}<input data-utm="source" placeholder="newsletter" /></label>
-        <label>{t.medium}<input data-utm="medium" placeholder="email" /></label>
-        <label>{t.campaign}<input data-utm="campaign" placeholder="winter_sale" /></label>
-        <label>{t.term}<input data-utm="term" /></label>
-        <label>{t.content}<input data-utm="content" /></label>
+        <Field label={t.source}><input data-utm="source" placeholder="newsletter" /></Field>
+        <Field label={t.medium}><input data-utm="medium" placeholder="email" /></Field>
+        <Field label={t.campaign}><input data-utm="campaign" placeholder="winter_sale" /></Field>
+        <Field label={t.term}><input data-utm="term" /></Field>
+        <Field label={t.content}><input data-utm="content" /></Field>
       </div>
-      <div class="tools-actions"><button type="button" data-action="example">{t.example}</button><button type="button" data-action="clear">{t.clear}</button></div>
-      <label>{t.output}<textarea readonly data-output></textarea></label>
+      <div class="tools-actions"><Button variant="glass" type="button" data-action="example">{t.example}</Button><Button variant="glass" type="button" data-action="clear">{t.clear}</Button></div>
+      <Field label={t.output}><textarea readonly data-output></textarea></Field>
     </>}
     {slug === 'seo-preview' && <>
-      <label>{t.language}<select data-content-lang><option value="zh" selected={!en}>中文</option><option value="en" selected={en}>English</option></select></label>
-      <label>{t.website}<input data-preview-url placeholder="https://example.com/" /></label>
-      <label>{t.title}<input data-title /><small data-title-count></small></label>
-      <label>{t.description}<textarea data-description></textarea><small data-description-count></small></label>
+      <Field label={t.language}><select data-content-lang><option value="zh" selected={!en}>中文</option><option value="en" selected={en}>English</option></select></Field>
+      <Field label={t.website}><input data-preview-url placeholder="https://example.com/" /></Field>
+      <Field label={t.title}><input data-title /><small data-title-count></small></Field>
+      <Field label={t.description}><textarea data-description></textarea><small data-description-count></small></Field>
       <div class="tools-serp"><small data-serp-url></small><strong data-serp-title></strong><p data-serp-description></p></div>
       <p class="tools-status">{t.note} <a href={localizedPath(lang,'blog','website-seo-geo-basics')}>{t.guide} ↗</a></p>
-      <div class="tools-actions"><button type="button" data-action="example">{t.example}</button><button type="button" data-action="clear">{t.clear}</button></div>
+      <div class="tools-actions"><Button variant="glass" type="button" data-action="example">{t.example}</Button><Button variant="glass" type="button" data-action="clear">{t.clear}</Button></div>
     </>}
-    {slug !== 'seo-preview' && <div class="tools-actions"><button type="button" data-action="copy">{t.copy}</button><button type="button" data-action="download">{t.download}</button></div>}
+    {slug !== 'seo-preview' && <div class="tools-actions"><Button variant="glass" type="button" data-action="copy">{t.copy}</Button><Button variant="glass" type="button" data-action="download">{t.download}</Button></div>}
     <p class="tools-status" data-status role="status"></p>
     <p class="tools-privacy">{t.privacy}</p>
   </div> : <ExtraTool {lang} {tool} />}

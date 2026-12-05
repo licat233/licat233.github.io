@@ -1,4 +1,7 @@
 ---
+import Range from "../ui/Range.astro";
+import Field from "../ui/Field.astro";
+import Button from "../ui/Button.astro";
 import type { Tool } from '../../lib/tool-catalog';
 import type { Lang } from '../../lib/site';
 interface Props { lang: Lang; tool: Tool }
@@ -61,78 +64,78 @@ const commonText = ['prompt-template','instructions-counter','skill-checker','sl
 ---
 <div class="tools-form" data-extra-tool={slug} data-extra-labels={JSON.stringify(t)} data-extra-lang={lang}>
   {commonText && <>
-    {slug === 'regex-tester' && <div class="tools-grid"><label>{t.regex}<input data-extra="pattern" value="\d+" spellcheck="false"/></label><label>{t.flags}<input data-extra="flags" value="g" maxlength="8" spellcheck="false"/></label></div>}
-    <label>{t.input}<textarea data-extra="input" spellcheck="false"></textarea></label>
-    {slug === 'prompt-template' && <><p>{t.templateHint}</p><div data-prompt-draft-actions class="tools-actions" hidden><button type="button" data-extra-action="save-draft">{en?'Save draft':'保存草稿'}</button><button type="button" data-extra-action="restore-original">{en?'Restore original':'恢复原文'}</button></div><div data-extra-variables class="tools-form"></div></>}
-    {slug === 'instructions-counter' && <label>{t.limit}<input type="number" min="1" step="1" data-extra="limit" value="1500"/></label>}
+    {slug === 'regex-tester' && <div class="tools-grid"><Field label={t.regex}><input data-extra="pattern" value="\d+" spellcheck="false"/></Field><Field label={t.flags}><input data-extra="flags" value="g" maxlength="8" spellcheck="false"/></Field></div>}
+    <Field label={t.input}><textarea data-extra="input" spellcheck="false"></textarea></Field>
+    {slug === 'prompt-template' && <><p>{t.templateHint}</p><div data-prompt-draft-actions class="tools-actions" hidden><Button variant="glass" type="button" data-extra-action="save-draft">{en?'Save draft':'保存草稿'}</Button><Button variant="glass" type="button" data-extra-action="restore-original">{en?'Restore original':'恢复原文'}</Button></div><div data-extra-variables class="tools-form"></div></>}
+    {slug === 'instructions-counter' && <Field label={t.limit}><input type="number" min="1" step="1" data-extra="limit" value="1500"/></Field>}
     {slug === 'skill-checker' && <p>{t.basicHint}</p>}
-    {slug === 'slug-generator' && <><label>{t.mode}<select data-extra="mode"><option value="ascii">ASCII</option><option value="unicode">Unicode</option></select></label><p>{t.slugHint}</p></>}
-    {slug === 'encoding' && <label>{t.mode}<select data-extra="mode"><option value="b64-encode">Base64 {en?'encode':'编码'}</option><option value="b64-decode">Base64 {en?'decode':'解码'}</option><option value="url-encode">URL {en?'encode':'编码'}</option><option value="url-decode">URL {en?'decode':'解码'}</option></select></label>}
-    {slug === 'hash-uuid' && <label>{t.mode}<select data-extra="mode"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option><option>UUID</option></select></label>}
+    {slug === 'slug-generator' && <><Field label={t.mode}><select data-extra="mode"><option value="ascii">ASCII</option><option value="unicode">Unicode</option></select></Field><p>{t.slugHint}</p></>}
+    {slug === 'encoding' && <Field label={t.mode}><select data-extra="mode"><option value="b64-encode">Base64 {en?'encode':'编码'}</option><option value="b64-decode">Base64 {en?'decode':'解码'}</option><option value="url-encode">URL {en?'encode':'编码'}</option><option value="url-decode">URL {en?'decode':'解码'}</option></select></Field>}
+    {slug === 'hash-uuid' && <Field label={t.mode}><select data-extra="mode"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option><option>UUID</option></select></Field>}
     {slug === 'regex-tester' && <p>{t.regexHint}</p>}
-    {slug === 'json-yaml' && <label>{t.mode}<select data-extra="mode"><option value="json-yaml">JSON → YAML</option><option value="yaml-json">YAML → JSON</option></select></label>}
+    {slug === 'json-yaml' && <Field label={t.mode}><select data-extra="mode"><option value="json-yaml">JSON → YAML</option><option value="yaml-json">YAML → JSON</option></select></Field>}
     {slug === 'qr-generator' && <canvas data-extra-qr width="256" height="256" hidden style="max-width:100%;height:auto;background:white"></canvas>}
   </>}
   {slug === 'glass-designer' && <>
     <div class="tools-grid">
-      <label>{t.color}<input type="color" data-extra="color" value="#ffffff"/></label>
-      <label>{t.opacity}<input type="range" data-extra="opacity" min="0" max="100" value="25"/></label>
-      <label>{t.blur}<input type="range" data-extra="blur" min="0" max="40" value="12"/></label>
-      <label>{t.radius}<input type="range" data-extra="radius" min="0" max="48" value="24"/></label>
-      <label>{t.border}<input type="range" data-extra="border" min="0" max="100" value="40"/></label>
+      <Field label={t.color}><input type="color" data-extra="color" value="#ffffff"/></Field>
+      <Field label={t.opacity}><Range data-extra="opacity" min={0} max={100} value={25}/></Field>
+      <Field label={t.blur}><Range data-extra="blur" min={0} max={40} value={12}/></Field>
+      <Field label={t.radius}><Range data-extra="radius" min={0} max={48} value={24}/></Field>
+      <Field label={t.border}><Range data-extra="border" min={0} max={100} value={40}/></Field>
     </div>
     <div class="glass-stage"><div data-extra-glass>Liquid Glass</div></div>
   </>}
   {fileTool && <>
-    <label>{t.choose}<input type="file" data-extra="files" multiple accept={slug === 'pdf-tools'?'application/pdf,.pdf':'image/png,image/jpeg,image/webp,image/gif,image/bmp'}/></label>
+    <Field label={t.choose}><input type="file" data-extra="files" multiple accept={slug === 'pdf-tools'?'application/pdf,.pdf':'image/png,image/jpeg,image/webp,image/gif,image/bmp'}/></Field>
     <div class="extra-file-list" data-extra-files></div>
     {slug === 'image-tools' ? <>
       <div class="tools-grid">
-        <label>{t.format}<select data-extra="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></label>
-        <label>{t.quality}<input type="number" min="1" max="100" data-extra="quality" value="85"/></label>
-        <label>{t.width}<input type="number" min="1" max="8192" data-extra="width" placeholder={t.original}/></label>
-        <label>{t.height}<input type="number" min="1" max="8192" data-extra="height" placeholder={t.original}/></label>
+        <Field label={t.format}><select data-extra="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></Field>
+        <Field label={t.quality}><input type="number" min="1" max="100" data-extra="quality" value="85"/></Field>
+        <Field label={t.width}><input type="number" min="1" max="8192" data-extra="width" placeholder={t.original}/></Field>
+        <Field label={t.height}><input type="number" min="1" max="8192" data-extra="height" placeholder={t.original}/></Field>
       </div><p>{t.imageHint}</p>
     </> : <>
-      <label>{t.pageRange}<input data-extra="pages" placeholder="1,3-5,2"/></label>
-      <label>{t.rotate}<select data-extra="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+      <Field label={t.pageRange}><input data-extra="pages" placeholder="1,3-5,2"/></Field>
+      <Field label={t.rotate}><select data-extra="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></Field>
       <p>{t.pdfHint}</p>
     </>}
     <div class="tools-result" data-extra-downloads></div>
   </>}
   {calc && <div class="tools-grid">
     {slug === 'profit-calculator' && <>
-      <label>{t.mode}<select data-extra="mode"><option value="price">{en?'Calculate from selling price':'根据售价计算利润'}</option><option value="margin">{en?'Price from target margin':'根据目标毛利率报价'}</option><option value="markup">{en?'Price from markup':'根据成本加价率报价'}</option></select></label>
-      <label>{t.cost}<input type="number" min="0" step="any" data-extra="cost" value="100"/></label>
-      <label data-price-field>{t.price}<input type="number" min="0" step="any" data-extra="price" value="150"/></label>
-      <label data-target-field hidden>{t.target}<input type="number" min="0" step="any" data-extra="target" value="30"/></label>
+      <Field label={t.mode}><select data-extra="mode"><option value="price">{en?'Calculate from selling price':'根据售价计算利润'}</option><option value="margin">{en?'Price from target margin':'根据目标毛利率报价'}</option><option value="markup">{en?'Price from markup':'根据成本加价率报价'}</option></select></Field>
+      <Field label={t.cost}><input type="number" min="0" step="any" data-extra="cost" value="100"/></Field>
+      <Field label={t.price} data-price-field><input type="number" min="0" step="any" data-extra="price" value="150"/></Field>
+      <Field label={t.target} data-target-field hidden><input type="number" min="0" step="any" data-extra="target" value="30"/></Field>
     </>}
     {slug === 'marketing-calculator' && <>
-      <label>{t.ad}<input type="number" min="0" step="any" data-extra="ad" value="1000"/></label>
-      <label>{t.revenue}<input type="number" min="0" step="any" data-extra="revenue" value="4000"/></label>
-      <label>{t.customers}<input type="number" min="0" step="1" data-extra="customers" value="20"/></label>
-      <label>{t.gross}<input type="number" min="0" max="100" step="any" data-extra="gross" value="40"/></label>
+      <Field label={t.ad}><input type="number" min="0" step="any" data-extra="ad" value="1000"/></Field>
+      <Field label={t.revenue}><input type="number" min="0" step="any" data-extra="revenue" value="4000"/></Field>
+      <Field label={t.customers}><input type="number" min="0" step="1" data-extra="customers" value="20"/></Field>
+      <Field label={t.gross}><input type="number" min="0" max="100" step="any" data-extra="gross" value="40"/></Field>
     </>}
     {slug === 'cbm-calculator' && <>
-      <label>{t.length}<input type="number" min="0" step="any" data-extra="length" value="60"/></label>
-      <label>{t.cartonWidth}<input type="number" min="0" step="any" data-extra="width" value="40"/></label>
-      <label>{t.cartonHeight}<input type="number" min="0" step="any" data-extra="height" value="30"/></label>
-      <label>{t.count}<input type="number" min="1" step="1" data-extra="count" value="10"/></label>
-      <label>{t.divisor}<input type="number" min="1" step="any" data-extra="divisor" value="6000"/></label>
+      <Field label={t.length}><input type="number" min="0" step="any" data-extra="length" value="60"/></Field>
+      <Field label={t.cartonWidth}><input type="number" min="0" step="any" data-extra="width" value="40"/></Field>
+      <Field label={t.cartonHeight}><input type="number" min="0" step="any" data-extra="height" value="30"/></Field>
+      <Field label={t.count}><input type="number" min="1" step="1" data-extra="count" value="10"/></Field>
+      <Field label={t.divisor}><input type="number" min="1" step="any" data-extra="divisor" value="6000"/></Field>
     </>}
   </div>}
   {calc && <p>{slug === 'profit-calculator'?t.marginHint:slug === 'marketing-calculator'?t.marketingHint:t.cbmHint}</p>}
   <div class="tools-actions">
-    {!fileTool && <button type="button" data-extra-action="example">{t.example}</button>}
-    <button type="button" data-extra-action="run">{t.run}</button>
-    <button type="button" data-extra-action="clear">{t.clear}</button>
-    {!['prompt-template','skill-checker','regex-tester','qr-generator'].includes(slug)&&<><button type="button" data-extra-action="save-settings">{en?'Save settings':'保存参数'}</button><button type="button" data-extra-action="load-settings">{en?'Restore settings':'恢复参数'}</button></>}
+    {!fileTool && <Button variant="glass" type="button" data-extra-action="example">{t.example}</Button>}
+    <Button variant="primary" type="button" data-extra-action="run">{t.run}</Button>
+    <Button variant="glass" type="button" data-extra-action="clear">{t.clear}</Button>
+    {!['prompt-template','skill-checker','regex-tester','qr-generator'].includes(slug)&&<><Button variant="glass" type="button" data-extra-action="save-settings">{en?'Save settings':'保存参数'}</Button><Button variant="glass" type="button" data-extra-action="load-settings">{en?'Restore settings':'恢复参数'}</Button></>}
   </div>
   {!fileTool && <>
-    <label>{t.output}<textarea readonly data-extra="output" spellcheck="false"></textarea></label>
+    <Field label={t.output}><textarea readonly data-extra="output" spellcheck="false"></textarea></Field>
     <div class="tools-actions">
-      {slug !== 'qr-generator' && <button type="button" data-extra-action="copy">{t.copy}</button>}
-      <button type="button" data-extra-action="download">{t.download}</button>
+      {slug !== 'qr-generator' && <Button variant="glass" type="button" data-extra-action="copy">{t.copy}</Button>}
+      <Button variant="glass" type="button" data-extra-action="download">{t.download}</Button>
     </div>
   </>}
   <p data-extra-status class="tools-status" role="status"></p>

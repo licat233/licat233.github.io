@@ -1,4 +1,7 @@
 ---
+import Card from "../ui/Card.astro";
+import Field from "../ui/Field.astro";
+import Button from "../ui/Button.astro";
 import { localeUrl, localizedPath, type Lang } from '../../lib/site';
 import BookmarkAction from '../BookmarkAction.astro';
 import { readFile } from 'node:fs/promises';
@@ -62,40 +65,40 @@ const cataloguePayload=JSON.stringify({items,translatedEnglish:translatedIds}).r
       </header>
       <div class="catalogue-heading" id="browse">
         <div><div class="eyebrow">EXPLORE THE COLLECTION</div><h2>{t.browse}<span class="heading-count" id="heading-count">/ {items.length}</span></h2></div>
-        <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.1"/><path d="m15.5 15.5 5.2 5.2"/></svg><input type="search" id="search" placeholder={t.placeholder} aria-label={t.searchLabel} autocomplete="off"/><kbd>/</kbd></div>
+        <Field class="search-wrap"><input type="search" id="search" placeholder={t.placeholder} aria-label={t.searchLabel} autocomplete="off"/></Field>
       </div>
       <div class="filter-row" id="filters" role="group" aria-label={t.filterLabel}>
-        <button class="filter active" type="button" data-filter="all" aria-pressed="true">{t.all} <span>{items.length}</span></button>
-        <button class="filter" type="button" data-filter="agent" aria-pressed="false">{t.agent}</button>
-        <button class="filter" type="button" data-filter="thinking" aria-pressed="false">{t.thinking}</button>
-        <button class="filter" type="button" data-filter="design" aria-pressed="false">{t.design}</button>
-        <button class="filter" type="button" data-filter="learning" aria-pressed="false">{t.learning}</button>
+        <Button variant="quiet" class="filter active" type="button" data-filter="all" aria-pressed="true">{t.all} <span>{items.length}</span></Button>
+        <Button variant="quiet" class="filter" type="button" data-filter="agent" aria-pressed="false">{t.agent}</Button>
+        <Button variant="quiet" class="filter" type="button" data-filter="thinking" aria-pressed="false">{t.thinking}</Button>
+        <Button variant="quiet" class="filter" type="button" data-filter="design" aria-pressed="false">{t.design}</Button>
+        <Button variant="quiet" class="filter" type="button" data-filter="learning" aria-pressed="false">{t.learning}</Button>
       </div>
       <p id="result-status" class="result-status" aria-live="polite"></p>
       {en&&translatedIds.length!==items.length&&<p class="result-status">{translatedIds.length} prompts have full English translations; untranslated items are marked as Chinese originals.</p>}
       <div id="prompt-grid" class="prompt-grid">
-        {items.map((item,i)=><a class="prompt-card" href={localizedPath(lang,'prompts',item.slug)} data-open={item.id} aria-label={t.readPrefix+item.title}>
+        {items.map((item,i)=><Card as="a" material="regular" backdropBlur={false} class="prompt-card" href={localizedPath(lang,'prompts',item.slug)} data-open={item.id} aria-label={t.readPrefix+item.title}>
   <span class="card-kicker">{item.label} <span aria-hidden="true">/</span> {item.type}</span>
   <h3>{item.title}</h3><p>{item.summary}</p>
   <div class="card-foot"><span class="card-cta">{t.readCopy} <span aria-hidden="true">↗</span></span><span class="card-count">{String(i+1).padStart(2,'0')} / {items.length}</span></div>
-</a>)}
+</Card>)}
       </div>
-      <div class="empty-state" id="empty-state" hidden><div>⌕</div><h3>{t.noResults}</h3><p>{t.noResultsHelp}</p><button type="button" id="reset-search">{t.reset}</button></div>
+      <div class="empty-state" id="empty-state" hidden><div>⌕</div><h3>{t.noResults}</h3><p>{t.noResultsHelp}</p><Button variant="quiet" type="button" id="reset-search">{t.reset}</Button></div>
       <div class="library-end"><span>✦</span> LESS NOISE, MORE VALUE. <span>✦</span></div>
     </div>
   </section>
   <section class="detail-view" id="detail-view" hidden={!selected} aria-labelledby="detail-title">
     <div class="shell detail-shell">
-      <button class="back-link" id="back-link" type="button">{t.back}</button>
+      <Button variant="quiet" class="back-link" id="back-link" type="button">{t.back}</Button>
       <div class="detail-header">
         <div class="detail-topline"><span class="detail-type" id="detail-type">AI PROMPT</span><span class="detail-index" id="detail-index"></span></div>
         {selected ? <h1 id="detail-title">{selectedMeta?.title}</h1> : <h2 id="detail-title">{selectedMeta?.title}</h2>}
         <p class="detail-summary" id="detail-summary">{selectedMeta?.summary}</p>
         <div class="detail-tags" id="detail-tags"></div>
         <div class="detail-actions">
-          <button id="copy-btn" class="action-primary" type="button">{t.copy} <span aria-hidden="true">↗</span></button>
+          <Button variant="primary" id="copy-btn" class="action-primary" type="button">{t.copy} <span aria-hidden="true">↗</span></Button>
           {selected && selectedMeta && <BookmarkAction {lang} url={localizedPath(lang,'prompts',selected.slug)} title={selectedMeta.title}/>}
-          <button id="share-btn" class="action-secondary" type="button">{t.share} <span aria-hidden="true">↗</span></button>
+          <Button variant="quiet" id="share-btn" class="action-secondary" type="button">{t.share} <span aria-hidden="true">↗</span></Button>
           {selected && <a class="action-secondary" href={localizedPath(lang,'tools','prompt-template')+'?prompt='+encodeURIComponent(selected.id)}>{en?'Open workbench':'打开工作台'} ↗</a>}
           {selected && <a class="action-text" href={(en?'/en':'')+'/prompts/content/'+selected.id+'.md'} download>{en?'Download Markdown':'下载 Markdown'}</a>}
           <a id="source-btn" class="action-text" target="_blank" rel="noopener noreferrer" href="https://github.com/licat233/licat233.github.io/tree/main/prompts/content">{t.source}</a>
@@ -105,7 +108,7 @@ const cataloguePayload=JSON.stringify({items,translatedEnglish:translatedIds}).r
         <div class="reading-margin"><span>THE FULL PROMPT</span><div class="reading-line"></div><p>{t.reading}</p></div>
         <article class="prompt-article" id="prompt-article" set:html={selected?rendered:'<p>'+t.loading+'</p>'}></article>
       </div>
-      <div class="detail-bottom"><button type="button" id="back-bottom">{t.other}</button><button type="button" id="copy-bottom">{t.copyBottom}</button></div>
+      <div class="detail-bottom"><Button variant="quiet" type="button" id="back-bottom">{t.other}</Button><Button variant="quiet" type="button" id="copy-bottom">{t.copyBottom}</Button></div>
     </div>
   </section>
 </main>

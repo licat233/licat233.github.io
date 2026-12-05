@@ -1,4 +1,7 @@
 ---
+import Card from "../ui/Card.astro";
+import Field from "../ui/Field.astro";
+import Button from "../ui/Button.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResourceCard from './ResourceCard.astro';
 import { localeUrl, localizedPath, type Lang } from '../../lib/site';
@@ -132,11 +135,7 @@ const itemListSchema = JSON.stringify({
         <a href={localizedPath(lang,'tools')}>{lang === 'en' ? 'Online tools' : '在线工具'} ↗</a>
       </div>
       <div>
-        <label class="rd-search-panel" for="rd-search">
-          <svg class="rd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.1"></circle><path d="m15.5 15.5 5.2 5.2"></path></svg>
-          <input id="rd-search" type="search" autocomplete="off" spellcheck="false" placeholder={lang === 'en' ? 'Search by tool, task, feature or keyword…' : '搜索工具、用途、功能或关键词…'} aria-controls="rd-results" />
-          <kbd>/</kbd>
-        </label>
+        <Field class="rd-search-panel"><input id="rd-search" type="search" autocomplete="off" spellcheck="false" placeholder={lang === 'en' ? 'Search by tool, task, feature or keyword…' : '搜索工具、用途、功能或关键词…'} aria-controls="rd-results" /></Field>
         <p class="rd-search-hint">{uiCopy.searchHint}</p>
       </div>
     </section>
@@ -169,9 +168,9 @@ const itemListSchema = JSON.stringify({
           </button>
         </div>
         <div class="rd-side-file-actions">
-          <button id="rd-export" type="button">{uiCopy.export}</button>
-          <button id="rd-export-html" type="button">{lang==='en'?'Export HTML':'导出 HTML'}</button>
-          <button id="rd-import-trigger" type="button">{uiCopy.import}</button>
+          <Button variant="quiet" id="rd-export" type="button">{uiCopy.export}</Button>
+          <Button variant="quiet" id="rd-export-html" type="button">{lang==='en'?'Export HTML':'导出 HTML'}</Button>
+          <Button variant="quiet" id="rd-import-trigger" type="button">{uiCopy.import}</Button>
           <input id="rd-import-file" type="file" accept="application/json,text/html,.json,.html,.htm" hidden />
         </div>
       </aside>
@@ -182,16 +181,16 @@ const itemListSchema = JSON.stringify({
           <div class="rd-content-meta"><span id="rd-result-count">{resources.length} {uiCopy.resultSuffix}</span></div>
         </div>
         <div class="rd-filter-row">
-          <select id="rd-tag" aria-label={lang === 'en' ? 'Filter by tag' : '按标签筛选'}><option value="">{uiCopy.allTags}</option></select>
-          <select id="rd-pricing" aria-label={lang === 'en' ? 'Filter by pricing' : '按价格模式筛选'}><option value="">{uiCopy.anyPricing}</option></select>
-          <select id="rd-platform" aria-label={lang === 'en' ? 'Filter by platform' : '按平台筛选'}><option value="">{uiCopy.anyPlatform}</option></select>
-          <select id="rd-sort" aria-label={lang === 'en' ? 'Sort resources' : '资源排序'}>
+          <Field class="rd-filter-field"><select id="rd-tag" aria-label={lang === 'en' ? 'Filter by tag' : '按标签筛选'}><option value="">{uiCopy.allTags}</option></select></Field>
+          <Field class="rd-filter-field"><select id="rd-pricing" aria-label={lang === 'en' ? 'Filter by pricing' : '按价格模式筛选'}><option value="">{uiCopy.anyPricing}</option></select></Field>
+          <Field class="rd-filter-field"><select id="rd-platform" aria-label={lang === 'en' ? 'Filter by platform' : '按平台筛选'}><option value="">{uiCopy.anyPlatform}</option></select></Field>
+          <Field class="rd-filter-field"><select id="rd-sort" aria-label={lang === 'en' ? 'Sort resources' : '资源排序'}>
             <option value="featured">{uiCopy.sortFeatured}</option><option value="newest">{uiCopy.sortNewest}</option><option value="name">{uiCopy.sortName}</option>
-          </select>
-          <button id="rd-clear" type="button">{uiCopy.clear}</button>
+          </select></Field>
+          <Button variant="quiet" id="rd-clear" type="button">{uiCopy.clear}</Button>
           <div class="rd-view-controls" role="group" aria-label={lang==='en'?'Resource layout':'资源布局'}>
-            <button type="button" data-rd-layout="grid" aria-pressed="true" aria-label={lang==='en'?'Grid view':'卡片视图'} title={lang==='en'?'Grid view':'卡片视图'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
-            <button type="button" data-rd-layout="list" aria-pressed="false" aria-label={lang==='en'?'List view':'列表视图'} title={lang==='en'?'List view':'列表视图'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg></button>
+            <Button variant="quiet" iconOnly backdropBlur={false} type="button" data-rd-layout="grid" aria-pressed="true" aria-label={lang==='en'?'Grid view':'卡片视图'} title={lang==='en'?'Grid view':'卡片视图'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></Button>
+            <Button variant="quiet" iconOnly backdropBlur={false} type="button" data-rd-layout="list" aria-pressed="false" aria-label={lang==='en'?'List view':'列表视图'} title={lang==='en'?'List view':'列表视图'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg></Button>
           </div>
         </div>
         <div class="rd-results-grid" id="rd-results" aria-live="polite">

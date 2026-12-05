@@ -1,4 +1,6 @@
 ---
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { localePaths } from '../../../lib/locale-routes';
 import { localizedPath, type Lang } from '../../../lib/site';
@@ -24,11 +26,11 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
   <main class="personal-main" data-personal-page data-labels={JSON.stringify(t)}>
     <header class="site-page-heading"><h1>{t.title}</h1><p class="personal-lead site-page-lead">{t.description}</p></header>
     <script type="application/json" data-personal-resources set:html={JSON.stringify(resources).replace(/</g,'\\u003c')}></script>
-    <section class="personal-section"><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></section>
-    <section class="personal-section"><h2>{t.saved}</h2><ul data-list="saved"></ul></section>
-    <section class="personal-section"><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></section>
-    <section class="personal-section"><div class="personal-heading"><h2>{t.recent}</h2><button type="button" data-clear-visits>{t.clear}</button></div><ul data-list="recent"></ul></section>
-    <button class="personal-export" type="button" data-export-personal>{t.export}</button>
+    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><h2>{t.saved}</h2><ul data-list="saved"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin" backdropBlur={false}><div class="personal-heading"><h2>{t.recent}</h2><Button variant="quiet" type="button" data-clear-visits>{t.clear}</Button></div><ul data-list="recent"></ul></Card>
+    <Button variant="quiet" class="personal-export" type="button" data-export-personal>{t.export}</Button>
   </main>
 </BaseLayout>
 <script>
@@ -77,15 +79,14 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
     render();
   }
 </script>
-<style>
+<style is:global>
   .personal-main{width:min(900px,calc(100% - 40px));margin:40px auto 80px;color:inherit}
   .personal-main h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}
   .personal-lead{opacity:.8;margin-bottom:30px}
-  .personal-section{padding:20px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+  .personal-section{margin-bottom:12px}
   .personal-section h2{font-size:20px;margin:0 0 12px}
   .personal-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
   .personal-heading a,.personal-heading button,.personal-export{font:inherit;font-size:13px;color:inherit}
-  .personal-heading button,.personal-export{border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:transparent;border-radius:8px;padding:7px 10px;cursor:pointer}
   .personal-export{margin-top:24px}
 </style>
 <style is:global>

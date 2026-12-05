@@ -1,4 +1,7 @@
 ---
+import Field from "./ui/Field.astro";
+import Button from "./ui/Button.astro";
+import Dialog from "./ui/Dialog.astro";
 import { localeUrl, localizedPath, type Lang } from '../lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -31,21 +34,21 @@ const shortcuts = [
 ];
 ---
 <div class="site-search" data-site-search data-index={localizedPath(lang, 'site-search.json').replace(/\/$/, '')} data-labels={JSON.stringify(t)}>
-  <button class="site-search-trigger" type="button" data-search-open aria-label={t.open} title={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
+  <Button variant="quiet" iconOnly class="site-search-trigger" type="button" data-search-open aria-label={t.open} title={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg>
-  </button>
-  <dialog class="site-search-dialog" aria-label={t.title}>
+  </Button>
+  <Dialog class="site-search-dialog" title={t.title} customContent>
     <div class="site-search-panel">
       <div class="site-search-row">
-        <input type="search" data-search-query aria-label={t.title} placeholder={t.placeholder} autocomplete="off" />
-        <button type="button" data-search-close aria-label={t.close}>Esc</button>
+        <Field><input type="search" data-search-query aria-label={t.title} placeholder={t.placeholder} autocomplete="off" /></Field>
+        <Button variant="quiet" type="button" data-search-close aria-label={t.close}>Esc</Button>
       </div>
       <div class="site-search-filters" role="group" aria-label={t.all}>
-        {types.map(type => <button type="button" data-search-type={type} aria-pressed={type === 'all' ? 'true' : 'false'}>{t[type]}</button>)}
+        {types.map(type => <Button variant="quiet" type="button" data-search-type={type} aria-pressed={type === 'all' ? 'true' : 'false'}>{t[type]}</Button>)}
       </div>
       <div data-search-default>
         <section data-search-history hidden>
-          <div class="site-search-heading"><strong>{t.recent}</strong><button type="button" data-search-clear>{t.clear}</button></div>
+          <div class="site-search-heading"><strong>{t.recent}</strong><Button variant="quiet" type="button" data-search-clear>{t.clear}</Button></div>
           <div data-search-history-items class="site-search-history-items"></div>
         </section>
         <p class="site-search-heading">{t.quick}</p>
@@ -55,24 +58,16 @@ const shortcuts = [
       <ul class="site-search-results" data-search-results hidden></ul>
       <footer class="site-search-keys">{t.keys}</footer>
     </div>
-  </dialog>
+  </Dialog>
 </div>
 <script>
   import { initSiteSearch } from '../scripts/site-search';
   initSiteSearch();
 </script>
-<style>
+<style is:global>
   .site-search {display:flex;flex:none;align-items:center}
-  .site-search-trigger {display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 16%,transparent);border-radius:50%;background:transparent;color:inherit;cursor:pointer}
-  .site-search-trigger:hover {background:color-mix(in srgb,currentColor 8%,transparent)}
-  .site-search-dialog {position:fixed;inset:0 auto auto 50%;transform:translateX(-50%);margin: min(13vh,100px) 0 0;width:min(640px,calc(100vw - 24px));max-width:none;max-height:78dvh;padding:0;border:1px solid #d9e0e5;border-radius:18px;background:var(--glass-floating,#fff);color:var(--text,#17212b);border-color:var(--glass-line,#d9e0e5);box-shadow:var(--apple-glass-shadow,0 24px 80px #0003),var(--glass-control-shadow,none);backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%);overflow:auto}
-  .site-search-dialog::backdrop {background:rgba(15,23,42,.42)}
-  :global(html[data-theme="dark"]) .site-search-dialog {background:var(--glass-floating,#1b2229);color:var(--text,#edf2f6);border-color:var(--glass-line,#3c4852)}
   .site-search-panel {padding:16px;display:grid;gap:12px}
   .site-search-row {display:flex;gap:10px;align-items:center}
-  .site-search-row input {width:100%;min-width:0;flex:1;font:inherit;font-size:16px;line-height:1.5;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:10px;padding:12px}
-  .site-search-dialog button {font:inherit;font-size:12px;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:8px;padding:7px 10px;cursor:pointer}
-  .site-search-dialog button:hover,.site-search-dialog button[aria-pressed="true"] {background:color-mix(in srgb,currentColor 10%,transparent)}
   .site-search-filters,.site-search-history-items {display:flex;flex-wrap:wrap;gap:6px}
   .site-search-heading {display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:8px 0;color:inherit;opacity:.8}
   .site-search-shortcuts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -81,8 +76,13 @@ const shortcuts = [
   .site-search-status,.site-search-keys {font-size:12px;margin:0;opacity:.75}
   .site-search-keys {border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding-top:10px}
   .site-search-dialog [hidden] {display:none!important}
-  @media(max-width:650px){.site-search-trigger{width:30px;height:30px}.site-search-dialog{margin:5dvh 0 0;max-height:90dvh}.site-search-keys{display:none}}
-  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.site-search-dialog{backdrop-filter:none;-webkit-backdrop-filter:none}}
+  @media(max-width:650px){.site-search-keys{display:none}}
+  .site-search-dialog.licat-dialog{width:min(640px,calc(100% - 24px))}
+  .site-search-dialog .licat-dialog-content{padding:0}
+  .site-search-row .licat-field{flex:1;min-width:0}
+  .site-search-dialog .licat-button{min-width:0;font-size:.8rem}
+  .site-search-trigger.licat-button{width:34px;min-height:34px;padding:0}
+  @media(max-width:650px){.site-search-trigger.licat-button{width:30px;min-height:30px}}
 </style>
 <style is:global>
   .site-search-results a {display:grid;gap:3px;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none}

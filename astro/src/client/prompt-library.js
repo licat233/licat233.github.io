@@ -123,18 +123,13 @@
     return result;
   }
 
-  function card(item,index){
-    const classes='prompt-card';
-    return '<a class="'+classes+'" href="'+promptUrl(ownLang,item.id)+'" data-open="'+item.id+'" aria-label="'+t('阅读 ','Read ')+esc(item.title)+'">'+
-      '<span class="card-kicker">'+esc(item.label)+' <span aria-hidden="true">/</span> '+esc(item.type)+'</span>'+
-      '<h3>'+esc(item.title)+'</h3><p>'+esc(item.summary)+'</p>'+
-      '<div class="card-foot"><span class="card-cta">'+t('阅读并复制','Read & copy')+' <span aria-hidden="true">↗</span></span><span class="card-count">'+String(index+1).padStart(2,'0')+' / '+catalogue.length+'</span></div></a>';
-  }
+  const renderedCards=Array.from(grid.querySelectorAll("[data-open]"));
   function showCards(){
     const q=search.value.trim().toLocaleLowerCase();
     const matched=catalogue.filter(item=>(filter==='all'||item.category===filter) &&
       (item.title+' '+item.summary+' '+item.tags.join(' ')+' '+item.label).toLocaleLowerCase().includes(q));
-    grid.innerHTML=matched.map(item=>card(item,catalogue.indexOf(item))).join('');
+    const visible=new Set(matched.map(item=>item.id));
+    grid.replaceChildren(...renderedCards.filter(card=>visible.has(card.dataset.open)));
     status.textContent=(q||filter!=='all')?t('找到 '+matched.length+' 条提示词',matched.length+' prompts found'):'';
     $('#heading-count').textContent='/ '+catalogue.length;
     $('#empty-state').hidden=matched.length>0;

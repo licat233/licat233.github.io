@@ -1,6 +1,6 @@
 ---
 import '../../styles/ui.css';
-interface Props { label:string; hint?:string; class?:string }
-const {label,hint,class:extra=''}=Astro.props;
+interface Props { label?:string; hint?:string; class?:string; [attr:string]:unknown }
+const {label,hint,class:extra='',...attrs}=Astro.props;
 ---
-<label class:list={['licat-field',extra]}><span class="licat-field-label">{label}</span><span class="licat-field-shell"><slot /></span>{hint&&<small>{hint}</small>}</label>
+<label class:list={['licat-field',extra]} {...attrs}>{label&&<span class="licat-field-label">{label}</span>}<span class="licat-field-shell"><slot /></span>{hint&&<small>{hint}</small>}</label>
