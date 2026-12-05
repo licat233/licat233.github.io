@@ -97,7 +97,7 @@
   border:1px solid var(--ui-control-line); border-radius:var(--ui-control-radius);
   color:var(--ui-ink); background:linear-gradient(160deg,var(--ui-field-sheen),transparent 64%),var(--ui-surface-thin);
   box-shadow:var(--ui-recessed-shadow);
-  font:inherit; transition:border-color var(--ui-fast);
+  font:inherit;
 }
 .licat-field-shell:has(input[type=search])::before {
   content:''; position:absolute; top:50%; left:14px; width:18px; height:18px;
@@ -129,7 +129,20 @@
 .licat-field-shell > textarea { min-height:112px; resize:vertical; }
 .licat-field small { color:var(--ui-muted); }
 .licat-field :is(input,textarea,select):disabled { cursor:not-allowed; opacity:.75; border-style:dashed; }
-.licat-field-shell > :is(input,select,textarea):focus-visible,.licat-input:focus-visible { border-color:var(--ui-accent); box-shadow:inset 0 2px 5px var(--ui-lens-shadow),0 0 0 3px color-mix(in srgb,var(--ui-accent) 25%,transparent); }
+/* One illuminated edge: a soft optical glow, never a second external ring. */
+.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea):focus,.licat-input:focus {
+  border-color:var(--ui-accent); outline:none; outline-offset:0;
+  box-shadow:inset 0 1px 3px var(--ui-lens-shadow),inset 0 -1px 0 var(--ui-lens-rim),0 0 10px color-mix(in srgb,var(--ui-accent) 24%,transparent);
+}
+/* Keyboard focus strengthens the same edge, without drawing a second border. */
+.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea):focus-visible,.licat-input:focus-visible {
+  outline:2px solid var(--ui-accent); outline-offset:-2px;
+}
+@media(forced-colors:active) {
+  .licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea):focus,.licat-input:focus {
+    outline:2px solid Highlight; outline-offset:-2px; border-color:Highlight; box-shadow:none;
+  }
+}
 @supports (appearance:base-select) {
   .licat-field-shell > select,.licat-field-shell > select::picker(select) { appearance:base-select; }
   .licat-field-shell > select { display:flex; align-items:center; justify-content:flex-start; gap:0; }
@@ -253,7 +266,7 @@
 .licat-progress::-moz-progress-bar { border-radius:999px; background:linear-gradient(180deg,var(--ui-field-sheen),transparent 72%),var(--ui-selected-core); box-shadow:inset 0 1px 0 var(--ui-lens-rim); }
 .licat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:var(--ui-gap); }
 .licat-row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2,8px); }
-.licat-card:focus-visible,.licat-button:focus-visible,.licat-field :focus-visible,.licat-accordion summary:focus-visible,.licat-input:focus-visible { outline:2px solid var(--ui-accent); outline-offset:3px; }
+.licat-card:focus-visible,.licat-button:focus-visible,.licat-accordion summary:focus-visible { outline:2px solid var(--ui-accent); outline-offset:3px; }
 .licat-card[hidden],.licat-button[hidden],.licat-notice[hidden] { display:none!important; }
 @media(max-width:640px) { .licat-card.liquid-demo { padding:var(--space-4,16px); } .licat-card--compact.liquid-demo { padding:var(--space-3,12px); } }
 @media(prefers-reduced-motion:reduce) { .licat-card,.licat-button,.licat-dialog { transition:none!important; animation:none!important; transform:none!important; } }
