@@ -9,14 +9,15 @@
   --site-secondary: #344653;
   --site-surface: rgba(246,250,253,.88);
   --site-control: rgba(250,253,255,.94);
-  --site-video-tint: rgba(237,244,248,.79);
+  /* Keep the moving scenery visible; readability belongs to foreground materials. */
+  --site-video-tint: rgba(237,244,248,.30);
   --site-focus: #075b91;
 }
 :root[data-theme="dark"] {
   --site-secondary: #d0dce5;
   --site-surface: rgba(19,30,39,.88);
   --site-control: rgba(25,39,50,.94);
-  --site-video-tint: rgba(12,22,30,.84);
+  --site-video-tint: rgba(12,22,30,.50);
   --site-focus: #83d2ff;
 }
 @media(max-width:1050px) {

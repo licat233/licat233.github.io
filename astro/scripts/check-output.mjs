@@ -485,7 +485,7 @@ console.log('ASTRO_DEMO_PRESERVED: public demos remain noindex and reachable');
 for(const route of ['blog/index.html','en/blog/index.html','blog/website-seo-geo-basics/index.html']){
  const html=await read(route);
  assert(/<footer[^>]*class="[^"]*\bsite-footer\b/.test(html),'Shared site footer missing from '+route);
- assert(html.includes('/assets/bundle-blog.css?v=20261205-design-system'),'Blog stylesheet URL missing or stale in '+route);
+ assert(html.includes('/assets/bundle-blog.css?v=20261205-visible-background'),'Blog stylesheet URL missing or stale in '+route);
 }
 console.log('ASTRO_BLOG_SHELL_PARITY_PASS: shared footer and styles present');
 
@@ -575,9 +575,9 @@ await inspectAstroTemplates(sourceDir);
 for(const route of ['index.html','en/index.html','projects/index.html','en/projects/index.html',
                     'skills/index.html','en/skills/index.html','ai/index.html','en/ai/index.html','blog/index.html','prompts/index.html']){
  const html=await read(route);
- assert(/\/assets\/bundle-blog\.css\?v=20261205-design-system/.test(html) ||
+ assert(/\/assets\/bundle-blog\.css\?v=20261205-visible-background/.test(html) ||
         /\/assets\/bundle-home\.css\?v=[\w.-]+/.test(html) ||
-        /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261205-design-system/.test(html),
+        /\/assets\/bundle-(prompts|content|resources)\.css\?v=20261205-visible-background/.test(html),
    'Glass material stylesheet missing from '+route);
 }
 const homeStyle = await read('assets/bundle-home.css');
