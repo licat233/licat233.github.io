@@ -14,7 +14,6 @@
 .article-qr img{background:#fff;padding:4px;border-radius:.3rem;width:180px;height:180px}
 .article-selection{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 1rem);width:max-content;flex-wrap:wrap;justify-content:center;background:var(--bg-2);box-shadow:0 6px 24px #0003}
 .article-selection button{padding:.4rem;white-space:nowrap;font-size:.8rem}
-.article-action-status{font-size:.78rem;color:var(--text-2)}
 .article-actions [hidden],.article-share-root [hidden],.article-action-menu [hidden]{display:none!important}
 @media(max-width:600px){.article-action-panel{position:fixed;left:1rem!important;right:1rem!important;top:auto;bottom:1rem;max-width:none;width:auto;max-height:70vh;overflow:auto;z-index:80}.article-actions{gap:.35rem}.article-action-menu summary{padding:.45rem .5rem;font-size:.8rem}}
 
@@ -26,6 +25,5 @@
 .article-action-panel a,.article-action-panel button{min-height:38px;box-sizing:border-box}
 .action-menu-divider{height:1px;background:var(--line);margin:.3rem .4rem}
 .action-menu-label{font-size:.7rem;color:var(--text-2);padding:.35rem .65rem .1rem;font-weight:650}
-.article-action-status:empty{display:none}
 .blog-article-share .article-action-menu summary{background:transparent}
 @media(max-width:600px){.article-actions{gap:.3rem}.article-action-menu summary{height:36px;padding:.3rem .5rem;font-size:.76rem}.article-action-panel{bottom:calc(4.5rem + env(safe-area-inset-bottom));z-index:110}.article-selection{bottom:calc(4.5rem + env(safe-area-inset-bottom));z-index:110}}

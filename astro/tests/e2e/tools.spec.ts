@@ -53,7 +53,7 @@ test('image converter and QR generator produce local output',async ({page})=>{
   await page.locator('[data-extra="input"]').fill('Licat 中文');
   await page.locator('[data-extra-action="run"]').click();
   await expect(page.locator('[data-extra-qr]')).toBeVisible();
-  await expect(page.locator('[data-extra-status]')).toHaveText('Done');
+  await expect(page.locator('[data-toast-stack] [data-toast-message]')).toHaveText('Done');
 });
 
 test('tool favorites and recent visits are shared with personal space; settings can be restored',async({page})=>{

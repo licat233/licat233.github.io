@@ -34,6 +34,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
   </main>
 </BaseLayout>
 <script>
+  import {toast} from '../../../lib/toast';
   import { savedPages, recentPages, toggleSavedPage, resourceFavoriteIds, removeResourceFavorite, clearVisits } from '../../../lib/site-personal';
   const root = document.querySelector<HTMLElement>('[data-personal-page]');
   if (root) {
@@ -53,7 +54,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
         if (remove) {
           const button = document.createElement('button');
           button.type = 'button'; button.textContent = t.remove;
-          button.addEventListener('click', () => { remove(entry, index); render(); });
+          button.addEventListener('click', () => { remove(entry, index); render(); toast.success(document.documentElement.lang.startsWith('en')?'Bookmark removed':'已取消收藏'); });
           li.append(button);
         }
         list.append(li);
@@ -69,11 +70,11 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
       renderList('resources', resourceItems, (_entry, index) => removeResourceFavorite(resourceItems[index].id));
       renderList('recent', recentPages());
     }
-    root.querySelector('[data-clear-visits]')!.addEventListener('click', () => { if (window.confirm(t.confirm)) { clearVisits(); render(); } });
+    root.querySelector('[data-clear-visits]')!.addEventListener('click', () => { if (window.confirm(t.confirm)) { clearVisits(); render(); toast.success(document.documentElement.lang.startsWith('en')?'History cleared':'已清除访问记录'); } });
     root.querySelector('[data-export-personal]')!.addEventListener('click', () => {
       const value = { saved: savedPages(), resources: resourceFavoriteIds(), recent: recentPages() };
       const url = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)], {type:'application/json'}));
-      const a = document.createElement('a'); a.href = url; a.download = 'licat-personal-data.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+      const a = document.createElement('a'); a.href = url; a.download = 'licat-personal-data.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000); toast.success(document.documentElement.lang.startsWith('en')?'Export started':'已开始导出');
     });
     window.addEventListener('storage', render);
     render();

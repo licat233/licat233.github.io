@@ -1,9 +1,10 @@
+import {toast} from '../lib/toast';
 (() => {
     'use strict';
     const STORAGE_KEY = 'licat-resources-favorites-v1';
     const $ = id => document.getElementById(id);
     const state = { lang:document.documentElement.lang === 'en' ? 'en' : 'zh', category:'', subcategory:'', tag:'', pricing:'', platform:'', sort:'featured', query:'', favoritesOnly:false, collection:null, view:'resources' };
-    let resources = [], categories = [], collections = [], saved = new Set(), toastTimer = null;
+    let resources = [], categories = [], collections = [], saved = new Set();
     let resourceCards = new Map();
     let categoryMap = new Map(), categoryCounts = new Map(), subcategoryCounts = new Map();
     let searchIndex = new Map(), sortedResources = { featured:[], newest:[], name:[] };
@@ -69,12 +70,8 @@
       catch (_) { return new Set(); }
     }
     function persistSaved() {
-      try { localStorage.setItem(STORAGE_KEY,JSON.stringify([...saved])); }
-      catch (_) { toast(tr('storageError')); }
-    }
-    function toast(message) {
-      const node = $('rd-toast'); node.textContent = message; node.classList.add('is-visible');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove('is-visible'),2600);
+      try { localStorage.setItem(STORAGE_KEY,JSON.stringify([...saved])); return true; }
+      catch (_) { toast.error(tr('storageError')); return false; }
     }
     function normalize(value) {
       return String(value ?? '').normalize('NFKC').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -405,7 +402,7 @@
       const quickButton=event.target.closest('[data-quick-subcategory]');
       if(quickButton){state.category=quickButton.dataset.quickCategory;state.subcategory=quickButton.dataset.quickSubcategory;state.favoritesOnly=false;state.collection=null;state.view='resources';render();return;}
       const saveButton=event.target.closest('[data-save-id]');
-      if(saveButton){const id=saveButton.dataset.saveId;if(saved.has(id))saved.delete(id);else saved.add(id);persistSaved();updateSaveButton(saveButton);syncLibraryControls();renderResults();return;}
+      if(saveButton){const id=saveButton.dataset.saveId;const removing=saved.has(id);if(removing)saved.delete(id);else saved.add(id);if(persistSaved())toast.success(state.lang==='en'?(removing?'Bookmark removed':'Resource saved'):(removing?'已取消收藏':'已收藏资源'));updateSaveButton(saveButton);syncLibraryControls();renderResults();return;}
       const collectionButton=event.target.closest('[data-collection]');
       if(collectionButton){state.collection=collections.find(item=>item.slug===collectionButton.dataset.collection)||null;state.category='';state.subcategory='';state.favoritesOnly=false;state.view='resources';render();return;}
       if(event.target.closest('#rd-clear-collection')){state.collection=null;render();return;}
@@ -451,17 +448,17 @@
       if(event.key==='/'&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.defaultPrevented&&!event.target?.closest?.('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')){event.preventDefault();$('rd-search').focus();$('rd-search').select();}
     });
     $('rd-export').addEventListener('click',()=>{
-      if(!saved.size){toast(tr('exportEmpty'));return;}
+      if(!saved.size){toast.warning(tr('exportEmpty'));return;}
       const payload={format:'licat-resources-favorites',version:1,exportedAt:new Date().toISOString(),resourceIds:[...saved]};
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
-      const anchor=document.createElement('a');anchor.href=url;anchor.download='licat-resources-favorites.json';anchor.click();URL.revokeObjectURL(url);
+      const anchor=document.createElement('a');anchor.href=url;anchor.download='licat-resources-favorites.json';anchor.click();URL.revokeObjectURL(url);toast.success(state.lang==='en'?'Export started':'已开始导出');
     });
     $('rd-export-html').addEventListener('click',()=>{
-      if(!saved.size){toast(tr('exportEmpty'));return;}
+      if(!saved.size){toast.warning(tr('exportEmpty'));return;}
       const links=resources.filter(item=>saved.has(item.id)).map(item=>'<DT><A HREF="'+escapeHtml(item.url)+'">'+escapeHtml(localName(item))+'</A>').join('\n');
       const html='<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Licat Resources</TITLE>\n<H1>Licat Resources</H1>\n<DL><p>\n'+links+'\n</DL><p>';
       const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-      const anchor=document.createElement('a');anchor.href=url;anchor.download='licat-bookmarks.html';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const anchor=document.createElement('a');anchor.href=url;anchor.download='licat-bookmarks.html';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast.success(state.lang==='en'?'Export started':'已开始导出');
     });
     $('rd-import-trigger').addEventListener('click',()=>$('rd-import-file').click());
     $('rd-import-file').addEventListener('change',async()=>{
@@ -477,16 +474,16 @@
           const links=[...parsed.querySelectorAll('a[href]')];
           let matched=0;
           for(const link of links){const id=known.get(normalize(link.getAttribute('href')));if(id){saved.add(id);matched++;}}
-          if(!matched){toast(state.lang==='en'?'No bookmarks match the current catalogue.':'没有找到与当前资源库匹配的书签。');return;}
-          persistSaved();syncSavedButtons();syncLibraryControls();renderResults();
-          toast((state.lang==='en'?'Matched bookmarks: ':'匹配书签：')+matched+(matched<links.length?' · '+tr('importSkipped'):''));
+          if(!matched){toast.warning(state.lang==='en'?'No bookmarks match the current catalogue.':'没有找到与当前资源库匹配的书签。');return;}
+          const persisted=persistSaved();syncSavedButtons();syncLibraryControls();renderResults();
+          if(persisted)(matched<links.length?toast.warning:toast.success)((state.lang==='en'?'Matched bookmarks: ':'匹配书签：')+matched+(matched<links.length?' · '+tr('importSkipped'):''));
           return;
         }
         const payload=JSON.parse(raw);
         if(payload?.format!=='licat-resources-favorites'||payload.version!==1||!Array.isArray(payload.resourceIds))throw new Error('format');
         const known=new Set(resources.map(item=>item.id));const ids=payload.resourceIds.filter(id=>typeof id==='string'&&known.has(id));
-        saved=new Set(ids);persistSaved();syncSavedButtons();syncLibraryControls();renderResults();toast(ids.length===payload.resourceIds.length?tr('importSuccess'):tr('importSuccess')+' '+tr('importSkipped'));
-      }catch(_){toast(tr('importError'));}
+        saved=new Set(ids);const persisted=persistSaved();syncSavedButtons();syncLibraryControls();renderResults();if(persisted)(ids.length===payload.resourceIds.length?toast.success:toast.warning)(ids.length===payload.resourceIds.length?tr('importSuccess'):tr('importSuccess')+' '+tr('importSkipped'));
+      }catch(_){toast.error(tr('importError'));}
     });
     window.addEventListener('storage',event=>{if(event.key===STORAGE_KEY){saved=readSaved();syncSavedButtons();syncLibraryControls();renderResults();}});
     async function init() {
