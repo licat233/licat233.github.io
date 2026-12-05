@@ -16,7 +16,15 @@ test('glass controls retain native semantics with custom visual states',async({p
   const sw=forms.locator('.licat-switch').first();await forms.locator('.licat-choice--switch').first().click();await expect(sw).toBeChecked();
   await expect(sw.locator('+ .licat-choice-glass .licat-choice-mark')).toHaveCSS('transform','matrix(1, 0, 0, 1, 23, 0)');
   const text=forms.locator('input[type=text]').first();await text.fill('Licat');await expect(text).toHaveValue('Licat');
-  const search=forms.locator('input[type=search]');await search.fill('glass');await expect(search).toHaveValue('glass');
+  const search=forms.locator('input[type=search]');
+  for(const theme of ['light','dark']){
+   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   const geometry=await search.evaluate(e=>{const style=getComputedStyle(e),icon=getComputedStyle(e.parentElement!,'::before');return {padding:parseFloat(style.paddingInlineStart),iconEnd:parseFloat(icon.left)+parseFloat(icon.width),radius:parseFloat(style.borderRadius),appearance:style.appearance};});
+   expect(geometry.padding).toBeGreaterThanOrEqual(geometry.iconEnd+8);
+   expect(geometry.radius).toBe(999);
+   expect(geometry.appearance).toBe('none');
+  }
+  await search.fill('glass');await expect(search).toHaveValue('glass');
   const select=forms.locator('select');await select.selectOption({label:'Thick'});await expect(select).toHaveValue('Thick');
   const range=forms.locator('.licat-range').first();await range.focus();await page.keyboard.press('ArrowRight');await expect(range).toHaveValue('41');await expect(range).toHaveCSS('--ui-range-position','41%');
   const tabs=page.locator('#navigation [role=tab]');await tabs.first().focus();await page.keyboard.press('ArrowRight');await expect(tabs.nth(1)).toHaveAttribute('aria-selected','true');await expect(page.locator('#ds-tabs-panel-1')).toBeVisible();await expect(page.locator('#ds-tabs-panel-0')).toBeHidden();
