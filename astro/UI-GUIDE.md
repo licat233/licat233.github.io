@@ -6,7 +6,7 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 
 - 不在栏目 CSS 里重新设置导航安全间距、面包屑或页脚；公共页脚由 BaseLayout 输出，首页与独立项目已有的 SiteFooter 实例保留。 / One shared navigation clearance, breadcrumb and footer; no duplicate section overrides.
 - 页头使用 `site-page-heading`、`site-page-lead`；同级 H1、边距、内容宽度与移动端规则一致。长文章可保留舒适的正文阅读宽度。 / Use the shared heading and lead classes. Reading columns may be narrower.
-- 浅底深字、深底浅字，正文与辅助文字在实际合成背景上的对比度至少 4.5:1（大字 3:1）；不要依赖文字阴影弥补低对比度。动态背景下使用足够的玻璃遮罩。 / Text contrast ≥4.5:1 (large text ≥3:1) against the composited background; use adequate material tint.
+- 浅底深字、深底浅字，正文与辅助文字在实际合成背景上的对比度至少 4.5:1（大字 3:1）；不要依赖文字阴影弥补低对比度。动态背景下优先使用高对比度文字与局部材质，禁止用大面积白色遮罩掩盖背景。 / Text contrast ≥4.5:1 (large text ≥3:1) against the composited background; prefer readable ink and local material treatment, never a broad milky wash.
 - 优先复用现有 GlassSurface、主题变量、控件、焦点与交互状态；禁止为同类功能另造组件。 / Reuse existing components, theme tokens and interaction states.
 - 网格使用等宽列、min-width:0，文本可换行；封面按比例填充，Logo 与技术图完整显示。 / Equal grid columns, wrap text, cover photos without distortion; contain logos and diagrams.
 - 检查桌面和手机、中文和英文、浅色和深色，包含长标题、搜索、操作反馈、悬浮元素遮挡和键盘焦点。 / Check desktop/mobile, both languages and themes, long text, feedback, overlay collisions and keyboard focus.
@@ -45,3 +45,10 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 - 普通内容卡片统一使用 Card，包括首页入口、文章推荐及资源合集。栏目 CSS 只负责网格、内容和间距；不得覆盖 Card 的背景、三层光学材质、边框、阴影或选中/悬浮反馈。密集资源目录沿用近视口模糊策略，独立叙事场景保留专属运动设计。 / Use Card for ordinary content cards, including home shortcuts, article recommendations and collections. Section CSS owns layout only; card optics and interaction states belong to the shared component.
 
 - Switch optical lighting: directional upper-left specular reflection, subtle opposite-edge caustic and local light spill on activation. The dark-theme light on-track gets a stronger soft ice-blue halo; off/disabled remain quiet. Preserve the approved four-state palette and thumb contrast. No perpetual glow animation or extra backdrop filters. Suppress decorative spill in high-contrast/reduced-transparency modes.
+
+
+## Crystal Clear Liquid Glass / 晶莹剔透型液态玻璃
+
+本站采用 iOS 27 通透型 Liquid Glass 为视觉参考，而非磨砂玻璃或传统 Glassmorphism。玻璃主体保留环境色与背景纹理，光集中在上左边缘与对侧反射处。禁止以大面积白色、灰色遮罩或强模糊代替光学质感。浅色突出晶莹与反射，深色突出光学层次；激活态适度散射光，禁用态克制。既有开关的四态配色与光效保持不变。
+
+Use the shared crystal tokens in portfolio-liquid-glass.css: thin, regular, thick tints and selection/reflection/shadow. Default light tint 12/20/32%, dark 14/24/36%; blur 2/4/7px. These are Licat starting values, not Apple implementation parameters. Keep actual composited contrast and system accessibility fallbacks. Ordinary card and control material changes belong in shared CSS, not local page overrides. If the rendered material looks milky or loses scenic texture, it fails visual acceptance even when functional checks pass.

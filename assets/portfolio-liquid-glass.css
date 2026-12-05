@@ -7,14 +7,26 @@
  * Content, motion and layout remain owned by portfolio.css.
  */
 :root {
-  --lg-demo-overlay: rgba(246, 252, 255, .19);
-  --lg-demo-reflection: rgba(255, 255, 255, .32);
+  --crystal-thin:rgba(246,250,253,.12);
+  --crystal-regular:rgba(246,250,253,.20);
+  --crystal-thick:rgba(246,250,253,.32);
+  --crystal-reflection:linear-gradient(145deg,rgba(255,255,255,.17),transparent 27%,transparent 78%,rgba(161,214,238,.08));
+  --crystal-selection:linear-gradient(155deg,rgba(255,255,255,.30),rgba(222,244,255,.12) 36%,rgba(182,219,238,.09) 78%,rgba(255,255,255,.18));
+  --crystal-selected-shadow:0 4px 12px rgba(30,78,101,.17),inset 1px 1px 1px rgba(255,255,255,.98),inset -1px -2px 3px rgba(48,91,119,.25);
+  --lg-demo-overlay: var(--crystal-thin);
+  --lg-demo-reflection: rgba(255, 255, 255, .12);
   --lg-demo-rim: rgba(255, 255, 255, .94);
   --lg-demo-depth: rgba(32, 79, 108, .16);
 }
 :root[data-theme="dark"] {
-  --lg-demo-overlay: rgba(32, 44, 53, .29);
-  --lg-demo-reflection: rgba(225, 244, 255, .075);
+  --crystal-thin:rgba(13,26,36,.14);
+  --crystal-regular:rgba(13,26,36,.24);
+  --crystal-thick:rgba(13,26,36,.36);
+  --crystal-reflection:linear-gradient(145deg,rgba(224,246,255,.11),transparent 27%,transparent 78%,rgba(151,209,236,.07));
+  --crystal-selection:linear-gradient(153deg,rgba(213,237,249,.22),rgba(133,180,205,.07) 38%,rgba(129,174,193,.05) 78%,rgba(195,231,245,.13));
+  --crystal-selected-shadow:0 5px 15px rgba(0,0,0,.22),0 0 9px rgba(163,224,255,.13),inset 1px 1px 1px rgba(247,254,255,.64),inset -1px -2px 3px rgba(0,0,0,.38);
+  --lg-demo-overlay: var(--crystal-thin);
+  --lg-demo-reflection: rgba(225, 244, 255, .07);
   --lg-demo-rim: rgba(231, 248, 255, .40);
   --lg-demo-depth: rgba(0, 0, 0, .37);
 }
@@ -45,28 +57,29 @@
 }
 .liquid-demo > .lg-glass-filter {
   z-index: 0;
-  -webkit-backdrop-filter: blur(8px) saturate(142%) brightness(1.055);
-  backdrop-filter: blur(8px) saturate(142%) brightness(1.055);
+  -webkit-backdrop-filter: blur(4px) saturate(125%);
+  backdrop-filter: blur(4px) saturate(125%);
 }
 .liquid-demo > .lg-glass-overlay {
   z-index: 1;
   background:
-    linear-gradient(130deg, var(--lg-demo-reflection), transparent 53%),
+    var(--crystal-reflection),
     var(--lg-demo-overlay);
 }
 .liquid-demo > .lg-glass-specular {
   z-index: 2;
   box-shadow:
     inset 1px 1px 0 var(--lg-demo-rim),
-    inset -1px -1px 0 rgba(255, 255, 255, .16),
-    inset 0 0 8px rgba(255, 255, 255, .21),
-    inset 0 -12px 19px -20px rgba(41, 101, 130, .24);
+    inset -1px -1px 1px rgba(30, 67, 91, .21),
+    inset 2px 3px 5px -3px rgba(255,255,255,.76),
+    inset -2px -3px 5px -3px rgba(137,205,235,.55);
 }
 :root[data-theme="dark"] .liquid-demo > .lg-glass-specular {
   box-shadow:
     inset 1px 1px 0 var(--lg-demo-rim),
-    inset -1px -1px 0 rgba(0, 0, 0, .47),
-    inset 0 0 7px rgba(221, 244, 255, .10);
+    inset -1px -1px 1px rgba(0, 0, 0, .47),
+    inset 2px 3px 5px -3px rgba(226,246,255,.54),
+    inset -2px -3px 5px -3px rgba(147,211,242,.28);
 }
 
 /* AI submenu: reuse the same three GlassSurface layers, but keep the
@@ -82,13 +95,12 @@
     inset 0 1px 0 var(--lg-demo-rim);
 }
 .site-header .ai-subnav.liquid-demo > .lg-glass-filter {
-  -webkit-backdrop-filter: blur(14px) saturate(165%) brightness(1.04);
-  backdrop-filter: blur(14px) saturate(165%) brightness(1.04);
+  -webkit-backdrop-filter: blur(6px) saturate(125%);
+  backdrop-filter: blur(6px) saturate(125%);
 }
 .site-header .ai-subnav.liquid-demo > .lg-glass-overlay {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, .39), rgba(222, 244, 255, .10) 53%, rgba(125, 182, 214, .12)),
-    rgba(239, 250, 255, .07);
+    var(--crystal-reflection),var(--crystal-thick);
 }
 .site-header .ai-subnav.liquid-demo > .lg-glass-specular {
   box-shadow:
@@ -103,8 +115,7 @@
 }
 :root[data-theme="dark"] .site-header .ai-subnav.liquid-demo > .lg-glass-overlay {
   background:
-    linear-gradient(140deg, rgba(228, 246, 255, .12), rgba(63, 101, 125, .09) 48%, rgba(12, 25, 36, .19)),
-    rgba(18, 35, 46, .16);
+    var(--crystal-reflection),var(--crystal-thick);
 }
 :root[data-theme="dark"] .site-header .ai-subnav.liquid-demo > .lg-glass-specular {
   box-shadow:
@@ -230,19 +241,10 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(255, 255, 255, .82);
-  background:
-    linear-gradient(160deg,
-      rgba(255, 255, 255, .72) 0%,
-      rgba(255, 255, 255, .37) 41%,
-      rgba(231, 246, 252, .18) 76%,
-      rgba(255, 255, 255, .33) 100%);
-  box-shadow:
-    0 4px 12px rgba(30, 78, 101, .15),
-    0 1px 3px rgba(30, 78, 101, .075),
-    inset 0 1px 0 rgba(255, 255, 255, .98),
-    inset 0 -1px 0 rgba(74, 125, 152, .17);
-  -webkit-backdrop-filter: blur(12px) saturate(155%);
-  backdrop-filter: blur(12px) saturate(155%);
+  background:var(--crystal-selection);
+  box-shadow:var(--crystal-selected-shadow);
+  -webkit-backdrop-filter: blur(2px) saturate(130%);
+  backdrop-filter: blur(2px) saturate(130%);
 }
 .site-header .nav-links .nav-indicator::before,
 .licat-tab-indicator::before,
@@ -253,8 +255,8 @@
   inset: 1px;
   border-radius: inherit;
   background:
-    linear-gradient(155deg, rgba(255, 255, 255, .58), transparent 50%),
-    linear-gradient(0deg, rgba(255, 255, 255, .12), transparent 48%);
+    linear-gradient(155deg, rgba(255, 255, 255, .32), transparent 19%),
+    linear-gradient(0deg, rgba(255, 255, 255, .09), transparent 18%);
   pointer-events: none;
 }
 .site-header .nav-links .nav-indicator::after,
@@ -281,17 +283,16 @@
  * The JS indicator follows the outer group, not the anchor's narrower box. */
 .site-header .nav-group:has(.nav-pill.active) .nav-submenu-trigger {
   color: #173240;
-  /* Match the active link's color easing during light/dark theme changes. */
-  transition: color .32s cubic-bezier(.16,1,.3,1);
+
 }
 /* The pre-JS fallback must also cover BOTH controls, not just the link. */
 .site-header .nav-links:not(.nav-ready) .nav-pill.active {
-  background: rgba(255, 255, 255, .52);
+  background: var(--crystal-regular);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
 }
 .site-header .nav-links:not(.nav-ready) .nav-group:has(.nav-pill.active) {
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, .52);
+  background: var(--crystal-regular);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
 }
 .site-header .nav-links:not(.nav-ready) .nav-group .nav-pill.active {
@@ -303,22 +304,14 @@
 :root[data-theme="dark"] .licat-button.liquid-demo[aria-pressed="true"],
 :root[data-theme="dark"] .ds-sidebar a[data-ds-section][aria-current="location"] {
   border-color: rgba(227, 244, 255, .39);
-  background:
-    linear-gradient(153deg,
-      rgba(213, 237, 249, .26) 0%,
-      rgba(133, 180, 205, .13) 48%,
-      rgba(129, 174, 193, .08) 78%,
-      rgba(195, 231, 245, .13) 100%);
-  box-shadow:
-    0 5px 15px rgba(0, 0, 0, .22),
-    inset 0 1px 0 rgba(247, 254, 255, .40),
-    inset 0 -1px 0 rgba(0, 0, 0, .28);
+  background:var(--crystal-selection);
+  box-shadow:var(--crystal-selected-shadow);
 }
 :root[data-theme="dark"] .site-header .nav-links .nav-indicator::before,
 :root[data-theme="dark"] .licat-tab-indicator::before,
 :root[data-theme="dark"] .licat-button.liquid-demo[aria-pressed="true"]::before,
 :root[data-theme="dark"] .ds-sidebar a[data-ds-section][aria-current="location"]::before {
-  background: linear-gradient(150deg, rgba(237, 250, 255, .21), transparent 58%);
+  background: linear-gradient(150deg, rgba(237, 250, 255, .24), transparent 22%);
 }
 :root[data-theme="dark"] .site-header .nav-pill.active,
 :root[data-theme="dark"] .licat-tab-list button[aria-selected="true"],

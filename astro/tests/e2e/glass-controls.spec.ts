@@ -37,7 +37,7 @@ test('glass controls retain native semantics with custom visual states',async({p
    const state=await forms.evaluate(el=>{
     const lens=el.querySelector('.licat-choice-glass')!,input=el.querySelector('.licat-field-shell input')!,range=el.querySelector('.licat-range')!;
     return {lens:getComputedStyle(lens).boxShadow,input:getComputedStyle(input).boxShadow,inputBackground:getComputedStyle(input).backgroundColor,range:getComputedStyle(range).appearance,overflow:document.documentElement.scrollWidth>innerWidth+1};
-   });expect(state.lens).toContain('inset');expect(state.input).toContain('inset');expect(state.inputBackground).toBe(theme==='dark'?'rgba(13, 26, 36, 0.48)':'rgba(246, 250, 253, 0.44)');expect(state.range).toBe('none');expect(state.overflow).toBe(false);
+   });expect(state.lens).toContain('inset');expect(state.input).toContain('inset');expect(state.inputBackground).toBe(theme==='dark'?'rgba(13, 26, 36, 0.14)':'rgba(246, 250, 253, 0.12)');expect(state.range).toBe('none');expect(state.overflow).toBe(false);
    if(route==='/design-system/') await forms.screenshot({path:testInfo.outputPath('forms-'+theme+'.png'),animations:'disabled'});
   }
  }

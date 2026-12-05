@@ -16,7 +16,7 @@ test('shared optical roles stay consistent in both languages and themes',async({
    });
    for(const row of data.rows)expect(row.border,row.class).toBe(data.rim);
    for(const button of data.buttons){expect(button.layers).toBe(3);expect(button.blur).toContain('blur(');}
-   expect(data.carrier).toBe(3);expect(data.notice).toBe(3);expect(data.label).toBe('rgba(0, 0, 0, 0)');expect(data.selected).toEqual(data.tab);expect(data.dialogBlur).toContain('blur(10px)');expect(data.overflow).toBe(false);
+   expect(data.carrier).toBe(3);expect(data.notice).toBe(3);expect(data.label).toBe('rgba(0, 0, 0, 0)');expect(data.selected).toEqual(data.tab);expect(data.dialogBlur).toContain('blur(7px)');expect(data.overflow).toBe(false);
   }
   const motion=page.locator('.ui-motion-scene').first();await motion.locator('[data-motion-replay]').click();await expect.poll(async()=>Number(await motion.locator('[data-motion-range]').inputValue())).toBe(100);
   await motion.locator('[data-motion-reverse]').click();await expect.poll(async()=>Number(await motion.locator('[data-motion-range]').inputValue())).toBe(0);
