@@ -154,6 +154,7 @@ test.describe('Resources compact bookmark directory', () => {
     await expect(page.locator('#rd-results .rd-card:visible')).toHaveCount(1);
 
     const downloadPromise = page.waitForEvent('download');
+    await page.locator('.rd-data-menu summary').click();
     await page.locator('#rd-export').click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe('licat-resources-favorites.json');

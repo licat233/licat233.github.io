@@ -684,7 +684,7 @@
       .rd-sidebar-content > .rd-side-actions { display:none; }
       .rd-quick-list { padding-bottom:.15rem; }
       .rd-workspace { display:block; }
-      .rd-sidebar.licat-card {position:static;margin-bottom:.7rem;} .rd-sidebar-content {display:flex;align-items:center;gap:.3rem;max-height:none;overflow-x:auto;padding:.45rem;}
+      .rd-sidebar.licat-card {position:relative;top:auto;margin-bottom:.7rem;} .rd-sidebar-content {display:flex;align-items:center;gap:.3rem;max-height:none;overflow-x:auto;padding:.45rem;}
       .rd-sidebar-content > .rd-side-label,.rd-sidebar-content > .rd-side-divider { display:none; }
       .rd-sidebar-content > .rd-side-actions { display:flex; flex:0 0 auto; gap:.25rem; margin-left:.15rem; }
       .rd-side-action { width:auto; min-height:2rem; flex:0 0 auto; gap:.3rem; padding:.35rem .5rem; font-size:.6rem; white-space:nowrap; }

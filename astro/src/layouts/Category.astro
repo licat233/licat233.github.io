@@ -29,7 +29,7 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
        {projects.map((project,i)=><Card as="a" class="site-section-card" material="regular" href={en?project.en_url:project.zh_url}>
          
          <span class="site-section-card__index">{String(i+1).padStart(2,'0')}</span><h2>{project.name}</h2><p>{en?project.en_description:project.zh_description}</p>
-         <span class="site-section-card__go">{t.projects.explore} ↗</span>
+         <span class="site-section-card__arrow" aria-hidden="true">↗</span>
        </Card>)}
        {skills.map((skill,i)=><Card as="article" class="site-section-card" material="regular">
          
@@ -40,3 +40,4 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
    </div>
  </main>
 </BaseLayout>
+<style>.site-section-card__arrow{align-self:flex-end;margin-top:auto;color:var(--ui-accent);font-size:18px}</style>

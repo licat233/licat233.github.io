@@ -126,16 +126,18 @@ const commonText = ['prompt-template','instructions-counter','skill-checker','sl
     </>}
   </div>}
   {calc && <p>{slug === 'profit-calculator'?t.marginHint:slug === 'marketing-calculator'?t.marketingHint:t.cbmHint}</p>}
-  <div class="tools-actions">
+  <div class="tools-actions tools-input-actions">
     {!fileTool && <Button variant="ghost" type="button" data-extra-action="example">{t.example}</Button>}
-    {!liveTool&&<Button variant="primary" type="button" data-extra-action="run">{t.run}</Button>}
     <Button variant="ghost" type="button" data-extra-action="clear">{t.clear}</Button>
-    {!['prompt-template','skill-checker','regex-tester','qr-generator'].includes(slug)&&<><Button variant="ghost" type="button" data-extra-action="save-settings">{en?'Save settings':'保存参数'}</Button><Button variant="ghost" type="button" data-extra-action="load-settings">{en?'Restore settings':'恢复参数'}</Button></>}
+  </div>
+  <div class="tools-actions tools-process-actions">
+    {!liveTool&&<Button variant="primary" type="button" data-extra-action="run">{t.run}</Button>}
+    {!['prompt-template','skill-checker','regex-tester','qr-generator'].includes(slug)&&<div class="tools-settings-actions" role="group" aria-label={en?'Settings':'参数'}><Button variant="ghost" type="button" data-extra-action="save-settings">{en?'Save settings':'保存参数'}</Button><Button variant="ghost" type="button" data-extra-action="load-settings">{en?'Restore settings':'恢复参数'}</Button></div>}
   </div>
   {fileTool&&<div class="tools-result" data-extra-downloads></div>}
   {!fileTool && <>
     <Field label={t.output}><textarea readonly data-extra="output" spellcheck="false"></textarea></Field>
-    <div class="tools-actions">
+    <div class="tools-actions tools-output-actions">
       {slug !== 'qr-generator' && <Button variant="ghost" type="button" data-extra-action="copy">{t.copy}</Button>}
       <Button variant="ghost" type="button" data-extra-action="download">{t.download}</Button>
     </div>

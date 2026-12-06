@@ -61,11 +61,11 @@
 .brt-focus .blog-page .blog-article, .blog-page.brt-focus .blog-article { margin-inline: auto; }
 .brt-focus .blog-toc-desktop, .brt-focus .blog-toc-mobile, .brt-focus .blog-page .site-header { display: none !important; }
 .brt-focus .blog-page .blog-main { padding-top: 3rem; }
-.brt-inline { font: 500 .75rem/1.4 system-ui, sans-serif; padding: .25rem .5rem; border-color: var(--line); }
+.brt-inline {font-size:.75rem;}
 .brt-code-controls { display: flex; justify-content: flex-end; gap: .35rem; margin: 1.25rem 0 .3rem; }
 .blog-page .blog-prose .brt-code-controls + pre { margin-top: 0; }
 .blog-page .blog-prose pre.brt-wrap, .blog-page .blog-prose pre.brt-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
-.brt-heading-anchor { margin-left: .35em; color: var(--muted); border: 0; vertical-align: middle; }
+.brt-heading-anchor { margin-left:.35em;color:var(--muted);border:0;vertical-align:middle;min-width:24px;min-height:24px;padding:0;}
 .brt-link-preview { margin-left: .2em; border: 0; padding: .15em .25em; color: var(--blue); }
 .brt-zoom { cursor: zoom-in; }
 .brt-dialog {

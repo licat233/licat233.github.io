@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { readdir, access } from 'node:fs/promises';
 import path from 'node:path';
-const discoveredSkillCountPromise=(async ()=>{
+const discoveredSkillNamesPromise=(async ()=>{
   const entries=await readdir(path.resolve(process.cwd(),'../skills'),{withFileTypes:true});
   const slugs=entries.filter(e=>e.isDirectory()&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(e.name)).map(e=>e.name);
   const real=await Promise.all(slugs.map(async slug=>{
     try{await access(path.resolve(process.cwd(),'../skills',slug,'SKILL.md'));return true}
     catch{return false}
   }));
-  return real.filter(Boolean).length;
+  return slugs.filter((_,i)=>real[i]).sort();
 })();
-
+const discoveredSkillCountPromise=discoveredSkillNamesPromise.then(names=>names.length);
 
 const expectedFeaturedProjects=[
   'Enterprise AI Foundation','Enterprise AI Office','OpenCore · Haswell H81','ToolScout',
@@ -155,7 +155,7 @@ test('AI subnavigation supports Escape, keyboard and mobile click without clippi
  await expect(trigger).toHaveAttribute('aria-expanded','true');
  const menu=page.locator('.site-header .ai-subnav');
  await expect(menu).toBeVisible();
- await expect.poll(()=>navLinks.evaluate(el=>getComputedStyle(el).overflow)).toBe('visible');
+ await expect(menu).toHaveAttribute('popover','manual');
  const position=await menu.evaluate(el=>{
   const menu=el.getBoundingClientRect();
   const header=document.querySelector('.site-header')!.getBoundingClientRect();
@@ -459,8 +459,7 @@ test('homepage project and Skill previews share one bilingual data structure',as
    await expect(cards).toHaveCount(featuredProjectCount);
    await expect(cards.locator('h3')).toHaveText(expectedFeaturedProjects);
    await expect(page.locator('#skills .skill-card')).toHaveCount(await discoveredSkillCountPromise);
-   await expect(page.locator('#skills .skill-card h3'))
-     .toHaveText(['design-liquid-glass-ui','reversible-scroll-motion']);
+   expect((await page.locator('#skills .skill-card h3').allTextContents()).map(x=>x.trim()).sort()).toEqual(await discoveredSkillNamesPromise);
    await expect(cards.first().locator('.project-icon svg')).toBeAttached();
    await expect(page.locator('#projects a.project[href="'+(url==='/en/'?'/en/eao/':'/eao/')+'"] .project-icon svg')).toBeAttached();
  }
@@ -527,7 +526,7 @@ test('Projects and Skills directories use original three-layer Liquid Glass', as
  for(const route of ['/projects/','/en/projects/','/skills/','/en/skills/']){
    await page.goto(route);
    const cards=page.locator('.site-section-grid > .site-section-card');
-   const count=route.includes('projects')?featuredProjectCount:2;
+   const count=route.includes('projects')?featuredProjectCount:await discoveredSkillCountPromise;
    await expect(cards).toHaveCount(count);
    for(const mode of ['light','dark']){
      await page.evaluate(mode=>document.documentElement.setAttribute('data-theme',mode),mode);
@@ -634,13 +633,10 @@ test('bilingual Astro home does not hit unauthenticated GitHub REST or log malfo
   });
   for(const route of ['/','/en/']){
     await page.goto(route,{waitUntil:'load'});
-    await expect(page.locator('.site-header .github-mark path')).toHaveCount(1);
-    const result=await page.locator('.site-header .github-mark path').evaluate(el=>{
-      const path=el as SVGPathElement;
-      return {len:path.getTotalLength(),d:path.getAttribute('d')||''};
-    });
-    expect(result.len,'GitHub mark rendered as broken path').toBeGreaterThan(45);
-    expect(result.d).toContain('M12 .297');
+    await expect(page.locator('.site-header .github-mark')).toHaveCount(0);
+    await expect(page.locator('.site-footer a[href="https://github.com/licat233"]')).toBeVisible();
+    const lengths=await page.locator('.site-header svg.nav-icon path').evaluateAll(paths=>paths.map(el=>(el as SVGPathElement).getTotalLength()));
+    expect(lengths).toHaveLength(6);expect(lengths.every(len=>len>0)).toBe(true);
     await expect(page.locator('#skills .skill-card')).toHaveCount(await discoveredSkillCountPromise);
     await expect(page.locator('script[src*="portfolio-skills.js"]')).toHaveCount(0);
     await page.waitForTimeout(350);
@@ -689,19 +685,27 @@ test('visible breadcrumbs match their BreadcrumbList JSON-LD on public content r
   }
 });
 
-test('personal space icon opens the localized page directly and generic bookmarks remain available',async ({page})=>{
+test('personal space opens locally and bookmarks from the dock or detail action remain available',async ({page},info)=>{
  for(const prefix of ['','/en']){
-   await page.goto(prefix+'/projects/');
+   // Compact screens may intentionally hide the dock to protect content.
+   const compact=info.project.name.includes('mobile');
+   const path=compact?'/skills/design-button-ui/':'/projects/';
+   await page.goto(prefix+path);
    const link=page.locator('.site-header a.personal-trigger');
    await expect(link).toHaveAttribute('href',prefix+'/me/');
    await expect(page.locator('.personal-dialog')).toHaveCount(0);
-   await expect(page.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
-   const save=page.locator('[data-utility-save]');
+   const dock=page.locator('[data-site-utilities]'),toggle=dock.locator('[data-utility-toggle]');
+   if(!compact){
+     await page.evaluate(async()=>{for(let y=Math.ceil(innerHeight*.8);y<document.documentElement.scrollHeight-innerHeight;y+=80){scrollTo({top:y,behavior:'instant'});await new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())));if(!document.querySelector<HTMLElement>('[data-site-utilities]')!.hidden)break;}});
+     await expect(dock).toBeVisible();
+     if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
+   }
+   const save=compact?page.locator('[data-bookmark-url]').first():dock.locator('[data-utility-save]');
    await expect(save).toBeVisible();
    await save.click();
    await expect(save).toHaveAttribute('aria-pressed','true');
    await link.click();
    await expect(page).toHaveURL(prefix+'/me/');
-   await expect(page.locator('[data-list="saved"] a[href$="'+prefix+'/projects/"]')).toBeVisible();
+   await expect(page.locator('[data-list="saved"] a[href$="'+prefix+path+'"]')).toBeVisible();
  }
 });

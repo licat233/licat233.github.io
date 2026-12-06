@@ -1,4 +1,5 @@
 ---
+import Button from './ui/Button.astro';
 import FloatingDock from './ui/FloatingDock.astro';
 import type { Lang } from '../lib/site';
 interface Props { lang:Lang; article?:boolean }
@@ -40,9 +41,9 @@ const rows=[
 ];
 ---
 <FloatingDock defaultOpen id="floating-page-tools" label={t.title} openLabel={t.open} closeLabel={t.close} class="site-utilities" data-site-utilities data-labels={JSON.stringify(t)} hidden>
-  {rows.map(row=><button class="floating-tool-action" type="button" data-utility={row.key} data-utility-save={row.key==='save'?true:undefined} data-utility-background={row.key==='background'?true:undefined} data-utility-top={row.key==='top'?true:undefined} hidden={row.hidden} aria-label={row.label} aria-pressed={row.pressed?'false':undefined}>
+  {rows.map(row=><Button variant="ghost" iconOnly class="floating-tool-action" type="button" data-utility={row.key} data-utility-save={row.key==='save'?true:undefined} data-utility-background={row.key==='background'?true:undefined} data-utility-top={row.key==='top'?true:undefined} hidden={row.hidden} aria-label={row.label} aria-pressed={row.pressed?'false':undefined}>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[row.key]}/></svg>
-      </button>)}
+      </Button>)}
 </FloatingDock>
 <script>
   import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
@@ -51,6 +52,7 @@ const rows=[
   import {copyAIInstruction} from '../scripts/copy-ai-instruction';
   const root=document.querySelector<HTMLElement>('[data-site-utilities]');
   if(root){
+    const en=document.documentElement.lang.startsWith('en');
     const t=JSON.parse(root.dataset.labels!) as Record<string,string>;
     const action=(key:string)=>root.querySelector<HTMLButtonElement>('[data-utility="'+key+'"]')!;
     const pageUrl=()=>document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href||location.href;
@@ -87,12 +89,12 @@ const rows=[
     action('print').addEventListener('click',()=>window.print());
     const background=action('background');
     function readBackground(){try{return localStorage.getItem('licat-background')!=='off'}catch{return true}}
-    function updateBackground(){background.setAttribute('aria-pressed',String(readBackground()))}
+    function updateBackground(){const on=readBackground();background.setAttribute('aria-pressed',String(on));background.dataset.tooltip=on?(en?'Pause animated background':'暂停动态背景'):(en?'Resume animated background':'恢复动态背景')}
     updateBackground();
     background.addEventListener('click',()=>{
       const enabled=background.getAttribute('aria-pressed')!=='true';
       try{localStorage.setItem('licat-background',enabled?'on':'off')}catch{}
-      background.setAttribute('aria-pressed',String(enabled));
+      updateBackground();
       window.dispatchEvent(new CustomEvent('licat:background-change',{detail:enabled}));
     });
     window.addEventListener('storage',updateBackground);
@@ -114,7 +116,7 @@ const rows=[
         if(!settings)return;reading.classList.add('brt-from-utility');if(settings.getAttribute('aria-expanded')!=='true')settings.click();
         reading.querySelector<HTMLButtonElement>('[data-brt="close"]')?.focus();
       });
-      const updateFocus=()=>action('focus').setAttribute('aria-pressed',String(document.documentElement.classList.contains('brt-focus')));
+      const updateFocus=()=>{const on=document.documentElement.classList.contains('brt-focus');action('focus').setAttribute('aria-pressed',String(on));action('focus').dataset.tooltip=on?(en?'Exit focus mode':'退出专注阅读'):t.focus;};
       action('focus').addEventListener('click',()=>{if(focus){focus.checked=!focus.checked;focus.dispatchEvent(new Event('input',{bubbles:true}));updateFocus()}});
       window.addEventListener(READING_CHANGE_EVENT,updateFocus);
       new MutationObserver(updateFocus).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
@@ -174,8 +176,6 @@ const rows=[
       }
       if(!visible){
         if(root.contains(focused))(focused as HTMLElement).blur();
-        const tooltip=root.querySelector<HTMLElement>('.floating-dock-tooltip');
-        if(tooltip)tooltip.hidden=true;
       }
       if(root.hidden!==!visible)root.hidden=!visible;
       if(root.dataset.open!==String(desiredOpen))root.dispatchEvent(new CustomEvent('licat:dock-set',{detail:desiredOpen}));

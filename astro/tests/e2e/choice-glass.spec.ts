@@ -26,7 +26,7 @@ test('switch reverses track and thumb lightness with theme and state',async({pag
   await page.goto(route,{waitUntil:'domcontentloaded'});
   for(const theme of ['light','dark']){
    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-   for(const scope of ['#forms','[data-site-utilities]']){
+   for(const scope of ['#forms']){
     const sw=page.locator(scope+' .licat-switch').first(),track=sw.locator('+ .licat-choice-glass'),thumb=track.locator('.licat-choice-mark');
     for(const checked of [false,true]){
      await sw.setChecked(checked);

@@ -30,7 +30,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
     <Card as="section" class="personal-section" material="ultra-thin"><h2>{t.saved}</h2><ul data-list="saved"></ul></Card>
     <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></Card>
     <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.recent}</h2><Button variant="destructive" type="button" data-clear-visits>{t.clear}</Button></div><ul data-list="recent"></ul></Card>
-    <Button variant="quiet" class="personal-export" type="button" data-export-personal>{t.export}</Button>
+    <div class="personal-data-actions"><Button variant="text" class="personal-export" type="button" data-export-personal>{t.export}</Button></div>
   </main>
 </BaseLayout>
 <script>
@@ -53,7 +53,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
         link.href = url.href; link.textContent = entry.title; li.append(link);
         if (remove) {
           const button = document.createElement('button');
-          button.type = 'button'; button.className = 'licat-button licat-button--ghost licat-button--small'; button.textContent = t.remove;
+          button.type = 'button'; button.className = 'licat-button licat-button--ghost licat-button--small licat-button--icon'; button.setAttribute('aria-label',t.remove+' · '+entry.title);button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" width="16" height="16"><path d="m6 6 12 12M18 6 6 18"/></svg>';
           button.addEventListener('click', () => { remove(entry, index); render(); toast.success(document.documentElement.lang.startsWith('en')?'Bookmark removed':'已取消收藏'); });
           li.append(button);
         }
@@ -87,13 +87,13 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
   .personal-section{margin-bottom:12px}
   .personal-section h2{font-size:20px;margin:0 0 12px}
   .personal-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .personal-heading a,.personal-heading button,.personal-export{font:inherit;font-size:13px;color:inherit}
-  .personal-export{margin-top:24px}
+  .personal-heading a{font:inherit;font-size:13px;color:inherit}
+  .personal-data-actions{display:flex;justify-content:flex-end;margin-top:16px;border-top:1px solid var(--ui-control-line);padding-top:8px}
 </style>
 <style is:global>
   .personal-main ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
   .personal-main li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,currentColor 5%,transparent);font-size:14px}
   .personal-main li a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
   .personal-main li a:hover{text-decoration:underline}
-  .personal-main li button{flex:none;font:inherit;font-size:12px;background:none;border:0;color:inherit;opacity:.7;cursor:pointer}
+  .personal-main li button{flex:none}
 </style>

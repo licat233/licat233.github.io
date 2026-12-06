@@ -179,7 +179,7 @@ if (Astro.currentLocale !== lang) {
   <script is:inline>(()=>{try{const t=localStorage.getItem('licat-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(_){document.documentElement.dataset.theme='light'}})();</script>
   {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-video-frame-20261205-mobile.webp" media="(max-width: 760px)" fetchpriority="high" />}
   {active === 'home' && <link rel="preload" as="image" href="/assets/licat-hero-video-frame-20261205.webp" media="(min-width: 761px)" fetchpriority="high" />}
-  {styles.map(href => <link rel="stylesheet" href={/^\/assets\/bundle-(?:home|prompts|content|blog|resources)\.css(?:\?|$)/.test(href) ? href + (href.includes('?') ? '&' : '?') + 'nav=compact-controls1&ui=20261206-action-controls' : href.startsWith('/assets/project-page.css') ? href + (href.includes('?') ? '&' : '?') + 'ui=20261205' : href} />)}
+  {styles.map(href => <link rel="stylesheet" href={/^\/assets\/bundle-(?:home|prompts|content|blog|resources)\.css(?:\?|$)/.test(href) ? href + (href.includes('?') ? '&' : '?') + 'nav=compact-controls1&ui=20261207-action-controls' : href.startsWith('/assets/project-page.css') ? href + (href.includes('?') ? '&' : '?') + 'ui=20261205' : href} />)}
   {deferredStyles.map(href => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
   {deferredStyles.map(href => <noscript><link rel="stylesheet" href={href} /></noscript>)}
   {homeSchema && <script type="application/ld+json" set:html={homeSchema}></script>}
@@ -369,7 +369,7 @@ if (Astro.currentLocale !== lang) {
   </script>}
   {!projectNavigation && <SiteUtilities {lang} article={active === 'blog' && !isSectionIndex} />}
   {includeLensFilter && <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><filter id="portfolioLensFilter" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="12" result="edgeFade"/><feDisplacementMap in="SourceGraphic" in2="edgeFade" scale="12" xChannelSelector="A" yChannelSelector="A"/></filter></svg>}
-  {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261206-action-controls"></script>}
+  {includeSiteNavScript && <script is:inline defer src="/assets/site-nav.js?v=20261207-action-controls"></script>}
 
   <Toast {lang} />
 <script>import "../scripts/tooltip";</script>

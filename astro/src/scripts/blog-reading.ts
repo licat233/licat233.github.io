@@ -174,7 +174,7 @@ export function initBlogReadingTools() {
   function button(label: string, callback: () => void) {
     const element = document.createElement('button');
     element.type = 'button';
-    element.className = 'brt-inline';
+    element.className = 'brt-inline licat-button licat-button--ghost licat-button--small';
     element.textContent = label;
     element.addEventListener('click', callback);
     return element;
@@ -196,8 +196,10 @@ export function initBlogReadingTools() {
       const active = pre.classList.toggle('brt-wrap');
       wrap.setAttribute('aria-pressed', String(active));
       wrap.textContent = active ? t.unwrap : t.wrap;
+      wrap.dataset.tooltip=active?t.unwrap:t.wrap;
     });
     wrap.setAttribute('aria-pressed', 'false');
+    wrap.setAttribute('aria-label',t.wrap);
     controls.append(wrap, copy);
     pre.before(controls);
   });

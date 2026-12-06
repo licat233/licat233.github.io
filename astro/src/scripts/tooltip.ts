@@ -1,5 +1,5 @@
 // One delegated tooltip for existing and dynamically inserted controls.
-const selector = 'button[aria-label], a.licat-button--icon[aria-label], .brt-zoom[aria-label], [data-tooltip]';
+const selector = 'button[aria-label], a[aria-label], [role=button][aria-label], .brt-zoom[aria-label], [data-tooltip]';
 const tip = document.createElement('div');
 tip.className = 'licat-tooltip';
 tip.id = 'licat-action-tooltip';
@@ -10,10 +10,11 @@ document.body.append(tip);
 let active: HTMLElement | null = null;
 let timer = 0;
 let closing = 0;
+const observer = new MutationObserver(()=>{if(active&&(!active.isConnected||!active.getClientRects().length||active.closest('[inert]')||active.matches('[aria-expanded=true]')))hide();else if(active&&!tip.hidden){const next=label(active);if(tip.textContent!==next){tip.textContent=next;position();}}});
 const target = (node: EventTarget | null) => node instanceof Element ? node.closest<HTMLElement>(selector) : null;
 const label = (el: HTMLElement) => el.dataset.tooltip || el.getAttribute('aria-label') || '';
 function hide() {
-  clearTimeout(timer); clearTimeout(closing);
+  clearTimeout(timer); clearTimeout(closing); observer.disconnect();
   if (active) {
     const ids = (active.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== tip.id);
     if (ids.length) active.setAttribute('aria-describedby', ids.join(' '));
@@ -38,12 +39,13 @@ function position() {
   tip.style.top = clamp(top, h - b.height) + 'px';
 }
 function show(el: HTMLElement, delay: number) {
-  if (!label(el) || el.closest('[inert]') || el.matches(':disabled,[aria-disabled=true]')) return;
+  if (!label(el) || el.closest('[inert]') || el.matches(':disabled,[aria-disabled=true],[aria-expanded=true]')) return;
   el.removeAttribute('title');
   if (active === el && (!tip.hidden || delay > 0)) {clearTimeout(closing); return;}
   hide(); active = el;
+  observer.observe(el,{attributes:true,attributeFilter:['aria-label','aria-expanded','data-tooltip','hidden','disabled','aria-pressed']});
   timer = window.setTimeout(() => {
-    if (active !== el || !el.isConnected || !el.getClientRects().length) {hide();return;}
+    if (active !== el || !el.isConnected || !el.getClientRects().length || el.closest('[inert]') || el.matches('[aria-expanded=true]')) {hide();return;}
     tip.textContent = label(el);
     (el.closest('dialog[open]') || document.body).append(tip);
     tip.hidden = false;
@@ -70,5 +72,6 @@ document.addEventListener('focusin', e => {const el = target(e.target); if (el?.
 document.addEventListener('focusout', e => {if (target(e.target) === active) hide();});
 document.addEventListener('keydown', e => {if (e.key === 'Escape' && active) hide();}, true);
 document.addEventListener('click', () => hide(), true);
+
 window.addEventListener('resize', hide);
 document.addEventListener('scroll', () => {if (active && (active.matches(':hover,:focus-visible') || tip.matches(':hover'))) position(); else hide();}, {capture:true, passive:true});
