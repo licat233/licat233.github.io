@@ -26,13 +26,13 @@
 .site-section-page .personal-section {padding:18px;margin-bottom:12px;}
 .site-section-page .updates-list {padding:0 6px;margin:0;}
 .site-section-page .updates-list li:last-child {border-bottom:0;}
-.site-section-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button:not(.licat-button),select:not(.licat-field select),textarea:not(.licat-field textarea),input:not(.licat-field input):not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),.learning-links a:not(.licat-button),.skill-actions-row a:not(.licat-button)) {
+.site-section-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button:not(.licat-button):not([role=tab]),select:not(.licat-field select),textarea:not(.licat-field textarea),input:not(.licat-field input):not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),.learning-links a:not(.licat-button),.skill-actions-row a:not(.licat-button)) {
   border:1px solid var(--glass-line);background:var(--glass-control);color:var(--text);
   box-shadow:var(--glass-control-shadow);
 }
-.site-section-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button:not(.licat-button):not(:disabled),.learning-links a:not(.licat-button),.skill-actions-row a:not(.licat-button)):hover {border-color:var(--blue);color:var(--blue);}
-.site-section-page :is(.tools-main,.skill-detail) :is(button:not(.licat-button)[aria-pressed=true],button:not(.licat-button)[aria-selected=true]) {border-color:var(--blue);color:var(--blue);}
-.site-section-page .tools-main button:not(.licat-button):disabled {opacity:.5;cursor:default;}
+.site-section-page :is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail) :is(button:not(.licat-button):not([role=tab]):not(:disabled),.learning-links a:not(.licat-button),.skill-actions-row a:not(.licat-button)):hover {border-color:var(--blue);color:var(--blue);}
+.site-section-page :is(.tools-main,.skill-detail) :is(button:not(.licat-button):not([role=tab])[aria-pressed=true],button:not(.licat-button):not([role=tab])[aria-selected=true]) {border-color:var(--blue);color:var(--blue);}
+.site-section-page .tools-main button:not(.licat-button):not([role=tab]):disabled {opacity:.5;cursor:default;}
 .site-section-page :is(.tools-main,.skill-detail) :is(input,textarea)::placeholder {color:var(--glass-ink-muted);}
 .site-section-page :is(.tools-lead,.tools-category,.tools-privacy,.personal-lead,.skill-note,.skill-kicker,.learning-main>p,.updates-main>p,.updates-list time,.updates-list small,.updates-list p,.learning-section small,.learning-section [data-learning-state]) {color:var(--glass-ink-muted);opacity:1;}
 .site-section-page .tools-card p {color:var(--glass-ink-muted);opacity:1;}

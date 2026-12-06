@@ -27,8 +27,8 @@
   color: var(--text); border: 1px solid transparent; background: transparent;
   border-radius: .65rem; font: inherit; cursor: pointer;
 }
-.brt button { min-height: 40px; padding: .4rem .65rem; }
-.brt-controls button { display: grid; place-items: center; width: 42px; min-height: 42px; padding: 0; }
+.brt button:not(.licat-button) { min-height: 40px; padding: .4rem .65rem; }
+.brt-controls button:not(.licat-button) { display: grid; place-items: center; width: 42px; min-height: 42px; padding: 0; }
 .brt button:not(.licat-button):hover, .brt-inline:hover { background: var(--bg-2); color: var(--blue); }
 .brt button:focus-visible, .brt-inline:focus-visible, .brt-zoom:focus-visible, .brt-table:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
@@ -122,17 +122,19 @@
 /* Header controls look like the other article actions, then become icon-only when floating. */
 .brt-control-label { display:none; }
 .blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls { padding:0; gap:.35rem; background:none; border:0; backdrop-filter:none; }
-.blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button { display:flex; align-items:center; justify-content:center; gap:.35rem; width:auto; min-height:38px; padding:.35rem .65rem; font-size:.8rem; }
+.blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button { display:flex; align-items:center; justify-content:center; gap:.35rem; width:auto; min-height:var(--button-size,36px); padding:0 12px; font-size:.875rem; }
 .blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button[hidden]{display:none!important}
 .blog-article-toolbar .brt:not(.brt-scrolled) .brt-control-label { display:inline; white-space:nowrap; }
 .blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls svg { width:17px; height:17px; }
+.brt-scrolled .brt-controls button {width:var(--button-size,36px);padding:0}
+@media(pointer:coarse),(max-width:640px){.brt-scrolled .brt-controls button{width:44px;min-height:44px}}
 .brt-scrolled .brt-controls { box-shadow:0 4px 18px #0002; }
 @media(max-width:600px){
-  .blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button { min-height:36px; padding:.3rem .5rem; font-size:.76rem; }
+  .blog-article-toolbar .brt:not(.brt-scrolled) .brt-controls button { min-height:44px; padding:0 12px; }
   .blog-article-toolbar .brt:not(.brt-scrolled) .brt-panel{bottom:calc(4.5rem + env(safe-area-inset-bottom));}
 }
 
-.brt-dialog.licat-dialog{width:min(1100px,calc(100% - 32px))}.brt-dialog .licat-dialog-content{padding:12px}.brt-dialog .licat-dialog-content .licat-button{min-width:40px}
+.brt-dialog.licat-dialog{width:min(1100px,calc(100% - 32px))}.brt-dialog .licat-dialog-content{padding:12px}
 .brt .licat-button{font-size:inherit}.brt .licat-button-content{gap:.35rem}
 
 .brt-panel.licat-card{position:absolute;overflow:hidden;padding:0}
@@ -144,7 +146,7 @@
 .has-site-dock:not(.brt-focus) .brt-scrolled .brt-controls{display:none}
 .brt-controls [data-brt="exit-focus"]{display:none!important}
 .brt-focus .brt-controls > :not([data-brt="exit-focus"]){display:none!important}
-.brt-focus .brt-controls [data-brt="exit-focus"]{display:flex!important}
+.brt-focus .brt-controls [data-brt="exit-focus"]{display:flex!important;width:auto;padding:0 12px}.brt-focus .brt-controls [data-brt="exit-focus"] .brt-control-label{display:inline;white-space:nowrap}
 .brt-from-utility .brt-panel.licat-card{
   position:fixed;top:50%;bottom:auto;transform:translateY(-50%);right:calc(var(--dock-right) + 58px);left:auto;width:min(19rem,calc(100vw - 96px));z-index:93;
 }

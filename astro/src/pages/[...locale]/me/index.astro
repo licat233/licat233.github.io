@@ -29,7 +29,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
     <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></Card>
     <Card as="section" class="personal-section" material="ultra-thin"><h2>{t.saved}</h2><ul data-list="saved"></ul></Card>
     <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.resources}</h2><a href={localizedPath(lang,'resources')}>{t.explore} ↗</a></div><ul data-list="resources"></ul></Card>
-    <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.recent}</h2><Button variant="quiet" type="button" data-clear-visits>{t.clear}</Button></div><ul data-list="recent"></ul></Card>
+    <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.recent}</h2><Button variant="destructive" type="button" data-clear-visits>{t.clear}</Button></div><ul data-list="recent"></ul></Card>
     <Button variant="quiet" class="personal-export" type="button" data-export-personal>{t.export}</Button>
   </main>
 </BaseLayout>
@@ -53,7 +53,7 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
         link.href = url.href; link.textContent = entry.title; li.append(link);
         if (remove) {
           const button = document.createElement('button');
-          button.type = 'button'; button.textContent = t.remove;
+          button.type = 'button'; button.className = 'licat-button licat-button--ghost licat-button--small'; button.textContent = t.remove;
           button.addEventListener('click', () => { remove(entry, index); render(); toast.success(document.documentElement.lang.startsWith('en')?'Bookmark removed':'已取消收藏'); });
           li.append(button);
         }

@@ -90,19 +90,19 @@ const cataloguePayload=JSON.stringify({items,translatedEnglish:translatedIds}).r
   </section>
   <section class="detail-view" id="detail-view" hidden={!selected} aria-labelledby="detail-title">
     <div class="shell detail-shell">
-      <Button variant="quiet" class="back-link" id="back-link" type="button">{t.back}</Button>
+      <Button variant="text" class="back-link" id="back-link" type="button">{t.back}</Button>
       <div class="detail-header">
         <div class="detail-topline"><span class="detail-type" id="detail-type">AI PROMPT</span><span class="detail-index" id="detail-index"></span></div>
         {selected ? <h1 id="detail-title">{selectedMeta?.title}</h1> : <h2 id="detail-title">{selectedMeta?.title}</h2>}
         <p class="detail-summary" id="detail-summary">{selectedMeta?.summary}</p>
         <div class="detail-tags" id="detail-tags"></div>
         <div class="detail-actions">
-          <Button variant="primary" id="copy-btn" class="action-primary" type="button">{t.copy} <span aria-hidden="true">↗</span></Button>
+          <Button variant="primary" id="copy-btn" type="button">{t.copy} <span aria-hidden="true">↗</span></Button>
           {selected && selectedMeta && <CopyForAI {lang} kind="prompt" title={selectedMeta.title} url={localizedPath(lang,'prompts',selected.slug)} source={(en?'/en':'')+'/prompts/content/'+selected.id+'.md'}/>}
-          {selected && selectedMeta && <BookmarkAction {lang} url={localizedPath(lang,'prompts',selected.slug)} title={selectedMeta.title}/>}
-          <Button variant="quiet" id="share-btn" class="action-secondary" type="button">{t.share} <span aria-hidden="true">↗</span></Button>
-          {selected && <a class="action-secondary" href={localizedPath(lang,'tools','prompt-template')+'?prompt='+encodeURIComponent(selected.id)}>{en?'Open workbench':'打开工作台'} ↗</a>}
-          {selected && <a class="action-text" href={(en?'/en':'')+'/prompts/content/'+selected.id+'.md'} download>{en?'Download Markdown':'下载 Markdown'}</a>}
+          {selected && selectedMeta && <BookmarkAction {lang} url={localizedPath(lang,'prompts',selected.slug)} title={selectedMeta.title} compact/>}
+          <Button variant="ghost" iconOnly id="share-btn" aria-label={t.share} type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg></Button>
+          {selected && <Button variant="text" href={localizedPath(lang,'tools','prompt-template')+'?prompt='+encodeURIComponent(selected.id)}>{en?'Open workbench':'打开工作台'} ↗</Button>}
+          {selected && <Button variant="ghost" iconOnly aria-label={en?'Download Markdown':'下载 Markdown'} href={(en?'/en':'')+'/prompts/content/'+selected.id+'.md'} download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></Button>}
           <a id="source-btn" class="action-text" target="_blank" rel="noopener noreferrer" href="https://github.com/licat233/licat233.github.io/tree/main/prompts/content">{t.source}</a>
         </div>
       </div>

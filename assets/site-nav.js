@@ -21,9 +21,9 @@
     const zh = root.lang.toLowerCase().startsWith("zh");
     const label = zh ? (dark ? "切换到昼间模式" : "切换到夜间模式")
       : (dark ? "Switch to light mode" : "Switch to dark mode");
-    toggle.setAttribute("aria-label", label);
+    toggle.setAttribute("aria-label", zh ? "夜间模式" : "Dark mode");
     toggle.setAttribute("aria-pressed", String(dark));
-    toggle.title = label;
+    toggle.dataset.tooltip = label;
   };
   const applyTheme = (theme, persist = false, animate = false) => {
     const update = () => {

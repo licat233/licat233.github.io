@@ -43,8 +43,8 @@ export function initBlogReadingTools() {
     const saved = isFavorite(url);
     const btn = action('favorite');
     btn.setAttribute('aria-pressed', String(saved));
-    btn.setAttribute('aria-label', saved ? t.saved : t.save);
-    btn.title = saved ? t.saved : t.save;
+    btn.setAttribute('aria-label', t.save);
+    btn.dataset.tooltip = saved ? t.saved : t.save;
   }
   function applyPreferences() {
     const p = prefs();
@@ -208,7 +208,7 @@ export function initBlogReadingTools() {
       copyText(target.href);
     });
     anchor.classList.add('brt-heading-anchor');
-    anchor.title = t.anchor;
+    anchor.dataset.tooltip = t.anchor;
     anchor.setAttribute('aria-label', t.anchor);
     heading.append(anchor);
   });

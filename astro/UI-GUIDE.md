@@ -108,6 +108,8 @@ Use the --color-* roles in portfolio-liquid-glass.css as the single source for p
 
 复用 src/components/ui/、src/styles/ui.css、现有主题变量和图标库，优先完善 Button、IconButton 能力及 Tooltip，不强制新增组件文件。业务页面只管理内容、功能和布局，不另造按钮外观。现有 Tabs、Chip、分页、Switch 等专用控件不强制套用普通按钮规格。中英文标签和提示同步维护。 / Reuse existing shared components, tokens, icons and localization. Extend existing APIs only as needed; no new UI framework or redundant component system.
 
+实现接口：Button 的 size 为 small/default/large，variant 为 primary/secondary/ghost/text/destructive；旧 glass/quiet 分别兼容映射为 secondary/ghost。图标按钮使用 iconOnly + aria-label；需要不同的操作提示时使用 tooltip 或动态更新 data-tooltip。loading 保留原操作名称。全站提示由 scripts/tooltip.ts 委托处理。 / Use these shared Button props and delegated tooltip; keep toggle names stable.
+
 新增或修改 UI 时按本节执行；发现同类旧问题在当前任务范围内顺手修正，不无授权扩大整改。公共组件变更同步更新双语 /design-system/ 展示页。必要验收覆盖实际相关页面的桌面/移动端、浅色/深色、中英文、键盘焦点、Tooltip、选中与禁用状态、按钮换行及遮挡；不引入额外审计系统。 / Apply on every relevant change, fix affected existing issues within scope, update the bilingual live catalogue when shared components change, and perform only necessary visual/functional checks.
 
 References / 参考：[WCAG 2.2](https://www.w3.org/TR/WCAG22/), [WAI-ARIA button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/), [NN/g icon usability](https://www.nngroup.com/articles/icon-usability/), [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/).

@@ -18,6 +18,7 @@
 | UI-001 | 浅色/深色模式、默认跟随系统、主题记忆 | 已实现 | `src/layouts/BaseLayout.astro`、`assets/site-nav.js` |
 | UI-002 | 回到顶部、阅读字号、行距、专注模式 | 部分实现 | 博客 `src/components/BlogReadingTools.astro`；公共非文章页面新增 `src/components/SiteUtilities.astro` 回到顶部，待验收 |
 | UI-003 | 统一操作菜单、复制/分享及操作反馈 | 部分实现 | 博客、提示词已有；公共页面新增 `src/components/SiteUtilities.astro` 复制链接和支持设备上的原生分享，待验收；统一右下角悬浮工具窗，收藏、复制、分享、打印、背景及回顶部；按页面提供阅读、正文复制、下载、检索入口 |
+| UI-008 | 公共按钮尺寸、视觉层级和图标操作提示 | 已实现 | `src/components/ui/Button.astro`、`src/styles/ui.css`、`src/scripts/tooltip.ts`；旧接口兼容，双语组件展示页同步。 |
 | UI-004 | 图片放大、链接预览、标题锚点复制、打印友好 | 部分实现 | 博客 `src/scripts/blog-reading.ts`、`src/components/blog/ArticleFeedback.astro` |
 | UI-005 | 移动端快捷工具栏、公共返回操作、撤销、无结果建议 | 未实现 | 部分栏目有对应局部操作；按需扩展 |
 | UI-006 | 视频背景开关、减少动态效果、全站无障碍阅读偏好 | 部分实现 | `src/layouts/BaseLayout.astro` 已尊重减少动态效果等系统设置；`src/components/SiteUtilities.astro` 新增动态背景开关及本地记忆，待验收；全站阅读偏好未完成 |

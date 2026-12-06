@@ -59,7 +59,7 @@ const rows=[
     const setOpen=(_open:boolean)=>root.dispatchEvent(new Event('licat:dock-close'));
     const save=action('save');
     const updateSaved=()=>{
-      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?t.unsave:t.save);
+      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.dataset.tooltip=saved?t.unsave:t.save;
     };
     if(/^\/(?:en\/)?me\/$/.test(location.pathname))save.hidden=true;
     else {updateSaved();save.addEventListener('click',()=>{const saved=toggleSavedPage(pageUrl(),pageTitle());updateSaved();announce(saved?t.savedNotice:t.removed)})}

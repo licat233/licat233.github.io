@@ -247,7 +247,7 @@
 .site-header .nav-preference-divider {height:18px;width:1px;flex:none;background:currentColor;opacity:.18}
 .site-header .theme-toggle,.site-header .nav-language-trigger {
   display:inline-flex;align-items:center;justify-content:center;gap:3px;flex:none;
-  height:32px;min-width:32px;padding:0 6px;border:0;border-radius:999px;
+  height:36px;min-width:36px;padding:0 6px;border:0;border-radius:999px;
   color:inherit;background:transparent;box-shadow:none;cursor:pointer;
   transition:background-color .18s ease,color .18s ease;
 }
@@ -301,17 +301,17 @@
  .site-header .nav-links:has(.nav-submenu-trigger[aria-expanded="true"]){overflow:visible}
  .site-header .nav-pill{padding:.5rem .25rem;gap:.1875rem;font-size:.75rem;white-space:nowrap}
  .site-header .nav-pill > .nav-icon{width:.8125rem;height:.8125rem;flex-basis:.8125rem}
- .site-header .nav-submenu-trigger{width:1.375rem}
+ .site-header .nav-submenu-trigger{width:1.5rem;min-width:24px;min-height:44px}
  .site-header .nav-actions{gap:6px}
  .site-header .nav-preferences{padding:2px 3px}
- .site-header .theme-toggle,.site-header .nav-language-trigger{height:28px;min-width:29px;padding:0 4px}
+ .site-header .theme-toggle,.site-header .nav-language-trigger{height:44px;min-width:44px;padding:0 4px}
  .site-header .theme-toggle-track,.site-header .theme-icon{width:1.0625rem;height:1.0625rem}
  .site-header .nav-language-menu{right:-18px}
 }
 @media(max-width:360px){
  .site-header .nav-pill{padding-inline:.125rem;gap:.125rem;font-size:.6875rem}
  .site-header .nav-pill > .nav-icon{width:.6875rem;height:.6875rem;flex-basis:.6875rem}
- .site-header .nav-submenu-trigger{width:1.125rem}
+ .site-header .nav-submenu-trigger{width:24px}
 }
 .prompts-page #main{padding-top:clamp(110px,12vw,150px)}
 .prompts-page .site-header .brand span{display:flex;flex-direction:column;align-items:flex-start;gap:0}

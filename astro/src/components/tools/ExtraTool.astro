@@ -60,13 +60,14 @@ const t = en ? {
 };
 const fileTool = slug === 'image-tools' || slug === 'pdf-tools';
 const calc = ['profit-calculator','marketing-calculator','cbm-calculator'].includes(slug);
+const liveTool = calc || ['prompt-template','instructions-counter','glass-designer'].includes(slug);
 const commonText = ['prompt-template','instructions-counter','skill-checker','slug-generator','encoding','hash-uuid','regex-tester','json-yaml','qr-generator'].includes(slug);
 ---
 <div class="tools-form" data-extra-tool={slug} data-extra-labels={JSON.stringify(t)} data-extra-lang={lang}>
   {commonText && <>
     {slug === 'regex-tester' && <div class="tools-grid"><Field label={t.regex}><input data-extra="pattern" value="\d+" spellcheck="false"/></Field><Field label={t.flags}><input data-extra="flags" value="g" maxlength="8" spellcheck="false"/></Field></div>}
     <Field label={t.input}><textarea data-extra="input" spellcheck="false"></textarea></Field>
-    {slug === 'prompt-template' && <><p>{t.templateHint}</p><div data-prompt-draft-actions class="tools-actions" hidden><Button variant="glass" type="button" data-extra-action="save-draft">{en?'Save draft':'保存草稿'}</Button><Button variant="glass" type="button" data-extra-action="restore-original">{en?'Restore original':'恢复原文'}</Button></div><div data-extra-variables class="tools-form"></div></>}
+    {slug === 'prompt-template' && <><p>{t.templateHint}</p><div data-prompt-draft-actions class="tools-actions" hidden><Button variant="ghost" type="button" data-extra-action="save-draft">{en?'Save draft':'保存草稿'}</Button><Button variant="ghost" type="button" data-extra-action="restore-original">{en?'Restore original':'恢复原文'}</Button></div><div data-extra-variables class="tools-form"></div></>}
     {slug === 'instructions-counter' && <Field label={t.limit}><input type="number" min="1" step="1" data-extra="limit" value="1500"/></Field>}
     {slug === 'skill-checker' && <p>{t.basicHint}</p>}
     {slug === 'slug-generator' && <><Field label={t.mode}><select data-extra="mode"><option value="ascii">ASCII</option><option value="unicode">Unicode</option></select></Field><p>{t.slugHint}</p></>}
@@ -101,7 +102,7 @@ const commonText = ['prompt-template','instructions-counter','skill-checker','sl
       <Field label={t.rotate}><select data-extra="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></Field>
       <p>{t.pdfHint}</p>
     </>}
-    <div class="tools-result" data-extra-downloads></div>
+
   </>}
   {calc && <div class="tools-grid">
     {slug === 'profit-calculator' && <>
@@ -126,16 +127,17 @@ const commonText = ['prompt-template','instructions-counter','skill-checker','sl
   </div>}
   {calc && <p>{slug === 'profit-calculator'?t.marginHint:slug === 'marketing-calculator'?t.marketingHint:t.cbmHint}</p>}
   <div class="tools-actions">
-    {!fileTool && <Button variant="glass" type="button" data-extra-action="example">{t.example}</Button>}
-    <Button variant="primary" type="button" data-extra-action="run">{t.run}</Button>
-    <Button variant="glass" type="button" data-extra-action="clear">{t.clear}</Button>
-    {!['prompt-template','skill-checker','regex-tester','qr-generator'].includes(slug)&&<><Button variant="glass" type="button" data-extra-action="save-settings">{en?'Save settings':'保存参数'}</Button><Button variant="glass" type="button" data-extra-action="load-settings">{en?'Restore settings':'恢复参数'}</Button></>}
+    {!fileTool && <Button variant="ghost" type="button" data-extra-action="example">{t.example}</Button>}
+    {!liveTool&&<Button variant="primary" type="button" data-extra-action="run">{t.run}</Button>}
+    <Button variant="ghost" type="button" data-extra-action="clear">{t.clear}</Button>
+    {!['prompt-template','skill-checker','regex-tester','qr-generator'].includes(slug)&&<><Button variant="ghost" type="button" data-extra-action="save-settings">{en?'Save settings':'保存参数'}</Button><Button variant="ghost" type="button" data-extra-action="load-settings">{en?'Restore settings':'恢复参数'}</Button></>}
   </div>
+  {fileTool&&<div class="tools-result" data-extra-downloads></div>}
   {!fileTool && <>
     <Field label={t.output}><textarea readonly data-extra="output" spellcheck="false"></textarea></Field>
     <div class="tools-actions">
-      {slug !== 'qr-generator' && <Button variant="glass" type="button" data-extra-action="copy">{t.copy}</Button>}
-      <Button variant="glass" type="button" data-extra-action="download">{t.download}</Button>
+      {slug !== 'qr-generator' && <Button variant="ghost" type="button" data-extra-action="copy">{t.copy}</Button>}
+      <Button variant="ghost" type="button" data-extra-action="download">{t.download}</Button>
     </div>
   </>}
   <p data-extra-status class="tools-status" role="status"></p>

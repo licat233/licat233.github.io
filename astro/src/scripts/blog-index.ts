@@ -58,8 +58,7 @@ export function initBlogIndex() {
       const saved = favorites.has(row.key);
       row.bookmark.hidden = false;
       row.bookmark.setAttribute('aria-pressed', String(saved));
-      row.bookmark.setAttribute('aria-label', saved ? root!.dataset.unsave! : root!.dataset.save!);
-      row.bookmark.title = row.bookmark.getAttribute('aria-label')!;
+      row.bookmark.dataset.tooltip = saved ? root!.dataset.unsave! : root!.dataset.save!;
       row.read.hidden = !read.has(row.key);
     }
     root!.querySelector('[data-favorite-count]')!.textContent = String(rows.filter(row => favorites.has(row.key)).length);

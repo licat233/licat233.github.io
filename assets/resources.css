@@ -705,7 +705,6 @@
       .rd-card-icon { width:1.8rem; height:1.8rem; border-radius:.55rem; }
       .rd-card-title { font-size:.69rem; }
       .rd-card-description { font-size:.56rem; }
-      .rd-save { width:1.35rem; height:1.35rem; }
       .rd-collections { grid-template-columns:1fr; }
     }
     @media(max-width:430px) {
@@ -732,8 +731,8 @@
 
 /* Shared component carriers retain the compact directory geometry. */
 .rd-card.licat-card{display:block;min-height:6.35rem;padding:.72rem .7rem .65rem}
-.rd-card-content{display:grid;grid-template-columns:2.15rem minmax(0,1fr) 1.55rem;gap:.55rem;align-items:start}
-.rd-card.licat-card .rd-save{width:1.55rem;min-width:1.55rem;min-height:1.55rem;padding:2px}
+.rd-card-content{display:grid;grid-template-columns:2.15rem minmax(0,1fr) 32px;gap:.55rem;align-items:start}
+.rd-card.licat-card .rd-save{flex:none}
 .rd-card.licat-card .rd-save svg{width:1rem;height:1rem}
 .rd-search-panel.licat-field{display:grid;background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none}
 .rd-search-panel.licat-field input{padding: .7rem .95rem .7rem 42px;border:1px solid var(--ui-control-line);background:var(--ui-surface-thin);min-height:44px;font-size:.9rem}
@@ -741,10 +740,12 @@
 .rd-filter-row .licat-field-shell>select{min-height:44px;padding:.55rem 2.75rem .55rem .75rem;font-size:.8rem}
 .rd-filter-row .licat-button,.rd-side-file-actions .licat-button{font-size:.8rem}
 .rd-results-grid[data-layout="list"] .rd-card-content{align-items:center}
-@media(max-width:760px){.rd-card-content{grid-template-columns:1.8rem minmax(0,1fr) 1.55rem;gap:.4rem}.rd-card.licat-card{min-height:0;padding:.65rem}}
+@media(max-width:760px){.rd-card-content{grid-template-columns:1.8rem minmax(0,1fr) 32px;gap:.4rem}.rd-card.licat-card{min-height:0;padding:.65rem}}
 
 /* Off-screen resource cards keep the shared overlay and highlight without live backdrop sampling. */
 .rd-card.licat-card:not(.is-near-viewport) > .lg-glass-filter{backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:760px){.rd-filter-row .licat-field{flex:0 0 9rem}}
 
 .rd-collection.licat-card{display:block;text-align:left;font:inherit;cursor:pointer}.rd-collection .licat-card-content{display:flex;flex-direction:column;align-items:flex-start;height:100%}
+
+@media(pointer:coarse),(max-width:640px){.rd-card-content{grid-template-columns:1.8rem minmax(0,1fr) 44px}}

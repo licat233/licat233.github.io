@@ -167,7 +167,7 @@ import {toast} from '../lib/toast';
       const isSaved=saved.has(button.dataset.saveId);
       button.classList.toggle('is-saved',isSaved);
       button.setAttribute('aria-pressed',String(isSaved));
-      button.setAttribute('aria-label',isSaved?(button.dataset.removeSavedLabel||tr('saved')):(button.dataset.saveLabel||tr('savedShort')));
+      button.dataset.tooltip=isSaved?(button.dataset.removeSavedLabel||tr('saved')):(button.dataset.saveLabel||tr('savedShort'));
     }
     function syncSavedButtons() {
       document.querySelectorAll('[data-save-id]').forEach(updateSaveButton);

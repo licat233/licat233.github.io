@@ -7,7 +7,7 @@
 .blog-index-search kbd { white-space: nowrap; font-size: .72rem;}
 .blog-index-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem;}
 .blog-index-filters label { display: grid; gap: .25rem; font-size: .78rem; min-width: 0;}
-.blog-index select,.blog-index button { font: inherit; font-size: .85rem; min-height: 40px; cursor: pointer;}
+.blog-index select,.blog-index button:not(.licat-button) { font: inherit; font-size: .85rem; min-height: 40px; cursor: pointer;}
 .blog-index select { min-width: 0; width: 100%; max-width: 100%;}
 
 
@@ -45,7 +45,7 @@
 
 
 .blog-index-views button span { font-size: .75em; margin-inline-start: .15em;}
-.blog-index .blog-index-bookmark { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 32px;}
+.blog-index .blog-index-bookmark { display: inline-flex; align-items: center; justify-content: center; }
 
 .blog-index-bookmark[aria-pressed="true"] svg { fill: currentColor;}
 .blog-index-read { color: var(--muted); font-size: .75rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; }
@@ -74,7 +74,7 @@
 .blog-page .blog-index-item.has-cover { grid-template-columns:minmax(0,1fr) minmax(100px,24%); align-items:center; }
 .blog-index .blog-list-meta { gap:.4rem; font-size:.78rem; min-height:32px; }
 .blog-index [data-category-label] { color:var(--blue); font-weight:650; }
-.blog-index .blog-index-bookmark { margin-left:auto; width:40px; height:40px; flex:none;}
+.blog-index .blog-index-bookmark { margin-left:auto;  flex:none;}
 .blog-page .blog-index-item h3 { font-size:clamp(1.2rem,2.2vw,1.55rem); line-height:1.4; margin:.25rem 0 .5rem; }
 .blog-page .blog-index-item p { max-width:75ch; line-height:1.6; font-size:.93rem; margin-bottom:.65rem; }
 .blog-index-item-bottom { gap:.4rem .8rem; }
