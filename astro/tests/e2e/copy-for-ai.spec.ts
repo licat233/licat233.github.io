@@ -18,6 +18,7 @@ test('copy for AI shares localized content-specific instructions from both entry
       await button.click();
       await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(prompt);
       const dock=page.locator('[data-site-utilities] [data-utility="ai"]');
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       await expect(dock).toBeVisible();
       await dock.click();
       await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(prompt);

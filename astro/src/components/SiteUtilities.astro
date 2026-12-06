@@ -120,7 +120,17 @@ const rows=[
       new MutationObserver(updateFocus).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
       updateFocus();
     }else{action('settings').hidden=true;action('focus').hidden=true}
-    root.hidden=false;
-    document.documentElement.classList.add('has-floating-tools');
+    // Keep the opening viewport and the entire homepage hero free of floating tools.
+    const hero=document.querySelector<HTMLElement>('main#top > .hero-wrap');
+    const updateVisibility=()=>{
+      const visible=window.scrollY>=window.innerHeight*0.75 && (!hero || hero.getBoundingClientRect().bottom<=0);
+      if(!visible && root.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      root.hidden=!visible;
+      document.documentElement.classList.toggle('has-floating-tools',visible);
+    };
+    window.addEventListener('scroll',updateVisibility,{passive:true});
+    window.addEventListener('resize',updateVisibility,{passive:true});
+    window.addEventListener('pageshow',updateVisibility);
+    updateVisibility();
   }
 </script>

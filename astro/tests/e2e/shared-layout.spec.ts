@@ -38,6 +38,8 @@ test('public footer reaches the document bottom and retains page options', async
       const footer=page.locator('footer.site-footer');
       await expect(footer.locator('[data-site-utilities]')).toHaveCount(0);
       const toolbar=page.locator('body > [data-site-utilities]');
+      await expect(toolbar).toBeHidden();
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       await expect(toolbar).toBeVisible();
       await expect(toolbar.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
       await expect(toolbar.locator('[data-utility-background]')).toBeVisible();
@@ -47,6 +49,7 @@ test('public footer reaches the document bottom and retains page options', async
       await expect(toolbar.locator('[data-utility-top]')).toBeVisible();
       await toolbar.locator('[data-utility-top]').click();
       await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThanOrEqual(2);
+      await expect(toolbar).toBeHidden();
     }
   }
 });
@@ -58,6 +61,9 @@ test('floating toolbar uses a narrow icon rail with accessible tool names',async
     const root=page.locator('[data-site-utilities]');
     const toggle=root.locator('[data-utility-toggle]');
     await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(root).toBeHidden();
+    await page.evaluate(()=>window.scrollTo(0,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY+1));
+    await expect(root).toBeVisible();
     const before=await toggle.boundingBox();
     await expect(toggle).toHaveAttribute('aria-expanded','true');
     const panel=root.locator('.floating-tools-panel');
@@ -86,6 +92,7 @@ test('floating toolbar follows the content edge on wide screens',async ({page})=
     for(const path of ['/','/projects/','/blog/website-seo-geo-basics/']){
       await page.goto(path);
       const dock=page.locator('[data-site-utilities]');
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       await expect(dock).toBeVisible();
       const gap=await page.evaluate(()=>{
         const content=document.querySelector('body > main#top .hero-wrap .shell, body.site-standard-page > main')!;
@@ -94,6 +101,29 @@ test('floating toolbar follows the content edge on wide screens',async ({page})=
       });
       expect(gap,path).toBeGreaterThanOrEqual(14);
       expect(gap,path).toBeLessThanOrEqual(18);
+    }
+  }
+});
+
+ test('floating toolbar stays hidden in the hero and near the top, and hides on reverse scroll',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:850});
+    for(const path of ['/','/en/','/blog/website-seo-geo-basics/','/en/blog/website-seo-geo-basics/']){
+      await page.goto(path);
+      const dock=page.locator('[data-site-utilities]');
+      await expect(dock).toBeHidden();
+      await page.evaluate(()=>window.scrollTo(0,window.innerHeight/4));
+      await expect(dock).toBeHidden();
+      if(path==='/'||path==='/en/'){
+        await page.evaluate(()=>window.scrollTo(0,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-10));
+        await expect(dock).toBeHidden();
+      }
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      await expect(dock).toBeVisible();
+      await expect(dock.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await expect(dock).toBeHidden();
     }
   }
 });
