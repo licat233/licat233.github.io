@@ -29,71 +29,83 @@ test('standard pages share clear breadcrumbs, aligned content and footer in both
   }
 });
 
-// Footer must end the document; floating controls must not create a trailing row.
-test('public footer reaches the document bottom and retains page options', async ({page}) => {
+// Locate a genuine reading/browsing area, never the header or footer.
+async function reachDock(page:import('@playwright/test').Page){
+  return page.evaluate(async()=>{
+    const dock=document.querySelector<HTMLElement>('[data-site-utilities]')!;
+    const footer=document.querySelector<HTMLElement>('.site-footer')!;
+    const end=footer.getBoundingClientRect().top+window.scrollY-window.innerHeight-30;
+    const step=Math.max(80,Math.round(window.innerHeight/5));
+    for(let y=Math.ceil(window.innerHeight*.8);y<end;y+=step){
+      window.scrollTo({top:y,behavior:'instant'});
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+      if(!dock.hidden)return true;
+    }
+    return false;
+  });
+}
+
+test('footer reaches the document bottom without floating tools',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  for (const prefix of ['', '/en']) {
-    for (const path of ['/','/tools/','/projects/','/blog/','/prompts/','/resources/','/eaf/','/blog/website-seo-geo-basics/']) {
-      await page.goto(prefix+(path==='/'?'/':path));
+  for(const prefix of ['', '/en']){
+    for(const path of ['/','/tools/','/projects/','/blog/','/prompts/','/resources/','/eaf/','/blog/website-seo-geo-basics/']){
+      await page.goto(prefix+path);
       const footer=page.locator('footer.site-footer');
       await expect(footer.locator('[data-site-utilities]')).toHaveCount(0);
-      const toolbar=page.locator('body > [data-site-utilities]');
-      await expect(toolbar).toBeHidden();
-      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-      await expect(toolbar).toBeVisible();
-      await expect(toolbar.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
-      await expect(toolbar.locator('[data-utility-background]')).toBeVisible();
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       const gap=await footer.evaluate(el=>document.documentElement.scrollHeight-el.getBoundingClientRect().bottom-window.scrollY);
       expect(Math.abs(gap),prefix+path).toBeLessThanOrEqual(2);
-      await expect(toolbar.locator('[data-utility-top]')).toBeVisible();
-      await toolbar.locator('[data-utility-top]').click();
-      await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThanOrEqual(2);
-      await expect(toolbar).toBeHidden();
+      await expect(page.locator('body > [data-site-utilities]')).not.toBeVisible();
     }
   }
 });
 
-test('floating toolbar uses a narrow icon rail with accessible tool names',async ({page})=>{
-  for(const width of [390,1440]){
-    await page.setViewportSize({width,height:850});
-    await page.goto('/');
-    const root=page.locator('[data-site-utilities]');
-    const toggle=root.locator('[data-utility-toggle]');
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await expect(root).toBeHidden();
-    await page.evaluate(()=>window.scrollTo(0,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY+1));
-    await expect(root).toBeVisible();
-    const before=await toggle.boundingBox();
+test('desktop dock clears the hero, keeps its position and restores manual preference',async({page})=>{
+  await page.setViewportSize({width:1440,height:850});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const prefix of ['', '/en']){
+    await page.goto(prefix+'/');
+    const dock=page.locator('[data-site-utilities]'),toggle=dock.locator('[data-utility-toggle]');
+    await expect(dock).toBeHidden();
+    await page.evaluate(()=>window.scrollTo(0,window.innerHeight/4));
+    await expect(dock).toBeHidden();
+    await page.evaluate(()=>window.scrollTo(0,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-10));
+    await expect(dock).toBeHidden();
+    expect(await reachDock(page)).toBe(true);
+    await expect(dock).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded','true');
-    const panel=root.locator('.floating-tools-panel');
-    await expect(panel).toBeVisible();
-    const rect=await panel.boundingBox();
-    expect(rect!.width).toBeLessThanOrEqual(50);
-    const expanded=await toggle.boundingBox();
-    expect(Math.abs(expanded!.y-before!.y)).toBeLessThan(2);
-    expect(Math.abs(expanded!.x-before!.x)).toBeLessThan(2);
-    expect(Math.abs(expanded!.y+expanded!.height/2-850*2/3)).toBeLessThan(3);
-    await expect(root.locator('[data-utility-save]')).toHaveAttribute('aria-label','收藏页面');
-    await expect(root.locator('.floating-trigger-close')).toBeVisible();
+    const rect=await toggle.boundingBox();
+    expect(Math.abs(rect!.y+rect!.height/2-850*2/3)).toBeLessThan(3);
+    const panel=dock.locator('.floating-tools-panel');
+    expect((await panel.boundingBox())!.width).toBeLessThanOrEqual(50);
+    const y=await page.evaluate(()=>window.scrollY);
     await toggle.click();
     await expect(panel).toBeHidden();
-    const collapsed=await toggle.boundingBox();
-    expect(Math.abs(collapsed!.y-before!.y)).toBeLessThan(2);
-    expect(Math.abs(collapsed!.x-before!.x)).toBeLessThan(2);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await expect(dock).toBeHidden();
+    await page.evaluate(y=>window.scrollTo(0,y),y);
+    await expect(dock).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded','false');
     await toggle.click();
     await expect(panel).toBeVisible();
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await expect(dock).toBeHidden();
+    await page.evaluate(y=>window.scrollTo(0,y),y);
+    await expect(dock).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded','true');
+    await dock.locator('[data-utility-top]').click();
+    await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThanOrEqual(2);
+    await expect(dock).toBeHidden();
   }
 });
 
-test('floating toolbar follows the content edge on wide screens',async ({page})=>{
+test('dock follows the content edge on wide screens',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
   for(const width of [1920,2560]){
     await page.setViewportSize({width,height:1000});
-    for(const path of ['/','/projects/','/blog/website-seo-geo-basics/']){
+    for(const path of ['/','/blog/website-seo-geo-basics/']){
       await page.goto(path);
-      const dock=page.locator('[data-site-utilities]');
-      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-      await expect(dock).toBeVisible();
+      expect(await reachDock(page),path).toBe(true);
       const gap=await page.evaluate(()=>{
         const content=document.querySelector('body > main#top .hero-wrap .shell, body.site-standard-page > main')!;
         const dock=document.querySelector('[data-site-utilities]')!;
@@ -105,25 +117,83 @@ test('floating toolbar follows the content edge on wide screens',async ({page})=
   }
 });
 
- test('floating toolbar stays hidden in the hero and near the top, and hides on reverse scroll',async({page})=>{
+test('dock suspends for search, reading settings, focus mode and protected homepage sections',async({page})=>{
+  await page.setViewportSize({width:1440,height:850});
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const width of [390,1440]){
-    await page.setViewportSize({width,height:850});
-    for(const path of ['/','/en/','/blog/website-seo-geo-basics/','/en/blog/website-seo-geo-basics/']){
-      await page.goto(path);
-      const dock=page.locator('[data-site-utilities]');
-      await expect(dock).toBeHidden();
-      await page.evaluate(()=>window.scrollTo(0,window.innerHeight/4));
-      await expect(dock).toBeHidden();
-      if(path==='/'||path==='/en/'){
-        await page.evaluate(()=>window.scrollTo(0,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-10));
-        await expect(dock).toBeHidden();
-      }
-      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-      await expect(dock).toBeVisible();
-      await expect(dock.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
-      await page.evaluate(()=>window.scrollTo(0,0));
-      await expect(dock).toBeHidden();
-    }
+  await page.goto('/blog/website-seo-geo-basics/');
+  const dock=page.locator('[data-site-utilities]');
+  await expect(dock).toBeHidden();
+  expect(await reachDock(page)).toBe(true);
+  await page.locator('[data-search-open]').click();
+  await expect(page.locator('.site-search-dialog')).toBeVisible();
+  await expect(dock).toBeHidden();
+  await page.locator('[data-search-close]').click();
+  await expect(dock).toBeVisible();
+  await expect(dock.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
+  await dock.locator('[data-utility="settings"]').click();
+  await expect(page.locator('.brt-panel')).toBeVisible();
+  await expect(dock).toBeHidden();
+  await page.locator('[data-brt="close"]').click();
+  await expect(dock).toBeVisible();
+  await dock.locator('[data-utility="focus"]').click();
+  await expect(dock).toBeHidden();
+  const exit=page.locator('[data-brt="exit-focus"]');
+  await expect(exit).toBeVisible();
+  await exit.click();
+  await expect(page.locator('html')).not.toHaveClass(/brt-focus/);
+  await page.goto('/');
+  for(const id of ['journey','contact']){
+    await page.locator('#'+id).scrollIntoViewIfNeeded();
+    await expect(dock).toBeHidden();
   }
+  await page.goto('/tools/json-formatter/');
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight/2));
+  await expect(dock).toBeHidden();
+});
+
+test('compact dock does not expand automatically on phones or narrow windows',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [390,1100]){
+    await page.setViewportSize({width,height:850});
+    await page.goto(width===390?'/':'/en/blog/website-seo-geo-basics/');
+    const dock=page.locator('[data-site-utilities]');
+    const toggle=dock.locator('[data-utility-toggle]');
+    await expect(dock).toBeHidden();
+    await expect(dock).toHaveAttribute('data-compact','true');
+    await expect(toggle).toHaveAttribute('aria-expanded','false');
+    // Sample a bounded set of genuine content locations rather than scanning the entire document.
+    const reached=await page.evaluate(async()=>{
+      const dock=document.querySelector<HTMLElement>('[data-site-utilities]')!;
+      const footer=document.querySelector<HTMLElement>('.site-footer')!;
+      const start=window.innerHeight*.8;
+      const end=footer.getBoundingClientRect().top+window.scrollY-window.innerHeight-30;
+      for(let i=0;i<20&&end>start;i++){
+        window.scrollTo({top:start+(end-start)*i/20,behavior:'instant'});
+        await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        if(!dock.hidden)return true;
+      }
+      return false;
+    });
+    if(reached){
+      await expect(toggle).toHaveAttribute('aria-expanded','false');
+      await toggle.click();
+      await expect(dock.locator('.floating-tools-panel')).toBeVisible();
+      await toggle.click();
+      await expect(dock.locator('.floating-tools-panel')).toBeHidden();
+    }
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await expect(dock).toBeHidden();
+  }
+  // A short desktop viewport has a safe side rail, but must still start compact.
+  await page.setViewportSize({width:1440,height:600});
+  await page.goto('/blog/website-seo-geo-basics/');
+  const dock=page.locator('[data-site-utilities]');
+  const toggle=dock.locator('[data-utility-toggle]');
+  expect(await reachDock(page)).toBe(true);
+  await expect(dock).toHaveAttribute('data-compact','true');
+  await expect(toggle).toHaveAttribute('aria-expanded','false');
+  await toggle.click();
+  await expect(dock.locator('.floating-tools-panel')).toBeVisible();
+  await toggle.click();
+  await expect(dock.locator('.floating-tools-panel')).toBeHidden();
 });

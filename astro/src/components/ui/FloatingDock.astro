@@ -31,6 +31,10 @@ const {id,label,openLabel,closeLabel,fixed=true,defaultOpen=false,class:extra=''
       hideTip();
       if(restore)trigger.focus();
     }
+    function chooseOpen(open:boolean,restore=false){
+      setOpen(open,restore);
+      root.dispatchEvent(new CustomEvent('licat:dock-change',{detail:open}));
+    }
     function showTip(button:HTMLElement){
       if(button.closest('[inert]'))return;
       const text=button.getAttribute('aria-label');
@@ -48,11 +52,12 @@ const {id,label,openLabel,closeLabel,fixed=true,defaultOpen=false,class:extra=''
       button.addEventListener('blur',hideTip);
       button.addEventListener('click',hideTip);
     }
-    trigger.addEventListener('click',()=>setOpen(root.dataset.open!=='true'));
-    root.addEventListener('licat:dock-close',()=>setOpen(false));
-    document.addEventListener('pointerdown',event=>{if(!root.classList.contains('floating-dock-fixed')&&root.dataset.open==='true'&&!root.contains(event.target as Node))setOpen(false)});
+    trigger.addEventListener('click',()=>chooseOpen(root.dataset.open!=='true'));
+    root.addEventListener('licat:dock-close',()=>chooseOpen(false));
+    root.addEventListener('licat:dock-set',event=>setOpen((event as CustomEvent<boolean>).detail));
+    document.addEventListener('pointerdown',event=>{if(!root.hidden&&!root.classList.contains('floating-dock-fixed')&&root.dataset.open==='true'&&!root.contains(event.target as Node))chooseOpen(false)});
     document.addEventListener('keydown',event=>{
-      if(event.key==='Escape'&&root.dataset.open==='true'){event.preventDefault();setOpen(false,true)}
+      if(event.key==='Escape'&&!root.hidden&&root.dataset.open==='true'&&root.contains(document.activeElement)&&!document.querySelector('dialog[open]')){event.preventDefault();chooseOpen(false,true)}
     });
     panel.querySelector('.floating-tools-content')?.addEventListener('scroll',hideTip,{passive:true});
   }
@@ -101,8 +106,8 @@ body:has(> main#top){--dock-content-max:var(--max,77.5rem)}
 .floating-trigger-close,.floating-tools-trigger[aria-expanded="true"] .floating-trigger-open{display:none}
 .floating-tools-trigger[aria-expanded="true"] .floating-trigger-close{display:block}
 .floating-dock-tooltip{position:absolute;z-index:6;transform:translateY(-50%);width:max-content;max-width:min(210px,calc(100vw - 110px));padding:6px 10px;border:1px solid var(--apple-glass-border);border-radius:9px;background:var(--apple-glass-bg-thick);box-shadow:var(--ui-raised-shadow);color:var(--ui-ink);pointer-events:none;white-space:normal;font-size:12px}
-/* Short screens have less usable space above the fixed anchor; open beside it. */
-@media(max-height:760px),(max-width:600px){
+/* On phones, a deliberately opened compact rail expands beside the trigger. */
+@media(max-width:600px){
   .floating-dock-fixed{--dock-panel-max:min(calc(100dvh - 250px),calc(66.6667dvh - 32px))}
   .floating-dock-fixed .floating-tools-panel.liquid-demo{bottom:auto;top:50%;right:calc(100% + var(--dock-gap));transform:translate(6px,-50%) scale(.96);transform-origin:right center}
   .floating-dock-fixed[data-open="true"] .floating-tools-panel{transform:translate(0,-50%) scale(1)}

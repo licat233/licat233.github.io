@@ -43,6 +43,10 @@ const previews = Object.fromEntries(posts.map(post => [
   </div>
   <div class="brt-float" role="group" aria-label={t.tools}>
     <div class="brt-controls brt-glass">
+      <Button variant="quiet" type="button" data-brt="exit-focus" aria-label={lang==='en'?'Exit focus mode':'退出专注阅读'}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brt-control-label">{lang==='en'?'Exit focus mode':'退出专注阅读'}</span>
+      </Button>
       <Button variant="quiet" type="button" data-brt="favorite" aria-label={t.favorite} title={t.favorite} aria-pressed="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg>
         <span class="brt-control-label">{t.save}</span>

@@ -84,7 +84,7 @@ const rows=[
       }
       await copyLink();
     });
-    action('print').addEventListener('click',()=>{setOpen(false);window.print()});
+    action('print').addEventListener('click',()=>window.print());
     const background=action('background');
     function readBackground(){try{return localStorage.getItem('licat-background')!=='off'}catch{return true}}
     function updateBackground(){background.setAttribute('aria-pressed',String(readBackground()))}
@@ -96,7 +96,7 @@ const rows=[
       window.dispatchEvent(new CustomEvent('licat:background-change',{detail:enabled}));
     });
     window.addEventListener('storage',updateBackground);
-    action('top').addEventListener('click',()=>{setOpen(false);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+    action('top').addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
     const isDetail=(section:string)=>new RegExp('^/(?:en/)?'+section+'/[^/]+/$').test(location.pathname);
     const sourceCopy=isDetail('prompts')?document.querySelector<HTMLButtonElement>('#copy-btn'):isDetail('skills')?document.querySelector<HTMLButtonElement>('[data-skill-copy]'):null;
     const sourceDownload=isDetail('prompts')?document.querySelector<HTMLAnchorElement>('.detail-view a[download]'):isDetail('skills')?document.querySelector<HTMLAnchorElement>('.skill-actions-row a[download]'):null;
@@ -111,7 +111,7 @@ const rows=[
       action('settings').hidden=!settings;
       action('focus').hidden=!focus;
       action('settings').addEventListener('click',()=>{
-        if(!settings)return;setOpen(false);reading.classList.add('brt-from-utility');if(settings.getAttribute('aria-expanded')!=='true')settings.click();
+        if(!settings)return;reading.classList.add('brt-from-utility');if(settings.getAttribute('aria-expanded')!=='true')settings.click();
         reading.querySelector<HTMLButtonElement>('[data-brt="close"]')?.focus();
       });
       const updateFocus=()=>action('focus').setAttribute('aria-pressed',String(document.documentElement.classList.contains('brt-focus')));
@@ -120,17 +120,83 @@ const rows=[
       new MutationObserver(updateFocus).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
       updateFocus();
     }else{action('settings').hidden=true;action('focus').hidden=true}
-    // Keep the opening viewport and the entire homepage hero free of floating tools.
-    const hero=document.querySelector<HTMLElement>('main#top > .hero-wrap');
+    // Page tools are secondary: never cover a protected scene or primary interaction.
+    const main=document.querySelector<HTMLElement>('body > main');
+    const rail=main?.querySelector<HTMLElement>('.hero-wrap .shell')||main;
+    const footer=document.querySelector<HTMLElement>('.site-footer');
+    const disabled=/^\/(?:en\/)?(?:tools\/[^/]+|lottery-calculate|404|3xx)\/?$/.test(location.pathname);
+    const introSelector='.hero-wrap,section.hero,header.hero,.eaf-hero,.site-page-heading,.detail-header,.blog-article-header,.blog-article-cover,.blog-series,.blog-toc-mobile,.rd-page-head,.catalogue-heading,#filters';
+    const protectedSelector='[data-dock-exclude],.blog-toc-float,.brt-resume:not([hidden]),.rd-sidebar,.reading-margin';
+    const compactTargets='a,button,input,textarea,select,label,summary,video,img,svg,canvas,iframe,figure,pre,table,p,li,h1,h2,h3,h4,h5,h6,[contenteditable="true"]';
+    let compact=false, desktopOpen=true, compactOpen=false, frame=0;
+    const isVisible=(el:Element)=>el.getClientRects().length>0 && getComputedStyle(el).visibility!=='hidden';
+    const intersectsViewport=(el:Element)=>{
+      if(!isVisible(el))return false;
+      const r=el.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;
+    };
+    const overlaps=(a:{left:number;right:number;top:number;bottom:number},b:DOMRect)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+    const compactIsClear=(area:{left:number;right:number;top:number;bottom:number})=>{
+      for(const x of [area.left+3,(area.left+area.right)/2,area.right-3]){
+        for(const y of [area.top+3,(area.top+area.bottom)/2,area.bottom-3]){
+          if(document.elementsFromPoint(x,y).some(el=>!root.contains(el)&&main?.contains(el)&&el.closest(compactTargets)))return false;
+        }
+      }
+      return true;
+    };
+    root.addEventListener('licat:dock-change',event=>{
+      if(compact)compactOpen=(event as CustomEvent<boolean>).detail;
+      else desktopOpen=(event as CustomEvent<boolean>).detail;
+    });
     const updateVisibility=()=>{
-      const visible=window.scrollY>=window.innerHeight*0.75 && (!hero || hero.getBoundingClientRect().bottom<=0);
-      if(!visible && root.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
-      root.hidden=!visible;
+      frame=0;
+      const height=window.innerHeight,width=document.documentElement.clientWidth;
+      const nextCompact=!rail||width-rail.getBoundingClientRect().right<78||height<650;
+      if(nextCompact!==compact){compact=nextCompact;compactOpen=false;}
+      root.dataset.compact=String(compact);
+      const desiredOpen=compact?compactOpen:desktopOpen;
+      const focused=document.activeElement;
+      const typing=width<=760 && !!focused?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable="true"]');
+      const modal=!!document.querySelector('dialog[open],.brt-panel:not([hidden]),[aria-modal="true"]:not([hidden])');
+      const focusMode=document.documentElement.classList.contains('brt-focus');
+      const intro=Array.from(main?.querySelectorAll(introSelector)||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>(root.hidden?-16:0));
+      const scene=Array.from(main?.querySelectorAll('[data-dock-exclude]')||[]).some(intersectsViewport);
+      const nearFooter=footer&&footer.getBoundingClientRect().top<height+(root.hidden?24:0);
+      const scrollGate=height*(root.hidden ? .75 : .70);
+      let visible=!!main&&!disabled&&!focusMode&&!modal&&!typing&&!document.fullscreenElement&&!intro&&!scene&&!nearFooter&&window.scrollY>=scrollGate;
+      if(visible){
+        const right=parseFloat(getComputedStyle(root).right)||Math.max(width<=600?12:22,(width-(rail?.getBoundingClientRect().width||width))/2-64);
+        const left=width-right-48,top=height*2/3-24;
+        const area={left,right:left+48,top,bottom:top+48};
+        // An expanded desktop rail occupies the space above its trigger as well.
+        const reserved=compact||!desiredOpen?area:{...area,top:Math.max(0,height*2/3-Math.min(height*2/3-124,root.querySelectorAll('button[data-utility]:not([hidden])').length*49+70))};
+        const conflict=Array.from(document.querySelectorAll(protectedSelector)).some(el=>isVisible(el)&&overlaps(reserved,el.getBoundingClientRect()));
+        visible=!conflict&&(!compact||compactIsClear(area));
+      }
+      if(!visible){
+        if(root.contains(focused))(focused as HTMLElement).blur();
+        const tooltip=root.querySelector<HTMLElement>('.floating-dock-tooltip');
+        if(tooltip)tooltip.hidden=true;
+      }
+      if(root.hidden!==!visible)root.hidden=!visible;
+      if(root.dataset.open!==String(desiredOpen))root.dispatchEvent(new CustomEvent('licat:dock-set',{detail:desiredOpen}));
       document.documentElement.classList.toggle('has-floating-tools',visible);
     };
-    window.addEventListener('scroll',updateVisibility,{passive:true});
-    window.addEventListener('resize',updateVisibility,{passive:true});
-    window.addEventListener('pageshow',updateVisibility);
-    updateVisibility();
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(updateVisibility);};
+    if(!disabled&&main){
+      document.documentElement.classList.add('has-site-dock');
+      window.addEventListener('scroll',schedule,{passive:true});
+      window.addEventListener('resize',schedule,{passive:true});
+      window.addEventListener('pageshow',schedule);
+      window.visualViewport?.addEventListener('resize',schedule);
+      document.addEventListener('fullscreenchange',schedule);
+      document.addEventListener('focusin',schedule);
+      document.addEventListener('focusout',schedule);
+      const observer=new MutationObserver(schedule);
+      observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+      for(const el of document.querySelectorAll('dialog,.brt-panel,.brt-resume,#library-view,#detail-view,[aria-modal]'))observer.observe(el,{attributes:true,attributeFilter:['open','hidden','aria-modal']});
+      const resize=new ResizeObserver(schedule);
+      resize.observe(main);if(footer)resize.observe(footer);
+      updateVisibility();
+    }
   }
 </script>

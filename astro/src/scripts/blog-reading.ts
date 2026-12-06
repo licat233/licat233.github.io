@@ -75,10 +75,18 @@ export function initBlogReadingTools() {
     if(!open)root.classList.remove('brt-from-utility');
   }
   action('settings').onclick = () => setPanel(panel.hidden);
+  action('exit-focus').onclick = () => {
+    setReadingPreferences({focus:false});
+    applyPreferences();
+    setPanel(false);
+  };
   const closeSettings = () => {
     const shared=root.classList.contains('brt-from-utility')||root.classList.contains('brt-scrolled');
     setPanel(false);
-    if(shared)document.querySelector<HTMLButtonElement>('[data-utility-toggle]')?.focus();else action('settings').focus();
+    if(shared)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const dock=document.querySelector<HTMLElement>('[data-site-utilities]');
+      if(dock&&!dock.hidden)dock.querySelector<HTMLButtonElement>('[data-utility-toggle]')?.focus({preventScroll:true});
+    }));else action('settings').focus();
   };
   action('close').onclick = closeSettings;
   action('reset').onclick = () => { resetReadingPreferences(); applyPreferences(); };
