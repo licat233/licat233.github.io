@@ -117,7 +117,22 @@ export function siteMarkdown() {
         if(!title||markdown.length<100) throw new Error('Empty Markdown: '+canonical);
         await writeFile(target,markdown);
         const link='<link rel="alternate" type="text/markdown" href="'+origin+mdPath+'">';
-        await writeFile(file,html.replace(/<\/head>/i,link+'</head>'));
+        const discovery='<link rel="describedby" type="text/plain" href="'+origin+'/llms.txt">';
+        const labels=en
+          ? ['AI reading','Site content index','Full-text collection','This page (Markdown)','Read or share the Markdown with an AI assistant.']
+          : ['AI 阅读','全站内容索引','全文知识合集','当前页面 Markdown','可直接阅读 Markdown，或将链接分享给 AI。'];
+        const aiLinks='<a href="/llms.txt">'+labels[1]+'</a><a href="/llms-full.txt">'+labels[2]+'</a><a href="'+mdPath+'">'+labels[3]+'</a>';
+        const footerColumn='<div data-ai-reading><strong>'+labels[0]+'</strong>'+aiLinks+'<small>'+labels[4]+'</small></div>';
+        let output=html.replace(/<\/head>/i,link+discovery+'</head>');
+        if(/<div data-ai-reading><\/div>/.test(output)) {
+          output=output.replace(/<div data-ai-reading><\/div>/,footerColumn);
+        } else {
+          // Independent project pages retain their existing footer styling.
+          const footerLinks='<p data-ai-reading><strong>'+labels[0]+'</strong> · <a href="/llms.txt">'+labels[1]+'</a> · <a href="/llms-full.txt">'+labels[2]+'</a> · <a href="'+mdPath+'">'+labels[3]+'</a><br><small>'+labels[4]+'</small></p>';
+          const footerEnd=output.lastIndexOf('</footer>');
+          output=footerEnd>=0 ? output.slice(0,footerEnd)+footerLinks+output.slice(footerEnd) : output.replace(/<\/body>/i,'<footer>'+footerLinks+'</footer></body>');
+        }
+        await writeFile(file,output);
         records.push({canonical,mdPath,title,description,markdown,lang,section,slug});
       }
       const groups=[['Main sections',r=>!r.section||(!r.slug&&sections.has(r.section))],['Projects and pages',r=>r.section&&!sections.has(r.section)],['Blog',r=>r.section==='blog'&&r.slug],['Prompts',r=>r.section==='prompts'&&r.slug],['Agent Skills',r=>r.section==='skills'&&r.slug],['Tools',r=>r.section==='tools'&&r.slug]];

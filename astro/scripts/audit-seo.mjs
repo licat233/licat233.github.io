@@ -160,6 +160,8 @@ for (const url of urls) {
   ensure(markdown.includes(url) && markdown.length > 100, 'invalid Markdown: ' + mdPath);
   ensure(html.includes('rel="alternate" type="text/markdown" href="' + origin + mdPath + '"'), 'missing Markdown alternate: ' + url);
   ensure(llms.includes(origin+mdPath), 'missing llms index entry: ' + mdPath);
+  ensure(html.includes('rel="describedby" type="text/plain" href="' + origin + '/llms.txt"'), 'missing AI content index: ' + url);
+  ensure(/data-ai-reading/.test(html) && html.includes('href="/llms.txt"') && html.includes('href="/llms-full.txt"') && html.includes('href="' + mdPath + '"'), 'missing visible AI reading links: ' + url);
 }
 const socialJpeg = await readFile(path.join(dist, 'assets/licat-social.jpg'));
 ensure(socialJpeg.length > 10000 && socialJpeg[0] === 0xFF && socialJpeg[1] === 0xD8,

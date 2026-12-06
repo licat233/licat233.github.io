@@ -166,7 +166,7 @@ body .site-footer .footer-brand { display:flex; align-items:center; gap:.75rem; 
 body .site-footer .footer-brand img { width:44px; height:44px; object-fit:contain; }
 body .site-footer .footer-brand strong { display:block; font-size:.9375rem; font-weight:750; letter-spacing:.04em; }
 body .site-footer .footer-brand small { display:block; color:var(--site-secondary); font-size:.8125rem; line-height:1.6; }
-body .site-footer .footer-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; font-size:.875rem; color:var(--site-secondary); }
+body .site-footer .footer-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; font-size:.875rem; color:var(--site-secondary); }
 body .site-footer .footer-links > div { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; min-width:0; }
 body .site-footer .footer-links strong { color:var(--text); font-size:.875rem; }
 body .site-footer .footer-links a { color:var(--site-secondary); overflow-wrap:anywhere; line-height:1.5; }
