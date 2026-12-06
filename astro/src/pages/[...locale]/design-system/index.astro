@@ -56,12 +56,17 @@ const sections=[['tokens',t('设计变量','Design tokens')],['cards',t('卡片�
         </section>
         <section id="controls"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">03 / ACTIONS</p><h2>{sections[2][1]}</h2><p>{t('悬浮、按压、键盘焦点和选中状态使用同一套玻璃材质。','Hover, press, keyboard focus and selected states share a glass material.')}</p></Card>
           <Card><h3 class="licat-card-title">{t('操作按钮','Action buttons')}</h3><div class="ds-examples">
-            <div><Button variant="primary">{t('主要操作','Primary')}</Button><small>Primary</small></div>
-            <div><Button>{t('玻璃按钮','Glass button')}</Button><small>Glass</small></div>
-            <div><Button variant="quiet">{t('次要操作','Secondary')}</Button><small>Secondary</small></div>
-            <div><Button iconOnly aria-label={t('收藏','Bookmark')}>☆</Button><small>Icon</small></div>
-            <div><Button variant="glass" aria-pressed="true" data-ds-toggle>{t('选中状态','Selected')}</Button><small>Selected</small></div>
+            <div><Button variant="primary" size="small">{t('小按钮','Small')}</Button><small>32px · Small</small></div>
+            <div><Button variant="primary">{t('主要操作','Primary')}</Button><small>36px · Default</small></div>
+            <div><Button variant="primary" size="large">{t('大按钮','Large')}</Button><small>44px · Large</small></div>
+            <div><Button variant="secondary">{t('次要操作','Secondary')}</Button><small>Secondary</small></div>
+            <div><Button variant="ghost">{t('辅助操作','Auxiliary')}</Button><small>Ghost</small></div>
+            <div><Button variant="text">{t('查看全部','View all')}</Button><small>Text</small></div>
+            <div><Button variant="destructive">{t('清除历史','Clear history')}</Button><small>Destructive</small></div>
+            <div><Button variant="ghost" iconOnly aria-label={t('收藏','Bookmark')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></Button><small>{t('悬停或 Tab 查看提示','Hover or Tab for tooltip')}</small></div>
+            <div><Button variant="secondary" aria-pressed="true" data-ds-toggle>{t('选中状态','Selected')}</Button><small>Selected</small></div>
             <div><Button disabled>{t('禁用','Disabled')}</Button><small>Disabled</small></div>
+            <div><Button variant="primary" loading>{t('处理中','Processing')}</Button><small>Loading</small></div>
           </div></Card>
         </section>
         <section id="forms"><Card as="div" material="ultra-thin" size="compact" class="ds-heading"><p class="ds-eyebrow">04 / FORMS</p><h2>{sections[3][1]}</h2><p>{t('输入区域采用内凹材质，选择控件采用独立的玻璃透镜。','Recessed input surfaces and individually sculpted selection lenses.')}</p></Card>

@@ -43,8 +43,8 @@ export function initBlogReadingTools() {
     const saved = isFavorite(url);
     const btn = action('favorite');
     btn.setAttribute('aria-pressed', String(saved));
-    btn.setAttribute('aria-label', saved ? t.saved : t.save);
-    btn.title = saved ? t.saved : t.save;
+    btn.setAttribute('aria-label', t.save);
+    btn.dataset.tooltip = saved ? t.saved : t.save;
   }
   function applyPreferences() {
     const p = prefs();
@@ -174,7 +174,7 @@ export function initBlogReadingTools() {
   function button(label: string, callback: () => void) {
     const element = document.createElement('button');
     element.type = 'button';
-    element.className = 'brt-inline';
+    element.className = 'brt-inline licat-button licat-button--ghost licat-button--small';
     element.textContent = label;
     element.addEventListener('click', callback);
     return element;
@@ -196,8 +196,10 @@ export function initBlogReadingTools() {
       const active = pre.classList.toggle('brt-wrap');
       wrap.setAttribute('aria-pressed', String(active));
       wrap.textContent = active ? t.unwrap : t.wrap;
+      wrap.dataset.tooltip=active?t.unwrap:t.wrap;
     });
     wrap.setAttribute('aria-pressed', 'false');
+    wrap.setAttribute('aria-label',t.wrap);
     controls.append(wrap, copy);
     pre.before(controls);
   });
@@ -208,7 +210,7 @@ export function initBlogReadingTools() {
       copyText(target.href);
     });
     anchor.classList.add('brt-heading-anchor');
-    anchor.title = t.anchor;
+    anchor.dataset.tooltip = t.anchor;
     anchor.setAttribute('aria-label', t.anchor);
     heading.append(anchor);
   });

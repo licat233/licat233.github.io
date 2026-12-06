@@ -21,7 +21,7 @@ export function initExtraTool() {
   const draftKey = 'licat.prompt-draft.' + (en?'en':'zh') + '.' + promptId;
   let originalPrompt = '';
   const draftActions = root.querySelector<HTMLElement>('[data-prompt-draft-actions]');
-  const runButton = root.querySelector<HTMLButtonElement>('[data-extra-action="run"]')!;
+  const runButton = root.querySelector<HTMLButtonElement>('[data-extra-action="run"]');
   const settingsKey='licat.tool-settings.'+slug;
   const settingFields=[...root.querySelectorAll<HTMLInputElement|HTMLSelectElement>('select[data-extra],input[type="number"][data-extra],input[type="range"][data-extra],input[type="color"][data-extra]')];
   let files: File[] = [];
@@ -49,7 +49,7 @@ export function initExtraTool() {
       const row=document.createElement('div');row.className='extra-file-row';
       const name=document.createElement('span');name.textContent=(i+1)+'. '+file.name+' · '+number(file.size/1024,1)+' KB';row.append(name);
       for(const [label,offset] of [[t.up,-1],[t.down,1],[t.remove,0]] as const){
-        const button=document.createElement('button');button.type='button';button.textContent=label;button.disabled=offset===-1&&i===0||offset===1&&i===files.length-1;
+        const button=document.createElement('button');button.type='button';button.className='licat-button licat-button--ghost licat-button--small';button.textContent=label;button.disabled=offset===-1&&i===0||offset===1&&i===files.length-1;
         button.addEventListener('click',()=>{
           if(busy)return;
           if(offset===0)files.splice(i,1);else [files[i],files[i+offset]]=[files[i+offset],files[i]];
@@ -183,7 +183,7 @@ export function initExtraTool() {
     qrCanvas.hidden=false;setOutput(text);
   }
   async function run(){
-    if(busy)return;busy=true;runButton.disabled=true;status.textContent=t.working;
+    if(busy)return;busy=true;if(runButton){runButton.disabled=true;runButton.setAttribute('aria-busy','true');}status.textContent=t.working;
     try{
       const input=get('input'),mode=get('mode');
       if(slug==='prompt-template')renderPrompt();
@@ -232,7 +232,7 @@ export function initExtraTool() {
       else calculate();
       status.textContent='';toast.success(t.success);
     }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));toast.error(t.failed);}
-    finally{busy=false;runButton.disabled=false;}
+    finally{busy=false;if(runButton){runButton.disabled=false;runButton.removeAttribute('aria-busy');}}
   }
   function live(){
     try{

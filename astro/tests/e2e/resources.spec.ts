@@ -154,6 +154,7 @@ test.describe('Resources compact bookmark directory', () => {
     await expect(page.locator('#rd-results .rd-card:visible')).toHaveCount(1);
 
     const downloadPromise = page.waitForEvent('download');
+    await page.locator('.rd-data-menu summary').click();
     await page.locator('#rd-export').click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe('licat-resources-favorites.json');
@@ -213,12 +214,12 @@ test.describe('Resources compact bookmark directory', () => {
     expect(maxConcurrentFaviconRequests).toBeLessThanOrEqual(6);
 
     await expect(firstCard).toHaveClass(/is-near-viewport/);
-    await expect(firstCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(4px) saturate(1.25)');
+    await expect(firstCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(2px) saturate(1.2)');
     await expect(lastCard).not.toHaveClass(/is-near-viewport/);
     await expect(lastCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'none');
     await lastCard.scrollIntoViewIfNeeded();
     await expect(lastCard).toHaveClass(/is-near-viewport/);
-    await expect(lastCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(4px) saturate(1.25)');
+    await expect(lastCard.locator(':scope > .lg-glass-filter')).toHaveCSS('backdrop-filter', 'blur(2px) saturate(1.2)');
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(lastCard).not.toHaveClass(/is-near-viewport/);
 

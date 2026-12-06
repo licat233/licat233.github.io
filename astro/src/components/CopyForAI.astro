@@ -6,7 +6,7 @@ const props=Astro.props;
 const en=props.lang==='en';
 const label=en?'Copy for AI':'复制给 AI';
 ---
-<Button variant="quiet" type="button" class="copy-for-ai-button" data-copy-for-ai={aiLearningPrompt(props)} data-copy-ai-success={en?'Copied — paste into your AI chat':'已复制，可粘贴至 AI 对话'} data-copy-ai-failure={en?'Copy failed — copy manually':'复制失败，请手动复制'}>
+<Button variant="secondary" type="button" class="copy-for-ai-button" data-copy-for-ai={aiLearningPrompt(props)} data-copy-ai-success={en?'Copied — paste into your AI chat':'已复制，可粘贴至 AI 对话'} data-copy-ai-failure={en?'Copy failed — copy manually':'复制失败，请手动复制'}>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg><span>{label}</span>
 </Button>
 <script>
@@ -20,7 +20,6 @@ const label=en?'Copy for AI':'复制给 AI';
   }
 </script>
 <style is:global>
-.copy-for-ai-button.licat-button{color:var(--ui-accent);white-space:nowrap;font-size:inherit}
-.article-actions .copy-for-ai-button.licat-button{min-height:38px;padding:.35rem .65rem;font-size:.8rem}
-@media(max-width:600px){.article-actions .copy-for-ai-button.licat-button{min-height:36px;font-size:.76rem;padding:.3rem .5rem}}
+.copy-for-ai-button.licat-button{color:var(--ui-accent);white-space:nowrap}
+
 </style>

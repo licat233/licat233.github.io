@@ -39,28 +39,28 @@ const previews = Object.fromEntries(posts.map(post => [
   <progress class="brt-progress" aria-label={t.progress} max="100" value="0"></progress>
   <div class="brt-resume brt-glass" hidden>
     <Button variant="quiet" type="button" data-brt="resume">{t.resume}</Button>
-    <Button variant="quiet" type="button" data-brt="dismiss" aria-label={t.dismiss}>×</Button>
+    <Button variant="ghost" iconOnly type="button" data-brt="dismiss" aria-label={t.dismiss}>×</Button>
   </div>
   <div class="brt-float" role="group" aria-label={t.tools}>
     <div class="brt-controls brt-glass">
-      <Button variant="quiet" type="button" data-brt="exit-focus" aria-label={lang==='en'?'Exit focus mode':'退出专注阅读'}>
+      <Button variant="ghost" type="button" data-brt="exit-focus" aria-label={lang==='en'?'Exit focus mode':'退出专注阅读'}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="brt-control-label">{lang==='en'?'Exit focus mode':'退出专注阅读'}</span>
       </Button>
-      <Button variant="quiet" type="button" data-brt="favorite" aria-label={t.favorite} title={t.favorite} aria-pressed="false">
+      <Button variant="ghost" type="button" data-brt="favorite" aria-label={t.favorite} title={t.favorite} aria-pressed="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg>
         <span class="brt-control-label">{t.save}</span>
       </Button>
-      <Button variant="quiet" type="button" data-brt="settings" aria-label={t.settings} title={t.settings} aria-expanded="false">
+      <Button variant="ghost" type="button" data-brt="settings" aria-label={t.settings} title={t.settings} aria-expanded="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 18 9 5l6 13M5 14h8m2 4 3-7 3 7m-5-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="brt-control-label">{t.settings}</span>
       </Button>
-      <Button variant="quiet" type="button" data-brt="top" aria-label={t.top} title={t.top} hidden>
+      <Button variant="ghost" iconOnly type="button" data-brt="top" aria-label={t.top} title={t.top} hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </Button>
     </div>
     <Card as="div" material="thick" size="compact" class="brt-panel" contentClass="brt-panel-content" hidden>
-      <div class="brt-panel-head"><strong>{t.settings}</strong><Button variant="quiet" type="button" data-brt="close" aria-label={t.close}>×</Button></div>
+      <div class="brt-panel-head"><strong>{t.settings}</strong><Button variant="ghost" iconOnly type="button" data-brt="close" aria-label={t.close}>×</Button></div>
       <label>{t.font} <output data-brt-value="font"></output><Range data-brt-setting="fontSize"  min={85} max={135} step={5} value={100} /></label>
       <label>{t.spacing} <output data-brt-value="spacing"></output><Range data-brt-setting="lineHeight"  min={1.4} max={2.4} step={0.1} value={1.9} /></label>
       <Choice label={t.focus} class="brt-check" data-brt-setting="focus"/>
@@ -72,11 +72,11 @@ const previews = Object.fromEntries(posts.map(post => [
         <label>{t.rate} <output data-brt-value="rate"></output><Range data-brt-setting="rate"  min={0.7} max={1.6} step={0.1} value={1} /></label>
       </section>
       <Button variant="quiet" type="button" data-brt="reset">{t.reset}</Button>
-      <Button variant="quiet" type="button" data-brt="clear">{t.clear}</Button>
+      <Button variant="destructive" type="button" data-brt="clear">{t.clear}</Button>
     </Card>
   </div>
   <Dialog class="brt-dialog" title={en ? 'Image preview' : '图片预览'} customContent>
-    <Button variant="quiet" type="button" data-brt="image-close" aria-label={t.close}>×</Button>
+    <Button variant="ghost" iconOnly type="button" data-brt="image-close" aria-label={t.close}>×</Button>
     <img alt="" />
   </Dialog>
   <div class="brt-preview brt-glass" role="status" hidden></div>

@@ -7,7 +7,7 @@ const save=lang==='en'?'Save':'收藏';
 const saved=lang==='en'?'Saved':'已收藏';
 const remove=lang==='en'?'Remove bookmark':'取消收藏';
 ---
-<Button variant="quiet" type="button" class={compact?'bookmark-action bookmark-compact':'bookmark-action'} iconOnly={compact} backdropBlur={false} data-bookmark-url={url} data-bookmark-title={title} data-bookmark-save={save} data-bookmark-saved={saved} data-bookmark-remove={remove} aria-pressed="false" aria-label={save+' · '+title} title={save+' · '+title}>
+<Button variant="quiet" type="button" class={compact?'bookmark-action bookmark-compact':'bookmark-action'} iconOnly={compact} backdropBlur={false} data-bookmark-url={url} data-bookmark-title={title} data-bookmark-save={save} data-bookmark-saved={saved} data-bookmark-remove={remove} aria-pressed="false" aria-label={save+' · '+title}>
  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
  {!compact&&<span data-bookmark-label>{save}</span>}
 </Button>
@@ -20,7 +20,7 @@ const remove=lang==='en'?'Remove bookmark':'取消收藏';
    const saved=savedPage(button.dataset.bookmarkUrl!);
    button.setAttribute('aria-pressed',String(saved));
    const label=(saved?button.dataset.bookmarkRemove:button.dataset.bookmarkSave)+' · '+button.dataset.bookmarkTitle;
-   button.setAttribute('aria-label',label);button.title=label;
+   button.dataset.tooltip=label;
    const text=button.querySelector('[data-bookmark-label]');if(text)text.textContent=(saved?button.dataset.bookmarkSaved:button.dataset.bookmarkSave)!;
   }
  }

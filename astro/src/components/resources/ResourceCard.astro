@@ -47,7 +47,7 @@ const site = new URL(item.url);
       {item.tags.slice(0, 2).map(tag => <span class="rd-mini-tag">{tag}</span>)}
     </div>
   </div>
-  <Button variant="quiet" iconOnly backdropBlur={false} class="rd-save" type="button" data-save-id={item.id}
+  <Button variant="ghost" size="small" iconOnly backdropBlur={false} class="rd-save" type="button" data-save-id={item.id}
     aria-label={saveLabel} aria-pressed="false"
     data-save-label={saveLabel} data-saved-label={savedLabel}
     data-remove-saved-label={removeSavedLabel}>

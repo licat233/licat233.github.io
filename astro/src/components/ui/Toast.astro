@@ -49,10 +49,10 @@ const en=lang==='en';
 .licat-toast-stack{position:fixed;z-index:110;top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:min(350px,calc(100vw - 32px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .licat-toast.liquid-demo{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--toast-rim);border-radius:18px;background:transparent;box-shadow:var(--toast-shadow);color:var(--toast-ink);backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:auto;animation:licat-toast-in .24s var(--ui-ease) both}
 .licat-toast.liquid-demo>:is(.lg-glass-filter,.lg-glass-overlay,.lg-glass-specular){position:absolute;inset:0;display:block;border-radius:inherit;pointer-events:none}
-.licat-toast.liquid-demo>.lg-glass-filter{z-index:0;backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%)}
+.licat-toast-stack .licat-toast.liquid-demo>.lg-glass-filter{z-index:0;-webkit-backdrop-filter:blur(4px) saturate(125%);backdrop-filter:blur(4px) saturate(125%)}
 .licat-toast.liquid-demo>.lg-glass-overlay{z-index:1;background:var(--toast-reflection),color-mix(in srgb,var(--toast-base) 38%,var(--toast-regular))}
 .licat-toast.liquid-demo>.lg-glass-specular{z-index:2;box-shadow:var(--toast-specular)}
-.licat-toast-content{position:relative;z-index:3;display:grid;grid-template-columns:26px minmax(0,1fr) 32px;gap:11px;align-items:center;padding:14px}
+.licat-toast-content{position:relative;z-index:3;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:11px;align-items:center;padding:14px}
 .licat-toast-icon{display:grid;place-items:center;color:var(--toast-color)}
 .licat-toast-icon svg{width:24px;height:24px}
 .licat-toast-copy{display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere;line-height:1.45}
@@ -79,4 +79,5 @@ const en=lang==='en';
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.licat-toast.liquid-demo>.lg-glass-overlay{background:var(--toast-base)}}
 @media(forced-colors:active){.licat-toast.liquid-demo{background:Canvas;color:CanvasText;border-color:CanvasText}.licat-toast-copy strong,.licat-toast-copy span,.licat-toast-icon,.licat-toast-close{color:CanvasText}}
 @media print{.licat-toast-stack{display:none}}
+@media(pointer:coarse),(max-width:640px){.licat-toast-close{width:44px;height:44px}}
 </style>

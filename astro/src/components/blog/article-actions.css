@@ -27,3 +27,8 @@
 .action-menu-label{font-size:.7rem;color:var(--text-2);padding:.35rem .65rem .1rem;font-weight:650}
 .blog-article-share .article-action-menu summary{background:transparent}
 @media(max-width:600px){.article-actions{gap:.3rem}.article-action-menu summary{height:36px;padding:.3rem .5rem;font-size:.76rem}.article-action-panel{bottom:calc(4.5rem + env(safe-area-inset-bottom));z-index:110}.article-selection{bottom:calc(4.5rem + env(safe-area-inset-bottom));z-index:110}}
+
+.article-action-menu summary{height:36px;min-height:36px;border:1px solid transparent;background:transparent;box-shadow:none;backdrop-filter:none;padding:0 12px;gap:6px;font-size:14px;border-radius:var(--radius-pill,999px)}
+.article-action-menu summary:hover,.article-action-menu[open] summary{background:color-mix(in srgb,currentColor 9%,transparent);border-color:transparent}
+.article-selection button{min-height:32px}
+@media(pointer:coarse),(max-width:640px){.article-action-menu summary,.article-action-panel a,.article-action-panel button,.article-selection button{min-height:44px;height:auto}}

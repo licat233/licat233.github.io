@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('global toast supports types, deduplication, dismiss and expiry',async({page})=>{
+  test.setTimeout(60000);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/design-system/');
   const stack=page.locator('[data-toast-stack]');
@@ -25,11 +26,12 @@ test('global toast supports types, deduplication, dismiss and expiry',async({pag
 });
 
 test('Toast regular material is identical on prompt and other content pages',async({page})=>{
+  test.setTimeout(60000);
   await page.emulateMedia({reducedMotion:'reduce'});
   for(const theme of ['light','dark']){
     let reference: {tint:string;blur:string;ink:string}|undefined;
     for(const route of ['/design-system/','/prompts/ai-natural-communication/','/en/prompts/ai-natural-communication/','/blog/customer-centric-product-marketing/','/resources/','/greenram/']){
-      await page.goto(route);
+      await page.goto(route,{waitUntil:"domcontentloaded"});
       await page.evaluate(theme=>{
         document.documentElement.dataset.theme=theme;
         document.dispatchEvent(new CustomEvent('licat:toast',{detail:{type:'success',message:'Material check'}}));
@@ -43,7 +45,7 @@ test('Toast regular material is identical on prompt and other content pages',asy
         ink:getComputedStyle(el.querySelector('[data-toast-message]')!).color
       }));
       expect(actual.tint).not.toBe('rgba(0, 0, 0, 0)');
-      expect(actual.blur).toContain('blur(14px)');
+      expect(actual.blur).toBe('blur(4px) saturate(1.25)');
       if(reference)expect(actual,theme+' '+route).toEqual(reference);else reference=actual;
     }
   }

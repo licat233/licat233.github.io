@@ -1,4 +1,5 @@
 ---
+import Tabs from "../../../components/ui/Tabs.astro";
 import Field from "../../../components/ui/Field.astro";
 import Button from "../../../components/ui/Button.astro";
 import Card from "../../../components/ui/Card.astro";
@@ -63,19 +64,24 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
     <header class="site-page-heading"><p class="skill-kicker">AGENT SKILL</p><h1>{title}</h1><p class="site-page-lead">{description}</p></header>
     {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
     <div class="skill-actions-row">
-      <Button variant="quiet" type="button" data-skill-copy>{t.copy}</Button>
+      {zip&&<Button variant="primary" href={'/skills/'+skill.name+'.zip'} download>{t.zip}</Button>}
+      <Button variant={zip?'secondary':'primary'} href={skill.source} download>{t.download}</Button>
       <CopyForAI {lang} kind="skill" {title} url={canonical} source={skill.source}/>
-      <BookmarkAction {lang} url={canonical} {title}/>
-      <Button variant="quiet" href={skill.source} download>{t.download}</Button>
-      {zip&&<Button variant="quiet" href={'/skills/'+skill.name+'.zip'} download>{t.zip}</Button>}
-      <Button variant="quiet" href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</Button>
+      <Button variant="ghost" type="button" data-skill-copy>{t.copy}</Button>
+      <BookmarkAction {lang} url={canonical} {title} compact/>
+      <Button variant="text" href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</Button>
     </div>
     <div class="skill-columns">
       <Card as="article" class="skill-content" material="ultra-thin">
-        <div class="skill-tabs"><Button variant="quiet" type="button" data-skill-tab="read" aria-pressed="true">{t.read}</Button><Button variant="quiet" type="button" data-skill-tab="raw" aria-pressed="false">{t.raw}</Button></div>
-        <p class="skill-note">{t.original}</p>
-        <div data-skill-panel="read" class="skill-markdown" set:html={rendered}></div>
-        <pre data-skill-panel="raw" hidden><code data-skill-raw>{raw}</code></pre>
+        <Tabs id="skill-view" label={en?'Skill view':'技能阅读视图'} items={[{label:t.read},{label:t.raw}]} externalPanels>
+          <div role="tabpanel" id="skill-view-panel-0" aria-labelledby="skill-view-tab-0" tabindex="0">
+            <p class="skill-note">{t.original}</p>
+            <div data-skill-panel="read" class="skill-markdown" set:html={rendered}></div>
+          </div>
+          <div role="tabpanel" id="skill-view-panel-1" aria-labelledby="skill-view-tab-1" tabindex="0" hidden>
+            <pre data-skill-panel="raw"><code data-skill-raw>{raw}</code></pre>
+          </div>
+        </Tabs>
       </Card>
       <Card as="aside" class="skill-files" material="ultra-thin"><h2>{t.files} ({files.length})</h2><Field class="skill-file-search" label={en?'Find a file':'查找文件'}><input type="search" data-skill-file-search placeholder={en?'File name…':'输入文件名…'}/></Field><p data-skill-file-empty hidden>{en?'No matching files.':'没有匹配的文件。'}</p><ul>{files.map(file=><li data-skill-file={file}><a href={'/skills/'+skill.name+'/'+file.split('/').map(encodeURIComponent).join('/')} download>{file}</a></li>)}</ul></Card>
     </div>
@@ -93,14 +99,10 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
       for(const file of files)file.hidden=!file.dataset.skillFile!.toLowerCase().includes(query);
       root.querySelector<HTMLElement>('[data-skill-file-empty]')!.hidden=files.some(file=>!file.hidden);
     });
-    const tabs=[...root.querySelectorAll<HTMLButtonElement>('[data-skill-tab]')];
-    tabs.forEach(button=>button.addEventListener('click',()=>{
-      tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-      root.querySelectorAll<HTMLElement>('[data-skill-panel]').forEach(panel=>panel.hidden=panel.dataset.skillPanel!==button.dataset.skillTab);
-    }));
+    const rawTab=root.querySelector<HTMLButtonElement>('#skill-view-tab-1');
     root.querySelector('[data-skill-copy]')?.addEventListener('click',async()=>{
       try{await navigator.clipboard.writeText(root.querySelector('[data-skill-raw]')?.textContent||'');toast.success(document.documentElement.lang.startsWith('en')?'Copied':'已复制')}
-      catch{toast.error(document.documentElement.lang.startsWith('en')?'Copy failed. Copy manually.':'复制失败，请手动复制');tabs[1]?.click();root.querySelector('[data-skill-panel="raw"]')?.scrollIntoView({block:'nearest'});}
+      catch{toast.error(document.documentElement.lang.startsWith('en')?'Copy failed. Copy manually.':'复制失败，请手动复制');rawTab?.click();root.querySelector('[data-skill-panel="raw"]')?.scrollIntoView({block:'nearest'});}
     });
   }
 </script>

@@ -167,12 +167,7 @@ const itemListSchema = JSON.stringify({
             <span>{uiCopy.saved}</span><span id="rd-favorite-count">0</span>
           </button>
         </div>
-        <div class="rd-side-file-actions">
-          <Button variant="quiet" id="rd-export" type="button">{uiCopy.export}</Button>
-          <Button variant="quiet" id="rd-export-html" type="button">{lang==='en'?'Export HTML':'导出 HTML'}</Button>
-          <Button variant="quiet" id="rd-import-trigger" type="button">{uiCopy.import}</Button>
-          <input id="rd-import-file" type="file" accept="application/json,text/html,.json,.html,.htm" hidden />
-        </div>
+
       </Card>
 
       <section class="rd-content">
@@ -180,6 +175,12 @@ const itemListSchema = JSON.stringify({
           <div><h2 id="rd-results-title">{uiCopy.all}</h2><p id="rd-results-subtitle">{uiCopy.collectionSubtitle}</p></div>
           <div class="rd-content-meta"><span id="rd-result-count">{resources.length} {uiCopy.resultSuffix}</span></div>
         </div>
+        <div class="rd-data-actions"><details class="rd-data-menu"><summary>{lang==='en'?'Manage data':'管理数据'}</summary><div class="rd-side-file-actions">
+          <Button variant="text" id="rd-export" type="button">{uiCopy.export}</Button>
+          <Button variant="text" id="rd-export-html" type="button">{lang==='en'?'Export HTML':'导出 HTML'}</Button>
+          <Button variant="text" id="rd-import-trigger" type="button">{uiCopy.import}</Button>
+          <input id="rd-import-file" type="file" accept="application/json,text/html,.json,.html,.htm" hidden />
+        </div></details></div>
         <div class="rd-filter-row">
           <Field class="rd-filter-field"><select id="rd-tag" aria-label={lang === 'en' ? 'Filter by tag' : '按标签筛选'}><option value="">{uiCopy.allTags}</option></select></Field>
           <Field class="rd-filter-field"><select id="rd-pricing" aria-label={lang === 'en' ? 'Filter by pricing' : '按价格模式筛选'}><option value="">{uiCopy.anyPricing}</option></select></Field>
@@ -208,6 +209,8 @@ const itemListSchema = JSON.stringify({
 </BaseLayout>
 
 <style is:global>
-.rd-view-controls{display:inline-flex;gap:3px;align-items:center}.rd-view-controls button{display:grid;place-items:center;padding:6px;min-width:28px}.rd-view-controls button[aria-pressed="true"]{color:var(--blue);border-color:var(--blue)}
+.rd-view-controls{display:inline-flex;gap:3px;align-items:center}.rd-view-controls button{display:inline-flex;align-items:center;justify-content:center;padding:0}.rd-view-controls button[aria-pressed="true"]{color:var(--blue);border-color:var(--blue)}
 .rd-results-grid[data-layout="list"]{grid-template-columns:1fr}.rd-results-grid[data-layout="list"] .rd-card{min-height:0;align-items:center;padding:.6rem .7rem}.rd-results-grid[data-layout="list"] .rd-card-description{-webkit-line-clamp:1}.rd-results-grid[data-layout="list"] .rd-card-title{font-size:.78rem}
+ .rd-data-actions{display:flex;justify-content:flex-end;margin-bottom:4px}.rd-data-menu{min-width:0;max-width:100%}.rd-data-menu summary{gap:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:36px;font-size:13px}.rd-data-menu summary::after{content:"+"}.rd-data-menu[open] summary::after{content:"−"}.rd-data-menu .rd-side-file-actions{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+@media(pointer:coarse),(max-width:640px){.rd-data-menu summary{min-height:44px}}
 </style>

@@ -39,9 +39,10 @@ const t = en ? {
     {(slug === 'json-formatter' || slug === 'text-tools') && <>
       <Field label={t.input}><textarea data-input spellcheck="false"></textarea></Field>
       <div class="tools-actions">
-        <Button variant="glass" type="button" data-action="example">{t.example}</Button>
+        <Button variant="ghost" type="button" data-action="example">{t.example}</Button>
+        <Button variant="ghost" type="button" data-action="clear">{t.clear}</Button>
+      </div><div class="tools-actions tools-process-actions">
         {slug === 'json-formatter' ? <><Button variant="primary" type="button" data-action="format">{t.format}</Button><Button variant="glass" type="button" data-action="minify">{t.minify}</Button></> : <><Button variant="glass" type="button" data-action="dedupe">{t.dedupe}</Button><Button variant="glass" type="button" data-action="sort">{t.sort}</Button><Button variant="glass" type="button" data-action="blanks">{t.blanks}</Button></>}
-        <Button variant="glass" type="button" data-action="clear">{t.clear}</Button>
       </div>
       <Field label={t.output}><textarea readonly data-output spellcheck="false"></textarea></Field>
     </>}
@@ -54,7 +55,7 @@ const t = en ? {
         <Field label={t.term}><input data-utm="term" /></Field>
         <Field label={t.content}><input data-utm="content" /></Field>
       </div>
-      <div class="tools-actions"><Button variant="glass" type="button" data-action="example">{t.example}</Button><Button variant="glass" type="button" data-action="clear">{t.clear}</Button></div>
+      <div class="tools-actions"><Button variant="ghost" type="button" data-action="example">{t.example}</Button><Button variant="ghost" type="button" data-action="clear">{t.clear}</Button></div>
       <Field label={t.output}><textarea readonly data-output></textarea></Field>
     </>}
     {slug === 'seo-preview' && <>
@@ -64,9 +65,9 @@ const t = en ? {
       <Field label={t.description}><textarea data-description></textarea><small data-description-count></small></Field>
       <div class="tools-serp"><small data-serp-url></small><strong data-serp-title></strong><p data-serp-description></p></div>
       <p class="tools-status">{t.note} <a href={localizedPath(lang,'blog','website-seo-geo-basics')}>{t.guide} ↗</a></p>
-      <div class="tools-actions"><Button variant="glass" type="button" data-action="example">{t.example}</Button><Button variant="glass" type="button" data-action="clear">{t.clear}</Button></div>
+      <div class="tools-actions"><Button variant="ghost" type="button" data-action="example">{t.example}</Button><Button variant="ghost" type="button" data-action="clear">{t.clear}</Button></div>
     </>}
-    {slug !== 'seo-preview' && <div class="tools-actions"><Button variant="glass" type="button" data-action="copy">{t.copy}</Button><Button variant="glass" type="button" data-action="download">{t.download}</Button></div>}
+    {slug !== 'seo-preview' && <div class="tools-actions"><Button variant="ghost" type="button" data-action="copy">{t.copy}</Button><Button variant="ghost" type="button" data-action="download">{t.download}</Button></div>}
     <p class="tools-status" data-status role="status"></p>
     <p class="tools-privacy">{t.privacy}</p>
   </div> : <ExtraTool {lang} {tool} />}

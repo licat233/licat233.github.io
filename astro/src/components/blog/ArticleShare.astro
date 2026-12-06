@@ -31,7 +31,7 @@ const links = [
     <button type="button" data-selection-action="copy">{a.en ? 'Copy text' : '复制文字'}</button>
     <button type="button" data-selection-action="share">{a.en ? 'Share quote' : '分享选文'}</button>
     <button type="button" data-selection-action="link">{a.en ? 'Copy text link' : '复制定位链接'}</button>
-    <button type="button" data-selection-action="close" aria-label={a.en ? 'Close' : '关闭'}>×</button>
+    <button type="button" data-selection-action="close" class="licat-button licat-button--ghost licat-button--icon licat-button--small" aria-label={a.en ? 'Close' : '关闭'}>×</button>
   </div>}
   {!selection && <span class="article-action-status" data-action-status role="status" aria-live="polite"></span>}
 </div>

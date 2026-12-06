@@ -4,7 +4,7 @@ const { label, icon } = Astro.props;
 import './article-actions.css';
 ---
 <details class="article-action-menu" name="article-action-menu">
-  <summary>
+  <summary aria-label={label} data-tooltip={label}>
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       {icon === 'share' && <><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></>}
       {icon === 'ai' && <path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/>}
