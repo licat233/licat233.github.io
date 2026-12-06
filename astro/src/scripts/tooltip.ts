@@ -10,9 +10,13 @@ document.body.append(tip);
 let active: HTMLElement | null = null;
 let timer = 0;
 let closing = 0;
-const observer = new MutationObserver(()=>{if(active&&(!active.isConnected||!active.getClientRects().length||active.closest('[inert]')||active.matches('[aria-expanded=true]')))hide();else if(active&&!tip.hidden){const next=label(active);if(tip.textContent!==next){tip.textContent=next;position();}}});
+const observer = new MutationObserver(()=>{if(active&&(!active.isConnected||!active.getClientRects().length||blocked(active)))hide();else if(active&&!tip.hidden){const next=label(active);if(tip.textContent!==next){tip.textContent=next;position();}}});
 const target = (node: EventTarget | null) => node instanceof Element ? node.closest<HTMLElement>(selector) : null;
 const label = (el: HTMLElement) => el.dataset.tooltip || el.getAttribute('aria-label') || '';
+// Expansion is not a disabled state. Suppress only the header menu triggers
+// whose open menus occupy the tooltip's space; a dock still needs its Close label.
+const blocked = (el: HTMLElement) => !!el.closest('[inert]') ||
+  el.matches(':disabled,[aria-disabled=true],.nav-submenu-trigger[aria-expanded=true],.nav-language-trigger[aria-expanded=true]');
 function hide() {
   clearTimeout(timer); clearTimeout(closing); observer.disconnect();
   if (active) {
@@ -39,13 +43,13 @@ function position() {
   tip.style.top = clamp(top, h - b.height) + 'px';
 }
 function show(el: HTMLElement, delay: number) {
-  if (!label(el) || el.closest('[inert]') || el.matches(':disabled,[aria-disabled=true],[aria-expanded=true]')) return;
+  if (!label(el) || blocked(el)) return;
   el.removeAttribute('title');
   if (active === el && (!tip.hidden || delay > 0)) {clearTimeout(closing); return;}
   hide(); active = el;
   observer.observe(el,{attributes:true,attributeFilter:['aria-label','aria-expanded','data-tooltip','hidden','disabled','aria-pressed']});
   timer = window.setTimeout(() => {
-    if (active !== el || !el.isConnected || !el.getClientRects().length || el.closest('[inert]') || el.matches('[aria-expanded=true]')) {hide();return;}
+    if (active !== el || !el.isConnected || !el.getClientRects().length || blocked(el)) {hide();return;}
     tip.textContent = label(el);
     (el.closest('dialog[open]') || document.body).append(tip);
     tip.hidden = false;
