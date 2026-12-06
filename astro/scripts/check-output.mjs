@@ -111,6 +111,9 @@ for(const asset of [
  'prompts/content/ai-natural-communication-v1.3.1.md',
  'en/prompts/content/agent-efficient-execution-v3.md',
  'skills/design-liquid-glass-ui/SKILL.md',
+ 'skills/design-button-ui/SKILL.md',
+ 'skills/design-button-ui/index.html',
+ 'en/skills/design-button-ui/index.html',
  'eao/assets/eao-hero-devices-zh.webp',
  'lottery-calculate/static/js/main.974eb048.js'
 ])await stat(path.join(root,asset));
@@ -361,8 +364,7 @@ assert(blogFiles.some(file=>file.endsWith('.md')),'Missing blog content');
 const projectFiles=await readContent(new URL('../src/content/projects/',import.meta.url));
 assert(projectFiles.some(file=>file.endsWith('.yaml')),'Missing project content');
 const skillFiles=await readContent(new URL('../src/content/skills/',import.meta.url));
-assert(skillFiles.filter(file=>file.endsWith('.yaml')).length===2,
- 'Unexpected skills content entry count: '+skillFiles.length);
+assert(skillFiles.some(file=>file.endsWith('.yaml')),'Missing curated Skill content');
 console.log('ASTRO_ARCHITECTURE_PASS: one bilingual home component, shared cards and prompt templates');
 
 const prompts=JSON.parse(await readFile(new URL('../src/data/prompts.json',import.meta.url),'utf8'));
@@ -525,6 +527,9 @@ const skillSources=[];
 for(const name of skillFolders){
  try{await access(new URL('../../skills/'+name+'/SKILL.md',import.meta.url));skillSources.push(name)}
  catch(error){if(error.code!=='ENOENT')throw error}
+}
+for(const file of skillFiles.filter(file=>file.endsWith('.yaml'))){
+ assert(skillSources.includes(file.slice(0,-5)),'Curated Skill missing source: '+file);
 }
 for(const route of ['projects/index.html','en/projects/index.html','skills/index.html','en/skills/index.html']){
  const html=await read(route);
