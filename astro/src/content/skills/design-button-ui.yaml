@@ -1,0 +1,11 @@
+name: design-button-ui
+order: 3
+featured_zh_domain: "界面设计 / 操作控件"
+featured_en_domain: "UI DESIGN / ACTION CONTROLS"
+featured_zh_summary: "帮助 AI 统一按钮与操作层级，减少控件堆叠，合理使用图标、文字链接和公共组件，让内容成为页面主体。"
+featured_en_summary: "Help AI agents standardize buttons and action hierarchy, reduce control clutter, and use icons, text links and shared components effectively."
+featured_zh_usage: ["全站按钮与工具栏规范","图标提示、操作层级与交互状态","响应式布局、无障碍与公共组件维护"]
+featured_en_usage: ["Site-wide button and toolbar standards","Icon tooltips, action hierarchy and states","Responsive layout, accessibility and shared components"]
+zh_description: 统一按钮、图标按钮、操作层级与工具栏，减少界面拥挤并提升操作体验。
+en_description: Standardize buttons, icon controls, action hierarchy and toolbars to reduce clutter and improve usability.
+source: /skills/design-button-ui/SKILL.md
