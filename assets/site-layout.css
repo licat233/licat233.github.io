@@ -51,11 +51,8 @@ body.site-standard-page .site-background-video::before,
 body.site-standard-page > nav.seo-breadcrumbs, body.site-standard-page.blog-page > nav.seo-breadcrumbs {
   box-sizing:border-box; position:relative; z-index:1; flex-shrink:0;
   width:min(var(--site-content-max),calc(100% - 2 * var(--site-gutter)));
-  margin:var(--site-nav-clearance) auto 1.5rem; padding:0;
-  font-size:.8125rem; color:var(--site-secondary); line-height:1.6;
+  margin:var(--site-nav-clearance) auto 1.125rem; padding:0;
 }
-body.site-standard-page > nav.seo-breadcrumbs :is(a,li) { color:var(--site-secondary); }
-body.site-standard-page > nav.seo-breadcrumbs [aria-current="page"] { color:var(--text); }
 body.site-standard-page > main, body.site-standard-page > main:is(.tools-main,.personal-main,.learning-main,.updates-main,.skill-detail), body.site-standard-page.blog-page > main.blog-main {
   box-sizing:border-box; width:min(var(--site-content-max),calc(100% - 2 * var(--site-gutter)));
   margin:0 auto; padding:0 0 var(--site-bottom-gap); min-height:0; min-width:0; flex:1 0 auto;
