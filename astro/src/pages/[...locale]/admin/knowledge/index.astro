@@ -91,6 +91,11 @@ const copy = en ? {
       <h1>{copy.title}</h1>
       <p class="site-page-lead">{copy.description}</p>
     </header>
+    <nav class="vault-admin-nav" aria-label={en ? "Admin tools" : "管理工具"}>
+      <Button href={localizedPath(lang,"admin/knowledge")} variant="quiet" size="small">{en ? "Knowledge" : "知识库"}</Button>
+      <Button href={localizedPath(lang,"admin/members")} variant="quiet" size="small">{en ? "Members" : "会员"}</Button>
+      <Button href={localizedPath(lang,"admin/leads")} variant="quiet" size="small">{en ? "Service leads" : "服务咨询"}</Button>
+    </nav>
     <p class="vault-state" data-admin-loading>{copy.loading}</p>
     <div class="vault-denied" data-admin-denied hidden>
       <Card as="section" material="regular">
