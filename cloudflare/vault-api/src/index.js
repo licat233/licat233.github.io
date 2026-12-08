@@ -47,6 +47,13 @@ export function normalizeSlug(value) {
     .slice(0, 80);
 }
 
+export function normalizeTags(value) {
+  const values = Array.isArray(value) ? value : String(value || "").split(",");
+  return [...new Set(values
+    .map(item => String(item).trim().replace(/\s+/g, " ").slice(0, 40))
+    .filter(Boolean))].slice(0, 20);
+}
+
 export function safeNextPath(value) {
   const path = String(value || "");
   if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\") || /[\r\n]/.test(path)) {
@@ -171,7 +178,7 @@ async function getAssets(env, knowledgeId) {
 
 async function getKnowledge(env, id) {
   return env.DB.prepare(
-    "SELECT id, slug, title, summary, body_md, content_type, lang, access_scope, status, allow_preview, source_item_id, owner_user_id, published_at, created_at, updated_at FROM knowledge_items WHERE id = ?"
+    "SELECT id, slug, title, summary, category, tags_json, body_md, content_type, lang, access_scope, status, allow_preview, source_item_id, owner_user_id, published_at, created_at, updated_at FROM knowledge_items WHERE id = ?"
   ).bind(id).first();
 }
 
@@ -195,6 +202,8 @@ function contentPayload(data, requireTitle = true) {
   const body = String(data?.body_md || "");
   const lang = LANGUAGES.has(data?.lang) ? data.lang : "zh";
   const contentType = CONTENT_TYPES.has(data?.content_type) ? data.content_type : "note";
+  const category = String(data?.category || "").trim().slice(0, 80);
+  const tagsJson = JSON.stringify(normalizeTags(data?.tags));
   const slug = normalizeSlug(data?.slug);
   if (requireTitle && (!title || title.length > 180)) throw new HttpError(400, "Title is required (maximum 180 characters)");
   if (summary.length > 500) throw new HttpError(400, "Summary is too long");
@@ -203,6 +212,8 @@ function contentPayload(data, requireTitle = true) {
     title,
     summary,
     body_md: body,
+    category,
+    tags_json: tagsJson,
     lang,
     content_type: contentType,
     slug: slug || ("note-" + crypto.randomUUID().slice(0, 8))
@@ -216,8 +227,8 @@ async function createKnowledge(request, env, user, origin) {
   const id = crypto.randomUUID();
   try {
     await env.DB.prepare(
-      "INSERT INTO knowledge_items (id, slug, title, summary, body_md, content_type, lang, access_scope, status, allow_preview, source_item_id, owner_user_id, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'private', 'draft', 0, NULL, ?, NULL, ?, ?)"
-    ).bind(id, payload.slug, payload.title, payload.summary, payload.body_md, payload.content_type, payload.lang, user.id, now, now).run();
+      "INSERT INTO knowledge_items (id, slug, title, summary, category, tags_json, body_md, content_type, lang, access_scope, status, allow_preview, source_item_id, owner_user_id, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'private', 'draft', 0, NULL, ?, NULL, ?, ?)"
+    ).bind(id, payload.slug, payload.title, payload.summary, payload.category, payload.tags_json, payload.body_md, payload.content_type, payload.lang, user.id, now, now).run();
   } catch {
     throw new HttpError(409, "A private note with this slug and language already exists");
   }
@@ -238,6 +249,8 @@ async function updateKnowledge(request, env, user, id, origin) {
     title: current.title,
     slug: current.slug,
     summary: current.summary,
+    category: current.category,
+    tags_json: current.tags_json,
     body_md: current.body_md,
     content_type: current.content_type,
     lang: current.lang,
@@ -249,8 +262,8 @@ async function updateKnowledge(request, env, user, id, origin) {
       "INSERT INTO knowledge_versions (id, knowledge_id, version_number, snapshot_json, changed_by, created_at) VALUES (?, ?, ?, ?, ?, ?)"
     ).bind(crypto.randomUUID(), id, version.next_version, snapshot, user.id, now),
     env.DB.prepare(
-      "UPDATE knowledge_items SET slug = ?, title = ?, summary = ?, body_md = ?, content_type = ?, lang = ?, updated_at = ? WHERE id = ?"
-    ).bind(payload.slug, payload.title, payload.summary, payload.body_md, payload.content_type, payload.lang, now, id)
+      "UPDATE knowledge_items SET slug = ?, title = ?, summary = ?, category = ?, tags_json = ?, body_md = ?, content_type = ?, lang = ?, updated_at = ? WHERE id = ?"
+    ).bind(payload.slug, payload.title, payload.summary, payload.category, payload.tags_json, payload.body_md, payload.content_type, payload.lang, now, id)
   ]);
   await writeAudit(env, user.id, "knowledge.updated", "knowledge", id, { version: version.next_version });
   return json({ id, slug: payload.slug, updated_at: now }, 200, origin);
@@ -269,9 +282,9 @@ async function publishVipCopy(env, user, sourceId, origin) {
   const now = new Date().toISOString();
   const copyId = crypto.randomUUID();
   await env.DB.prepare(
-    "INSERT INTO knowledge_items (id, slug, title, summary, body_md, content_type, lang, access_scope, status, allow_preview, source_item_id, owner_user_id, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'vip', 'published', 0, ?, ?, ?, ?, ?)"
+    "INSERT INTO knowledge_items (id, slug, title, summary, category, tags_json, body_md, content_type, lang, access_scope, status, allow_preview, source_item_id, owner_user_id, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'vip', 'published', 0, ?, ?, ?, ?, ?)"
   ).bind(
-    copyId, source.slug, source.title, source.summary, source.body_md, source.content_type,
+    copyId, source.slug, source.title, source.summary, source.category, source.tags_json, source.body_md, source.content_type,
     source.lang, source.id, user.id, now, now, now
   ).run();
 
@@ -465,8 +478,8 @@ async function route(request, env, ctx) {
     await requireManager(ctx, env, user);
     const lang = LANGUAGES.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "zh";
     const result = await env.DB.prepare(
-      "SELECT k.id, k.slug, k.title, k.summary, k.content_type, k.lang, k.access_scope, k.status, k.updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = k.id) AS asset_count FROM knowledge_items k WHERE k.lang = ? ORDER BY k.updated_at DESC LIMIT 200"
-    ).bind(lang).all();
+      "SELECT k.id, k.slug, k.title, k.summary, k.category, k.tags_json, k.content_type, k.lang, k.access_scope, k.status, k.updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = k.id) AS asset_count FROM knowledge_items k WHERE k.lang = ? AND (? = '' OR k.title LIKE ? OR k.summary LIKE ? OR k.category LIKE ? OR k.tags_json LIKE ?) ORDER BY k.updated_at DESC LIMIT 200"
+    ).bind(lang, String(url.searchParams.get("q") || "").trim().slice(0, 100), ...Array(5).fill("%" + String(url.searchParams.get("q") || "").trim().slice(0, 100) + "%")).all();
     return json({ items: result.results || [] }, 200, origin);
   }
 
@@ -522,7 +535,7 @@ async function route(request, env, ctx) {
     await requireVip(ctx, env);
     const lang = LANGUAGES.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "zh";
     const result = await env.DB.prepare(
-      "SELECT id, slug, title, summary, content_type, lang, published_at, updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = knowledge_items.id) AS asset_count FROM knowledge_items WHERE access_scope = 'vip' AND status = 'published' AND lang = ? ORDER BY published_at DESC, updated_at DESC LIMIT 200"
+      "SELECT id, slug, title, summary, category, content_type, lang, published_at, updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = knowledge_items.id) AS asset_count FROM knowledge_items WHERE access_scope = 'vip' AND status = 'published' AND lang = ? ORDER BY published_at DESC, updated_at DESC LIMIT 200"
     ).bind(lang).all();
     return json({ items: result.results || [] }, 200, origin);
   }
@@ -532,7 +545,7 @@ async function route(request, env, ctx) {
     await requireVip(ctx, env);
     const lang = LANGUAGES.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "zh";
     const item = await env.DB.prepare(
-      "SELECT id, slug, title, summary, body_md, content_type, lang, published_at, updated_at FROM knowledge_items WHERE slug = ? AND lang = ? AND access_scope = 'vip' AND status = 'published' LIMIT 1"
+      "SELECT id, slug, title, summary, category, tags_json, body_md, content_type, lang, published_at, updated_at FROM knowledge_items WHERE slug = ? AND lang = ? AND access_scope = 'vip' AND status = 'published' LIMIT 1"
     ).bind(vipItem[1], lang).first();
     if (!item) throw new HttpError(404, "VIP article not found");
     return json({ item, assets: await getAssets(env, item.id) }, 200, origin);
