@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidEmail, normalizeEmail, normalizeSlug, safeNextPath } from "../src/index.js";
+import { isValidEmail, normalizeEmail, normalizeSlug, normalizeTags, safeNextPath } from "../src/index.js";
 
 test("normalizes email addresses before comparison", () => {
   assert.equal(normalizeEmail("  LICAT@example.com "), "licat@example.com");
@@ -13,6 +13,11 @@ test("normalizes slugs to stable ASCII paths", () => {
   assert.equal(normalizeSlug("你好"), "");
 });
 
+test("normalizes tags and removes duplicates", () => {
+  assert.deepEqual(normalizeTags("SEO, GEO, SEO,  AI agents "), ["SEO", "GEO", "AI agents"]);
+  assert.equal(normalizeTags(Array.from({ length: 25 }, (_, index) => "tag-" + index)).length, 20);
+});
+
 test("only accepts same-site relative post-login paths", () => {
   assert.equal(safeNextPath("/account/"), "/account/");
   assert.equal(safeNextPath("/admin/knowledge/?tab=private"), "/admin/knowledge/?tab=private");
@@ -20,4 +25,5 @@ test("only accepts same-site relative post-login paths", () => {
   assert.equal(safeNextPath("//evil.example/"), "/account/");
   assert.equal(safeNextPath("/\\\\evil.example/"), "/account/");
   assert.equal(safeNextPath("/account/\\r\\nLocation: https://evil.example"), "/account/");
+  assert.equal(safeNextPath("/account/\r\nLocation: https://evil.example"), "/account/");
 });
