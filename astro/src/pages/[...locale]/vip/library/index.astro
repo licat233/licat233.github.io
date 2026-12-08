@@ -1,0 +1,222 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import Button from "../../../../components/ui/Button.astro";
+import Card from "../../../../components/ui/Card.astro";
+import { localePaths } from "../../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../../lib/site";
+import { vaultLoginUrl } from "../../../../lib/vault-api";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang, "vip/library");
+const loginHref = vaultLoginUrl(canonical);
+const copy = en ? {
+  title: "VIP Library",
+  description: "Member-only knowledge and resources. Content is loaded only after your access is verified.",
+  loading: "Checking membership access…",
+  signInTitle: "Sign in to continue",
+  signIn: "Sign in with email",
+  noAccessTitle: "VIP membership required",
+  noAccess: "Your account does not currently have an active VIP entitlement. If you have been invited, sign in with the email address that received the invitation.",
+  explore: "Explore VIP",
+  empty: "The member library is being prepared. Please check back soon.",
+  error: "The library could not be loaded. Please try again.",
+  back: "Back to library",
+  assets: "Attachments",
+  read: "Read",
+  published: "Published",
+  privateNotice: "Member content is delivered through an authenticated API and is not included in the public site build."
+} : {
+  title: "VIP 知识库",
+  description: "会员专属知识与资源。只有通过权限验证后，系统才会加载正文。",
+  loading: "正在检查会员权限…",
+  signInTitle: "请先登录",
+  signIn: "使用邮箱登录",
+  noAccessTitle: "需要 VIP 会员权益",
+  noAccess: "当前账户没有有效的 VIP 权益。如果你已经获得邀请，请使用收到邀请的邮箱登录。",
+  explore: "了解 VIP",
+  empty: "会员知识库正在准备中，稍后再来看看。",
+  error: "暂时无法加载知识库，请稍后重试。",
+  back: "返回知识库",
+  assets: "附件",
+  read: "阅读",
+  published: "发布于",
+  privateNotice: "会员正文通过经过身份验证的 API 加载，不会进入公开网站构建产物。"
+};
+---
+<BaseLayout {lang} active="me" title={copy.title} description={copy.description} canonical={canonical} pageClass="site-section-page" noindex includeAnalytics={false}>
+  <main class="vault-main" data-vip-library data-lang={lang} data-labels={JSON.stringify(copy)}>
+    <header class="site-page-heading">
+      <h1>{copy.title}</h1>
+      <p class="site-page-lead">{copy.description}</p>
+    </header>
+    <Card as="section" class="library-panel" material="regular">
+      <p data-library-loading>{copy.loading}</p>
+      <div data-library-signed-out hidden>
+        <h2>{copy.signInTitle}</h2>
+        <Button href={loginHref} variant="primary">{copy.signIn}</Button>
+      </div>
+      <div data-library-no-access hidden>
+        <h2>{copy.noAccessTitle}</h2>
+        <p>{copy.noAccess}</p>
+        <Button href={localizedPath(lang, "vip")} variant="quiet">{copy.explore}</Button>
+      </div>
+      <div data-library-error hidden>{copy.error}</div>
+      <div data-library-content hidden>
+        <p class="library-private-note">{copy.privateNotice}</p>
+        <ul class="library-items" data-library-items></ul>
+        <article class="library-reader" data-library-reader hidden>
+          <div class="reader-toolbar">
+            <Button type="button" variant="text" size="small" data-reader-back>{copy.back}</Button>
+          </div>
+          <h2 data-reader-title></h2>
+          <p class="reader-summary" data-reader-summary></p>
+          <div class="reader-body" data-reader-body></div>
+          <section class="reader-assets" data-reader-assets hidden>
+            <h3>{copy.assets}</h3>
+            <ul data-reader-asset-list></ul>
+          </section>
+        </article>
+      </div>
+    </Card>
+  </main>
+</BaseLayout>
+<script>
+  import MarkdownIt from "markdown-it";
+  import { VaultApiError, vaultAssetUrl, vaultRequest } from "../../../../lib/vault-api";
+
+  const root = document.querySelector<HTMLElement>("[data-vip-library]");
+  if (root) {
+    const lang = root.dataset.lang || "zh";
+    const copy = JSON.parse(root.dataset.labels || "{}") as Record<string, string>;
+    const loading = root.querySelector<HTMLElement>("[data-library-loading]")!;
+    const signedOut = root.querySelector<HTMLElement>("[data-library-signed-out]")!;
+    const noAccess = root.querySelector<HTMLElement>("[data-library-no-access]")!;
+    const error = root.querySelector<HTMLElement>("[data-library-error]")!;
+    const content = root.querySelector<HTMLElement>("[data-library-content]")!;
+    const list = root.querySelector<HTMLElement>("[data-library-items]")!;
+    const reader = root.querySelector<HTMLElement>("[data-library-reader]")!;
+    const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
+    md.renderer.rules.image = () => "";
+    const defaultLinkOpen = md.renderer.rules.link_open;
+    md.renderer.rules.link_open = (tokens, index, options, env, self) => {
+      tokens[index].attrSet("target", "_blank");
+      tokens[index].attrSet("rel", "noopener noreferrer");
+      return defaultLinkOpen ? defaultLinkOpen(tokens, index, options, env, self) : self.renderToken(tokens, index, options);
+    };
+
+    function showOnly(target: HTMLElement) {
+      [signedOut, noAccess, error, content].forEach(node => { node.hidden = node !== target; });
+      loading.hidden = true;
+    }
+
+    function renderItems(items: Array<{id:string;slug:string;title:string;summary:string;content_type:string;published_at:string;asset_count:number}>) {
+      list.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement("li");
+        empty.className = "library-empty";
+        empty.textContent = copy.empty;
+        list.append(empty);
+        return;
+      }
+      items.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "library-item";
+        const details = document.createElement("div");
+        details.className = "library-item-copy";
+        const heading = document.createElement("h2");
+        heading.textContent = item.title;
+        const summary = document.createElement("p");
+        summary.textContent = item.summary || "";
+        details.append(heading, summary);
+        const action = document.createElement("button");
+        action.type = "button";
+        action.className = "licat-button licat-button--quiet licat-button--small";
+        action.textContent = copy.read;
+        action.addEventListener("click", () => openItem(item.slug));
+        li.append(details, action);
+        list.append(li);
+      });
+    }
+
+    async function openItem(slug: string) {
+      try {
+        const result = await vaultRequest<{item:{title:string;summary:string;body_md:string};assets:Array<{id:string;filename:string;size_bytes:number}>}>(
+          "/api/vip/library/" + encodeURIComponent(slug) + "?lang=" + lang
+        );
+        root!.querySelector("[data-reader-title]")!.textContent = result.item.title;
+        root!.querySelector("[data-reader-summary]")!.textContent = result.item.summary || "";
+        root!.querySelector<HTMLElement>("[data-reader-body]")!.innerHTML = md.render(result.item.body_md || "");
+        const assetSection = root!.querySelector<HTMLElement>("[data-reader-assets]")!;
+        const assetList = root!.querySelector<HTMLElement>("[data-reader-asset-list]")!;
+        assetList.replaceChildren();
+        (result.assets || []).forEach(asset => {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = vaultAssetUrl(asset.id);
+          link.textContent = asset.filename;
+          link.rel = "noopener noreferrer";
+          li.append(link);
+          assetList.append(li);
+        });
+        assetSection.hidden = !result.assets?.length;
+        list.hidden = true;
+        reader.hidden = false;
+      } catch (reason) {
+        if (reason instanceof VaultApiError && reason.status === 401) showOnly(signedOut);
+        else if (reason instanceof VaultApiError && reason.status === 403) showOnly(noAccess);
+        else showOnly(error);
+      }
+    }
+
+    root.querySelector("[data-reader-back]")!.addEventListener("click", () => {
+      reader.hidden = true;
+      list.hidden = false;
+    });
+
+    try {
+      const user = await vaultRequest<{vip:boolean}>("/api/me");
+      if (!user.vip) {
+        showOnly(noAccess);
+      } else {
+        const result = await vaultRequest<{items:Array<{id:string;slug:string;title:string;summary:string;content_type:string;published_at:string;asset_count:number}>}>(
+          "/api/vip/library?lang=" + lang
+        );
+        renderItems(result.items || []);
+        showOnly(content);
+      }
+    } catch (reason) {
+      if (reason instanceof VaultApiError && reason.status === 401) showOnly(signedOut);
+      else showOnly(error);
+    }
+  }
+</script>
+<style>
+  .vault-main{width:min(1040px,calc(100% - 40px));margin:34px auto 80px}
+  .library-panel{min-height:160px}
+  .library-private-note{font-size:12px;color:var(--ui-ink-muted);margin:0 0 14px}
+  .library-items{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .library-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ui-control-line)}
+  .library-item-copy{min-width:0}
+  .library-item h2{font-size:17px;margin:0 0 5px}
+  .library-item p{font-size:13px;line-height:1.6;color:var(--ui-ink-muted);margin:0}
+  .library-empty{padding:20px 0;color:var(--ui-ink-muted)}
+  .library-reader{margin-top:4px}
+  .reader-toolbar{display:flex;justify-content:flex-start;margin-bottom:18px}
+  .library-reader h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px}
+  .reader-summary{color:var(--ui-ink-muted);line-height:1.7;margin-bottom:24px}
+  .reader-body{font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+  .reader-body h1,.reader-body h2,.reader-body h3{line-height:1.3;margin:1.6em 0 .65em}
+  .reader-body h1{font-size:1.65em}.reader-body h2{font-size:1.4em}.reader-body h3{font-size:1.18em}
+  .reader-body p,.reader-body ul,.reader-body ol,.reader-body blockquote{margin:0 0 1.1em}
+  .reader-body pre{overflow:auto;padding:14px;border-radius:10px;background:color-mix(in srgb,currentColor 7%,transparent)}
+  .reader-body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+  .reader-body a{color:var(--ui-link);text-decoration:underline;text-underline-offset:3px}
+  .reader-assets{margin-top:28px;padding-top:16px;border-top:1px solid var(--ui-control-line)}
+  .reader-assets h3{font-size:16px;margin:0 0 10px}
+  .reader-assets ul{margin:0;padding-left:18px;display:grid;gap:8px}
+  .reader-assets a{color:var(--ui-link);overflow-wrap:anywhere}
+  @media(max-width:600px){.vault-main{width:calc(100% - 32px);margin-top:24px}.library-item{align-items:flex-start;gap:10px}}
+</style>
