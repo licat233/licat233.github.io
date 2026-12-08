@@ -17,7 +17,7 @@ The Access application allows authenticated identities to reach the API. This do
 
 ## Private data rules
 
-- D1 stores Markdown bodies and access metadata.
+- D1 stores Markdown bodies, categories, tags, version snapshots, entitlements and access metadata.
 - R2 objects are private and are only streamed after the Worker checks the owning knowledge item's scope.
 - The Worker does not return public object URLs or long-lived signed URLs.
 - Knowledge records are created as \`draft + private\`.
