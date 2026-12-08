@@ -473,6 +473,7 @@ Cryptox 不替代身份认证、会员授权、撤销机制或服务端权限判
 | 会员 API Worker 的域名与路由 | 已确定：vault-api.licat.xyz |
 | D1、R2 是否在现有 Cloudflare 账户中启用及其成本 | Phase 1 已创建 licat-vault-db 与 licat-vault-assets |
 | 管理员账户及恢复方式 | 由 Cloudflare Access 验证的所有者邮箱及 Worker OWNER_EMAIL 配置 |
+| 私有附件数据区域 | 当前 R2 Bucket 报告位置 OC、默认 jurisdiction；尚未上传文件。若要求美国数据区域，应在存入真实附件前改用 US jurisdiction |
 | VIP 价格、试用和会员优惠 | Phase 3 前 |
 | 支付服务商（Paddle、Stripe 或其他可用方案） | Phase 3 前 |
 | 数字产品授权期限、退款及更新规则 | Phase 3 前 |
