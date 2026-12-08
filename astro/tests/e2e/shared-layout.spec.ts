@@ -161,26 +161,12 @@ test('compact dock does not expand automatically on phones or narrow windows',as
     await expect(dock).toBeHidden();
     await expect(dock).toHaveAttribute('data-compact','true');
     await expect(toggle).toHaveAttribute('aria-expanded','false');
-    // Sample a bounded set of genuine content locations rather than scanning the entire document.
-    const reached=await page.evaluate(async()=>{
-      const dock=document.querySelector<HTMLElement>('[data-site-utilities]')!;
-      const footer=document.querySelector<HTMLElement>('.site-footer')!;
-      const start=window.innerHeight*.8;
-      const end=footer.getBoundingClientRect().top+window.scrollY-window.innerHeight-30;
-      for(let i=0;i<20&&end>start;i++){
-        window.scrollTo({top:start+(end-start)*i/20,behavior:'instant'});
-        await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
-        if(!dock.hidden)return true;
-      }
-      return false;
-    });
-    if(reached){
-      await expect(toggle).toHaveAttribute('aria-expanded','false');
-      await toggle.click();
-      await expect(dock.locator('.floating-tools-panel')).toBeVisible();
-      await toggle.click();
-      await expect(dock.locator('.floating-tools-panel')).toBeHidden();
-    }
+    expect(await reachDock(page)).toBe(true);
+    await expect(toggle).toHaveAttribute('aria-expanded','false');
+    await toggle.click();
+    await expect(dock.locator('.floating-tools-panel')).toBeVisible();
+    await toggle.click();
+    await expect(dock.locator('.floating-tools-panel')).toBeHidden();
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
     await expect(dock).toBeHidden();
   }
@@ -196,4 +182,46 @@ test('compact dock does not expand automatically on phones or narrow windows',as
   await expect(dock.locator('.floating-tools-panel')).toBeVisible();
   await toggle.click();
   await expect(dock.locator('.floating-tools-panel')).toBeHidden();
+});
+
+for(const width of [390,1100,1440])test('dock stays visible throughout ordinary content in both scroll directions at '+width+'px',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+    await page.setViewportSize({width,height:850});
+    for(const path of ['/blog/website-seo-geo-basics/','/en/prompts/ai-natural-communication/']){
+      await page.goto(path);
+      const dock=page.locator('[data-site-utilities]');
+      const toggle=dock.locator('[data-utility-toggle]');
+      await expect(dock).toBeHidden();
+      const result=await page.evaluate(async()=>{
+        const root=document.querySelector<HTMLElement>('[data-site-utilities]')!;
+        const content=document.querySelector<HTMLElement>('.blog-prose,.prompt-article')!;
+        const footer=document.querySelector<HTMLElement>('.site-footer')!;
+        const start=Math.max(innerHeight*.8,content.getBoundingClientRect().top+scrollY+100);
+        const end=Math.min(content.getBoundingClientRect().bottom+scrollY-innerHeight,footer.getBoundingClientRect().top+scrollY-innerHeight-50,start+2400);
+        if(end-start<500)throw new Error('Expected a substantial normal reading region');
+        const samples=Array.from({length:21},(_,i)=>start+(end-start)*i/20);
+        const hiddenAt:number[]=[];
+        const settle=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        window.scrollTo({top:start,behavior:'instant'});
+        await settle();
+        const initialOpen=root.dataset.open;
+        let openChanged=false;
+        const changes: boolean[]=[];
+        const observer=new MutationObserver(()=>changes.push(root.hidden));
+        observer.observe(root,{attributes:true,attributeFilter:['hidden']});
+        for(const y of [...samples,...samples.slice().reverse()]){
+          window.scrollTo({top:y,behavior:'instant'});
+          await settle();
+          if(root.hidden)hiddenAt.push(Math.round(y));
+          if(root.dataset.open!==initialOpen)openChanged=true;
+        }
+        observer.disconnect();
+        return {hiddenAt,changes,openChanged,initialOpen};
+      });
+      expect(result.hiddenAt,path+' '+width).toEqual([]);
+      expect(result.changes,path+' '+width).toEqual([]);
+      expect(result.openChanged).toBe(false);
+      expect(result.initialOpen).toBe(width===1440?'true':'false');
+      await expect(toggle).toHaveAttribute('aria-expanded',result.initialOpen!);
+    }
 });
