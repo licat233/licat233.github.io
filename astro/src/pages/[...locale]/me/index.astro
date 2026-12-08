@@ -25,6 +25,14 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
 <BaseLayout {lang} active="me" title={t.title} description={t.description} canonical={localizedPath(lang,'me')} zhHref={localizedPath('zh','me')} enHref={localizedPath('en','me')} pageClass="site-section-page">
   <main class="personal-main" data-personal-page data-labels={JSON.stringify(t)}>
     <header class="site-page-heading"><h1>{t.title}</h1><p class="personal-lead site-page-lead">{t.description}</p></header>
+    <Card as="section" class="personal-section personal-account-section" material="regular">
+      <div class="personal-heading"><h2>{en ? 'Membership & account' : '会员与账户'}</h2></div>
+      <p>{en ? 'Check your VIP access, manage your account, or explore the member library.' : '查看 VIP 权益、管理账户，或浏览会员专属知识库。'}</p>
+      <div class="personal-account-actions">
+        <Button href={localizedPath(lang,'vip')} variant="primary">{en ? 'Explore VIP' : '了解 VIP'}</Button>
+        <Button href={localizedPath(lang,'account')} variant="quiet">{en ? 'My account' : '我的账户'}</Button>
+      </div>
+    </Card>
     <script type="application/json" data-personal-resources set:html={JSON.stringify(resources).replace(/</g,'\\u003c')}></script>
     <Card as="section" class="personal-section" material="ultra-thin"><div class="personal-heading"><h2>{t.tools}</h2><a href={localizedPath(lang,'tools')}>{t.browseTools} ↗</a></div><ul data-list="tools"></ul></Card>
     <Card as="section" class="personal-section" material="ultra-thin"><h2>{t.saved}</h2><ul data-list="saved"></ul></Card>
@@ -89,6 +97,8 @@ const resources = getPublishedResources().map(item => ({ id: item.id, title: ite
   .personal-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
   .personal-heading a{font:inherit;font-size:13px;color:inherit}
   .personal-data-actions{display:flex;justify-content:flex-end;margin-top:16px;border-top:1px solid var(--ui-control-line);padding-top:8px}
+  .personal-account-section p{margin:8px 0 14px;color:var(--ui-ink-muted);font-size:14px;line-height:1.65}
+  .personal-account-actions{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 <style is:global>
   .personal-main ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}

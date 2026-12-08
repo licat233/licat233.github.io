@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
+import { localePaths } from "../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../lib/site";
+import { vaultLoginUrl, vaultLogoutUrl } from "../../../lib/vault-api";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang, "account");
+const loginHref = vaultLoginUrl(canonical);
+const logoutHref = vaultLogoutUrl("https://licat.xyz" + canonical);
+const copy = en ? {
+  title: "My account",
+  description: "Your Licat account, VIP access and private workspace entry.",
+  loading: "Checking your account…",
+  signedOut: "Sign in with your email to check your account and membership access.",
+  signIn: "Sign in with email",
+  identity: "Signed-in account",
+  role: "Account role",
+  membership: "VIP access",
+  active: "Active",
+  inactive: "No active membership",
+  owner: "Owner",
+  admin: "Administrator",
+  member: "Member",
+  library: "Open VIP library",
+  vip: "Explore VIP",
+  signOut: "Sign out",
+  adminTitle: "Owner workspace",
+  knowledge: "Private knowledge vault",
+  members: "Manage VIP members",
+  error: "The account service could not be reached. Please try again."
+} : {
+  title: "我的账户",
+  description: "管理 Licat 账户、查看 VIP 权益，并进入私人工作空间。",
+  loading: "正在检查账户…",
+  signedOut: "使用邮箱登录，即可查看账户信息和会员权益。",
+  signIn: "使用邮箱登录",
+  identity: "当前账户",
+  role: "账户角色",
+  membership: "VIP 权益",
+  active: "已开通",
+  inactive: "暂无有效会员权益",
+  owner: "所有者",
+  admin: "管理员",
+  member: "普通用户",
+  library: "进入 VIP 知识库",
+  vip: "了解 VIP",
+  signOut: "退出登录",
+  adminTitle: "所有者工作空间",
+  knowledge: "私人知识库",
+  members: "管理 VIP 会员",
+  error: "暂时无法连接账户服务，请稍后重试。"
+};
+---
+<BaseLayout {lang} active="me" title={copy.title} description={copy.description} canonical={canonical} pageClass="site-section-page" noindex includeAnalytics={false}>
+  <main class="vault-main" data-account-page data-labels={JSON.stringify(copy)}>
+    <header class="site-page-heading">
+      <h1>{copy.title}</h1>
+      <p class="site-page-lead">{copy.description}</p>
+    </header>
+    <Card as="section" class="account-panel" material="regular">
+      <p class="account-state" data-account-loading>{copy.loading}</p>
+      <div data-account-signed-out hidden>
+        <p>{copy.signedOut}</p>
+        <Button href={loginHref} variant="primary">{copy.signIn}</Button>
+      </div>
+      <div data-account-signed-in hidden>
+        <dl class="account-details">
+          <div><dt>{copy.identity}</dt><dd data-account-email></dd></div>
+          <div><dt>{copy.role}</dt><dd data-account-role></dd></div>
+          <div><dt>{copy.membership}</dt><dd data-account-vip></dd></div>
+        </dl>
+        <div class="account-actions">
+          <Button href={localizedPath(lang, "vip/library")} variant="primary">{copy.library}</Button>
+          <Button href={localizedPath(lang, "vip")} variant="quiet">{copy.vip}</Button>
+          <Button href={logoutHref} variant="text">{copy.signOut}</Button>
+        </div>
+        <section class="account-admin" data-account-admin hidden>
+          <h2>{copy.adminTitle}</h2>
+          <div class="account-actions">
+            <Button href={localizedPath(lang, "admin/knowledge")} variant="secondary">{copy.knowledge}</Button>
+            <Button href={localizedPath(lang, "admin/members")} variant="quiet">{copy.members}</Button>
+          </div>
+        </section>
+      </div>
+      <p class="account-error" data-account-error hidden>{copy.error}</p>
+    </Card>
+  </main>
+</BaseLayout>
+<script>
+  import { VaultApiError, vaultRequest } from "../../../lib/vault-api";
+
+  const root = document.querySelector<HTMLElement>("[data-account-page]");
+  if (root) {
+    const copy = JSON.parse(root.dataset.labels || "{}") as Record<string, string>;
+    const loading = root.querySelector<HTMLElement>("[data-account-loading]")!;
+    const signedOut = root.querySelector<HTMLElement>("[data-account-signed-out]")!;
+    const signedIn = root.querySelector<HTMLElement>("[data-account-signed-in]")!;
+    const error = root.querySelector<HTMLElement>("[data-account-error]")!;
+
+    try {
+      const user = await vaultRequest<{
+        email: string; role: string; canManage: boolean; vip: boolean; vipEndsAt: string | null
+      }>("/api/me");
+      loading.hidden = true;
+      signedIn.hidden = false;
+      root.querySelector("[data-account-email]")!.textContent = user.email;
+      const roleKey = user.role === "owner" ? "owner" : user.role === "admin" ? "admin" : "member";
+      root.querySelector("[data-account-role]")!.textContent = copy[roleKey] || user.role;
+      const vipLabel = user.vip ? copy.active : copy.inactive;
+      const expiry = user.vipEndsAt ? " · " + new Date(user.vipEndsAt).toLocaleDateString() : "";
+      root.querySelector("[data-account-vip]")!.textContent = vipLabel + (user.vip ? expiry : "");
+      if (user.canManage) root.querySelector<HTMLElement>("[data-account-admin]")!.hidden = false;
+    } catch (reason) {
+      loading.hidden = true;
+      signedOut.hidden = false;
+      if (!(reason instanceof VaultApiError) || reason.status !== 401) {
+        error.hidden = false;
+        if (reason instanceof VaultApiError && reason.status === 403) {
+          error.textContent = reason.message;
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .vault-main{width:min(1040px,calc(100% - 40px));margin:34px auto 80px}
+  .account-panel{max-width:760px}
+  .account-state,.account-panel p{line-height:1.7}
+  .account-details{display:grid;gap:14px;margin:0 0 18px}
+  .account-details div{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:12px}
+  .account-details dt{color:var(--ui-ink-muted);font-size:13px}
+  .account-details dd{margin:0;overflow-wrap:anywhere}
+  .account-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .account-admin{margin-top:24px;padding-top:18px;border-top:1px solid var(--ui-control-line)}
+  .account-admin h2{font-size:17px;margin:0 0 12px}
+  .account-error{margin-top:12px;color:var(--ui-color-danger,var(--ui-ink))}
+  @media(max-width:600px){.vault-main{width:calc(100% - 32px);margin-top:24px}.account-details div{grid-template-columns:1fr;gap:4px}}
+</style>

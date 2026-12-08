@@ -1,0 +1,358 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import Button from "../../../../components/ui/Button.astro";
+import Card from "../../../../components/ui/Card.astro";
+import Field from "../../../../components/ui/Field.astro";
+import { localePaths } from "../../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../../lib/site";
+import { vaultLoginUrl } from "../../../../lib/vault-api";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang, "admin/knowledge");
+const loginHref = vaultLoginUrl(canonical);
+const copy = en ? {
+  title: "Private Knowledge Vault",
+  description: "Create private notes, manage versions and publish separate VIP copies.",
+  loading: "Checking administrator access…",
+  signIn: "Sign in with email",
+  denied: "This workspace is available to the owner and authorized administrators only.",
+  new: "New note",
+  list: "Knowledge items",
+  titleLabel: "Title",
+  slug: "Slug",
+  summary: "Summary",
+  category: "Category",
+  tags: "Tags (comma separated)",
+  search: "Search knowledge",
+  language: "Language",
+  type: "Content type",
+  body: "Markdown content",
+  save: "Save private draft",
+  publish: "Create VIP publication",
+  upload: "Upload attachment",
+  assets: "Attachments",
+  saved: "Draft saved.",
+  published: "A separate VIP copy has been published.",
+  uploaded: "File uploaded.",
+  empty: "No notes yet.",
+  error: "Could not load or save the knowledge item.",
+  privateDefault: "New notes are always created as private drafts. Publishing creates a separate VIP copy.",
+  zh: "Chinese",
+  en: "English",
+  note: "Note",
+  article: "Article",
+  skill: "Skill",
+  prompt: "Prompt",
+  guide: "Guide",
+  resource: "Resource"
+} : {
+  title: "私人知识库",
+  description: "创建私人笔记、管理内容版本，并发布独立的 VIP 副本。",
+  loading: "正在检查管理员权限…",
+  signIn: "使用邮箱登录",
+  denied: "此工作空间仅向所有者和已授权管理员开放。",
+  new: "新建笔记",
+  list: "知识记录",
+  titleLabel: "标题",
+  slug: "Slug",
+  summary: "摘要",
+  category: "分类",
+  tags: "标签（逗号分隔）",
+  search: "搜索知识记录",
+  language: "语言",
+  type: "内容类型",
+  body: "Markdown 正文",
+  save: "保存私人草稿",
+  publish: "创建 VIP 发布副本",
+  upload: "上传附件",
+  assets: "附件",
+  saved: "草稿已保存。",
+  published: "已创建独立的 VIP 发布副本。",
+  uploaded: "文件上传成功。",
+  empty: "还没有知识记录。",
+  error: "暂时无法加载或保存知识记录。",
+  privateDefault: "新建内容始终默认为私人草稿。发布时会创建独立的 VIP 副本。",
+  zh: "简体中文",
+  en: "英文",
+  note: "笔记",
+  article: "文章",
+  skill: "Skill",
+  prompt: "提示词",
+  guide: "教程",
+  resource: "资源"
+};
+---
+<BaseLayout {lang} active="me" title={copy.title} description={copy.description} canonical={canonical} pageClass="site-section-page" noindex includeAnalytics={false}>
+  <main class="vault-main" data-knowledge-admin data-lang={lang} data-labels={JSON.stringify(copy)}>
+    <header class="site-page-heading">
+      <h1>{copy.title}</h1>
+      <p class="site-page-lead">{copy.description}</p>
+    </header>
+    <p class="vault-state" data-admin-loading>{copy.loading}</p>
+    <div class="vault-denied" data-admin-denied hidden>
+      <Card as="section" material="regular">
+        <p>{copy.denied}</p>
+        <Button href={loginHref} variant="primary">{copy.signIn}</Button>
+      </Card>
+    </div>
+    <div class="vault-workspace" data-admin-workspace hidden>
+      <aside class="vault-sidebar">
+        <div class="vault-sidebar-heading">
+          <h2>{copy.list}</h2>
+          <Button type="button" size="small" variant="quiet" data-new-note>{copy.new}</Button>
+        </div>
+        <Card as="section" material="regular">
+          <form class="vault-search-form" data-search-form>
+            <Field label={copy.search}><input name="q" type="search" data-knowledge-search /></Field>
+            <Button type="submit" size="small" variant="quiet">{en ? "Search" : "搜索"}</Button>
+          </form>
+          <ul class="vault-item-list" data-knowledge-items></ul>
+        </Card>
+      </aside>
+      <section class="vault-editor">
+        <Card as="section" material="regular">
+          <p class="vault-private-note">{copy.privateDefault}</p>
+          <form data-knowledge-form>
+            <Field label={copy.titleLabel}><input name="title" type="text" maxlength="180" required /></Field>
+            <Field label={copy.slug}><input name="slug" type="text" maxlength="80" /></Field>
+            <Field label={copy.summary}><textarea name="summary" rows="2" maxlength="500"></textarea></Field>
+            <div class="vault-fields-two">
+              <Field label={copy.category}><input name="category" type="text" maxlength="80" /></Field>
+              <Field label={copy.tags}><input name="tags" type="text" maxlength="500" /></Field>
+            </div>
+            <div class="vault-fields-two">
+              <Field label={copy.language}>
+                <select name="lang"><option value="zh">{copy.zh}</option><option value="en">{copy.en}</option></select>
+              </Field>
+              <Field label={copy.type}>
+                <select name="content_type">
+                  <option value="note">{copy.note}</option><option value="article">{copy.article}</option>
+                  <option value="skill">{copy.skill}</option><option value="prompt">{copy.prompt}</option>
+                  <option value="guide">{copy.guide}</option><option value="resource">{copy.resource}</option>
+                </select>
+              </Field>
+            </div>
+            <Field label={copy.body}><textarea name="body_md" rows="18" spellcheck="false"></textarea></Field>
+            <div class="vault-actions">
+              <Button type="submit" variant="primary">{copy.save}</Button>
+              <Button type="button" variant="secondary" data-publish>{copy.publish}</Button>
+            </div>
+          </form>
+          <section class="vault-assets">
+            <h3>{copy.assets}</h3>
+            <div class="vault-upload">
+              <Field label={copy.assets}><input type="file" data-file accept=".pdf,.docx,.xlsx,.pptx,.zip,.md,.txt,.csv,.json,.png,.jpg,.jpeg,.webp,.gif" /></Field>
+              <Button type="button" variant="quiet" data-upload>{copy.upload}</Button>
+            </div>
+            <ul data-knowledge-assets></ul>
+          </section>
+          <p class="vault-feedback" data-admin-feedback role="status" aria-live="polite"></p>
+        </Card>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+<script>
+  import { toast } from "../../../../lib/toast";
+  import { VaultApiError, vaultAssetUrl, vaultRequest } from "../../../../lib/vault-api";
+
+  const root = document.querySelector<HTMLElement>("[data-knowledge-admin]");
+  if (root) {
+    const lang = root.dataset.lang || "zh";
+    const copy = JSON.parse(root.dataset.labels || "{}") as Record<string, string>;
+    const loading = root.querySelector<HTMLElement>("[data-admin-loading]")!;
+    const denied = root.querySelector<HTMLElement>("[data-admin-denied]")!;
+    const workspace = root.querySelector<HTMLElement>("[data-admin-workspace]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-knowledge-form]")!;
+    const list = root.querySelector<HTMLElement>("[data-knowledge-items]")!;
+    const feedback = root.querySelector<HTMLElement>("[data-admin-feedback]")!;
+    const fileInput = root.querySelector<HTMLInputElement>("[data-file]")!;
+    let currentId = "";
+
+    const setFeedback = (message: string, failed = false) => {
+      feedback.textContent = message;
+      feedback.dataset.error = failed ? "true" : "false";
+    };
+
+    function resetEditor() {
+      currentId = "";
+      form.reset();
+      root!.querySelector<HTMLButtonElement>("[data-publish]")!.disabled = true;
+      root!.querySelector<HTMLElement>("[data-knowledge-assets]")!.replaceChildren();
+      setFeedback("");
+    }
+
+    async function loadList() {
+      const query = new URLSearchParams({ lang });
+      const search = root!.querySelector<HTMLInputElement>("[data-knowledge-search]")!.value.trim();
+      if (search) query.set("q", search);
+      const result = await vaultRequest<{items:Array<{id:string;title:string;slug:string;status:string;access_scope:string;category:string}>}>(
+        "/api/admin/knowledge?" + query.toString()
+      );
+      list.replaceChildren();
+      if (!result.items.length) {
+        const empty = document.createElement("li");
+        empty.textContent = copy.empty;
+        list.append(empty);
+        return;
+      }
+      result.items.forEach(item => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vault-item-button";
+        button.textContent = (item.category ? item.category + " · " : "") + item.title + " · " + item.status;
+        button.addEventListener("click", () => loadItem(item.id));
+        li.append(button);
+        list.append(li);
+      });
+    }
+
+    async function loadItem(id: string) {
+      try {
+        const result = await vaultRequest<{item:{id:string;title:string;slug:string;summary:string;category:string;tags_json:string;body_md:string;lang:string;content_type:string};assets:Array<{id:string;filename:string;size_bytes:number}>}>(
+          "/api/admin/knowledge/" + id
+        );
+        currentId = result.item.id;
+        for (const key of ["title", "slug", "summary", "category", "body_md", "lang", "content_type"]) {
+          const input = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+          if (input) input.value = String(result.item[key as keyof typeof result.item] ?? "");
+        }
+        const tagsInput = form.elements.namedItem("tags") as HTMLInputElement;
+        tagsInput.value = JSON.parse(result.item.tags_json || "[]").join(", ");
+        root!.querySelector<HTMLButtonElement>("[data-publish]")!.disabled = false;
+        renderAssets(result.assets || []);
+        setFeedback("");
+      } catch (reason) {
+        setFeedback(reason instanceof Error ? reason.message : copy.error, true);
+      }
+    }
+
+    function renderAssets(assets: Array<{id:string;filename:string;size_bytes:number}>) {
+      const target = root!.querySelector<HTMLElement>("[data-knowledge-assets]")!;
+      target.replaceChildren();
+      assets.forEach(asset => {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = vaultAssetUrl(asset.id);
+        link.textContent = asset.filename + " (" + Math.ceil(asset.size_bytes / 1024) + " KB)";
+        link.rel = "noopener noreferrer";
+        li.append(link);
+        target.append(li);
+      });
+    }
+
+    root.querySelector("[data-new-note]")!.addEventListener("click", resetEditor);
+    root.querySelector("[data-search-form]")!.addEventListener("submit", async event => {
+      event.preventDefault();
+      try { await loadList(); } catch (reason) {
+        setFeedback(reason instanceof Error ? reason.message : copy.error, true);
+      }
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        if (currentId) {
+          await vaultRequest("/api/admin/knowledge/" + currentId, { method: "PUT", body: JSON.stringify(data) });
+        } else {
+          const result = await vaultRequest<{id:string}>("/api/admin/knowledge", { method: "POST", body: JSON.stringify(data) });
+          currentId = result.id;
+          root!.querySelector<HTMLButtonElement>("[data-publish]")!.disabled = false;
+        }
+        await loadList();
+        setFeedback(copy.saved);
+        toast.success(copy.saved);
+      } catch (reason) {
+        const message = reason instanceof Error ? reason.message : copy.error;
+        setFeedback(message, true);
+        toast.error(message);
+      }
+    });
+
+    root.querySelector("[data-publish]")!.addEventListener("click", async () => {
+      if (!currentId) return;
+      try {
+        await vaultRequest("/api/admin/knowledge/" + currentId + "/publish", { method: "POST" });
+        await loadList();
+        setFeedback(copy.published);
+        toast.success(copy.published);
+      } catch (reason) {
+        const message = reason instanceof Error ? reason.message : copy.error;
+        setFeedback(message, true);
+        toast.error(message);
+      }
+    });
+
+    root.querySelector("[data-upload]")!.addEventListener("click", async () => {
+      if (!currentId) {
+        setFeedback(lang === "en" ? "Save the private draft before uploading files." : "请先保存私人草稿，再上传附件。", true);
+        return;
+      }
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const body = new FormData();
+      body.set("file", file);
+      try {
+        await vaultRequest("/api/admin/knowledge/" + currentId + "/assets", { method: "POST", body });
+        fileInput.value = "";
+        const result = await vaultRequest<{assets:Array<{id:string;filename:string;size_bytes:number}>}>("/api/admin/knowledge/" + currentId);
+        renderAssets(result.assets || []);
+        setFeedback(copy.uploaded);
+        toast.success(copy.uploaded);
+      } catch (reason) {
+        const message = reason instanceof Error ? reason.message : copy.error;
+        setFeedback(message, true);
+        toast.error(message);
+      }
+    });
+
+    try {
+      const user = await vaultRequest<{canManage:boolean}>("/api/me");
+      if (!user.canManage) {
+        loading.hidden = true;
+        denied.hidden = false;
+      } else {
+        await loadList();
+        loading.hidden = true;
+        workspace.hidden = false;
+        resetEditor();
+      }
+    } catch (reason) {
+      loading.hidden = true;
+      denied.hidden = false;
+      if (reason instanceof VaultApiError && reason.status !== 401) {
+        setFeedback(reason.message, true);
+      }
+    }
+  }
+</script>
+<style>
+  .vault-main{width:min(1180px,calc(100% - 40px));margin:34px auto 80px}
+  .vault-workspace{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:14px;align-items:start}
+  .vault-sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .vault-sidebar-heading h2{font-size:17px;margin:0}
+  .vault-item-list{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+  .vault-search-form{display:grid;gap:8px;margin-bottom:12px}
+  .vault-item-button{display:block;width:100%;padding:10px 8px;text-align:left;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;overflow-wrap:anywhere}
+  .vault-item-button:hover,.vault-item-button:focus-visible{background:color-mix(in srgb,currentColor 8%,transparent)}
+  .vault-private-note{font-size:12px;color:var(--ui-ink-muted);line-height:1.6;margin:0 0 14px}
+  .vault-editor form{display:grid;gap:12px}
+  .vault-fields-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .vault-fields-two select{width:100%;min-width:0}
+  .vault-editor textarea{width:100%;min-height:70px;resize:vertical}
+  .vault-editor textarea[name="body_md"]{min-height:340px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6}
+  .vault-actions,.vault-upload{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+  .vault-assets{margin-top:24px;padding-top:18px;border-top:1px solid var(--ui-control-line)}
+  .vault-assets h3{font-size:16px;margin:0 0 12px}
+  .vault-assets ul{margin:12px 0 0;padding-left:18px;display:grid;gap:8px}
+  .vault-assets a{color:var(--ui-link);overflow-wrap:anywhere}
+  .vault-upload .licat-field{flex:1;min-width:200px}
+  .vault-feedback{min-height:1.5em;font-size:13px;margin:12px 0 0;color:var(--ui-ink-muted)}
+  .vault-feedback[data-error="true"]{color:var(--ui-color-danger,var(--ui-ink))}
+  @media(max-width:860px){.vault-workspace{grid-template-columns:1fr}}
+  @media(max-width:600px){.vault-main{width:calc(100% - 32px);margin-top:24px}.vault-fields-two{grid-template-columns:1fr}.vault-editor textarea[name="body_md"]{min-height:260px}}
+</style>

@@ -35,6 +35,10 @@ interface Props {
   blogSeo?: BlogSeo;
   /** Use only for separately emitted blog filter pages, not query-string filters. */
   blogNoindex?: boolean;
+  /** Keep private account, VIP library and admin pages out of search indexes. */
+  noindex?: boolean;
+  /** Disable analytics on authenticated and private-content surfaces. */
+  includeAnalytics?: boolean;
   contentSchema?: {
     type: 'Article' | 'CreativeWork' | 'SoftwareApplication' | 'SoftwareSourceCode' | 'WebApplication';
     name: string;
@@ -49,6 +53,7 @@ const {
   exactTitle = false,
   includeSiteNavScript = true,
   includeLensFilter = true,
+  includeAnalytics = true,
   ogType = 'website',
 } = Astro.props;
 const defaultStyles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgframe20261205'];
@@ -132,15 +137,13 @@ if (Astro.currentLocale !== lang) {
 <!doctype html>
 <html lang={lang === 'en' ? 'en' : 'zh-CN'} data-project={projectIdentity || undefined}>
 <head>
-  <!-- Google Tag Manager -->
-  <script is:inline>
+  {includeAnalytics && <script is:inline>
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-W68HGFLR');
-  </script>
-  <!-- End Google Tag Manager -->
+  </script>}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
@@ -169,6 +172,7 @@ if (Astro.currentLocale !== lang) {
   {blogSeo && <meta property="article:modified_time" content={blogSeo.dateModified} />}
   {active === 'blog' && alternateZh && alternateEn && <meta property="og:locale:alternate" content={lang === 'en' ? 'zh_CN' : 'en_US'} />}
   {active === 'blog' && Astro.props.blogNoindex && <meta name="robots" content="noindex,follow" />}
+  {Astro.props.noindex && <meta name="robots" content="noindex,nofollow" />}
   {active === 'blog' && <link rel="alternate" type="application/rss+xml" title={lang === 'en' ? 'Licat Blog RSS' : 'Licat 博客 RSS'} href={origin + blogRssPath(lang)} />}
   <link rel="canonical" href={origin + canonical} />
   {alternateZh && <link rel="alternate" hreflang="zh-CN" href={origin + alternateZh} />}
@@ -200,9 +204,7 @@ if (Astro.currentLocale !== lang) {
   <slot name="head" />
 </head>
 <body class:list={[pageClass, { "site-standard-page": standardPage }]}>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W68HGFLR" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  {includeAnalytics && <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W68HGFLR" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
 
   {!projectNavigation && (
     <div class="site-background-video" aria-hidden="true">

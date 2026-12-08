@@ -1,0 +1,203 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import Button from "../../../../components/ui/Button.astro";
+import Card from "../../../../components/ui/Card.astro";
+import Field from "../../../../components/ui/Field.astro";
+import { localePaths } from "../../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../../lib/site";
+import { vaultLoginUrl } from "../../../../lib/vault-api";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang, "admin/members");
+const loginHref = vaultLoginUrl(canonical);
+const copy = en ? {
+  title: "VIP member access",
+  description: "Grant or revoke VIP reading access for verified email accounts.",
+  loading: "Checking administrator access…",
+  signIn: "Sign in with email",
+  denied: "This workspace is available to the owner and authorized administrators only.",
+  grantTitle: "Grant VIP access",
+  email: "Member email",
+  expiry: "Access expires on (optional)",
+  reason: "Reason / note",
+  grant: "Grant VIP",
+  members: "Member accounts",
+  empty: "No member accounts yet.",
+  active: "Active",
+  revoked: "Revoked",
+  none: "No VIP access",
+  revoke: "Revoke access",
+  confirm: "Revoke VIP access for this account?",
+  granted: "VIP access granted.",
+  revokedToast: "VIP access revoked.",
+  error: "Could not update the member access."
+} : {
+  title: "VIP 会员权限管理",
+  description: "为邮箱账户授予或撤销 VIP 阅读权限。",
+  loading: "正在检查管理员权限…",
+  signIn: "使用邮箱登录",
+  denied: "此工作空间仅向所有者和已授权管理员开放。",
+  grantTitle: "授予 VIP 权益",
+  email: "会员邮箱",
+  expiry: "权益到期日期（可选）",
+  reason: "授权备注",
+  grant: "授予 VIP",
+  members: "会员账户",
+  empty: "暂时没有会员账户。",
+  active: "有效",
+  revoked: "已撤销",
+  none: "未开通 VIP",
+  revoke: "撤销权益",
+  confirm: "确定要撤销该账户的 VIP 权益吗？",
+  granted: "已授予 VIP 权益。",
+  revokedToast: "已撤销 VIP 权益。",
+  error: "无法更新会员权限。"
+};
+---
+<BaseLayout {lang} active="me" title={copy.title} description={copy.description} canonical={canonical} pageClass="site-section-page" noindex includeAnalytics={false}>
+  <main class="vault-main" data-members-admin data-labels={JSON.stringify(copy)}>
+    <header class="site-page-heading">
+      <h1>{copy.title}</h1>
+      <p class="site-page-lead">{copy.description}</p>
+    </header>
+    <p data-members-loading>{copy.loading}</p>
+    <div data-members-denied hidden>
+      <Card as="section" material="regular">
+        <p>{copy.denied}</p>
+        <Button href={loginHref} variant="primary">{copy.signIn}</Button>
+      </Card>
+    </div>
+    <div data-members-workspace hidden>
+      <Card as="section" material="regular">
+        <h2>{copy.grantTitle}</h2>
+        <form class="member-grant-form" data-grant-form>
+          <Field label={copy.email}><input name="email" type="email" maxlength="254" required autocomplete="email" /></Field>
+          <div class="member-fields-two">
+            <Field label={copy.expiry}><input name="ends_at" type="date" /></Field>
+            <Field label={copy.reason}><input name="reason" type="text" maxlength="300" /></Field>
+          </div>
+          <Button type="submit" variant="primary">{copy.grant}</Button>
+        </form>
+        <p class="member-feedback" data-member-feedback role="status" aria-live="polite"></p>
+      </Card>
+      <Card as="section" material="ultra-thin" class="member-list-card">
+        <h2>{copy.members}</h2>
+        <ul class="member-list" data-member-list></ul>
+      </Card>
+    </div>
+  </main>
+</BaseLayout>
+<script>
+  import { toast } from "../../../../lib/toast";
+  import { VaultApiError, vaultRequest } from "../../../../lib/vault-api";
+
+  const root = document.querySelector<HTMLElement>("[data-members-admin]");
+  if (root) {
+    const copy = JSON.parse(root.dataset.labels || "{}") as Record<string, string>;
+    const loading = root.querySelector<HTMLElement>("[data-members-loading]")!;
+    const denied = root.querySelector<HTMLElement>("[data-members-denied]")!;
+    const workspace = root.querySelector<HTMLElement>("[data-members-workspace]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-grant-form]")!;
+    const list = root.querySelector<HTMLElement>("[data-member-list]")!;
+    const feedback = root.querySelector<HTMLElement>("[data-member-feedback]")!;
+
+    function setFeedback(message: string, failed = false) {
+      feedback.textContent = message;
+      feedback.dataset.error = failed ? "true" : "false";
+    }
+
+    async function loadMembers() {
+      const result = await vaultRequest<{members:Array<{email:string;display_name:string;vip_status:string|null;vip_ends_at:string|null}>}>("/api/admin/members");
+      list.replaceChildren();
+      if (!result.members.length) {
+        const empty = document.createElement("li");
+        empty.textContent = copy.empty;
+        list.append(empty);
+        return;
+      }
+      result.members.forEach(member => {
+        const li = document.createElement("li");
+        li.className = "member-row";
+        const info = document.createElement("div");
+        info.className = "member-info";
+        const email = document.createElement("strong");
+        email.textContent = member.email;
+        const status = document.createElement("span");
+        const active = member.vip_status === "active" && (!member.vip_ends_at || new Date(member.vip_ends_at).getTime() > Date.now());
+        status.textContent = active ? copy.active + (member.vip_ends_at ? " · " + new Date(member.vip_ends_at).toLocaleDateString() : "") : member.vip_status === "revoked" ? copy.revoked : copy.none;
+        info.append(email, status);
+        li.append(info);
+        if (active) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "licat-button licat-button--destructive licat-button--small";
+          button.textContent = copy.revoke;
+          button.addEventListener("click", async () => {
+            if (!window.confirm(copy.confirm)) return;
+            try {
+              await vaultRequest("/api/admin/members/revoke", { method: "POST", body: JSON.stringify({ email: member.email }) });
+              await loadMembers();
+              setFeedback(copy.revokedToast);
+              toast.success(copy.revokedToast);
+            } catch (reason) {
+              const message = reason instanceof Error ? reason.message : copy.error;
+              setFeedback(message, true);
+              toast.error(message);
+            }
+          });
+          li.append(button);
+        }
+        list.append(li);
+      });
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        await vaultRequest("/api/admin/members/grant", { method: "POST", body: JSON.stringify(data) });
+        form.reset();
+        await loadMembers();
+        setFeedback(copy.granted);
+        toast.success(copy.granted);
+      } catch (reason) {
+        const message = reason instanceof Error ? reason.message : copy.error;
+        setFeedback(message, true);
+        toast.error(message);
+      }
+    });
+
+    try {
+      const user = await vaultRequest<{canManage:boolean}>("/api/me");
+      if (!user.canManage) {
+        loading.hidden = true;
+        denied.hidden = false;
+      } else {
+        await loadMembers();
+        loading.hidden = true;
+        workspace.hidden = false;
+      }
+    } catch (reason) {
+      loading.hidden = true;
+      denied.hidden = false;
+      if (reason instanceof VaultApiError && reason.status !== 401) setFeedback(reason.message, true);
+    }
+  }
+</script>
+<style>
+  .vault-main{width:min(1040px,calc(100% - 40px));margin:34px auto 80px;display:grid;gap:14px}
+  .vault-main h2{font-size:18px;margin:0 0 14px}
+  .member-grant-form{display:grid;gap:12px;max-width:760px}
+  .member-fields-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .member-feedback{min-height:1.5em;margin:12px 0 0;color:var(--ui-ink-muted);font-size:13px}
+  .member-feedback[data-error="true"]{color:var(--ui-color-danger,var(--ui-ink))}
+  .member-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .member-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--ui-control-line)}
+  .member-info{display:grid;gap:4px;min-width:0}
+  .member-info strong{font-size:14px;overflow-wrap:anywhere}
+  .member-info span{font-size:12px;color:var(--ui-ink-muted)}
+  @media(max-width:650px){.vault-main{width:calc(100% - 32px);margin-top:24px}.member-fields-two{grid-template-columns:1fr}.member-row{align-items:flex-start;flex-direction:column}}
+</style>

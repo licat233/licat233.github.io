@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
+import { localePaths } from "../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../lib/site";
+import { vaultLoginUrl } from "../../../lib/vault-api";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang, "vip");
+const loginHref = vaultLoginUrl(localizedPath(lang, "account"));
+const copy = en ? {
+  title: "Licat VIP",
+  description: "A focused library of practical knowledge, technical guides and reusable resources.",
+  introTitle: "Knowledge worth keeping close.",
+  intro: "VIP is for readers who want more than public introductions: detailed implementation notes, practical guides, reusable Skills and carefully organized technical resources.",
+  accessTitle: "Invite-only early access",
+  access: "The first release is invitation-only. Sign in to check whether your account has an active membership. Membership checkout will be added after the private library is established.",
+  library: "Open VIP library",
+  signIn: "Sign in to check access",
+  scopeTitle: "What VIP includes",
+  scope: ["In-depth technical guides and implementation notes", "Member-only Skills, prompts and workflows", "Downloadable resources explicitly included in the membership"],
+  note: "VIP access does not include private owner notes, client project files or every separately sold digital product."
+} : {
+  title: "Licat VIP 会员",
+  description: "专注于实用知识、技术教程和可复用数字资源的会员知识库。",
+  introTitle: "值得长期积累的专业知识。",
+  intro: "VIP 不只是公开文章的延伸，而是面向希望深入学习和实际应用的读者，提供更完整的技术实践记录、实施教程、可复用 Skills 和整理好的专业资源。",
+  accessTitle: "邀请制早期体验",
+  access: "第一阶段采用邀请制。登录后即可检查账户是否拥有有效会员权益。待私人知识库稳定后，再接入在线订阅和支付。",
+  library: "进入 VIP 知识库",
+  signIn: "登录并检查会员权益",
+  scopeTitle: "会员内容",
+  scope: ["深入的技术教程与实施记录", "会员专属 Skills、提示词和工作流", "明确包含在会员权益中的可下载资源"],
+  note: "VIP 权益不包含所有者私人笔记、客户项目资料，也不自动包含所有独立销售的数字产品。"
+};
+---
+<BaseLayout {lang} active="me" title={copy.title} description={copy.description} canonical={canonical} pageClass="site-section-page">
+  <main class="vip-main">
+    <header class="site-page-heading">
+      <h1>{copy.title}</h1>
+      <p class="site-page-lead">{copy.description}</p>
+    </header>
+    <Card as="section" class="vip-intro" material="regular">
+      <h2>{copy.introTitle}</h2>
+      <p>{copy.intro}</p>
+      <div class="vip-actions">
+        <Button href={localizedPath(lang, "vip/library")} variant="primary">{copy.library}</Button>
+        <Button href={loginHref} variant="quiet">{copy.signIn}</Button>
+      </div>
+    </Card>
+    <Card as="section" class="vip-scope" material="ultra-thin">
+      <h2>{copy.scopeTitle}</h2>
+      <ul>{copy.scope.map(item => <li>{item}</li>)}</ul>
+    </Card>
+    <Card as="section" class="vip-invite" material="ultra-thin">
+      <h2>{copy.accessTitle}</h2>
+      <p>{copy.access}</p>
+      <p class="vip-note">{copy.note}</p>
+    </Card>
+  </main>
+</BaseLayout>
+<style>
+  .vip-main{width:min(1040px,calc(100% - 40px));margin:34px auto 80px;display:grid;gap:14px}
+  .vip-intro h2,.vip-scope h2,.vip-invite h2{font-size:clamp(20px,3vw,25px);margin:0 0 12px}
+  .vip-intro p,.vip-invite p{line-height:1.8;max-width:780px}
+  .vip-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .vip-scope ul{margin:0;padding-left:20px;display:grid;gap:10px;line-height:1.7}
+  .vip-note{font-size:13px;color:var(--ui-ink-muted)}
+  @media(max-width:600px){.vip-main{width:calc(100% - 32px);margin-top:24px}}
+</style>

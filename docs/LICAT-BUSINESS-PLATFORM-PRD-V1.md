@@ -340,18 +340,21 @@ Private 内容和客户资料不提供可被公开索引的详情 URL。管理�
 
 ### 11.3 身份与会话
 
-- 登录状态由服务端 Session 确认。
-- Session 使用 Secure、HttpOnly、适当 SameSite 属性的 Cookie。
-- 状态变更请求具备 CSRF 防护。
-- 登录、验证码及密码重置等入口具备合理的频率限制。
-- 管理员权限使用明确的账户角色和授权名单。
-- 不把密码、密钥或 Session token 写入 Git、前端代码或普通日志。
+第一阶段采用现有 Cloudflare Zero Trust 组织的 One-time PIN 身份提供方，不另建密码系统或邮件发送服务。
 
-具体采用邮箱验证码、邮件登录链接或密码登录，实施前结合服务商和交付复杂度确定，不在 PRD 阶段过早锁定第三方身份平台。
+- Cloudflare Access 负责邮箱验证码验证、登录流程和会话 Cookie。
+- Worker 通过 `ctx.access.getIdentity()` 获取 Cloudflare Access 已验证的邮箱身份，不信任客户端自行提交的邮箱或角色。
+- Access 应用允许已完成邮箱验证的用户进入 API；这只代表身份已验证，不代表获得 VIP 或管理员权限。
+- D1 中的用户状态、角色和权益决定具体资源访问权限。所有私有正文和文件请求均在 Worker 服务端进行权限检查。
+- Session Cookie 由 Cloudflare Access 管理；账户退出使用 Access 官方 logout 路径。
+- 管理员权限由服务端所有者邮箱配置及数据库角色共同控制，不在公开前端代码中保存管理员凭据。
+- API 对写入请求校验来源域名、身份和角色，登录及访问记录不得写入密码或验证码。
+
+Zero Trust Free 计划最多包含 50 名用户；本次仅复用现有 Zero Trust 配置，未更改订阅计划。若实际账户处于 Free 计划，达到 50 名用户前应评估升级或调整策略。
 
 ### 11.4 私有文件交付
 
-R2 对象保持私有。每次下载先验证 Session 和资源权益，再由 Worker 代理交付或生成短时有效的下载地址。第一版优先采用简单可验证的授权下载方式。
+R2 Bucket 保持私有。每次下载先验证 Cloudflare Access 身份和资源权益，再由 Worker 代理交付文件；不生成永久公开地址。
 
 已授权用户在获得明文后仍可能复制、截图或转发。产品不得承诺绝对防复制或绝对 DRM。
 
@@ -383,7 +386,7 @@ Cryptox 不替代身份认证、会员授权、撤销机制或服务端权限判
 | 实体 | 主要用途 | 阶段 |
 | --- | --- | --- |
 | users | 用户身份和账户状态 | Phase 1 |
-| sessions | 登录会话 | Phase 1 |
+| audit_events | 管理员授权、发布和资源变更记录 | Phase 1 |
 | knowledge_items | 知识内容及权限元数据 | Phase 1 |
 | knowledge_versions | 必要的内容版本记录 | Phase 1 |
 | entitlements | VIP、购买和人工授权关系 | Phase 1 |
@@ -405,7 +408,7 @@ Cryptox 不替代身份认证、会员授权、撤销机制或服务端权限判
 - 附件上传及私有存储。
 - 默认 Private 的内容管理流程。
 - 五种访问范围及服务端授权。
-- 基础用户登录和 Session。
+- 基于 Cloudflare Access 邮箱 OTP 的身份验证与会话。
 - 管理员手动授予 VIP 权益。
 - VIP 内容列表和详情阅读。
 - 发布副本与私人原件关联。
@@ -466,10 +469,11 @@ Cryptox 不替代身份认证、会员授权、撤销机制或服务端权限判
 
 | 决策 | 建议时点 |
 | --- | --- |
-| 会员登录方式及邮件发送方案 | Phase 1 开发前 |
-| 会员 API Worker 的域名与路由 | Phase 1 开发前 |
-| D1、R2 是否在现有 Cloudflare 账户中启用及其成本 | Phase 1 开发前 |
-| 管理员账户及恢复方式 | Phase 1 开发前 |
+| 会员登录方式及邮件发送方案 | 已确定：Cloudflare Access One-time PIN，无需单独邮件发送服务 |
+| 会员 API Worker 的域名与路由 | 已确定：vault-api.licat.xyz |
+| D1、R2 是否在现有 Cloudflare 账户中启用及其成本 | Phase 1 已创建 licat-vault-db 与 licat-vault-assets |
+| 管理员账户及恢复方式 | 由 Cloudflare Access 验证的所有者邮箱及 Worker OWNER_EMAIL 配置 |
+| 私有附件数据区域 | 当前 R2 Bucket 报告位置 OC、默认 jurisdiction；尚未上传文件。若要求美国数据区域，应在存入真实附件前改用 US jurisdiction |
 | VIP 价格、试用和会员优惠 | Phase 3 前 |
 | 支付服务商（Paddle、Stripe 或其他可用方案） | Phase 3 前 |
 | 数字产品授权期限、退款及更新规则 | Phase 3 前 |
