@@ -478,8 +478,8 @@ async function route(request, env, ctx) {
     await requireManager(ctx, env, user);
     const lang = LANGUAGES.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "zh";
     const result = await env.DB.prepare(
-      "SELECT k.id, k.slug, k.title, k.summary, k.category, k.tags_json, k.content_type, k.lang, k.access_scope, k.status, k.updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = k.id) AS asset_count FROM knowledge_items k WHERE k.lang = ? AND (? = '' OR k.title LIKE ? OR k.summary LIKE ? OR k.category LIKE ? OR k.tags_json LIKE ?) ORDER BY k.updated_at DESC LIMIT 200"
-    ).bind(lang, String(url.searchParams.get("q") || "").trim().slice(0, 100), ...Array(5).fill("%" + String(url.searchParams.get("q") || "").trim().slice(0, 100) + "%")).all();
+      "SELECT k.id, k.slug, k.title, k.summary, k.category, k.tags_json, k.content_type, k.lang, k.access_scope, k.status, k.updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = k.id) AS asset_count FROM knowledge_items k WHERE k.lang = ? AND (? = '' OR k.title LIKE ? OR k.summary LIKE ? OR k.category LIKE ? OR k.tags_json LIKE ? OR k.body_md LIKE ?) ORDER BY k.updated_at DESC LIMIT 200"
+    ).bind(lang, String(url.searchParams.get("q") || "").trim().slice(0, 100), ...Array(6).fill("%" + String(url.searchParams.get("q") || "").trim().slice(0, 100) + "%")).all();
     return json({ items: result.results || [] }, 200, origin);
   }
 
