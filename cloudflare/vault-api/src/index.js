@@ -5,6 +5,22 @@ const CONTENT_TYPES = new Set(["note", "article", "skill", "prompt", "guide", "r
 const LANGUAGES = new Set(["zh", "en"]);
 const MAX_BODY_LENGTH = 200000;
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const MIME_BY_EXTENSION = {
+  pdf: "application/pdf",
+  json: "application/json",
+  zip: "application/zip",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  txt: "text/plain",
+  md: "text/markdown",
+  csv: "text/csv",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif"
+};
 const ALLOWED_FILE_TYPES = new Set([
   "application/pdf",
   "application/json",
@@ -339,9 +355,11 @@ async function uploadAsset(request, env, user, knowledgeId, origin) {
   const file = form.get("file");
   if (!(file instanceof File)) throw new HttpError(400, "Choose a file to upload");
   if (!file.size || file.size > MAX_FILE_SIZE) throw new HttpError(413, "Files must be smaller than 25 MB");
-  const contentType = String(file.type || "application/octet-stream").toLowerCase();
-  if (!ALLOWED_FILE_TYPES.has(contentType)) throw new HttpError(415, "This file type is not supported");
   const filename = String(file.name || "download").replace(/[\\/\u0000-\u001f\u007f]/g, "_").slice(0, 180);
+  const browserType = String(file.type || "").toLowerCase();
+  const extension = filename.includes(".") ? filename.split(".").pop().toLowerCase() : "";
+  const contentType = ALLOWED_FILE_TYPES.has(browserType) ? browserType : (MIME_BY_EXTENSION[extension] || browserType);
+  if (!ALLOWED_FILE_TYPES.has(contentType)) throw new HttpError(415, "This file type is not supported");
   const id = crypto.randomUUID();
   const objectKey = (knowledge.access_scope === "vip" ? "vip/" : "private/") + knowledgeId + "/" + id;
   const now = new Date().toISOString();
