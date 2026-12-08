@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS knowledge_items (
   slug TEXT NOT NULL,
   title TEXT NOT NULL,
   summary TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT '',
+  tags_json TEXT NOT NULL DEFAULT '[]',
   body_md TEXT NOT NULL DEFAULT '',
   content_type TEXT NOT NULL DEFAULT 'note' CHECK (content_type IN ('note', 'article', 'skill', 'prompt', 'guide', 'resource')),
   lang TEXT NOT NULL DEFAULT 'zh' CHECK (lang IN ('zh', 'en')),
