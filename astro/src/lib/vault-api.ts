@@ -46,7 +46,7 @@ export async function vaultRequest<T = Record<string, unknown>>(path: string, in
 }
 
 export function vaultLoginUrl(returnTo = "/account/"): string {
-  const safePath = returnTo.startsWith("/") && !returnTo.startsWith("//") && !returnTo.includes("\\\\")
+  const safePath = returnTo.startsWith("/") && !returnTo.startsWith("//") && !returnTo.includes("\\")
     ? returnTo
     : "/account/";
   return VAULT_API_ORIGIN + "/login?next=" + encodeURIComponent(safePath);
