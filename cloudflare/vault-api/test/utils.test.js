@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidEmail, normalizeEmail, normalizeSlug, normalizeTags, safeNextPath, safeServiceReturnPath, normalizeServiceLead } from "../src/index.js";
+import { isValidEmail, normalizeEmail, normalizeSlug, normalizeTags, safeNextPath } from "../src/index.js";
 
 test("normalizes email addresses before comparison", () => {
   assert.equal(normalizeEmail("  LICAT@example.com "), "licat@example.com");
@@ -28,29 +28,3 @@ test("only accepts same-site relative post-login paths", () => {
   assert.equal(safeNextPath("/account/\r\nLocation: https://evil.example"), "/account/");
 });
 
-test("only accepts local service return paths", () => {
-  assert.equal(safeServiceReturnPath("/services/website-development/"), "/services/website-development/");
-  assert.equal(safeServiceReturnPath("/en/services/enterprise-ai-systems"), "/en/services/enterprise-ai-systems/");
-  assert.equal(safeServiceReturnPath("https://evil.example/"), "/services/");
-  assert.equal(safeServiceReturnPath("//evil.example/services/"), "/services/");
-  assert.equal(safeServiceReturnPath("/admin/leads/"), "/services/");
-});
-
-test("normalizes service inquiry data and validates required fields", () => {
-  const lead = normalizeServiceLead({
-    service_key: "website-development",
-    service_title: "Business Website Development",
-    name: "Alex",
-    email: "  ALEX@example.com ",
-    company: "Example Co",
-    current_website: "https://example.com",
-    budget: "Not sure",
-    timeline: "Next quarter",
-    message: "We need a multilingual company website.",
-    lang: "en",
-    source_path: "/en/services/website-development/"
-  });
-  assert.equal(lead.email, "alex@example.com");
-  assert.equal(lead.source_path, "/en/services/website-development/");
-  assert.throws(() => normalizeServiceLead({ service_key: "unknown", email: "bad" }));
-});

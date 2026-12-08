@@ -3,14 +3,6 @@ const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, "https://www.licat.xyz"]);
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTENT_TYPES = new Set(["note", "article", "skill", "prompt", "guide", "resource"]);
 const LANGUAGES = new Set(["zh", "en"]);
-const SERVICE_KEYS = new Set([
-  "website-development",
-  "custom-website-development",
-  "website-operations",
-  "website-optimization",
-  "advertising-management",
-  "enterprise-ai-systems"
-]);
 const MAX_BODY_LENGTH = 200000;
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
 const MIME_BY_EXTENSION = {
@@ -84,55 +76,6 @@ export function safeNextPath(value) {
     return "/account/";
   }
   return path;
-}
-
-export function safeServiceReturnPath(value, lang = "zh") {
-  const fallback = lang === "en" ? "/en/services/" : "/services/";
-  const path = String(value || "");
-  if (!/^\/(?:en\/)?services(?:\/[a-z0-9-]+)?\/?$/.test(path) ||
-      path.startsWith("//") || path.includes("\\") || /[\r\n]/.test(path)) {
-    return fallback;
-  }
-  return path.endsWith("/") ? path : path + "/";
-}
-
-export function normalizeServiceLead(data) {
-  const serviceKey = String(data?.service_key || "").trim();
-  const serviceTitle = String(data?.service_title || "").trim().slice(0, 180);
-  const name = String(data?.name || "").trim();
-  const email = normalizeEmail(data?.email);
-  const company = String(data?.company || "").trim().slice(0, 120);
-  const website = String(data?.current_website || "").trim().slice(0, 500);
-  const budget = String(data?.budget || "").trim().slice(0, 100);
-  const timeline = String(data?.timeline || "").trim().slice(0, 100);
-  const message = String(data?.message || "").trim();
-  const lang = LANGUAGES.has(data?.lang) ? data.lang : "zh";
-  const sourcePath = safeServiceReturnPath(data?.source_path, lang);
-
-  if (!SERVICE_KEYS.has(serviceKey)) throw new HttpError(400, "Choose a valid service");
-  if (!serviceTitle) throw new HttpError(400, "Service title is required");
-  if (!name || name.length > 100) throw new HttpError(400, "Enter your name");
-  if (!isValidEmail(email)) throw new HttpError(400, "Enter a valid email address");
-  if (message.length < 5 || message.length > 5000) throw new HttpError(400, "Message must be between 5 and 5000 characters");
-  if (website) {
-    let parsed;
-    try { parsed = new URL(website); } catch { throw new HttpError(400, "Enter a valid website URL"); }
-    if (!["http:", "https:"].includes(parsed.protocol)) throw new HttpError(400, "Enter a valid website URL");
-  }
-
-  return {
-    service_key: serviceKey,
-    service_title: serviceTitle,
-    name,
-    email,
-    company,
-    current_website: website,
-    budget,
-    timeline,
-    message,
-    lang,
-    source_path: sourcePath
-  };
 }
 
 function responseHeaders(origin, contentType = "application/json; charset=utf-8") {
@@ -514,45 +457,6 @@ async function revokeVip(request, env, actor, origin) {
   return json({ email, status: "revoked" }, 200, origin);
 }
 
-async function ingestServiceLead(request, env) {
-  const url = new URL(request.url);
-  if (url.pathname !== "/internal/service-leads" || request.method !== "POST") {
-    return new Response("Not found", { status: 404 });
-  }
-  if (!env.SERVICE_LEADS_TOKEN ||
-      request.headers.get("Authorization") !== "Bearer " + env.SERVICE_LEADS_TOKEN) {
-    return new Response("Unauthorized", { status: 401 });
-  }
-  if (!env.DB) return new Response("Database unavailable", { status: 503 });
-  if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
-    return new Response("Unsupported media type", { status: 415 });
-  }
-  const size = Number(request.headers.get("content-length") || 0);
-  if (size > 12000) return new Response("Request too large", { status: 413 });
-
-  let data;
-  try { data = await request.json(); } catch {
-    return new Response("Invalid JSON", { status: 400 });
-  }
-  const lead = normalizeServiceLead(data);
-  const now = new Date().toISOString();
-  await env.DB.prepare(
-    "INSERT INTO service_leads (id, service_key, service_title, name, email, company, current_website, budget, timeline, message, lang, source_path, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)"
-  ).bind(
-    crypto.randomUUID(), lead.service_key, lead.service_title, lead.name, lead.email,
-    lead.company, lead.current_website, lead.budget, lead.timeline, lead.message,
-    lead.lang, lead.source_path, now, now
-  ).run();
-
-  return Response.json({ ok: true }, {
-    status: 201,
-    headers: {
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff"
-    }
-  });
-}
-
 async function route(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -703,11 +607,8 @@ async function route(request, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
-    const serviceHost = new URL(request.url).hostname === "service-api.licat.xyz";
     try {
-      return serviceHost
-        ? await ingestServiceLead(request, env)
-        : await route(request, env, ctx);
+      return await route(request, env, ctx);
     } catch (error) {
       const status = error instanceof HttpError ? error.status : 500;
       const message = error instanceof HttpError ? error.message : "Internal server error";
@@ -717,12 +618,6 @@ export default {
           path: new URL(request.url).pathname,
           error: error instanceof Error ? error.message : String(error)
         }));
-      }
-      if (serviceHost) {
-        return Response.json({ error: message }, {
-          status,
-          headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
-        });
       }
       return json({ error: message }, status, request.headers.get("Origin") || "");
     }
