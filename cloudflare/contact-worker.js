@@ -15,7 +15,7 @@ const SERVICE_LABELS = {
   "enterprise-ai-systems": { zh: "企业 AI 办公系统、知识库与 Agent 搭建", en: "Enterprise AI Systems, Knowledge Bases & Agents" }
 };
 
-function safeServiceReturnPath(value, lang) {
+export function safeServiceReturnPath(value, lang) {
   const fallback = lang === "en" ? "/en/services/" : "/services/";
   const path = String(value || "");
   if (!/^\/(?:en\/)?services(?:\/[a-z0-9-]+)?\/?$/.test(path) ||
@@ -25,11 +25,49 @@ function safeServiceReturnPath(value, lang) {
   return path.endsWith("/") ? path : path + "/";
 }
 
-function goService(path, status) {
-  const target = new URL(path, HOME);
-  target.searchParams.set("inquiry", status);
-  target.hash = "service-contact";
-  return Response.redirect(target.href, 303);
+export function normalizeServiceInquiry(data) {
+  const lang = data.lang === "en" ? "en" : "zh";
+  const serviceKey = String(data.service || "").trim();
+  const service = SERVICE_LABELS[serviceKey];
+  const name = String(data.name || "").trim();
+  const email = String(data.email || "").trim();
+  const company = String(data.company || "").trim();
+  const website = String(data.current_website || "").trim();
+  const budget = String(data.budget || "").trim();
+  const timeline = String(data.timeline || "").trim();
+  const message = String(data.message || "").trim();
+  const returnTo = safeServiceReturnPath(data.return_to, lang);
+
+  if (!service || name.length < 1 || name.length > 100 ||
+      email.length > 254 || !emailPattern.test(email) ||
+      company.length > 120 || website.length > 500 ||
+      budget.length > 100 || timeline.length > 100 ||
+      message.length < 5 || message.length > 5000) {
+    throw new Error("Invalid service inquiry");
+  }
+  if (website) {
+    let parsed;
+    try { parsed = new URL(website); } catch {
+      throw new Error("Invalid website URL");
+    }
+    if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Invalid website URL");
+  }
+
+  return {
+    service_key: serviceKey,
+    service_title: service[lang],
+    service_name_en: service.en,
+    name,
+    email,
+    company,
+    current_website: website,
+    budget,
+    timeline,
+    message,
+    lang,
+    source_path: returnTo,
+    return_to: returnTo
+  };
 }
 
 async function handleServiceLead(request, env) {
@@ -50,34 +88,15 @@ async function handleServiceLead(request, env) {
     return new Response("Invalid form", { status: 400 });
   }
   const lang = data.get("lang") === "en" ? "en" : "zh";
+  const fallback = lang === "en" ? "/en/services/" : "/services/";
   const returnTo = safeServiceReturnPath(data.get("return_to"), lang);
-  const serviceKey = String(data.get("service") || "").trim();
-  const service = SERVICE_LABELS[serviceKey];
-  const name = String(data.get("name") || "").trim();
-  const email = String(data.get("email") || "").trim();
-  const company = String(data.get("company") || "").trim();
-  const website = String(data.get("current_website") || "").trim();
-  const budget = String(data.get("budget") || "").trim();
-  const timeline = String(data.get("timeline") || "").trim();
-  const message = String(data.get("message") || "").trim();
   const token = String(data.get("cf-turnstile-response") || "");
-
   if (data.get("website")) return goService(returnTo, "sent");
-  if (!service || name.length < 1 || name.length > 100 ||
-      email.length > 254 || !emailPattern.test(email) ||
-      company.length > 120 || website.length > 500 ||
-      budget.length > 100 || timeline.length > 100 ||
-      message.length < 5 || message.length > 5000 ||
-      token.length < 10 || token.length > 2048) {
-    return goService(returnTo, "error");
-  }
-  if (website) {
-    let parsed;
-    try { parsed = new URL(website); } catch {
-      return goService(returnTo, "error");
-    }
-    if (!["http:", "https:"].includes(parsed.protocol)) return goService(returnTo, "error");
-  }
+
+  let lead;
+  try { lead = normalizeServiceInquiry(Object.fromEntries(data.entries())); }
+  catch { return goService(fallback, "error"); }
+  if (token.length < 10 || token.length > 2048) return goService(lead.return_to, "error");
 
   let checked;
   try {
@@ -92,50 +111,37 @@ async function handleServiceLead(request, env) {
   } catch { checked = false; }
   if (!checked) return goService(returnTo, "error");
 
-  const lead = {
-    service_key: serviceKey,
-    service_title: service[lang],
-    name,
-    email,
-    company,
-    current_website: website,
-    budget,
-    timeline,
-    message,
-    lang,
-    source_path: returnTo
-  };
-
-  const store = fetch("https://service-api.licat.xyz/internal/service-leads", {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + env.SERVICE_LEADS_TOKEN,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(lead)
-  }).then(async response => {
-    if (!response.ok) throw new Error("lead storage returned " + response.status);
+  const store = Promise.resolve().then(() => {
+    if (!env.VAULT_DB) throw new Error("Service inquiry storage is unavailable");
+    const now = new Date().toISOString();
+    return env.VAULT_DB.prepare(
+      "INSERT INTO service_leads (id, service_key, service_title, name, email, company, current_website, budget, timeline, message, lang, source_path, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)"
+    ).bind(
+      crypto.randomUUID(), lead.service_key, lead.service_title, lead.name, lead.email,
+      lead.company, lead.current_website, lead.budget, lead.timeline, lead.message,
+      lead.lang, lead.source_path, now, now
+    ).run();
   });
 
   const notify = env.EMAIL.send({
     from: EMAIL_FROM,
     to: EMAIL_TO,
-    replyTo: email,
-    subject: "Licat.xyz | Service inquiry: " + service.en,
+    replyTo: lead.email,
+    subject: "Licat.xyz | Service inquiry: " + lead.service_name_en,
     text: [
       "A new service inquiry was submitted on licat.xyz.",
-      "Service: " + service.en,
-      "Name: " + name,
-      "Reply email: " + email,
-      "Company: " + company,
-      "Current website: " + website,
-      "Budget: " + budget,
-      "Timeline: " + timeline,
-      "Language: " + lang,
-      "Source page: " + returnTo,
+      "Service: " + lead.service_name_en,
+      "Name: " + lead.name,
+      "Reply email: " + lead.email,
+      "Company: " + lead.company,
+      "Current website: " + lead.current_website,
+      "Budget: " + lead.budget,
+      "Timeline: " + lead.timeline,
+      "Language: " + lead.lang,
+      "Source page: " + lead.source_path,
       "",
       "Message:",
-      message
+      lead.message
     ].join("\n")
   });
 
@@ -143,9 +149,9 @@ async function handleServiceLead(request, env) {
   if (stored.status === "rejected") console.error("Service inquiry storage failed");
   if (mailed.status === "rejected") console.error("Service inquiry email failed");
   if (stored.status === "rejected" && mailed.status === "rejected") {
-    return goService(returnTo, "error");
+    return goService(lead.return_to, "error");
   }
-  return goService(returnTo, "sent");
+  return goService(lead.return_to, "sent");
 }
 
 
