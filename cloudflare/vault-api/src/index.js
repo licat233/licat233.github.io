@@ -141,8 +141,8 @@ function canManage(user) {
   return user.role === "owner" || user.role === "admin";
 }
 
-async function requireManager(ctx, env) {
-  const user = await requireUser(ctx, env);
+async function requireManager(ctx, env, knownUser) {
+  const user = knownUser || await requireUser(ctx, env);
   if (!canManage(user)) throw new HttpError(403, "Administrator access required");
   return user;
 }
@@ -363,7 +363,7 @@ async function downloadAsset(env, user, assetId, origin) {
   if (!env.ASSETS) throw new HttpError(503, "Private file storage is not configured");
   const object = await env.ASSETS.get(asset.object_key);
   if (!object) throw new HttpError(404, "File not found");
-  const filename = encodeURIComponent(asset.filename).replace(/['()]/g, escape);
+  const filename = encodeURIComponent(asset.filename).replace(/['()]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase());
   const headers = responseHeaders(origin, asset.content_type || "application/octet-stream");
   headers.set("Content-Disposition", "attachment; filename*=UTF-8''" + filename);
   headers.set("Content-Length", String(asset.size_bytes));
@@ -462,7 +462,7 @@ async function route(request, env, ctx) {
   }
 
   if (path === "/api/admin/knowledge" && request.method === "GET") {
-    await requireManager(ctx, env);
+    await requireManager(ctx, env, user);
     const lang = LANGUAGES.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "zh";
     const result = await env.DB.prepare(
       "SELECT k.id, k.slug, k.title, k.summary, k.content_type, k.lang, k.access_scope, k.status, k.updated_at, (SELECT COUNT(*) FROM assets a WHERE a.knowledge_id = k.id) AS asset_count FROM knowledge_items k WHERE k.lang = ? ORDER BY k.updated_at DESC LIMIT 200"
@@ -471,37 +471,37 @@ async function route(request, env, ctx) {
   }
 
   if (path === "/api/admin/knowledge" && request.method === "POST") {
-    const manager = await requireManager(ctx, env);
+    const manager = await requireManager(ctx, env, user);
     return createKnowledge(request, env, manager, origin);
   }
 
   const adminItem = path.match(/^\/api\/admin\/knowledge\/([a-f0-9-]+)$/i);
   if (adminItem && request.method === "GET") {
-    await requireManager(ctx, env);
+    await requireManager(ctx, env, user);
     const item = await getKnowledge(env, adminItem[1]);
     if (!item) throw new HttpError(404, "Knowledge item not found");
     return json({ item, assets: await getAssets(env, item.id) }, 200, origin);
   }
   if (adminItem && request.method === "PUT") {
-    const manager = await requireManager(ctx, env);
+    const manager = await requireManager(ctx, env, user);
     return updateKnowledge(request, env, manager, adminItem[1], origin);
   }
 
   const upload = path.match(/^\/api\/admin\/knowledge\/([a-f0-9-]+)\/assets$/i);
   if (upload && request.method === "POST") {
-    const manager = await requireManager(ctx, env);
+    const manager = await requireManager(ctx, env, user);
     return uploadAsset(request, env, manager, upload[1], origin);
   }
 
   const publish = path.match(/^\/api\/admin\/knowledge\/([a-f0-9-]+)\/publish$/i);
   if (publish && request.method === "POST") {
     requireAllowedOrigin(request);
-    const manager = await requireManager(ctx, env);
+    const manager = await requireManager(ctx, env, user);
     return publishVipCopy(env, manager, publish[1], origin);
   }
 
   if (path === "/api/admin/members" && request.method === "GET") {
-    await requireManager(ctx, env);
+    await requireManager(ctx, env, user);
     const result = await env.DB.prepare(
       "SELECT u.email, u.display_name, u.status, u.created_at, (SELECT e.status FROM entitlements e WHERE e.user_id = u.id AND e.entitlement_type = 'vip' AND e.entitlement_key = 'vip' ORDER BY e.created_at DESC LIMIT 1) AS vip_status, (SELECT e.starts_at FROM entitlements e WHERE e.user_id = u.id AND e.entitlement_type = 'vip' AND e.entitlement_key = 'vip' ORDER BY e.created_at DESC LIMIT 1) AS vip_starts_at, (SELECT e.ends_at FROM entitlements e WHERE e.user_id = u.id AND e.entitlement_type = 'vip' AND e.entitlement_key = 'vip' ORDER BY e.created_at DESC LIMIT 1) AS vip_ends_at FROM users u WHERE u.role != 'owner' ORDER BY u.created_at DESC LIMIT 500"
     ).all();
@@ -509,12 +509,12 @@ async function route(request, env, ctx) {
   }
 
   if (path === "/api/admin/members/grant" && request.method === "POST") {
-    const manager = await requireManager(ctx, env);
+    const manager = await requireManager(ctx, env, user);
     return grantVip(request, env, manager, origin);
   }
 
   if (path === "/api/admin/members/revoke" && request.method === "POST") {
-    const manager = await requireManager(ctx, env);
+    const manager = await requireManager(ctx, env, user);
     return revokeVip(request, env, manager, origin);
   }
 
