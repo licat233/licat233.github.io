@@ -324,7 +324,7 @@ Private 内容和客户资料不提供可被公开索引的详情 URL。管理�
 
 - Astro：公开页面、会员页面外壳和管理界面。
 - Cloudflare Worker：认证、授权、受保护内容 API。
-- Cloudflare D1：用户、Session、内容元数据、权益、订单等结构化数据。
+- Cloudflare D1：用户、Session、知识正文（Markdown）、内容元数据、版本、权益、订单等结构化数据。
 - Cloudflare R2：私人附件、VIP 文件、数字产品和客户文件。
 
 以上 Worker、D1、R2 均属于计划新增能力，实施前需核实 Cloudflare 账户、域名路由和资源可用性。
