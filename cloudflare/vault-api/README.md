@@ -5,10 +5,12 @@ Cloudflare Worker for the private knowledge vault and VIP library.
 ## Runtime resources
 
 - Worker: `licat-vault-api`
-- API host: `https://vault-api.licat.xyz`
+- API host: `https://vault-api.licat.xyz` (Cloudflare Access protected)
+- Internal lead-ingestion host: `https://service-api.licat.xyz` (one token-protected POST route only; all other paths return 404)
 - D1 binding: `DB` → `licat-vault-db`
 - R2 binding: `ASSETS` → `licat-vault-assets` (private bucket)
 - Required Worker variable: `OWNER_EMAIL` (the single owner account)
+- Required secret on both `licat-vault-api` and `licat-contact`: `SERVICE_LEADS_TOKEN` (shared only between the two Workers)
 - Allowed browser origins: `https://licat.xyz`, `https://www.licat.xyz`
 
 Cloudflare Access protects the API host. It uses the existing `licat.cloudflareaccess.com` Zero Trust organization and its One-time PIN identity provider. The Worker reads the verified identity through `ctx.access`; the database controls VIP entitlements and administrator permissions.
@@ -17,7 +19,7 @@ The Access application allows authenticated identities to reach the API. This do
 
 ## Private data rules
 
-- D1 stores Markdown bodies, categories, tags, version snapshots, entitlements and access metadata.
+- D1 stores Markdown bodies, categories, tags, version snapshots, entitlements, service inquiries and access metadata.
 - R2 objects are private and are only streamed after the Worker checks the owning knowledge item's scope.
 - The Worker does not return public object URLs or long-lived signed URLs.
 - Knowledge records are created as `draft + private`.
@@ -36,6 +38,8 @@ The Access application allows authenticated identities to reach the API. This do
 - `GET /api/admin/members`
 - `POST /api/admin/members/grant`
 - `POST /api/admin/members/revoke`
+- `GET /api/admin/leads?status=all|new|contacted|closed`
+- `POST /api/admin/leads/:id/status`
 - `GET /api/vip/library?lang=zh|en`
 - `GET /api/vip/library/:slug?lang=zh|en`
 - `GET /api/assets/:id`
@@ -44,7 +48,9 @@ Mutating requests require an allowed `Origin`, JSON or multipart input as approp
 
 ## Database migration
 
-Apply migrations in order: `0001_initial.sql`, then `0002_knowledge_taxonomy.sql`, for a fresh D1 database. The current production database received `0001` first and then `0002` separately. Do not put private content or test customer data in this repository.
+Apply migrations in order: `0001_initial.sql`, `0002_knowledge_taxonomy.sql`, then `0003_service_leads.sql`, for a fresh D1 database. The current production database received the first two migrations separately; apply `0003_service_leads.sql` to add service inquiries. Do not put private content or customer inquiry data in this repository.
+
+The public services form posts to the existing `licat-contact` Worker at `/service-lead`. That Worker retains its origin validation and Turnstile check, then sends the notification email and forwards the lead to the token-protected internal ingestion route. The browser never receives the internal token. The admin list and status updates remain on the Access-protected `vault-api` host.
 
 ## File uploads
 
