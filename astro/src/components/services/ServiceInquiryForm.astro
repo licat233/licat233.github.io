@@ -1,0 +1,132 @@
+---
+import Button from "../ui/Button.astro";
+import Field from "../ui/Field.astro";
+import GlassSurface from "../GlassSurface.astro";
+import type { Lang } from "../../lib/site";
+import type { Service } from "../../data/services";
+
+interface Props {
+  lang: Lang;
+  returnTo: string;
+  serviceOptions: Service[];
+  service?: Service;
+}
+const { lang, returnTo, serviceOptions, service } = Astro.props;
+const en = lang === "en";
+const copy = en ? {
+  kicker: "START A CONVERSATION",
+  title: "Tell me what you are trying to achieve.",
+  intro: "Share the context and the outcome you need. I will review the request and reply by email.",
+  service: "Service",
+  name: "Your name",
+  email: "Work email",
+  company: "Company (optional)",
+  website: "Current website (optional)",
+  budget: "Budget range (optional)",
+  timeline: "Preferred timeline (optional)",
+  message: "What do you need help with?",
+  submit: "Send inquiry",
+  privacy: "Your details are used only to respond to this inquiry.",
+  choose: "Choose a service",
+  placeholder: "Describe the situation, what you have tried and what a useful result would look like."
+} : {
+  kicker: "LET'S TALK",
+  title: "说说你希望解决什么问题。",
+  intro: "简单介绍业务背景和期望结果。我会先了解需求，再通过邮件回复你。",
+  service: "咨询服务",
+  name: "姓名",
+  email: "联系邮箱",
+  company: "公司名称（选填）",
+  website: "现有网站（选填）",
+  budget: "预算范围（选填）",
+  timeline: "期望时间（选填）",
+  message: "你希望获得什么帮助？",
+  submit: "提交咨询",
+  privacy: "你提供的信息仅用于回复本次咨询。",
+  choose: "请选择服务",
+  placeholder: "请介绍目前的情况、已经尝试过的方法，以及你希望达到的结果。"
+};
+---
+<section class="section contact-section service-contact" id="service-contact" aria-labelledby="service-contact-title">
+  <div class="shell contact-layout">
+    <div class="contact-copy">
+      <p class="kicker">{copy.kicker}</p>
+      <h2 id="service-contact-title">{copy.title}</h2>
+      <p class="contact-intro">{copy.intro}</p>
+      <p class="service-contact-direct"><a href="mailto:licat233@gmail.com">licat233@gmail.com ↗</a></p>
+    </div>
+    <GlassSurface as="div" class="contact-form-panel" material="regular">
+      <div class="contact-form-head">
+        <span class="contact-form-index">01 / {en ? "PROJECT" : "项目"}</span>
+        <h3>{en ? "Project inquiry" : "项目咨询"}</h3>
+        <p>{en ? "A few details are enough to start." : "先提供必要信息即可，不需要准备完整方案。"}</p>
+      </div>
+      <form class="contact-form service-inquiry-form" action="https://contact-api.licat.xyz/service-lead" method="POST">
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="return_to" value={returnTo} />
+        <input type="hidden" name="source_path" value={returnTo} />
+        {service ? <input type="hidden" name="service" value={service.slug} /> : (
+          <Field label={copy.service}>
+            <select name="service" required>
+              <option value="">{copy.choose}</option>
+              {serviceOptions.map(item => <option value={item.slug}>{item[lang].title}</option>)}
+            </select>
+          </Field>
+        )}
+        <div class="service-form-grid">
+          <Field label={copy.name}><input name="name" type="text" maxlength="100" autocomplete="name" required /></Field>
+          <Field label={copy.email}><input name="email" type="email" maxlength="254" autocomplete="email" required /></Field>
+          <Field label={copy.company}><input name="company" type="text" maxlength="120" autocomplete="organization" /></Field>
+          <Field label={copy.website}><input name="current_website" type="url" maxlength="500" placeholder="https://" /></Field>
+          <Field label={copy.budget}><input name="budget" type="text" maxlength="100" /></Field>
+          <Field label={copy.timeline}><input name="timeline" type="text" maxlength="100" /></Field>
+        </div>
+        <Field label={copy.message}><textarea name="message" rows="5" minlength="5" maxlength="5000" placeholder={copy.placeholder} required></textarea></Field>
+        <div class="contact-botcheck" aria-hidden="true">
+          <label for={"service-extra-" + lang}>Leave this field empty</label>
+          <input type="text" id={"service-extra-" + lang} name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAF_iQKhRftrl-h0o" data-theme="auto"></div>
+        <div class="contact-form-bottom">
+          <p class="contact-form-privacy">{copy.privacy}</p>
+          <Button type="submit" variant="primary" size="large">{copy.submit}</Button>
+        </div>
+      </form>
+    </GlassSurface>
+  </div>
+</section>
+<script>
+  import { toast } from "../../lib/toast";
+  const en = document.documentElement.lang === "en";
+  const params = new URLSearchParams(location.search);
+  const result = params.get("inquiry");
+  if (result === "sent") {
+    toast.success(en ? "Your inquiry has been sent." : "咨询已提交，我会通过邮件回复你。");
+    history.replaceState(null, "", location.pathname + "#service-contact");
+  } else if (result === "error") {
+    toast.error(en ? "Could not send the inquiry. Please try again." : "咨询提交失败，请重试。");
+    history.replaceState(null, "", location.pathname + "#service-contact");
+  }
+
+  const panel = document.querySelector<HTMLElement>("#service-contact .cf-turnstile");
+  if (panel) {
+    const load = () => {
+      if (document.querySelector("script[data-contact-turnstile]")) return;
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      script.async = true;
+      script.defer = true;
+      script.dataset.contactTurnstile = "true";
+      document.head.appendChild(script);
+    };
+    if (location.hash === "#service-contact" || !("IntersectionObserver" in window)) load();
+    else {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        load();
+      }, { rootMargin: "900px 0px" });
+      observer.observe(panel);
+    }
+  }
+</script>
