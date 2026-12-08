@@ -22,10 +22,15 @@ export async function vaultRequest<T = Record<string, unknown>>(path: string, in
       ...init,
       headers,
       credentials: "include",
-      cache: "no-store"
+      cache: "no-store",
+      redirect: "manual"
     });
   } catch {
     throw new VaultApiError("The secure account service is currently unavailable.", 503);
+  }
+
+  if (response.type === "opaqueredirect") {
+    throw new VaultApiError("Sign in to continue.", 401);
   }
 
   const contentType = response.headers.get("Content-Type") || "";
