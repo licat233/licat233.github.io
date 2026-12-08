@@ -24,6 +24,9 @@ const copy = en ? {
   titleLabel: "Title",
   slug: "Slug",
   summary: "Summary",
+  category: "Category",
+  tags: "Tags (comma separated)",
+  search: "Search knowledge",
   language: "Language",
   type: "Content type",
   body: "Markdown content",
@@ -56,6 +59,9 @@ const copy = en ? {
   titleLabel: "标题",
   slug: "Slug",
   summary: "摘要",
+  category: "分类",
+  tags: "标签（逗号分隔）",
+  search: "搜索知识记录",
   language: "语言",
   type: "内容类型",
   body: "Markdown 正文",
@@ -99,6 +105,10 @@ const copy = en ? {
           <Button type="button" size="small" variant="quiet" data-new-note>{copy.new}</Button>
         </div>
         <Card as="section" material="regular">
+          <form class="vault-search-form" data-search-form>
+            <Field label={copy.search}><input name="q" type="search" data-knowledge-search /></Field>
+            <Button type="submit" size="small" variant="quiet">{en ? "Search" : "搜索"}</Button>
+          </form>
           <ul class="vault-item-list" data-knowledge-items></ul>
         </Card>
       </aside>
@@ -109,6 +119,10 @@ const copy = en ? {
             <Field label={copy.titleLabel}><input name="title" type="text" maxlength="180" required /></Field>
             <Field label={copy.slug}><input name="slug" type="text" maxlength="80" /></Field>
             <Field label={copy.summary}><textarea name="summary" rows="2" maxlength="500"></textarea></Field>
+            <div class="vault-fields-two">
+              <Field label={copy.category}><input name="category" type="text" maxlength="80" /></Field>
+              <Field label={copy.tags}><input name="tags" type="text" maxlength="500" /></Field>
+            </div>
             <div class="vault-fields-two">
               <Field label={copy.language}>
                 <select name="lang"><option value="zh">{copy.zh}</option><option value="en">{copy.en}</option></select>
@@ -172,8 +186,11 @@ const copy = en ? {
     }
 
     async function loadList() {
-      const result = await vaultRequest<{items:Array<{id:string;title:string;slug:string;status:string;access_scope:string}>}>(
-        "/api/admin/knowledge?lang=" + lang
+      const query = new URLSearchParams({ lang });
+      const search = root!.querySelector<HTMLInputElement>("[data-knowledge-search]")!.value.trim();
+      if (search) query.set("q", search);
+      const result = await vaultRequest<{items:Array<{id:string;title:string;slug:string;status:string;access_scope:string;category:string}>}>(
+        "/api/admin/knowledge?" + query.toString()
       );
       list.replaceChildren();
       if (!result.items.length) {
@@ -187,7 +204,7 @@ const copy = en ? {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "vault-item-button";
-        button.textContent = item.title + " · " + item.status;
+        button.textContent = (item.category ? item.category + " · " : "") + item.title + " · " + item.status;
         button.addEventListener("click", () => loadItem(item.id));
         li.append(button);
         list.append(li);
@@ -196,14 +213,16 @@ const copy = en ? {
 
     async function loadItem(id: string) {
       try {
-        const result = await vaultRequest<{item:{id:string;title:string;slug:string;summary:string;body_md:string;lang:string;content_type:string};assets:Array<{id:string;filename:string;size_bytes:number}>}>(
+        const result = await vaultRequest<{item:{id:string;title:string;slug:string;summary:string;category:string;tags_json:string;body_md:string;lang:string;content_type:string};assets:Array<{id:string;filename:string;size_bytes:number}>}>(
           "/api/admin/knowledge/" + id
         );
         currentId = result.item.id;
-        for (const key of ["title", "slug", "summary", "body_md", "lang", "content_type"]) {
+        for (const key of ["title", "slug", "summary", "category", "body_md", "lang", "content_type"]) {
           const input = form.elements.namedItem(key) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
           if (input) input.value = String(result.item[key as keyof typeof result.item] ?? "");
         }
+        const tagsInput = form.elements.namedItem("tags") as HTMLInputElement;
+        tagsInput.value = JSON.parse(result.item.tags_json || "[]").join(", ");
         root!.querySelector<HTMLButtonElement>("[data-publish]")!.disabled = false;
         renderAssets(result.assets || []);
         setFeedback("");
@@ -227,6 +246,12 @@ const copy = en ? {
     }
 
     root.querySelector("[data-new-note]")!.addEventListener("click", resetEditor);
+    root.querySelector("[data-search-form]")!.addEventListener("submit", async event => {
+      event.preventDefault();
+      try { await loadList(); } catch (reason) {
+        setFeedback(reason instanceof Error ? reason.message : copy.error, true);
+      }
+    });
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(form).entries());
@@ -311,6 +336,7 @@ const copy = en ? {
   .vault-sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .vault-sidebar-heading h2{font-size:17px;margin:0}
   .vault-item-list{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+  .vault-search-form{display:grid;gap:8px;margin-bottom:12px}
   .vault-item-button{display:block;width:100%;padding:10px 8px;text-align:left;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;overflow-wrap:anywhere}
   .vault-item-button:hover,.vault-item-button:focus-visible{background:color-mix(in srgb,currentColor 8%,transparent)}
   .vault-private-note{font-size:12px;color:var(--ui-ink-muted);line-height:1.6;margin:0 0 14px}
