@@ -39,10 +39,13 @@ body.site-standard-page {
   --glass-floating:var(--site-control);
 }
 body.site-standard-page::before {
-  background-image:linear-gradient(var(--site-video-tint),var(--site-video-tint)),url("/assets/licat-hero-video-frame-20261205.webp");
+  background-position:center,58% center,58% center;
+  background-size:auto,cover,cover;
+  background-repeat:no-repeat;
+  background-image:linear-gradient(var(--site-video-tint),var(--site-video-tint)),var(--site-poster),var(--site-poster-preview);
 }
 :root[data-theme="dark"] body.site-standard-page::before {
-  background-image:linear-gradient(var(--site-video-tint),var(--site-video-tint)),url("/assets/licat-hero-video-frame-20261205.webp");
+  background-image:linear-gradient(var(--site-video-tint),var(--site-video-tint)),var(--site-poster),var(--site-poster-preview);
 }
 body.site-standard-page .site-background-video::before,
 :root[data-theme="dark"] body.site-standard-page .site-background-video::before {
