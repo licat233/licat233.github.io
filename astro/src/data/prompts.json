@@ -39,16 +39,16 @@
     }
   },
   {
-    "id": "ai-natural-communication-v1.6.0",
+    "id": "ai-natural-communication-v1.7.0",
     "slug": "ai-natural-communication",
     "category": "thinking",
     "companion": "ai-high-value-writing-audit-v1.1",
     "translatedEnglish": true,
     "zh": {
-      "title": "AI 说人话指南 V1.6.0",
+      "title": "AI 说人话指南 V1.7.0",
       "label": "表达与思考",
-      "type": "正式使用版 · V1.6.0",
-      "summary": "这份指南帮助 AI 用自然、清楚、容易理解的语言表达专业内容。它要求从读者的理解出发解释复杂问题，减少晦涩术语、机械套话、过度防御和无意义纠偏，同时保留必要细节、事实依据与专业深度。可直接复制使用，并根据具体任务调整输入资料与输出要求。",
+      "type": "正式使用版 · V1.7.0",
+      "summary": "这份指南帮助 AI 用自然、清楚、容易理解的语言表达专业内容。它要求从读者理解出发解释复杂问题，减少晦涩术语、机械套话、过度防御和无意义纠偏，并强调自然段落优先、表格按需使用，同时保留必要细节、事实依据与专业深度。",
       "tags": [
         "自然表达",
         "读者理解",
@@ -56,28 +56,32 @@
         "专业写作",
         "可读性",
         "独立判断",
-        "内容自审"
+        "内容自审",
+        "自然段落",
+        "表格使用"
       ],
       "seoTitle": "AI 自然表达指南：让 AI 清晰、准确地表达 | Licat",
       "datePublished": "2026-10-20T17:00:53Z",
-      "dateModified": "2026-12-01T00:28:48Z"
+      "dateModified": "2026-12-09T07:06:00Z"
     },
     "en": {
-      "title": "Making AI Sound Natural — Guide V1.6.0",
-      "summary": "Help AI explain complex topics in clear language. Put reader understanding first, avoid needless jargon and retain useful detail, evidence and expertise.",
-      "type": "Main guide · V1.6.0",
+      "title": "Making AI Sound Natural — Guide V1.7.0",
+      "summary": "Help AI explain complex topics clearly. Put readers first, prefer natural paragraphs, and use tables only when they improve comparison or lookup.",
+      "type": "Main guide · V1.7.0",
       "tags": [
         "communication",
         "reader-first writing",
         "plain language",
         "readability",
         "technical writing",
-        "self-review"
+        "self-review",
+        "natural paragraphs",
+        "table use"
       ],
       "label": "Writing & Thinking",
       "seoTitle": "Natural AI Writing: Clear, Reader-First | Licat",
       "datePublished": "2026-10-28T04:52:43Z",
-      "dateModified": "2026-12-01T00:28:48Z"
+      "dateModified": "2026-12-09T07:06:00Z"
     }
   },
   {

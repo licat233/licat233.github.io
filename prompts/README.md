@@ -28,7 +28,8 @@
 
 ## 《AI 说人话指南》版本
 
-- **当前正式使用版：** [V1.6.0](content/ai-natural-communication-v1.6.0.md)；永久网页地址为 `/prompts/ai-natural-communication/` 和 `/en/prompts/ai-natural-communication/`。
+- **当前正式使用版：** [V1.7.0](content/ai-natural-communication-v1.7.0.md)；永久网页地址为 `/prompts/ai-natural-communication/` 和 `/en/prompts/ai-natural-communication/`。
+- **历史正式使用版：** [V1.6.0](content/ai-natural-communication-v1.6.0.md)；原文保留，作为历史版本。
 - **历史正式使用版：** [V1.5.0](content/ai-natural-communication-v1.5.0.md)；原文保留，旧详情 URL 跳转至永久地址。
 - **历史正式使用版：** [V1.4.0](content/ai-natural-communication-v1.4.0.md)；原文保留，旧详情 URL 跳转至永久地址。
 - **历史正式使用版：** [V1.3.4](content/ai-natural-communication-v1.3.4.md)；原文保留，旧详情 URL 跳转至永久地址。
@@ -46,6 +47,7 @@
 - V1.5.0 新增第十四条原则：直接表达，减少过度防御、习惯性否定与无意义纠偏；保留必要的事实、限定条件和风险提示，不设置机械禁用词清单。
 
 - V1.6.0 新增第十五条原则：保留教学内容完整性，帮助初学者真正学会；保留有教学价值的案例、背景、数字、解释和操作过程，不能把教材擅自压缩成复习提纲。
+- V1.7.0 新增第十六条原则：自然表达优先，表格按需使用；少量信息和简单说明优先用自然段落，只有表格能明显提高比较、查找或核对效率时才使用。
 
 ## AI 正常工作原则
 
@@ -66,7 +68,7 @@
 
 ## 配套提示词
 
-- [AI 说人话指南 V1.6.0](content/ai-natural-communication-v1.6.0.md)：以读者理解为中心，把复杂知识讲清楚，保留学习所需的案例、解释和细节，同时保留自然交流、独立判断与内容质量原则。
+- [AI 说人话指南 V1.7.0](content/ai-natural-communication-v1.7.0.md)：以读者理解为中心，把复杂知识讲清楚，保留学习所需的案例、解释和细节；新增自然段落优先、表格按需使用的明确规则。
 - [AI 高价值内容生成与自审指令 V1.1](content/ai-high-value-writing-audit-v1.1.md)：将上述原则用于正式内容创作，覆盖写作前事实判断、写作、价值审稿、局部修订及 SEO 与配图。
 - 两个条目在网页详情页互相提供「配套阅读」链接；均保留全文并可单独复制、分享。
 
