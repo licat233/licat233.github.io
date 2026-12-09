@@ -261,7 +261,7 @@ if (Astro.currentLocale !== lang) {
       const startVideo = async (cachedBlob = null) => {
         if (started || !enabled) return;
         started = true;
-        const blob = cachedBlob || await readVideo('force-cache');
+        const blob = cachedBlob || await readVideo();
         if (!enabled) {
           started = false;
           return;
@@ -323,18 +323,17 @@ if (Astro.currentLocale !== lang) {
         Promise.resolve(document.fonts?.ready).then(scheduleVideo);
       };
 
-      // Probe the existing HTTP cache only; on a miss, do not start a
-      // network video download until the original page-load/idle gate.
-      if (enabled) readVideo('only-if-cached').then(blob => {
-        if (!enabled || started) return;
-        if (blob) {
-          startVideo(blob);
-        } else if (document.readyState === 'complete') {
+      // Start one cache-first request only after the page has loaded and
+      // the browser is idle. `only-if-cached` emits ERR_CACHE_MISS to the
+      // browser console on a cold cache even when its rejected promise is
+      // caught; `force-cache` reuses a warm entry and cleanly fetches on miss.
+      if (enabled) {
+        if (document.readyState === 'complete') {
           afterPageLoad();
         } else {
           window.addEventListener('load', afterPageLoad, { once: true });
         }
-      });
+      }
     })();
   </script>}
 

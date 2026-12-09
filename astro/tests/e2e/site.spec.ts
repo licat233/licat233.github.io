@@ -49,6 +49,24 @@ test('homepage surfaces the latest blog articles in the active language', async 
  }
 });
 
+test('background video cache miss is deferred until page load without console errors', async ({page}) => {
+ const cacheMissErrors:string[]=[];
+ const videoRequests:{afterLoad:boolean}[]=[];
+ let pageLoadComplete=false;
+ page.on('load',()=>{pageLoadComplete=true;});
+ page.on('console',message=>{
+  if(message.type()==='error'&&message.text().includes('ERR_CACHE_MISS')) cacheMissErrors.push(message.text());
+ });
+ page.on('request',request=>{
+  if(request.url().includes('/assets/licat-hero_background_video_20261205.mp4')) videoRequests.push({afterLoad:pageLoadComplete});
+ });
+ await page.goto('/');
+ await expect(page.locator('.site-background-video video')).toHaveAttribute('src',/^blob:/,{timeout:20000});
+ expect(videoRequests).toHaveLength(1);
+ expect(videoRequests[0].afterLoad).toBe(true);
+ expect(cacheMissErrors).toEqual([]);
+});
+
 test('fixed background video loops without revealing the static image', async ({page}) => {
  await page.goto('/');
  const layer=page.locator('.site-background-video');
