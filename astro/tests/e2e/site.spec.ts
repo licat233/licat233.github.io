@@ -284,7 +284,7 @@ test('new coding guideline survives Astro catalogue, deep link and copy boundari
 
 test('four newly localized prompts show English instructions and preserve language deep links', async ({page}) => {
  const cases = [
-  ['ai-natural-communication-v1.6.0', 'ai-natural-communication', 'The purpose of writing is not to display knowledge'],
+  ['ai-natural-communication-v1.7.0', 'ai-natural-communication', 'The purpose of writing is not to display knowledge'],
   ['ai-high-value-writing-audit-v1.1', 'ai-high-value-writing-audit', 'what is worth saying'],
   ['detailflow-ecommerce', 'detailflow-ecommerce', 'Approval Gate 2'],
   ['ai-coding-minimal-defensive-v1', 'ai-coding-minimal-defensive', 'Avoid repeated validation'],
@@ -324,13 +324,13 @@ test('writing review guide links the current natural communication guide without
  }
 });
 
-test('natural communication V1.6.0 is readable at its permanent URL in both languages',async ({page})=>{
+test('natural communication V1.7.0 is readable at its permanent URL in both languages',async ({page})=>{
  await page.goto('/prompts/ai-natural-communication/');
- await expect(page.locator('#detail-title')).toHaveText('AI 说人话指南 V1.6.0');
+ await expect(page.locator('#detail-title')).toHaveText('AI 说人话指南 V1.7.0');
  await expect(page.locator('#prompt-article')).toContainText('写作的目的不是展示知识，而是让读者理解知识');
  await expect(page.locator('#prompt-article')).not.toContainText('副标题：');
  await page.goto('/en/prompts/ai-natural-communication/');
- await expect(page.locator('#detail-title')).toContainText('V1.6.0');
+ await expect(page.locator('#detail-title')).toContainText('V1.7.0');
  await expect(page.locator('#prompt-article')).toContainText('The purpose of writing is not to display knowledge');
  await expect(page.locator('#prompt-article')).not.toContainText('Subtitle:');
 });
