@@ -826,8 +826,16 @@
 
 /* Single pinned landscape behind the complete Demo.
  * Fixed pseudo-layer instead of background-attachment:fixed, which is
- * unreliable in iOS Safari. Reuse the existing 89 KB Hero WebP: no new asset.
+ * unreliable in iOS Safari. An inline 96×54 JPEG of the same frame prevents
+ * the solid canvas from showing while the full-size WebP is still loading.
  * The scene and its geometry do not animate or move with document scroll. */
+:root {
+  --site-poster: url("/assets/licat-hero-video-frame-20261205.webp");
+  --site-poster-preview: url("data:image/jpeg;base64,/9j//gAPTGF2YzYzLjEuMTAxAP/bAEMACBISFRIVGBgYGBgYHRsdHh4eHR0dHR4eHiAgICYmJiAgIB4eICAkJCYmKSopJycmJyoqLS0tNjYzMz8/QU1NXf/EAIIAAAMBAAMBAAAAAAAAAAAAAAMFBAYCBwEAAQEBAQEBAAAAAAAAAAAAAAADBAIBABAAAQMBBgMFBwUBAAAAAAAAAQIAEQMhEjEEUUETkWFxgTIiFKHBsXIFQlLxM/BD4WIRAAIBBAIDAQEBAAAAAAAAAAEAERICYSExcUKBUUGxkf/AABEIADYAYAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AO6LjDdbIiWK4A81vKVfclgUkg+EluLr4XXuvLmnCrF4bc3HUprXipuYExIYFXU4kPc7c7hT8IDq+dzo3AuaguVVVCSAAVn/AJt9uDWrCdOWEoUXOaJ0ZK9VYkg3Bpuf5yc1LM2WgK6g+42NATGgmQJ2XPKXla6bhqJSTsuAQR0WIsh5H0mWVePFTVjAIGMa6dz2dajQrqKlpNsnCQTsSLDHSwMXpMmlKYu2b2zBx0ZkXHkOxSOC9k8ZJ3Ic5MnyqHNrApW3wD53pxjk4RY21NRTWP3e1gKK5+4c3CpR1I7P1chUvVXJ0C3pAlZlJGKT2gy1NStd8IVyhkClfkrk1GZrVI8pSOsSW4RKFWYqbgkaWhkTUpkeJaDp/uDOjMC4OIlE7xPw/wBf3Gok+AHm29Ie0XBJH3d1o5sfpVYgEdtj8XnaWXq06ak8MLBheCARsZfDNXqgElRG13B8qdUuUzSqlIwnMBXtI7/1eaXUrVPEsqbk+X+sE6qVI7hA9rGpYQAVXDoBYQJtkOIntpA6e+uAkbsXCtwDw31DPrRWQEylNNV5R/LaNXqaeaFQDWASNxOrES0GGspqCwQWIpq6h/GowKqxu6BOECe0JTUUYj3NdUo6ph3GsxGs6BOGYxlUeiJ17MGUA0xBCU9zt9UmSkm2Jjo8VmvqHE4tMC8CABZhbaX43EfHwtB+qn6gtObRcQPMhRtUYGmPVlpZxVOklF0hSEgXpkEjs2hpIFMeeJ/EmwGMVb9znWsqtUs9I8sdkOYXEkx/rSbYA/joKmZVVKSUosmbcQ8pWXO8joZ9zmNZSTBvdxNvMM/EST5k3D8ot72JJPLsBY1K/FVN3wyQkqUUjeIMnlDZ5LNKFYGAL1kJEDk80nxHsPwduU/cp/MHschyeHtP1JAKrbJ9jlTmDVSlURIlwnwL7FMWX/ZR8rsZpXqSVNdVWUnEu+m1VfFn5KeLlqi1VK1hux3vypV4RIQACMVYk9jH/arvc2Y8a/5s5eblxoMqUKrrvlVtpJOg+JflVaQPIIOpgy7cr7ltNUwPa9j9eJgu6bbxgatXVqXjg6lYq+UNWvFyjZVL/9k=");
+}
+@media (max-width: 760px) {
+  :root { --site-poster: url("/assets/licat-hero-video-frame-20261205-mobile.webp"); }
+}
 body {
   position: relative;
   isolation: isolate;
@@ -846,7 +854,8 @@ body::before {
   filter: none;
   background:
     linear-gradient(rgba(230, 240, 245, .30), rgba(227, 237, 242, .29)),
-    url("/assets/licat-hero-video-frame-20261205.webp") 58% center / cover no-repeat;
+    var(--site-poster) 58% center / cover no-repeat,
+    var(--site-poster-preview) 58% center / cover no-repeat;
 }
 body > main,
 body > .site-footer {
@@ -893,20 +902,8 @@ body > .site-footer {
   filter: none;
   background:
     linear-gradient(rgba(8, 17, 24, .68), rgba(8, 19, 27, .70)),
-    url("/assets/licat-hero-video-frame-20261205.webp") 58% center / cover no-repeat;
-}
-/* The same landscape in a smaller mobile WebP; preserve opacity, crop and dark tint. */
-@media (max-width: 760px) {
-  body:where(.home-page)::before {
-    background-image:
-      linear-gradient(rgba(230, 240, 245, .30), rgba(227, 237, 242, .29)),
-      url("/assets/licat-hero-video-frame-20261205-mobile.webp");
-  }
-  :root[data-theme="dark"] body:where(.home-page)::before {
-    background-image:
-      linear-gradient(rgba(8, 17, 24, .68), rgba(8, 19, 27, .70)),
-      url("/assets/licat-hero-video-frame-20261205-mobile.webp");
-  }
+    var(--site-poster) 58% center / cover no-repeat,
+    var(--site-poster-preview) 58% center / cover no-repeat;
 }
 :root[data-theme="dark"] .hero-wrap {
   background:
