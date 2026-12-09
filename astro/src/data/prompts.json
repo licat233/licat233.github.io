@@ -66,7 +66,7 @@
     },
     "en": {
       "title": "Making AI Sound Natural — Guide V1.7.0",
-      "summary": "Help AI explain complex topics in clear language. Put reader understanding first, prefer natural paragraphs, and use tables only when they materially improve comparison or lookup. Retain useful detail, evidence and expertise.",
+      "summary": "Help AI explain complex topics clearly. Put readers first, prefer natural paragraphs, and use tables only when they improve comparison or lookup.",
       "type": "Main guide · V1.7.0",
       "tags": [
         "communication",
