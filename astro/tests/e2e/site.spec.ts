@@ -88,159 +88,76 @@ test('fixed background video loops without revealing the static image', async ({
  await expect(layer).toHaveCSS('opacity','1');
 });
 
-test('global navigation nests Skills and Prompts under AI', async ({page}) => {
- await page.goto('/');
- await expect(page.locator('.site-header .nav-pill')).toHaveCount(6);
- await expect(page.locator('#journey')).toBeAttached();
- await expect(page.locator('.home-section-nav a[href="#journey"]')).toBeVisible();
- const trigger=page.locator('.site-header .nav-submenu-trigger');
- await trigger.click();
- await expect(trigger).toHaveAttribute('aria-expanded','true');
- await expect(page.locator('.site-header .ai-subnav a')).toHaveCount(2);
- await page.locator('.site-header .ai-subnav a[href="/prompts/"]').click();
- await expect(page).toHaveURL(/\/prompts\/$/);
- await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/ai/');
- await expect(page.locator('.site-header .ai-subnav a[aria-current="page"]')).toHaveAttribute('href','/prompts/');
- await page.locator('.site-header .nav-language-trigger').click();
- await page.locator('.site-header .lang a[data-locale="en"]').click();
- await expect(page).toHaveURL(/\/en\/prompts\/$/);
- await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/en/ai/');
- await expect(page.locator('.site-header .ai-subnav a[aria-current="page"]')).toHaveAttribute('href','/en/prompts/');
- await page.locator('.site-header .nav-pill[href="/en/blog/"]').click();
- await expect(page).toHaveURL(/\/en\/blog\/$/);
- await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/en/blog/');
- await page.locator('.site-header .nav-pill[href="/en/resources/"]').click();
- await expect(page).toHaveURL(/resources/);
- await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href','/en/resources/');
+test('global navigation exposes AI as a single top-level link and preserves AI child routes', async ({page}) => {
+ for (const [home,ai,skills,prompts] of [
+  ['/', '/ai/', '/skills/', '/prompts/'],
+  ['/en/', '/en/ai/', '/en/skills/', '/en/prompts/'],
+ ] as const) {
+  await page.goto(home);
+  const aiLink=page.locator('.site-header .nav-pill[href="'+ai+'"]');
+  await expect(aiLink).toBeVisible();
+  await expect(page.locator('.site-header .nav-submenu-trigger')).toHaveCount(0);
+  await expect(page.locator('.site-header .ai-subnav')).toHaveCount(0);
+  await aiLink.click();
+  await expect(page).toHaveURL(new RegExp(ai+'$'));
+  await expect(page.locator('.site-section-grid a[href="'+skills+'"]')).toBeVisible();
+  await expect(page.locator('.site-section-grid a[href="'+prompts+'"]')).toBeVisible();
+
+  await page.goto(skills);
+  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href',ai);
+  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('aria-current','location');
+  await page.goto(prompts);
+  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('href',ai);
+  await expect(page.locator('.site-header .nav-pill.active')).toHaveAttribute('aria-current','location');
+ }
 });
 
-test('AI active Liquid Glass pill includes the chevron in both locales and themes',async ({page})=>{
+test('AI active navigation item aligns its Liquid Glass lens in both locales and themes', async ({page})=>{
  for(const route of ['/ai/','/skills/','/en/ai/','/en/prompts/']){
   await page.goto(route,{waitUntil:'domcontentloaded'});
   const nav=page.locator('.site-header .nav-links');
+  const aiHref=route.startsWith('/en/')?'/en/ai/':'/ai/';
+  const link=page.locator('.site-header .nav-pill[href="'+aiHref+'"]');
   await expect(nav).toHaveClass(/nav-ready/);
+  await expect(link).toHaveClass(/active/);
+  await expect(link).toHaveAttribute('aria-current',route.includes('/skills/')||route.includes('/prompts/')?'location':'page');
   for(const theme of ['light','dark'] as const){
    await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
-   const geometry=await page.locator('.site-header .nav-group').evaluate(group=>{
-    const nav=group.parentElement!;
+   const geometry=await link.evaluate(element=>{
+    const nav=element.closest('.nav-links')!;
     const indicator=nav.querySelector<HTMLElement>('.nav-indicator')!;
-    const link=group.querySelector<HTMLElement>('a.nav-pill')!;
-    const button=group.querySelector<HTMLElement>('button.nav-submenu-trigger')!;
-    const gi=indicator.getBoundingClientRect();
-    const gg=group.getBoundingClientRect();
-    const gb=button.getBoundingClientRect();
+    const a=element.getBoundingClientRect(),b=indicator.getBoundingClientRect();
     return {
-     leftDelta:Math.abs(gi.left-gg.left),
-     rightDelta:Math.abs(gi.right-gg.right),
-     chevronInside:gb.right<=gi.right+2 && gb.left>=gi.left-2,
-     textColor:getComputedStyle(link).color,
-     arrowColor:getComputedStyle(button).color,
+     leftDelta:Math.abs(a.left-b.left),
+     rightDelta:Math.abs(a.right-b.right),
+     textColor:getComputedStyle(element).color,
      glassOpacity:getComputedStyle(indicator).opacity
     };
    });
    expect(geometry.leftDelta).toBeLessThan(2.1);
    expect(geometry.rightDelta).toBeLessThan(2.1);
-   expect(geometry.chevronInside).toBe(true);
-   // Active anchor text eases its color over 320ms on theme changes.
-   // Wait until the glass control and chevron have settled to the same ink.
-   await expect.poll(async()=>page.locator('.site-header .nav-group').evaluate(group=>{
-     const link=group.querySelector<HTMLElement>('.nav-pill')!;
-     const chevron=group.querySelector<HTMLElement>('.nav-submenu-trigger')!;
-     return getComputedStyle(link).color===getComputedStyle(chevron).color;
-   }),{timeout:3000}).toBe(true);
    expect(Number(geometry.glassOpacity)).toBeGreaterThan(.9);
+   expect(geometry.textColor).not.toBe('');
   }
-  const trigger=page.locator('.site-header .nav-submenu-trigger');
-  await trigger.click();
-  await expect(trigger).toHaveAttribute('aria-expanded','true');
-  await expect(page.locator('.site-header .ai-subnav')).toBeVisible();
  }
 });
 
-test('AI subnavigation supports Escape, keyboard and mobile click without clipping',async ({page})=>{
+test('AI navigation has no second-level menu on mobile',async ({page})=>{
  await page.setViewportSize({width:320,height:844});
- await page.goto('/en/skills/');
- const navLinks=page.locator('.site-header .nav-links');
- const mobileNav=await navLinks.evaluate(el=>({
-  overflowX:getComputedStyle(el).overflowX,
-  scrollWidth:el.scrollWidth,
-  clientWidth:el.clientWidth,
- }));
- expect(mobileNav.overflowX).toBe('auto');
- expect(mobileNav.scrollWidth).toBeGreaterThanOrEqual(mobileNav.clientWidth);
- const trigger=page.locator('.site-header .nav-submenu-trigger');
- await trigger.click();
- await expect(trigger).toHaveAttribute('aria-expanded','true');
- const menu=page.locator('.site-header .ai-subnav');
- await expect(menu).toBeVisible();
- await expect(menu).toHaveAttribute('popover','manual');
- const position=await menu.evaluate(el=>{
-  const menu=el.getBoundingClientRect();
-  const header=document.querySelector('.site-header')!.getBoundingClientRect();
-  return {width:menu.width,overlap:menu.bottom-header.bottom};
- });
- expect(position.width).toBeGreaterThan(100);
- expect(position.overlap).toBeGreaterThan(0);
- // Bounding boxes can extend outside their container but still be paint-clipped.
- const hitTest=await menu.evaluate(el=>{
-   const header=document.querySelector<HTMLElement>('.site-header')!;
-   const links=[...el.querySelectorAll<HTMLAnchorElement>('a')];
-   return {
-     headerOverflow:getComputedStyle(header).overflow,
-     reachable:links.map(link=>{
-       const r=link.getBoundingClientRect();
-       const target=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-       return target===link || link.contains(target);
-     })
-   };
- });
- expect(hitTest.headerOverflow).toBe('visible');
- expect(hitTest.reachable).toEqual([true,true]);
- await page.keyboard.press('Escape');
- await expect(menu).toBeHidden();
- await trigger.click();
- await page.locator('.site-header .ai-subnav a[href="/en/prompts/"]').click();
- await expect(page).toHaveURL(/\/en\/prompts\/$/);
-});
-
-test('AI submenu has genuine three-layer Liquid Glass in both themes and languages', async ({page})=>{
- for(const route of ['/','/en/','/skills/','/en/prompts/']){
+ for(const route of ['/skills/','/en/prompts/']){
   await page.goto(route);
-  const trigger=page.locator('.site-header .nav-submenu-trigger');
-  await trigger.click();
-  const menu=page.locator('.site-header .ai-subnav');
-  await expect(menu).toBeVisible();
-  await expect(menu).toHaveClass(/liquid-demo/);
-  for(const theme of ['light','dark'] as const){
-   await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
-   const optics=await menu.evaluate(el=>{
-    const style=getComputedStyle(el);
-    const layer=(name:string)=>getComputedStyle(el.querySelector<HTMLElement>(':scope > .'+name)!);
-    const filter=layer('lg-glass-filter');
-    const overlay=layer('lg-glass-overlay');
-    const rim=layer('lg-glass-specular');
-    const rgba=style.backgroundColor.match(/^rgba?\(([^)]+)\)$/);
-    const alpha=rgba?(rgba[1].split(',').length===4?Number(rgba[1].split(',')[3]):1):0;
-    return {
-     alpha,
-     backdrop:filter.backdropFilter||filter.webkitBackdropFilter,
-     reflection:overlay.backgroundImage,
-     rim:rim.boxShadow,
-     z:style.zIndex,
-     parentOverflow:getComputedStyle(document.querySelector('.site-header')!).overflow
-    };
-   });
-   expect(optics.alpha,'Submenu must not carry an opaque white background').toBeLessThan(.1);
-   expect(optics.backdrop).toContain('blur(6px)');
-   expect(optics.reflection).toContain('linear-gradient');
-   expect(optics.rim).toContain('inset');
-   expect(optics.parentOverflow).toBe('visible');
-  }
-  const links=menu.locator('a');
-  await expect(links).toHaveCount(2);
-  await page.keyboard.press('Escape');
+  const aiHref=route.startsWith('/en/')?'/en/ai/':'/ai/';
+  const aiLink=page.locator('.site-header .nav-pill[href="'+aiHref+'"]');
+  await expect(aiLink).toHaveAttribute('aria-current','location');
+  await expect(page.locator('.site-header [data-nav-group="ai"], .site-header .nav-submenu-trigger, .site-header .ai-subnav')).toHaveCount(0);
+  await aiLink.scrollIntoViewIfNeeded();
+  await expect(aiLink).toBeVisible();
+  await aiLink.click();
+  await expect(page).toHaveURL(new RegExp(aiHref+'$'));
  }
 });
+
+
 test('prompt library search, detail and share deep links work', async ({page}) => {
  await page.goto('/prompts/');
  await expect(page.locator('#library-view')).toBeVisible();
@@ -654,7 +571,7 @@ test('bilingual Astro home does not hit unauthenticated GitHub REST or log malfo
     await expect(page.locator('.site-header .github-mark')).toHaveCount(0);
     await expect(page.locator('.site-footer a[href="https://github.com/licat233"]')).toBeVisible();
     const lengths=await page.locator('.site-header svg.nav-icon path').evaluateAll(paths=>paths.map(el=>(el as SVGPathElement).getTotalLength()));
-    expect(lengths).toHaveLength(6);expect(lengths.every(len=>len>0)).toBe(true);
+    expect(lengths).toHaveLength(7);expect(lengths.every(len=>len>0)).toBe(true);
     await expect(page.locator('#skills .skill-card')).toHaveCount(await discoveredSkillCountPromise);
     await expect(page.locator('script[src*="portfolio-skills.js"]')).toHaveCount(0);
     await page.waitForTimeout(350);
