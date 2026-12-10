@@ -160,7 +160,17 @@ const rows=[
     };
     const updateCompact=()=>{
       const nextCompact=!rail||document.documentElement.clientWidth-rail.getBoundingClientRect().right<78||window.innerHeight<650;
-      if(nextCompact!==compact){compact=nextCompact;compactOpen=false;}
+      if(nextCompact!==compact){
+        compact=nextCompact;compactOpen=false;
+        if(compact&&root.dataset.open==='true'){
+          root.dataset.open='false';
+          const toggle=root.querySelector<HTMLButtonElement>('[data-utility-toggle]');
+          toggle?.setAttribute('aria-expanded','false');
+          toggle?.setAttribute('aria-label',root.dataset.openLabel||t.open);
+          const panel=root.querySelector<HTMLElement>('.floating-tools-panel');
+          if(panel){panel.inert=true;panel.setAttribute('aria-hidden','true')}
+        }
+      }
       compactMeasured=true;
       root.dataset.compact=String(compact);
     };
@@ -194,8 +204,10 @@ const rows=[
       }else if(!visible&&resizeObserver){resizeObserver.disconnect();resizeObserver=undefined;}
     };
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(updateVisibility)};
+    let initialized=false;
     const initialize=()=>{
-      if(disabled||!main)return;
+      if(initialized||disabled||!main)return;
+      initialized=true;
       document.documentElement.classList.add('has-site-dock');
       window.addEventListener('scroll',schedule,{passive:true});
       window.addEventListener('resize',()=>{updateCompact();schedule()},{passive:true});
@@ -212,6 +224,9 @@ const rows=[
     // Set the compact control state immediately; this measures only the dock rail,
     // not the page layout. Full visibility/layout scanning remains deferred.
     updateCompact();
+    // If the visitor scrolls before the idle callback, initialize on that first
+    // interaction so the dock is ready before the reading position settles.
+    window.addEventListener('scroll',initialize,{once:true,passive:true});
     const scheduleInitialize=()=>{
       if('requestIdleCallback'in window)window.requestIdleCallback(initialize,{timeout:2500});
       else window.setTimeout(initialize,1000);
