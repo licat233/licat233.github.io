@@ -115,48 +115,6 @@
     inset -2px -3px 5px -3px rgba(147,211,242,.28);
 }
 
-/* AI submenu: reuse the same three GlassSurface layers, but keep the
- * compact popover genuinely translucent. The header's opaque submenu tint
- * previously hid the backdrop even though its glass layers were present.
- * Avoid applying backdrop blur to the outer menu, which would create a nested
- * backdrop root and prevent the inner refraction layer from seeing the page. */
-.site-header .ai-subnav.liquid-demo {
-  background: transparent;
-  box-shadow:
-    0 17px 38px rgba(21, 53, 76, .18),
-    0 4px 12px rgba(22, 56, 81, .09),
-    inset 0 1px 0 var(--lg-demo-rim);
-}
-.site-header .ai-subnav.liquid-demo > .lg-glass-filter {
-  -webkit-backdrop-filter: blur(6px) saturate(125%);
-  backdrop-filter: blur(6px) saturate(125%);
-}
-.site-header .ai-subnav.liquid-demo > .lg-glass-overlay {
-  background:
-    var(--crystal-reflection),var(--crystal-thick);
-}
-.site-header .ai-subnav.liquid-demo > .lg-glass-specular {
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, .92),
-    inset -1px -1px 0 rgba(165, 204, 226, .31),
-    inset 0 0 12px rgba(255, 255, 255, .20);
-}
-:root[data-theme="dark"] .site-header .ai-subnav.liquid-demo {
-  box-shadow: 0 17px 38px rgba(0, 0, 0, .36),
-              0 4px 12px rgba(0, 0, 0, .19),
-              inset 0 1px 0 rgba(225, 248, 255, .30);
-}
-:root[data-theme="dark"] .site-header .ai-subnav.liquid-demo > .lg-glass-overlay {
-  background:
-    var(--crystal-reflection),var(--crystal-thick);
-}
-:root[data-theme="dark"] .site-header .ai-subnav.liquid-demo > .lg-glass-specular {
-  box-shadow:
-    inset 1px 1px 0 rgba(220, 246, 255, .30),
-    inset -1px -1px 0 rgba(0, 0, 0, .29),
-    inset 0 0 10px rgba(190, 229, 250, .08);
-}
-
 /* Optical edge refraction is deliberately restricted to compact, reusable controls.
  * Broad bento panels keep standard blur to avoid large filtered repaint areas. */
 @supports (filter: url("#portfolioLensFilter")) {

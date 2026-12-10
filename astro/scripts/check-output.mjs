@@ -27,10 +27,8 @@ const core=[
  ['blog/advanced-seo-geo-guide/index.html','zh','blog'],
 ];
 const allNav=JSON.parse(await readFile(new URL('../src/data/navigation.json',import.meta.url),'utf8'));
-const siteKeys=allNav.map(x=>x.key);
 const primaryKeys=allNav.filter(x=>!x.parent).map(x=>x.key);
-const childKeys=allNav.filter(x=>x.parent==='ai').map(x=>x.key);
-const routes=(lang)=>[lang==='en'?'/en/':'/',...siteKeys.slice(1).map(k=>(lang==='en'?'/en/':'/')+k+'/')];
+const routes=(lang)=>[lang==='en'?'/en/':'/',...primaryKeys.filter(k=>k!=='home').map(k=>(lang==='en'?'/en/':'/')+k+'/')];
 function read(rel){return readFile(path.join(root,rel),'utf8');}
 function assert(ok,message){if(!ok)throw Error(message)}
 function htmlText(value){return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -44,15 +42,18 @@ for(const [filename,lang,active] of core){
  assert(html.includes('rel="canonical" href="'+canon+'"'),'Wrong canonical '+filename);
  const nav=html.match(/<div class="nav-links">([\s\S]*?)<div class="nav-actions">/)?.[1]||'';
  assert(nav,'Missing navigation '+filename);
- const current=nav.match(/<a\s[^>]*aria-current="page"[^>]*>/g)||[];
+ const current=nav.match(/<a\s[^>]*aria-current="(?:page|location)"[^>]*>/g)||[];
  assert(current.length===1,'Expected one active nav item '+filename);
- const wanted=(lang==='en'?'/en/':'/')+(active==='home'?'':active+'/');
+ const aiChild=active==='skills'||active==='prompts';
+ const wanted=(lang==='en'?'/en/':'/')+(aiChild?'ai/':active==='home'?'':active+'/');
  assert(current[0].includes('href="'+wanted+'"'),'Wrong active '+active+' for '+filename);
+ assert(current[0].includes('aria-current="'+(aiChild?'location':'page')+'"'),
+  'Wrong current navigation state for '+active+' on '+filename);
  for(const url of routes(lang))assert(nav.includes('href="'+url+'"'),'Missing '+url+' on '+filename);
  assert((nav.match(/class="nav-pill(?: active)?"/g)||[]).length===primaryKeys.length,
   'Primary nav count differs from navigation.json on '+filename);
- assert(nav.includes('class="ai-subnav') && nav.includes('aria-controls="ai-subnav"'),
-  'AI sub-navigation is missing on '+filename);
+ assert(!nav.includes('ai-subnav') && !nav.includes('nav-submenu-trigger'),
+  'AI navigation must not render a second-level menu on '+filename);
  if(active==='skills'||active==='prompts'){
   const parent=(lang==='en'?'/en/':'/')+'ai/';
   assert(nav.includes('href="'+parent+'"') && nav.includes('aria-current="location"'),
@@ -632,11 +633,9 @@ console.log('ASTRO_CONTACT_FORM_PASS: Cloudflare endpoint and Turnstile wired');
 console.log('ASTRO_GLASS_SINGLE_COMPONENT_PASS: no duplicate optical markup; material CSS linked on all owned pages');
 const headerGlass=await read('assets/site-header.css');
 const liquidGlass=await read('assets/portfolio-liquid-glass.css');
-assert(/\.site-header \.ai-subnav\s*\{[^}]*background:\s*transparent/s.test(headerGlass),
- 'AI dropdown must not override GlassSurface with opaque white');
-assert(/\.site-header \.ai-subnav\.liquid-demo\s*>\s*\.lg-glass-filter\s*\{/.test(liquidGlass),
- 'AI dropdown needs its own real backdrop refraction layer');
-console.log('ASTRO_AI_MENU_GLASS_PASS: no opaque wash, shared optical backdrop');
+assert(!/\.site-header \.ai-subnav|\.site-header \.nav-submenu-trigger/.test(headerGlass+liquidGlass),
+ 'Removed AI submenu styles must not return');
+console.log('ASTRO_AI_NAV_SINGLE_LEVEL_PASS: AI is a single primary link; Skills and Prompts remain on the AI hub');
 
 for(const route of ['index.html','en/index.html']){
  const html=await read(route);
