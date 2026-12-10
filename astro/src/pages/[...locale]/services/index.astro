@@ -1,13 +1,13 @@
 ---
-import BaseLayout from "../../../../layouts/BaseLayout.astro";
-import Button from "../../../../components/ui/Button.astro";
-import Card from "../../../../components/ui/Card.astro";
-import ServiceInquiryForm from "../../../../components/services/ServiceInquiryForm.astro";
-import { localePaths } from "../../../../lib/locale-routes";
-import { localizedPath, type Lang } from "../../../../lib/site";
-import { getProjects } from "../../../../lib/catalog";
-import { services, serviceSeries } from "../../../../data/services";
-import "../../../../styles/services.css";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
+import ServiceInquiryForm from "../../../components/services/ServiceInquiryForm.astro";
+import { localePaths } from "../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../lib/site";
+import { getProjects } from "../../../lib/catalog";
+import { services, serviceSeries } from "../../../data/services";
+import "../../../styles/services.css";
 
 export const getStaticPaths = localePaths;
 interface Props { lang: Lang }
