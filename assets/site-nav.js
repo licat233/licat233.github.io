@@ -70,7 +70,7 @@
     const navRect = nav.getBoundingClientRect();
     const surfaceRect = surface.getBoundingClientRect();
     const indicatorX = surfaceRect.left - navRect.left + nav.scrollLeft;
-    const indicatorWidth = surface.offsetWidth;
+    const indicatorWidth = surfaceRect.width;
     const shouldCenter = options.center && !matchMedia("(max-width: 760px)").matches && nav.scrollWidth > nav.clientWidth + 2;
     const centerLeft = shouldCenter
       ? Math.max(0, indicatorX - (nav.clientWidth - indicatorWidth) / 2)

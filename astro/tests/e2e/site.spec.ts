@@ -571,7 +571,7 @@ test('bilingual Astro home does not hit unauthenticated GitHub REST or log malfo
     await expect(page.locator('.site-header .github-mark')).toHaveCount(0);
     await expect(page.locator('.site-footer a[href="https://github.com/licat233"]')).toBeVisible();
     const lengths=await page.locator('.site-header svg.nav-icon path').evaluateAll(paths=>paths.map(el=>(el as SVGPathElement).getTotalLength()));
-    expect(lengths).toHaveLength(6);expect(lengths.every(len=>len>0)).toBe(true);
+    expect(lengths).toHaveLength(7);expect(lengths.every(len=>len>0)).toBe(true);
     await expect(page.locator('#skills .skill-card')).toHaveCount(await discoveredSkillCountPromise);
     await expect(page.locator('script[src*="portfolio-skills.js"]')).toHaveCount(0);
     await page.waitForTimeout(350);
