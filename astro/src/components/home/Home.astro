@@ -608,16 +608,17 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
 </style>
 
 <script>
-  import {toast} from '../../lib/toast';
-  const showContactResult=()=>{
-    const hash=location.hash;
-    if(hash!=='#contact-sent'&&hash!=='#contact-error')return;
-    const result=document.getElementById(hash.slice(1));
-    if(!result)return;
-    const message=[result.querySelector('strong')?.textContent,result.querySelector('p')?.textContent].filter(Boolean).join(' · ');
+  const showContactResult = async () => {
+    const hash = location.hash;
+    if (hash !== '#contact-sent' && hash !== '#contact-error') return;
+    const result = document.getElementById(hash.slice(1));
+    if (!result) return;
+    const message = [result.querySelector('strong')?.textContent, result.querySelector('p')?.textContent]
+      .filter(Boolean).join(' · ');
     result.removeAttribute('role');
-    (hash==='#contact-sent'?toast.success:toast.error)(message,5000);
+    const {toast} = await import('../../lib/toast');
+    (hash === '#contact-sent' ? toast.success : toast.error)(message, 5000);
   };
-  showContactResult();
-  window.addEventListener('hashchange',showContactResult);
+  void showContactResult();
+  window.addEventListener('hashchange', () => void showContactResult());
 </script>

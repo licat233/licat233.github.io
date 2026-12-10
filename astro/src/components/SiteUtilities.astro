@@ -46,10 +46,6 @@ const rows=[
       </Button>)}
 </FloatingDock>
 <script>
-  import { savedPage, toggleSavedPage, PERSONAL_CHANGE_EVENT } from '../lib/site-personal';
-  import { READING_CHANGE_EVENT } from '../lib/blog-reading';
-  import {toast} from '../lib/toast';
-  import {copyAIInstruction} from '../scripts/copy-ai-instruction';
   const root=document.querySelector<HTMLElement>('[data-site-utilities]');
   if(root){
     const en=document.documentElement.lang.startsWith('en');
@@ -57,27 +53,51 @@ const rows=[
     const action=(key:string)=>root.querySelector<HTMLButtonElement>('[data-utility="'+key+'"]')!;
     const pageUrl=()=>document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href||location.href;
     const pageTitle=()=>document.querySelector('h1')?.textContent?.trim()||document.title;
-    function announce(message:string){(message===t.failed?toast.error:toast.success)(message)}
-    const setOpen=(_open:boolean)=>root.dispatchEvent(new Event('licat:dock-close'));
-    const save=action('save');
-    const updateSaved=()=>{
-      const saved=savedPage(pageUrl());save.setAttribute('aria-pressed',String(saved));save.dataset.tooltip=saved?t.unsave:t.save;
+    const announce=async(message:string)=>{
+      const {toast}=await import('../lib/toast');
+      (message===t.failed?toast.error:toast.success)(message);
     };
-    if(/^\/(?:en\/)?me\/$/.test(location.pathname))save.hidden=true;
-    else {updateSaved();save.addEventListener('click',()=>{const saved=toggleSavedPage(pageUrl(),pageTitle());updateSaved();announce(saved?t.savedNotice:t.removed)})}
-    window.addEventListener(PERSONAL_CHANGE_EVENT,updateSaved);
-    window.addEventListener(READING_CHANGE_EVENT,updateSaved);
-    window.addEventListener('storage',updateSaved);
-    window.addEventListener('pageshow',updateSaved);
+    const setOpen=()=>root.dispatchEvent(new Event('licat:dock-close'));
+    const save=action('save');
+    const personalPage=/^\/(?:en\/)?me\/$/.test(location.pathname);
+    if(personalPage)save.hidden=true;
+
+    let personalPromise:Promise<typeof import('../lib/site-personal')>|undefined;
+    const getPersonal=()=>personalPromise??=import('../lib/site-personal');
+    const updateSaved=async()=>{
+      if(personalPage)return;
+      const {savedPage}=await getPersonal();
+      const saved=savedPage(pageUrl());
+      save.setAttribute('aria-pressed',String(saved));
+      save.dataset.tooltip=saved?t.unsave:t.save;
+    };
+    let personalInit:Promise<void>|undefined;
+    const initializePersonal=()=>personalInit??=(async()=>{
+      const {PERSONAL_CHANGE_EVENT}=await getPersonal();
+      window.addEventListener(PERSONAL_CHANGE_EVENT,()=>void updateSaved());
+      window.addEventListener('storage',()=>void updateSaved());
+      window.addEventListener('pageshow',()=>void updateSaved());
+      await updateSaved();
+    })();
+    if(!personalPage)save.addEventListener('click',async()=>{
+      const {toggleSavedPage}=await getPersonal();
+      const saved=toggleSavedPage(pageUrl(),pageTitle());
+      await updateSaved();
+      await announce(saved?t.savedNotice:t.removed);
+    });
+
     async function copyLink(){
-      try{await navigator.clipboard.writeText(pageUrl());announce(t.copied)}
-      catch{announce(t.failed)}
+      try{await navigator.clipboard.writeText(pageUrl());await announce(t.copied)}
+      catch{await announce(t.failed)}
     }
     action('copy').addEventListener('click',copyLink);
     const aiSource=document.querySelector<HTMLButtonElement>('[data-copy-for-ai]');
     if(aiSource){
       const ai=action('ai');ai.hidden=false;
-      ai.addEventListener('click',async()=>announce(await copyAIInstruction(aiSource.dataset.copyForAi!)?t.aiCopied:t.failed));
+      ai.addEventListener('click',async()=>{
+        const {copyAIInstruction}=await import('../scripts/copy-ai-instruction');
+        await announce(await copyAIInstruction(aiSource.dataset.copyForAi!)?t.aiCopied:t.failed);
+      });
     }
     action('share').addEventListener('click',async()=>{
       if(typeof navigator.share==='function'){
@@ -99,13 +119,15 @@ const rows=[
     });
     window.addEventListener('storage',updateBackground);
     action('top').addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+
     const isDetail=(section:string)=>new RegExp('^/(?:en/)?'+section+'/[^/]+/$').test(location.pathname);
     const sourceCopy=isDetail('prompts')?document.querySelector<HTMLButtonElement>('#copy-btn'):isDetail('skills')?document.querySelector<HTMLButtonElement>('[data-skill-copy]'):null;
     const sourceDownload=isDetail('prompts')?document.querySelector<HTMLAnchorElement>('.detail-view a[download]'):isDetail('skills')?document.querySelector<HTMLAnchorElement>('.skill-actions-row a[download]'):null;
-    if(sourceCopy){const b=action('content');b.hidden=false;b.addEventListener('click',()=>{sourceCopy.click();setOpen(false)})}
-    if(sourceDownload){const b=action('download');b.hidden=false;b.addEventListener('click',()=>{sourceDownload.click();setOpen(false)})}
+    if(sourceCopy){const b=action('content');b.hidden=false;b.addEventListener('click',()=>{sourceCopy.click();setOpen()})}
+    if(sourceDownload){const b=action('download');b.hidden=false;b.addEventListener('click',()=>{sourceDownload.click();setOpen()})}
     const find=document.querySelector<HTMLInputElement>('[data-tool-search],#rd-search,#library-view:not([hidden]) #search,[data-skill-file-search]');
-    if(find){const b=action('find');b.hidden=false;b.addEventListener('click',()=>{setOpen(false);find.focus();find.scrollIntoView({block:'center',behavior:'instant'})})}
+    if(find){const b=action('find');b.hidden=false;b.addEventListener('click',()=>{setOpen();find.focus();find.scrollIntoView({block:'center',behavior:'instant'})})}
+
     const reading=document.querySelector<HTMLElement>('[data-blog-reading-tools]');
     if(reading){
       const settings=reading.querySelector<HTMLButtonElement>('[data-brt="settings"]');
@@ -118,37 +140,41 @@ const rows=[
       });
       const updateFocus=()=>{const on=document.documentElement.classList.contains('brt-focus');action('focus').setAttribute('aria-pressed',String(on));action('focus').dataset.tooltip=on?(en?'Exit focus mode':'退出专注阅读'):t.focus;};
       action('focus').addEventListener('click',()=>{if(focus){focus.checked=!focus.checked;focus.dispatchEvent(new Event('input',{bubbles:true}));updateFocus()}});
-      window.addEventListener(READING_CHANGE_EVENT,updateFocus);
+      window.addEventListener('licat:blog-reading-change',()=>{updateFocus();void updateSaved()});
       new MutationObserver(updateFocus).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
       updateFocus();
     }else{action('settings').hidden=true;action('focus').hidden=true}
-    // Visibility follows page sections and explicit interactions, never ordinary content passing beneath the dock.
+
+    // The dock is hidden through the Hero and only becomes relevant after scrolling.
     const main=document.querySelector<HTMLElement>('body > main');
     const rail=main?.querySelector<HTMLElement>('.hero-wrap .shell')||main;
     const footer=document.querySelector<HTMLElement>('.site-footer');
     const disabled=/^\/(?:en\/)?(?:tools\/[^/]+|lottery-calculate|404|3xx)\/?$/.test(location.pathname);
     const introSelector='.hero-wrap,section.hero,header.hero,.eaf-hero,.site-page-heading,.detail-header,.blog-article-header,.blog-article-cover,.blog-series,.blog-toc-mobile,.rd-page-head,.catalogue-heading,#filters';
-    let compact=false, desktopOpen=true, compactOpen=false, frame=0;
-    const isVisible=(el:Element)=>el.getClientRects().length>0 && getComputedStyle(el).visibility!=='hidden';
+    let compact=false,compactMeasured=false,desktopOpen=true,compactOpen=false,frame=0;
+    let resizeObserver:ResizeObserver|undefined;
+    const isVisible=(el:Element)=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
     const intersectsViewport=(el:Element)=>{
       if(!isVisible(el))return false;
       const r=el.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight;
+    };
+    const updateCompact=()=>{
+      const nextCompact=!rail||document.documentElement.clientWidth-rail.getBoundingClientRect().right<78||window.innerHeight<650;
+      if(nextCompact!==compact){compact=nextCompact;compactOpen=false;}
+      compactMeasured=true;
+      root.dataset.compact=String(compact);
     };
     root.addEventListener('licat:dock-change',event=>{
       if(compact)compactOpen=(event as CustomEvent<boolean>).detail;
       else desktopOpen=(event as CustomEvent<boolean>).detail;
     });
-    const updateCompact=()=>{
-      const nextCompact=!rail||document.documentElement.clientWidth-rail.getBoundingClientRect().right<78||window.innerHeight<650;
-      if(nextCompact!==compact){compact=nextCompact;compactOpen=false;}
-      root.dataset.compact=String(compact);
-    };
     const updateVisibility=()=>{
       frame=0;
+      if(!compactMeasured)updateCompact();
       const height=window.innerHeight,width=document.documentElement.clientWidth;
       const desiredOpen=compact?compactOpen:desktopOpen;
       const focused=document.activeElement;
-      const typing=width<=760 && !!focused?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable="true"]');
+      const typing=width<=760&&!!focused?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable="true"]');
       const modal=!!document.querySelector('dialog[open],.brt-panel:not([hidden]),[aria-modal="true"]:not([hidden])');
       const focusMode=document.documentElement.classList.contains('brt-focus');
       const intro=Array.from(main?.querySelectorAll(introSelector)||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>(root.hidden?-16:0));
@@ -156,30 +182,38 @@ const rows=[
       const nearFooter=footer&&footer.getBoundingClientRect().top<height+(root.hidden?24:0);
       const scrollGate=height*(root.hidden ? .75 : .70);
       const visible=!!main&&!disabled&&!focusMode&&!modal&&!typing&&!document.fullscreenElement&&!intro&&!scene&&!nearFooter&&window.scrollY>=scrollGate;
-      if(!visible){
-        if(root.contains(focused))(focused as HTMLElement).blur();
-      }
+      if(!visible&&root.contains(focused))(focused as HTMLElement).blur();
       if(root.hidden!==!visible)root.hidden=!visible;
       if(root.dataset.open!==String(desiredOpen))root.dispatchEvent(new CustomEvent('licat:dock-set',{detail:desiredOpen}));
       document.documentElement.classList.toggle('has-floating-tools',visible);
+      if(visible&&!personalPage)void initializePersonal();
+      if(visible&&!resizeObserver){
+        resizeObserver=new ResizeObserver(schedule);
+        if(main)resizeObserver.observe(main);
+        if(footer)resizeObserver.observe(footer);
+      }else if(!visible&&resizeObserver){resizeObserver.disconnect();resizeObserver=undefined;}
     };
-    const schedule=()=>{if(!frame)frame=requestAnimationFrame(updateVisibility);};
-    if(!disabled&&main){
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(updateVisibility)};
+    const initialize=()=>{
+      if(disabled||!main)return;
       document.documentElement.classList.add('has-site-dock');
       window.addEventListener('scroll',schedule,{passive:true});
       window.addEventListener('resize',()=>{updateCompact();schedule()},{passive:true});
-      window.addEventListener('pageshow',()=>{updateCompact();schedule()});
-      window.visualViewport?.addEventListener('resize',schedule);
+      window.addEventListener('pageshow',()=>{if(window.scrollY>0){updateCompact();schedule()}});
+      window.visualViewport?.addEventListener('resize',()=>{updateCompact();schedule()});
       document.addEventListener('fullscreenchange',schedule);
       document.addEventListener('focusin',schedule);
       document.addEventListener('focusout',schedule);
       const observer=new MutationObserver(schedule);
       observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
       for(const el of document.querySelectorAll('dialog,.brt-panel,#library-view,#detail-view,[aria-modal]'))observer.observe(el,{attributes:true,attributeFilter:['open','hidden','aria-modal']});
-      const resize=new ResizeObserver(schedule);
-      resize.observe(main);if(footer)resize.observe(footer);
-      updateCompact();
-      updateVisibility();
-    }
+      if(window.scrollY>0)schedule();
+    };
+    const scheduleInitialize=()=>{
+      if('requestIdleCallback'in window)window.requestIdleCallback(initialize,{timeout:2500});
+      else window.setTimeout(initialize,1000);
+    };
+    if(document.readyState==='complete')scheduleInitialize();
+    else window.addEventListener('load',scheduleInitialize,{once:true});
   }
 </script>

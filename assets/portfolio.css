@@ -615,6 +615,16 @@ html[lang="zh-CN"] .hero-title {
 @media (max-width: 760px) {
   .hero-native-motion { --hero-travel: clamp(-58px,-.88em,-1px); }
 }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .hero-native-motion .hero-script-svg:not(.is-written) .hero-script-art { mask: none; }
+  .hero-native-motion .hero-script-svg {
+    opacity: 0;
+    animation: hero-script-mobile-reveal .18s ease-out var(--hero-second-start) both;
+  }
+  .hero-native-motion .hero-writing-stroke,
+  .hero-native-motion .hero-writing-complete { animation: none; }
+}
+@keyframes hero-script-mobile-reveal { to { opacity: 1; } }
 .hero-script-text {
   position: absolute;
   width: 1px;
@@ -1002,8 +1012,15 @@ html[lang="zh-CN"] .hero-title {
 .principle h3 { margin: var(--space-1) 0 var(--space-2); font-size: var(--space-4); letter-spacing: -.02em; }
 .principle p { margin: 0; color: #75848d; font-size: .8125rem; line-height: 1.65; }
 
-/* Keep contact links in the mobile viewport before on-demand styles arrive. */
+/* Keep contact links usable before their detailed, on-demand stylesheet arrives. */
 #contact .contact-direct-link { overflow-wrap: anywhere; }
+.contact-direct-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  padding-block: 10px;
+}
 
 /* Footer */
 .site-footer {
