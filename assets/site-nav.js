@@ -57,67 +57,13 @@
   if (systemTheme.addEventListener) systemTheme.addEventListener("change", followSystem);
   else if (systemTheme.addListener) systemTheme.addListener(followSystem);
 
-  // AI is a primary category with two child pages. The disclosure stays
-  // outside the horizontally clipped layout (four primary links now fit).
-  const aiGroup = nav.querySelector('[data-nav-group="ai"]');
-  const aiTrigger = aiGroup?.querySelector('.nav-submenu-trigger');
-  const aiSubnav = aiGroup?.querySelector('.ai-subnav');
-  if (aiGroup && aiTrigger && aiSubnav) {
-    const narrow = () => matchMedia('(max-width: 760px)').matches;
-    const positionAi = () => {
-      const r=aiTrigger.getBoundingClientRect();
-      aiSubnav.style.left=Math.max(8,Math.min(r.left,innerWidth-aiSubnav.offsetWidth-8))+'px';
-      aiSubnav.style.top=(nav.getBoundingClientRect().bottom+4)+'px';
-    };
-    const openAi = () => {
-      aiSubnav.hidden = false;
-      if(narrow() && typeof aiSubnav.showPopover==='function'){
-        aiSubnav.setAttribute('popover','manual');
-        aiSubnav.showPopover();positionAi();
-      }
-      aiTrigger.setAttribute('aria-expanded', 'true');
-    };
-    const closeAi = () => {
-      if(aiSubnav.matches(':popover-open'))aiSubnav.hidePopover();
-      aiSubnav.removeAttribute('popover');aiSubnav.style.removeProperty('left');aiSubnav.style.removeProperty('top');
-      aiSubnav.hidden = true;
-      aiTrigger.setAttribute('aria-expanded', 'false');
-    };
-    const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    aiTrigger.addEventListener('click', () => {
-      if (hoverPointer && !narrow()) openAi();
-      else if (aiSubnav.hidden) openAi();
-      else closeAi();
-    });
-    aiGroup.addEventListener('focusout', event => {
-      if (event.relatedTarget && !aiGroup.contains(event.relatedTarget)) closeAi();
-    });
-    if (hoverPointer) {
-      aiGroup.addEventListener('mouseenter', () => {if(!narrow())openAi()});
-      aiGroup.addEventListener('mouseleave', () => {if(!narrow())closeAi()});
-    }
-    document.addEventListener('pointerdown', event => {
-      if (!aiGroup.contains(event.target)) closeAi();
-    });
-    window.addEventListener('resize',closeAi);
-    nav.addEventListener('scroll',()=>{if(!aiSubnav.hidden&&narrow())positionAi()},{passive:true});
-    document.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.key !== 'Escape' || aiSubnav.hidden) return;
-      closeAi();
-      aiTrigger.focus();
-    });
-  }
-
   const getNavTarget = pill => {
     const id = pill?.dataset.navTarget;
     return id === "top" ? document.querySelector(".hero-wrap") : (id ? document.getElementById(id) : null);
   };
-  // The AI tab is one visual pill with two semantic controls (link + chevron).
-  // Keep aria-current on the link, but move the glass selection to the GROUP.
-  const pillSurface = pill => pill.closest('[data-nav-group="ai"]') || pill;
   const moveNavIndicator = (pill, options = {}) => {
     if (!pill) return;
-    const surface = pillSurface(pill);
+    const surface = pill;
 
     // Read every geometry value before changing classes or inline styles.
     // This avoids forcing layout between the indicator writes and centering.
