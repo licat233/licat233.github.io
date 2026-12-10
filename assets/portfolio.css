@@ -621,8 +621,7 @@ html[lang="zh-CN"] .hero-title {
     opacity: 0;
     animation: hero-script-mobile-reveal .18s ease-out var(--hero-second-start) both;
   }
-  .hero-native-motion .hero-writing-stroke,
-  .hero-native-motion .hero-writing-complete { animation: none; }
+  .hero-native-motion .hero-writing-stroke { animation: none; }
 }
 @keyframes hero-script-mobile-reveal { to { opacity: 1; } }
 .hero-script-text {
@@ -1012,14 +1011,10 @@ html[lang="zh-CN"] .hero-title {
 .principle h3 { margin: var(--space-1) 0 var(--space-2); font-size: var(--space-4); letter-spacing: -.02em; }
 .principle p { margin: 0; color: #75848d; font-size: .8125rem; line-height: 1.65; }
 
-/* Keep contact links usable before their detailed, on-demand stylesheet arrives. */
-#contact .contact-direct-link { overflow-wrap: anywhere; }
-.contact-direct-link {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  min-height: 44px;
-  padding-block: 10px;
+/* Keep contact links tappable before their detailed, on-demand stylesheet arrives. */
+#contact .contact-direct-link {
+  overflow-wrap: anywhere;
+  padding-block: 12px;
 }
 
 /* Footer */

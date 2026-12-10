@@ -238,10 +238,20 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
             const firstStroke = script?.querySelector('.hero-writing-stroke');
             if (firstStroke) {
               firstStroke.addEventListener('animationstart', () => title.dataset.motionState = 'second-line', {once:true});
-              script.querySelector('.hero-writing-complete')?.addEventListener('animationend', () => {
+              const complete = () => {
                 script.classList.add('is-written');
                 title.dataset.motionState = 'complete';
-              }, {once:true});
+              };
+              if (matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches) {
+                script.addEventListener('animationstart', event => {
+                  if (event.animationName === 'hero-script-mobile-reveal') title.dataset.motionState = 'second-line';
+                }, {once:true});
+                script.addEventListener('animationend', event => {
+                  if (event.animationName === 'hero-script-mobile-reveal') complete();
+                }, {once:true});
+              } else {
+                script.querySelector('.hero-writing-complete')?.addEventListener('animationend', complete, {once:true});
+              }
             } else {
               title.querySelector('.hero-word-source .hero-char')?.addEventListener('animationstart', () => title.dataset.motionState = 'second-line', {once:true});
               const scan = title.querySelector('.hero-scan-line');

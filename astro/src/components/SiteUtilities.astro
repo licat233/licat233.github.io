@@ -209,6 +209,9 @@ const rows=[
       for(const el of document.querySelectorAll('dialog,.brt-panel,#library-view,#detail-view,[aria-modal]'))observer.observe(el,{attributes:true,attributeFilter:['open','hidden','aria-modal']});
       if(window.scrollY>0)schedule();
     };
+    // Set the compact control state immediately; this measures only the dock rail,
+    // not the page layout. Full visibility/layout scanning remains deferred.
+    updateCompact();
     const scheduleInitialize=()=>{
       if('requestIdleCallback'in window)window.requestIdleCallback(initialize,{timeout:2500});
       else window.setTimeout(initialize,1000);
