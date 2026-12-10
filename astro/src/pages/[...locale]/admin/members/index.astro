@@ -63,6 +63,11 @@ const copy = en ? {
       <h1>{copy.title}</h1>
       <p class="site-page-lead">{copy.description}</p>
     </header>
+    <nav class="vault-admin-nav" aria-label={en ? "Admin tools" : "管理工具"}>
+      <Button href={localizedPath(lang,"admin/knowledge")} variant="quiet" size="small">{en ? "Knowledge" : "知识库"}</Button>
+      <Button href={localizedPath(lang,"admin/members")} variant="quiet" size="small">{en ? "Members" : "会员"}</Button>
+      <Button href={localizedPath(lang,"admin/leads")} variant="quiet" size="small">{en ? "Service leads" : "服务咨询"}</Button>
+    </nav>
     <p data-members-loading>{copy.loading}</p>
     <div data-members-denied hidden>
       <Card as="section" material="regular">
@@ -189,6 +194,7 @@ const copy = en ? {
 </script>
 <style>
   .vault-main{width:min(1040px,calc(100% - 40px));margin:34px auto 80px;display:grid;gap:14px}
+  .vault-admin-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px}
   .vault-main h2{font-size:18px;margin:0 0 14px}
   .member-grant-form{display:grid;gap:12px;max-width:760px}
   .member-fields-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}

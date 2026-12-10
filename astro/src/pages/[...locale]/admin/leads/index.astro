@@ -1,0 +1,261 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import Button from "../../../../components/ui/Button.astro";
+import Card from "../../../../components/ui/Card.astro";
+import Field from "../../../../components/ui/Field.astro";
+import { localePaths } from "../../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../../lib/site";
+import { vaultLoginUrl } from "../../../../lib/vault-api";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang,"admin/leads");
+const loginHref = vaultLoginUrl(canonical);
+const copy = en ? {
+  title: "Service inquiries",
+  description: "Review and update inquiries submitted through the Licat services pages.",
+  loading: "Checking administrator access…",
+  signIn: "Sign in with email",
+  denied: "This workspace is available to the owner and authorized administrators only.",
+  knowledge: "Knowledge",
+  members: "Members",
+  leads: "Service leads",
+  filter: "Filter by status",
+  all: "All inquiries",
+  new: "New",
+  contacted: "Contacted",
+  closed: "Closed",
+  empty: "No inquiries match this filter.",
+  company: "Company",
+  website: "Website",
+  budget: "Budget",
+  timeline: "Timeline",
+  message: "Message",
+  save: "Save status",
+  saved: "Inquiry status updated.",
+  error: "Could not update this inquiry.",
+  loadingList: "Loading inquiries…"
+} : {
+  title: "服务咨询管理",
+  description: "查看并更新通过 Licat 服务页面提交的项目咨询。",
+  loading: "正在检查管理员权限…",
+  signIn: "使用邮箱登录",
+  denied: "此工作空间仅向所有者和已授权管理员开放。",
+  knowledge: "知识库",
+  members: "会员",
+  leads: "服务咨询",
+  filter: "按状态筛选",
+  all: "全部咨询",
+  new: "新咨询",
+  contacted: "已联系",
+  closed: "已结束",
+  empty: "当前筛选条件下没有咨询记录。",
+  company: "公司",
+  website: "网站",
+  budget: "预算",
+  timeline: "时间计划",
+  message: "需求说明",
+  save: "保存状态",
+  saved: "已更新咨询状态。",
+  error: "无法更新咨询状态。",
+  loadingList: "正在加载咨询记录…"
+};
+---
+<BaseLayout {lang} active="me" title={copy.title} description={copy.description} canonical={canonical} zhHref={localizedPath("zh","admin/leads")} enHref={localizedPath("en","admin/leads")} pageClass="site-section-page" noindex includeAnalytics={false}>
+  <main class="leads-main" data-leads-admin data-labels={JSON.stringify(copy)}>
+    <header class="site-page-heading">
+      <h1>{copy.title}</h1>
+      <p class="site-page-lead">{copy.description}</p>
+    </header>
+    <nav class="vault-admin-nav" aria-label={en ? "Admin tools" : "管理工具"}>
+      <Button href={localizedPath(lang,"admin/knowledge")} variant="quiet" size="small">{copy.knowledge}</Button>
+      <Button href={localizedPath(lang,"admin/members")} variant="quiet" size="small">{copy.members}</Button>
+      <Button href={localizedPath(lang,"admin/leads")} variant="quiet" size="small">{copy.leads}</Button>
+    </nav>
+    <p data-leads-loading>{copy.loading}</p>
+    <div data-leads-denied hidden>
+      <Card material="regular">
+        <p>{copy.denied}</p>
+        <Button href={loginHref} variant="primary">{copy.signIn}</Button>
+      </Card>
+    </div>
+    <section data-leads-workspace hidden>
+      <Card material="regular" class="leads-filter-card">
+        <Field label={copy.filter}>
+          <select data-leads-filter>
+            <option value="all">{copy.all}</option>
+            <option value="new">{copy.new}</option>
+            <option value="contacted">{copy.contacted}</option>
+            <option value="closed">{copy.closed}</option>
+          </select>
+        </Field>
+      </Card>
+      <p class="leads-feedback" data-leads-feedback role="status" aria-live="polite"></p>
+      <p class="leads-loading-list" data-leads-list-loading hidden>{copy.loadingList}</p>
+      <ul class="leads-list" data-leads-list></ul>
+    </section>
+  </main>
+</BaseLayout>
+<script>
+  import { toast } from "../../../../lib/toast";
+  import { VaultApiError, vaultRequest } from "../../../../lib/vault-api";
+
+  const root = document.querySelector<HTMLElement>("[data-leads-admin]");
+  if (root) {
+    const copy = JSON.parse(root.dataset.labels || "{}") as Record<string,string>;
+    const loading = root.querySelector<HTMLElement>("[data-leads-loading]")!;
+    const denied = root.querySelector<HTMLElement>("[data-leads-denied]")!;
+    const workspace = root.querySelector<HTMLElement>("[data-leads-workspace]")!;
+    const list = root.querySelector<HTMLElement>("[data-leads-list]")!;
+    const listLoading = root.querySelector<HTMLElement>("[data-leads-list-loading]")!;
+    const feedback = root.querySelector<HTMLElement>("[data-leads-feedback]")!;
+    const filter = root.querySelector<HTMLSelectElement>("[data-leads-filter]")!;
+
+    const statusLabels: Record<string,string> = {
+      new: copy.new,
+      contacted: copy.contacted,
+      closed: copy.closed
+    };
+
+    function setFeedback(message: string, failed = false) {
+      feedback.textContent = message;
+      feedback.dataset.error = failed ? "true" : "false";
+    }
+
+    function addText(parent: HTMLElement, tag: string, className: string, value: string) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value;
+      parent.append(element);
+      return element;
+    }
+
+    async function loadLeads() {
+      listLoading.hidden = false;
+      list.replaceChildren();
+      const result = await vaultRequest<{leads:Array<{
+        id:string;service_title:string;name:string;email:string;company:string;
+        current_website:string;budget:string;timeline:string;message:string;
+        lang:string;status:string;created_at:string
+      }>}>( "/api/admin/leads?status=" + encodeURIComponent(filter.value) );
+      listLoading.hidden = true;
+      if (!result.leads.length) {
+        addText(list, "li", "leads-empty", copy.empty);
+        return;
+      }
+      result.leads.forEach(lead => {
+        const item = document.createElement("li");
+        item.className = "lead-item";
+        const head = document.createElement("div");
+        head.className = "lead-head";
+        addText(head, "h2", "", lead.service_title);
+        addText(head, "time", "", new Date(lead.created_at).toLocaleString());
+        item.append(head);
+
+        const identity = document.createElement("div");
+        identity.className = "lead-identity";
+        addText(identity, "strong", "", lead.name);
+        const email = document.createElement("a");
+        email.href = "mailto:" + lead.email;
+        email.textContent = lead.email;
+        identity.append(email);
+        item.append(identity);
+
+        const details = [
+          lead.company ? copy.company + ": " + lead.company : "",
+          lead.current_website ? copy.website + ": " + lead.current_website : "",
+          lead.budget ? copy.budget + ": " + lead.budget : "",
+          lead.timeline ? copy.timeline + ": " + lead.timeline : ""
+        ].filter(Boolean);
+        if (details.length) addText(item, "p", "lead-details", details.join(" · "));
+        addText(item, "h3", "lead-message-label", copy.message);
+        addText(item, "p", "lead-message", lead.message);
+
+        const actions = document.createElement("div");
+        actions.className = "lead-actions";
+        const select = document.createElement("select");
+        select.className = "licat-input";
+        select.setAttribute("aria-label", copy.filter);
+        ["new","contacted","closed"].forEach(status => {
+          const option = document.createElement("option");
+          option.value = status;
+          option.textContent = statusLabels[status];
+          option.selected = lead.status === status;
+          select.append(option);
+        });
+        const save = document.createElement("button");
+        save.type = "button";
+        save.className = "licat-button licat-button--secondary licat-button--small";
+        save.textContent = copy.save;
+        save.addEventListener("click", async () => {
+          save.disabled = true;
+          try {
+            await vaultRequest("/api/admin/leads/" + encodeURIComponent(lead.id) + "/status", {
+              method: "POST",
+              body: JSON.stringify({ status: select.value })
+            });
+            await loadLeads();
+            setFeedback(copy.saved);
+            toast.success(copy.saved);
+          } catch (reason) {
+            const message = reason instanceof Error ? reason.message : copy.error;
+            setFeedback(message, true);
+            toast.error(message);
+            save.disabled = false;
+          }
+        });
+        actions.append(select, save);
+        item.append(actions);
+        list.append(item);
+      });
+    }
+
+    filter.addEventListener("change", () => {
+      loadLeads().catch(reason => {
+        listLoading.hidden = true;
+        setFeedback(reason instanceof Error ? reason.message : copy.error, true);
+      });
+    });
+
+    (async () => {
+      try {
+        const user = await vaultRequest<{canManage:boolean}>("/api/me");
+        if (!user.canManage) {
+          loading.hidden = true;
+          denied.hidden = false;
+          return;
+        }
+        await loadLeads();
+        loading.hidden = true;
+        workspace.hidden = false;
+      } catch (reason) {
+        loading.hidden = true;
+        denied.hidden = false;
+        if (reason instanceof VaultApiError && reason.status !== 401) setFeedback(reason.message, true);
+      }
+    })();
+  }
+</script>
+<style>
+  .leads-main{width:min(1040px,calc(100% - 40px));margin:34px auto 80px;display:grid;gap:14px}
+  .vault-admin-nav{display:flex;flex-wrap:wrap;gap:8px}
+  .leads-filter-card{max-width:360px}
+  .leads-feedback{min-height:1.4em;margin:0;color:var(--ui-muted);font-size:13px}
+  .leads-feedback[data-error="true"]{color:var(--color-danger)}
+  .leads-loading-list,.leads-empty{color:var(--ui-muted);font-size:14px}
+  .leads-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .lead-item{min-width:0;padding:18px;border:1px solid var(--ui-control-line);border-radius:16px;background:var(--ui-surface-regular);box-shadow:var(--ui-raised-shadow)}
+  .lead-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .lead-head h2{margin:0;font-size:17px}
+  .lead-head time{color:var(--ui-muted);font-size:12px;text-align:right}
+  .lead-identity{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:14px}
+  .lead-identity a{color:var(--ui-accent);overflow-wrap:anywhere}
+  .lead-details{margin:10px 0 0;color:var(--ui-muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  .lead-message-label{margin:14px 0 5px;font-size:12px;color:var(--ui-muted)}
+  .lead-message{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ui-ink);font-size:14px;line-height:1.7}
+  .lead-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--ui-control-line)}
+  .lead-actions select{width:auto;min-width:130px}
+  @media(max-width:650px){.leads-main{width:calc(100% - 32px);margin-top:24px}.lead-head{flex-direction:column}.lead-head time{text-align:left}.lead-actions{align-items:stretch;flex-direction:column}.lead-actions select,.lead-actions button{width:100%}}
+</style>

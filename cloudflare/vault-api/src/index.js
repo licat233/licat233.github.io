@@ -549,6 +549,34 @@ async function route(request, env, ctx) {
     return revokeVip(request, env, manager, origin);
   }
 
+  if (path === "/api/admin/leads" && request.method === "GET") {
+    await requireManager(ctx, env, user);
+    const requested = url.searchParams.get("status") || "all";
+    const status = ["all", "new", "contacted", "closed"].includes(requested) ? requested : "all";
+    const result = await env.DB.prepare(
+      "SELECT id, service_key, service_title, name, email, company, current_website, budget, timeline, message, lang, source_path, status, created_at, updated_at FROM service_leads WHERE (? = 'all' OR status = ?) ORDER BY created_at DESC LIMIT 200"
+    ).bind(status, status).all();
+    return json({ leads: result.results || [] }, 200, origin);
+  }
+
+  const leadStatus = path.match(/^\/api\/admin\/leads\/([a-f0-9-]+)\/status$/i);
+  if (leadStatus && request.method === "POST") {
+    requireAllowedOrigin(request);
+    const manager = await requireManager(ctx, env, user);
+    const data = await readJson(request);
+    const status = String(data.status || "");
+    if (!["new", "contacted", "closed"].includes(status)) {
+      throw new HttpError(400, "Choose a valid lead status");
+    }
+    const now = new Date().toISOString();
+    const result = await env.DB.prepare(
+      "UPDATE service_leads SET status = ?, updated_at = ? WHERE id = ?"
+    ).bind(status, now, leadStatus[1]).run();
+    if (!(result.meta?.changes > 0)) throw new HttpError(404, "Service inquiry not found");
+    await writeAudit(env, manager.id, "service_lead.status_changed", "service_lead", leadStatus[1], { status });
+    return json({ id: leadStatus[1], status, updated_at: now }, 200, origin);
+  }
+
   if (path === "/api/vip/library" && request.method === "GET") {
     await requireVip(ctx, env);
     const lang = LANGUAGES.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "zh";

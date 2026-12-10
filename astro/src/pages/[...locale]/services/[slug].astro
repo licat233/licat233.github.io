@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
+import ServiceInquiryForm from "../../../components/services/ServiceInquiryForm.astro";
+import { localePaths } from "../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../lib/site";
+import { getProjects } from "../../../lib/catalog";
+import { services, getServiceSeries } from "../../../data/services";
+import "../../../styles/services.css";
+
+export const getStaticPaths = () => localePaths().flatMap(({ params, props }) =>
+  services.map(service => ({ params: { ...params, slug: service.slug }, props: { ...props, service } }))
+);
+interface Props { lang: Lang; service: (typeof services)[number] }
+const { lang, service } = Astro.props;
+const en = lang === "en";
+const copy = service[lang];
+const canonical = localizedPath(lang,"services",service.slug);
+const series = getServiceSeries(service.series)!;
+const projects = (await getProjects()).filter(project => service.relatedProjectNames.includes(project.name));
+const showOwnSite = service.relatedProjectNames.includes("Licat.xyz");
+const siteCopy = en ? "Licat's own bilingual website and content platform." : "Licat 自有的中英文网站与内容平台。";
+const labels = en ? {
+  back: "All services",
+  bestFor: "Who this is for",
+  scenarios: "When this service is useful",
+  deliverables: "What you receive",
+  scope: "What is included",
+  boundaries: "What is outside the scope",
+  process: "How the work is delivered",
+  pricing: "Pricing approach",
+  work: "Related public work",
+  faq: "Frequently asked questions",
+  contact: "Discuss this service",
+  noCase: "There is no public client case for this service yet. The scope can be discussed against your actual situation."
+} : {
+  back: "全部服务",
+  bestFor: "适合哪些团队",
+  scenarios: "什么情况下需要这项服务",
+  deliverables: "你会获得什么",
+  scope: "服务包含的内容",
+  boundaries: "明确不包含的内容",
+  process: "实施与交付方式",
+  pricing: "收费方式",
+  work: "相关公开项目与实践",
+  faq: "常见问题",
+  contact: "咨询这项服务",
+  noCase: "目前没有可公开展示的客户案例。可以根据你的实际情况沟通需求与实施范围。"
+};
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://licat.xyz" + canonical + "#service",
+  name: copy.title,
+  serviceType: copy.title,
+  description: copy.description,
+  url: "https://licat.xyz" + canonical,
+  provider: { "@type": "Person", name: "Licat", url: "https://licat.xyz/" }
+}).replace(/</g,"\\u003c");
+---
+<BaseLayout {lang} active="services" title={copy.seoTitle} exactTitle description={copy.description} canonical={canonical} zhHref={localizedPath("zh","services",service.slug)} enHref={localizedPath("en","services",service.slug)} breadcrumbTitle={copy.title} styles={["/assets/bundle-content.css?v=20261207-services","/assets/bundle-contact.css?v=20261207-services"]} pageClass="services-page">
+  <script type="application/ld+json" set:html={schema}></script>
+  <main class="services-main service-detail-main">
+    <header class="service-detail-hero">
+      <a class="service-back-link" href={localizedPath(lang,"services")}>← {labels.back}</a>
+      <p class="services-eyebrow">{en ? series.enTitle : series.zhTitle}</p>
+      <h1>{copy.title}</h1>
+      <p>{copy.lead}</p>
+      <div class="service-detail-actions">
+        <Button href="#service-contact" variant="primary" size="large">{labels.contact}</Button>
+      </div>
+    </header>
+
+    <section class="service-detail-section">
+      <h2>{labels.bestFor}</h2>
+      <Card material="regular"><p>{copy.bestFor}</p></Card>
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.scenarios}</h2>
+      <div class="service-scenario-grid">
+        {copy.scenarios.map((scenario,index) => (
+          <Card class="service-scenario-card" material="regular">
+            <span>{String(index+1).padStart(2,"0")}</span><p>{scenario}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.deliverables}</h2>
+      <Card material="regular">
+        <ul class="service-deliverable-list">{copy.deliverables.map(item => <li>{item}</li>)}</ul>
+      </Card>
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.scope}</h2>
+      <div class="service-content-grid">
+        <Card class="service-content-card" material="regular">
+          <h3>{en ? "Included" : "包含"}</h3>
+          <ul>{copy.included.map(item => <li>{item}</li>)}</ul>
+        </Card>
+        <Card class="service-content-card" material="regular">
+          <h3>{labels.boundaries}</h3>
+          <ul>{copy.excluded.map(item => <li>{item}</li>)}</ul>
+        </Card>
+      </div>
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.process}</h2>
+      <div class="service-process-list">
+        {copy.process.map((step,index) => (
+          <Card class="service-process-step" material="ultra-thin">
+            <span>{String(index+1).padStart(2,"0")}</span><p>{step}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.pricing}</h2>
+      <div class="service-pricing">{copy.pricing}</div>
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.work}</h2>
+      <div class="service-related-grid">
+        {showOwnSite && (
+          <Card as="a" class="service-related-card" material="regular" href={localizedPath(lang,"home")}>
+            <strong>Licat.xyz</strong><p>{siteCopy}</p>
+          </Card>
+        )}
+        {projects.map(project => (
+          <Card as="a" class="service-related-card" material="regular" href={en ? project.en_url : project.zh_url}>
+            <strong>{project.name}</strong><p>{en ? project.en_description : project.zh_description}</p>
+          </Card>
+        ))}
+      </div>
+      {!showOwnSite && projects.length === 0 && <p>{labels.noCase}</p>}
+    </section>
+
+    <section class="service-detail-section">
+      <h2>{labels.faq}</h2>
+      <div class="service-faq-list">
+        {copy.faqs.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+      </div>
+    </section>
+
+    <ServiceInquiryForm {lang} returnTo={canonical} serviceOptions={services} service={service} />
+  </main>
+</BaseLayout>

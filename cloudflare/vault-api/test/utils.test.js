@@ -27,3 +27,4 @@ test("only accepts same-site relative post-login paths", () => {
   assert.equal(safeNextPath("/account/\\r\\nLocation: https://evil.example"), "/account/");
   assert.equal(safeNextPath("/account/\r\nLocation: https://evil.example"), "/account/");
 });
+

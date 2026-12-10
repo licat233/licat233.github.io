@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Button from "../../../components/ui/Button.astro";
+import Card from "../../../components/ui/Card.astro";
+import ServiceInquiryForm from "../../../components/services/ServiceInquiryForm.astro";
+import { localePaths } from "../../../lib/locale-routes";
+import { localizedPath, type Lang } from "../../../lib/site";
+import { getProjects } from "../../../lib/catalog";
+import { services, serviceSeries } from "../../../data/services";
+import "../../../styles/services.css";
+
+export const getStaticPaths = localePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === "en";
+const canonical = localizedPath(lang, "services");
+const projects = await getProjects();
+const showcase = projects.filter(project => [
+  "Enterprise AI Foundation", "Enterprise AI Office", "ToolScout", "Armor Memory"
+].includes(project.name));
+const copy = en ? {
+  title: "Website, Growth & Enterprise AI Services",
+  description: "Practical website development, ongoing operations, search optimization, Google Ads and enterprise AI systems built around real business needs.",
+  eyebrow: "LICAT / PROFESSIONAL SERVICES",
+  lead: "Build a website and AI systems that do real work.",
+  intro: "From business websites and custom workflows to search visibility and enterprise AI. Start with the work your business needs, agree on a clear scope and build what is useful.",
+  services: "Services",
+  servicesIntro: "Choose the kind of help that matches the job you need to get done.",
+  work: "Public projects & working examples",
+  workIntro: "A selection of systems and tools that can be explored directly.",
+  workNote: "These are Licat's own website and public projects—not invented client testimonials or customer results.",
+  ownSite: "The live bilingual website you are browsing, built with Astro and a maintainable content structure.",
+  process: "How we work",
+  processIntro: "A direct process with clear scope and practical deliverables.",
+  steps: [
+    ["01 / DISCOVERY", "Understand the work", "Discuss your business, audience, current setup and the result you need."],
+    ["02 / SCOPE", "Agree on the plan", "Confirm priorities, boundaries, dependencies, timing and deliverables."],
+    ["03 / DELIVERY", "Build and review", "Work through the agreed scope and review the parts that matter."],
+    ["04 / HANDOVER", "Launch and improve", "Hand over the work clearly, then decide whether ongoing support is useful."]
+  ],
+  cta: "Have a project in mind?",
+  ctaText: "Share the situation and the outcome you are looking for.",
+  contact: "Discuss a project"
+} : {
+  title: "网站开发、运营增长与企业 AI 服务",
+  description: "提供企业网站开发、定制功能、网站运营、SEO/GEO 优化、Google Ads 管理和企业 AI 系统搭建，围绕实际业务需求交付。",
+  eyebrow: "LICAT / 专业服务",
+  lead: "让网站与 AI 系统真正服务于业务。",
+  intro: "从企业官网、定制业务功能，到搜索可见性和企业 AI。先理解业务需要完成什么，再确定清晰的工作范围和交付内容。",
+  services: "服务内容",
+  servicesIntro: "根据你当前需要完成的工作，选择合适的服务。",
+  work: "公开项目与实践",
+  workIntro: "可以直接查看的系统、工具和实际实现。",
+  workNote: "以下是 Licat 自有网站与公开项目，不是虚构的客户评价或客户业绩。",
+  ownSite: "你正在访问的中英文网站，使用 Astro 构建，并采用可持续维护的内容结构。",
+  process: "合作方式",
+  processIntro: "沟通直接，范围清楚，交付结果明确。",
+  steps: [
+    ["01 / 了解需求", "先理解业务", "了解业务、目标客户、现有系统和希望解决的问题。"],
+    ["02 / 明确范围", "确定实施方案", "确认优先级、工作边界、依赖条件、时间和交付物。"],
+    ["03 / 开发交付", "按计划实施", "围绕确认的范围开展工作，并审阅关键成果。"],
+    ["04 / 上线交接", "交付并持续改进", "完成上线和必要说明，再决定是否需要后续支持。"]
+  ],
+  cta: "正在规划一个项目？",
+  ctaText: "介绍一下目前的情况，以及你希望达到的结果。",
+  contact: "提交项目咨询"
+};
+---
+<BaseLayout {lang} active="services" title={copy.title} exactTitle description={copy.description} canonical={canonical} zhHref={localizedPath("zh","services")} enHref={localizedPath("en","services")} styles={["/assets/bundle-content.css?v=20261207-services","/assets/bundle-contact.css?v=20261207-services"]} pageClass="services-page">
+  <main class="services-main">
+    <header class="services-hero">
+      <p class="services-eyebrow">{copy.eyebrow}</p>
+      <h1>{copy.lead}</h1>
+      <p>{copy.intro}</p>
+      <div class="service-detail-actions">
+        <Button href="#service-contact" variant="primary" size="large">{copy.contact}</Button>
+      </div>
+    </header>
+
+    <section class="services-section" aria-labelledby="services-list-title">
+      <div class="services-section-heading">
+        <h2 id="services-list-title">{copy.services}</h2>
+        <p>{copy.servicesIntro}</p>
+      </div>
+      <div class="services-series-grid">
+        {serviceSeries.map(series => (
+          <Card as="section" class="service-series-card" material="regular">
+            <h2>{en ? series.enTitle : series.zhTitle}</h2>
+            <p>{en ? series.enDescription : series.zhDescription}</p>
+            <div class="service-series-list">
+              {services.filter(item => item.series === series.id).map(item => (
+                <a href={localizedPath(lang,"services",item.slug)}>
+                  <span>{item[lang].title}</span><span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <section class="services-section" aria-labelledby="services-work-title">
+      <div class="services-section-heading">
+        <h2 id="services-work-title">{copy.work}</h2>
+        <p>{copy.workIntro}</p>
+      </div>
+      <div class="services-work-grid">
+        <Card as="a" class="service-work-card" material="regular" href={localizedPath(lang,"home")}>
+          <strong>Licat.xyz</strong>
+          <p>{copy.ownSite}</p>
+        </Card>
+        {showcase.map(project => (
+          <Card as="a" class="service-work-card" material="regular" href={en ? project.en_url : project.zh_url}>
+            <strong>{project.name}</strong>
+            <p>{en ? project.en_description : project.zh_description}</p>
+          </Card>
+        ))}
+      </div>
+      <p class="service-work-note">{copy.workNote}</p>
+    </section>
+
+    <section class="services-section" aria-labelledby="services-process-title">
+      <div class="services-section-heading">
+        <h2 id="services-process-title">{copy.process}</h2>
+        <p>{copy.processIntro}</p>
+      </div>
+      <div class="service-process-grid">
+        {copy.steps.map(step => (
+          <Card as="article" class="service-process-card" material="ultra-thin">
+            <span>{step[0]}</span><h3>{step[1]}</h3><p>{step[2]}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <div class="services-bottom-cta">
+      <div><h2>{copy.cta}</h2><p>{copy.ctaText}</p></div>
+      <Button href="#service-contact" variant="primary">{copy.contact}</Button>
+    </div>
+    <ServiceInquiryForm {lang} returnTo={canonical} serviceOptions={services} />
+  </main>
+</BaseLayout>
