@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Button from "../../../components/ui/Button.astro";
 import Card from "../../../components/ui/Card.astro";
 import ServiceInquiryForm from "../../../components/services/ServiceInquiryForm.astro";
+import ArmorCaseStudy from "../../../components/services/ArmorCaseStudy.astro";
 import { localePaths } from "../../../lib/locale-routes";
 import { localizedPath, type Lang } from "../../../lib/site";
 import { getProjects } from "../../../lib/catalog";
@@ -20,6 +21,7 @@ const canonical = localizedPath(lang,"services",service.slug);
 const series = getServiceSeries(service.series)!;
 const projects = (await getProjects()).filter(project => service.relatedProjectNames.includes(project.name));
 const showOwnSite = service.relatedProjectNames.includes("Licat.xyz");
+const showArmorCase = ["website-development", "website-operations", "website-optimization"].includes(service.slug);
 const siteCopy = en ? "Licat's own bilingual website and content platform." : "Licat 自有的中英文网站与内容平台。";
 const labels = en ? {
   back: "All services",
@@ -30,7 +32,7 @@ const labels = en ? {
   boundaries: "What is outside the scope",
   process: "How the work is delivered",
   pricing: "Pricing approach",
-  work: "Related public work",
+  work: "Related projects & client case",
   faq: "Frequently asked questions",
   contact: "Discuss this service",
   noCase: "There is no public client case for this service yet. The scope can be discussed against your actual situation."
@@ -43,7 +45,7 @@ const labels = en ? {
   boundaries: "明确不包含的内容",
   process: "实施与交付方式",
   pricing: "收费方式",
-  work: "相关公开项目与实践",
+  work: "相关项目与客户案例",
   faq: "常见问题",
   contact: "咨询这项服务",
   noCase: "目前没有可公开展示的客户案例。可以根据你的实际情况沟通需求与实施范围。"
@@ -128,6 +130,8 @@ const schema = JSON.stringify({
     <section class="service-detail-section">
       <h2>{labels.work}</h2>
       <div class="service-related-grid">
+        {showArmorCase && <ArmorCaseStudy lang={lang} compact />}
+
         {showOwnSite && (
           <Card as="a" class="service-related-card" material="regular" href={localizedPath(lang,"home")}>
             <strong>Licat.xyz</strong><p>{siteCopy}</p>
@@ -139,7 +143,7 @@ const schema = JSON.stringify({
           </Card>
         ))}
       </div>
-      {!showOwnSite && projects.length === 0 && <p>{labels.noCase}</p>}
+      {!showOwnSite && projects.length === 0 && !showArmorCase && <p>{labels.noCase}</p>}
     </section>
 
     <section class="service-detail-section">
