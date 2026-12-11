@@ -1,9 +1,9 @@
 ---
 name: design-semantic-color-system
-description: Define, audit, document, and apply semantic UI color roles across a broad, role-based palette while preserving a consistent brand visual language. Use when reviewing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve Crystal Clear Liquid Glass and established component geometry; change color properties only.
+description: Define, audit, document, and apply semantic UI color roles across a broad, role-based palette with deliberate color placement and visual hierarchy while preserving a consistent brand visual language. Use when reviewing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve Crystal Clear Liquid Glass and established component geometry; change color properties only.
 metadata:
   author: Licat
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Semantic Color System / 语义化颜色系统
@@ -38,6 +38,21 @@ Licat's guiding principle is **Colors are Free. Design Language is Consistent. /
 - **Restraint / 克制：** A rich palette does not mean every card, control, or glass surface needs its own fill color. Use color where it adds meaning or focus; let neutral structure and the existing material remain visible.
 
 This is Licat's design synthesis inspired by observing Apple's interfaces, not a quotation or a claim that Apple prescribes a universal palette rule. Apple HIG guidance should be read in context: it discusses semantic color, contrast, and restrained color on Liquid Glass; it does not replace Licat's own approved web design system. / 这是 Licat 从 Apple 界面设计中提炼的自身原则，不是 Apple 的原文，也不代表 Apple 规定了统一的色彩数量。Apple HIG 应结合具体场景理解：它强调颜色语义、对比度以及在 Liquid Glass 材质上的克制使用；Licat 仍以自身已批准的网站设计体系为准。
+
+### Color placement and visual hierarchy / 色彩位置与视觉层级
+
+A valid semantic mapping is necessary but not sufficient for good visual design. Decide whether an element needs color, where that color should appear, and how much visual weight it should carry in the complete page. / 语义映射正确不代表配色设计优秀。还应判断元素是否需要颜色、颜色应该出现在哪里，以及它在整张页面中应占据怎样的视觉权重。
+
+- **Separate functional chrome from content expression.** Navigation, toolbars and ordinary controls should be quiet by default; reserve interaction color for meaningful actions and states. Content imagery, diagrams, illustrations, category identifiers and deliberate focal points may be expressive. / 区分功能界面与内容表达：导航、工具栏和普通控件默认克制；交互色服务于真实操作与状态。图片、图解、插画、分类标识和有意设置的焦点可以大胆用色。
+- **Protect the reading hierarchy.** Default page, section and card headings to primary ink; descriptions and metadata use their corresponding neutral roles. A colored headline can be justified by a hero message, editorial emphasis, or a genuinely meaningful category heading, but should not become the default for every card. / 保护阅读层级：页面、板块、卡片标题默认使用主文字色，描述和元数据使用相应中性色。Hero 宣传语、编辑性强调或确实承担分类作用的标题可以着色，但不能默认给每张卡片标题着色。
+- **Choose the carrier before applying the hue.** A category icon, explicit category label, diagram node or small marker can carry classification. Use the carrier that is already meaningful and recognizable. Do not propagate a category token to every descendant or color unrelated technical tags, dates, ordinal numbers or action arrows. / 先选载体再用色：分类图标、明确的分类标签、图解节点或小标识可以承担分类表达。优先选择本身具有明确意义的载体，不向所有子元素扩散分类色，也不为无关技术标签、日期、序号或操作箭头染色。
+- **Avoid redundant emphasis, not useful repetition.** A dominant category icon may be accompanied by a quiet matching label if it helps recognition. Repetition across a legend and its data, or a state icon and its message, can be necessary. Do not color the title, every tag, rim and control merely because they share a card. / 避免无效重复强调，而非禁止有意义的重复。分类图标可搭配低权重的分类标签；图例与数据、状态图标与提示文字的重复可能是必要的。不要只因元素同属一张卡片，就给标题、所有标签、边缘及控件统一染色。
+- **Compose the whole viewport and scrolling sequence.** Give each region a recognizable focal point; balance chromatic area, saturation, lightness, frequency and spacing of accents. Allow quiet reading regions between expressive regions. No fixed number of accents, palette-size cap, or mandatory 60/30/10 ratio. / 以完整视口和连续滚动页面为单位组织色彩：让各区域有明确焦点，平衡彩色面积、饱和度、明度、出现频率和分布间隔，在富有表现力的区域之间保留安静的阅读空间。不强制强调色数量、色板上限或 60/30/10 比例。
+- **Respect the existing visual environment.** Images, videos, logos and the colors seen through glass already contribute to the composition. Evaluate their combined effect. Choose the foreground for the actual surface, not the theme name: a light icon plate may require a dark accent in both themes. / 尊重既有视觉环境：图片、视频、标志及透过玻璃看到的色彩都是构图的一部分，应综合判断。按实际承载表面选择前景色，而不是只按主题名称决定；深色主题中的浅色图标底板仍可能需要深色前景。
+
+Before changing code, identify the intended focal point, the element that carries each color role, the elements that should remain neutral, and any meaningful exceptions. Review the result at both card and page scale; passing a contrast calculation or confirming a CSS variable does not establish good composition. / 修改前明确视觉焦点、每种颜色的承载元素、应保持中性的元素及合理例外。验收时同时检查组件与整页，不能把对比度通过或 CSS 变量生效等同于色彩构图合格。
+
+See the [placement guide and examples](references/color-placement.md) for practical element-by-element defaults and review guidance. / 具体元素的用色默认策略与案例见配套色彩位置指南。
 
 ## 2. Scope and preservation rules / 工作范围与保护规则
 
@@ -166,7 +181,7 @@ Do not make every border vivid. Most separators and ordinary boundaries should r
 Category accents distinguish types of content; they do not tell users whether something is good, bad, complete, or dangerous.
 
 - Choose category colors for clear visual separation and harmony with the brand. / 分类色应有辨识度，并与品牌色协调。
-- Keep the same category mapped to the same color wherever it appears. / 同一类别在全站保持相同颜色。
+- Keep the same category mapped to the same color wherever that category is intentionally expressed through color. Neutral presentations of the same category are allowed. / 同一类别在使用颜色表达时保持映射一致，也允许在合适场景使用中性呈现。
 - Keep category colors separate from success, warning, danger, and information roles. / 分类色与成功、警告、危险、信息状态色分开。
 - Do not add category colors when neutral labels already distinguish the content adequately. / 中性标签已经足够区分内容时，不要额外增加分类色。
 - Check the palette in light and dark themes and in common color-vision deficiencies. / 检查分类色在浅色、深色主题及常见色觉差异下的辨识度。
@@ -246,7 +261,7 @@ CSS projects may use names such as `--color-text-primary` or their established n
 
 1. **Inspect / 检查：** Review the page, computed styles, existing tokens, component usage, light/dark themes, and actual rendered background. Identify which colors are ambiguous or inconsistent. / 检查页面、计算样式、现有变量、组件使用、浅深主题及实际背景，找出语义模糊或不一致的颜色。
 2. **Inventory / 盘点：** List each current color and where it is used. Separate brand, neutral, status, category, and decorative/material colors. / 列出现有颜色及使用位置，区分品牌、中性、状态、分类和装饰/材质颜色。
-3. **Assign roles / 分配语义：** Define what each role means and where it may appear. Identify conflicting uses of the same color. / 明确每种颜色的含义与使用位置，找出同色异义问题。
+3. **Assign roles and compose / 分配语义与构图：** Identify the page's focal points, choose the carrier for each accent, specify neutral elements and justified exceptions. Review the combined color weight of adjacent cards and sections before mapping tokens. / 明确页面焦点、每种强调色的载体、中性元素与合理例外。在映射变量之前，检查相邻卡片和板块的综合色彩权重。
 4. **Map tokens / 映射变量：** Map roles to existing tokens first. Add only missing tokens and keep one source of truth. / 优先映射到现有变量，只补充真正缺失的变量。
 5. **Check values / 检查色值：** Calculate contrast ratios programmatically or with a reliable contrast tool. Never estimate character counts or contrast by eye. / 使用程序或可靠工具计算对比度，不凭感觉估算。
 6. **Check visual grammar / 检查视觉语法：** Confirm that color changes preserve the established material, corner-radius family, component proportions, typography, spacing, iconography, and interaction patterns. / 确认颜色调整没有破坏既有材质、统一圆角、组件比例、字体、间距、图标和交互方式。
@@ -260,6 +275,10 @@ CSS projects may use names such as `--color-text-primary` or their established n
 - [ ] A neutral foundation organizes the interface without banning expressive colors. / 中性色负责组织界面，但不排斥丰富的色彩表达。
 - [ ] Color emphasis is controlled by visual weight, area, placement, saturation, and contrast—not by a fixed hue count. / 通过视觉权重、面积、位置、饱和度和对比度控制颜色强调，而不是限制色相数量。
 - [ ] Licat's Crystal Clear material, shared corner-radius family, component proportions, typography, spacing, iconography, and interaction language remain consistent. / Licat 的 Crystal Clear 材质、统一圆角体系、组件比例、字体、间距、图标和交互语言保持一致。
+- [ ] Ordinary reading titles and text remain neutral unless a specific expressive role justifies coloring them. / 普通阅读标题和文字保持中性，确有表达目的时例外。
+- [ ] Category color is carried by meaningful identifiers, not automatically by every heading, tag, number, link or border in the container. / 分类色由有意义的标识承载，不自动扩散至容器内所有标题、标签、序号、链接和边框。
+- [ ] Functional controls retain their interaction meaning; color does not compete unnecessarily with imagery or repeat the same emphasis across adjacent elements. / 功能控件保留交互语义；颜色不与图像无谓竞争，也不在相邻元素中重复强调。
+- [ ] Review actual rendered components and complete page compositions in light and dark themes, including narrow layouts and representative dynamic backgrounds; verify meaningful foregrounds against their actual surfaces. / 检查浅深主题的实际组件及完整页面构图，包括窄屏及代表性动态背景，并根据实际表面检查重要前景色。
 - [ ] Brand, status, and category colors are not confused. / 品牌色、状态色和分类色没有混用。
 - [ ] Same semantic roles remain consistent across pages and components. / 同一语义在全站保持一致。
 - [ ] Text, links, icons, lines, borders, and focus states have clear hierarchy. / 文字、链接、图标、线条、边框和焦点状态层级清晰。
@@ -273,4 +292,4 @@ CSS projects may use names such as `--color-text-primary` or their established n
 
 ## References / 参考资料
 
-See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵及 Licat 现有颜色变量基线见配套参考文件。
+See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), [the placement guide](references/color-placement.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵、色彩位置指南及 Licat 现有颜色变量基线见配套参考文件。

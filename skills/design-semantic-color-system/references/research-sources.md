@@ -131,6 +131,21 @@ Adopted normative criteria:
 - SC 1.4.3 Contrast (Minimum): ordinary text requires 4.5:1; large text requires 3:1.
 - SC 1.4.11 Non-text Contrast: visual information needed to identify UI components, states, or meaningful graphics requires 3:1 against adjacent colors, where the criterion applies.
 
+## Apple Human Interface Guidelines — Branding; WWDC26 brand identity
+
+https://developer.apple.com/design/human-interface-guidelines/branding
+https://developer.apple.com/videos/play/wwdc2026/251/
+
+Adopted: distinguish the interface chrome from expressive content; place brand-color moments where they support content, action, status or feedback; account for the content visible through glass. Apple's platform-specific material implementation is not a prescription to change Licat's web materials.
+
+## IBM Carbon Design System — Typography and color placement
+
+https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview
+https://www.carbondesignsystem.com/building-blocks/foundations/color/overview
+https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines
+
+Adopted: rely on typography and neutral text for reading hierarchy; reserve chromatic accents for useful emphasis and distinguish functional icon roles from expressive content identifiers.
+
 ## Surface and foreground pairing / 表面色与前景配对
 
 Apple, Atlassian, Material 3, Radix, and Adobe all describe color roles that apply to surfaces/fills as well as foreground content. A robust semantic system therefore needs both:
@@ -153,3 +168,7 @@ Across these systems, the common pattern is consistent:
 8. Adapt conventions to the product, industry, culture, and audience instead of copying a universal palette. / 根据产品、行业、文化和受众调整惯例，不照搬所谓通用色板。
 
 The sources agree on the role-based approach, but they do not define one universal color-to-meaning mapping for every product. The final palette must be based on the project's own semantics and users. / 各来源认同按角色管理颜色的方法，但并没有为所有产品规定一套普遍适用的“颜色—含义”映射。最终色板必须根据项目自身语义和用户确定。
+
+### Placement synthesis / 用色位置结论
+
+Licat's application of these sources is a design synthesis, not a claim that Apple or IBM mandates the same placement for every web interface. Separate functional chrome from expressive content, choose an appropriate color carrier, keep normal reading titles neutral by default, and assess the combined visual emphasis of the full page. Allow exceptions for actual editorial focus, meaning, and data relationships. / Licat 将这些来源提炼为自身设计方法，并不声称 Apple 或 IBM 对所有网页规定统一的着色位置。区分功能界面与内容表达，选定合适的色彩载体，普通阅读标题默认中性，并审视整页的综合色彩权重；允许实际编辑焦点、内容语义和数据关系所需的例外。
