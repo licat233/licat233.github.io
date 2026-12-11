@@ -21,7 +21,7 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
 <BaseLayout {lang} active="ai" {title} {description}
   canonical={localeUrl(lang,'ai')}
   zhHref={localeUrl('zh','ai')} enHref={localeUrl('en','ai')} {styles} pageClass="site-section-page">
-  <main id="content" class="site-section-main">
+  <main id="content" class="site-section-main" data-ai-hub>
     <div class="shell">
       <header class="site-page-heading"><p class="site-section-kicker">REUSABLE AI PRACTICE</p>
       <h1>{title}</h1>
@@ -29,7 +29,7 @@ const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgfram
       </header>
      <p class="site-section-meta">{t.meta}</p>
       <div class="site-section-grid" aria-label={t.aria}>
-        {cards.map((card, i) => <Card as="a" class="site-section-card" material="regular"
+        {cards.map((card, i) => <Card as="a" class="site-section-card" data-ai-topic={card.key} material="regular"
           href={card.href}>
           <span class="site-section-card__index">{String(i + 1).padStart(2, '0')}</span>
           <h2>{card.name}</h2>

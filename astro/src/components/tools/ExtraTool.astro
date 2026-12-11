@@ -136,6 +136,7 @@ const commonText = ['prompt-template','instructions-counter','skill-checker','sl
   </div>
   {fileTool&&<div class="tools-result" data-extra-downloads></div>}
   {!fileTool && <>
+    {calc && <p class="tool-key-result" data-key-result hidden><span data-key-result-label></span> <strong data-key-result-value></strong></p>}
     <Field label={t.output}><textarea readonly data-extra="output" spellcheck="false"></textarea></Field>
     <div class="tools-actions tools-output-actions">
       {slug !== 'qr-generator' && <Button variant="ghost" type="button" data-extra-action="copy">{t.copy}</Button>}

@@ -164,6 +164,7 @@
     detail.hidden=false;
     $('#detail-title').textContent=item.title;
     $('#detail-type').textContent=item.label+' / '+item.type;
+    $('#detail-type').closest('.detail-header')?.setAttribute('data-prompt-category',item.category);
     $('#detail-index').textContent=String(catalogue.indexOf(item)+1).padStart(2,'0')+' / '+catalogue.length;
     $('#detail-summary').textContent=item.summary;
     const companion=item.companion

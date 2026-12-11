@@ -13,8 +13,8 @@ export function initTool() {
     if (!output) return;
     const input = value('[data-input]');
     if (!input.trim()) { output.value = ''; status.textContent = ''; return; }
-    try { output.value = JSON.stringify(JSON.parse(input), null, action === 'minify' ? undefined : 2); status.textContent = t.valid; }
-    catch(error) { output.value = ''; status.textContent = t.invalid + ': ' + (error instanceof Error ? error.message : String(error)); }
+    try { output.value = JSON.stringify(JSON.parse(input), null, action === 'minify' ? undefined : 2); status.textContent = t.valid; status.dataset.resultTone='success'; }
+    catch(error) { output.value = ''; status.textContent = t.invalid + ': ' + (error instanceof Error ? error.message : String(error)); status.dataset.resultTone='error'; }
   }
   function textStats() {
     const text = value('[data-input]');
@@ -47,8 +47,14 @@ export function initTool() {
     const canvas = document.createElement('canvas'), context = canvas.getContext('2d');
     if(context) context.font = '20px Arial, sans-serif';
     const width = context ? ' · ' + t.pixels + ': ' + Math.round(context.measureText(title).width) + 'px' : '';
-    root!.querySelector('[data-title-count]')!.textContent = range(title,zh ? 25 : 50,zh ? 30 : 60) + width;
-    root!.querySelector('[data-description-count]')!.textContent = range(description,zh ? 60 : 120,zh ? 80 : 155);
+    const showCount=(selector:string,text:string,min:number,max:number,suffix='')=>{
+      const node=root!.querySelector<HTMLElement>(selector)!;
+      const count=Array.from(text).length;
+      node.textContent=range(text,min,max)+suffix;
+      node.dataset.resultTone=!count?'neutral':count<min||count>max?'warning':'success';
+    };
+    showCount('[data-title-count]',title,zh?25:50,zh?30:60,width);
+    showCount('[data-description-count]',description,zh?60:120,zh?80:155);
     root!.querySelector('[data-serp-url]')!.textContent = value('[data-preview-url]') || 'https://example.com/';
     root!.querySelector('[data-serp-title]')!.textContent = title || t.title;
     root!.querySelector('[data-serp-description]')!.textContent = description || t.description;

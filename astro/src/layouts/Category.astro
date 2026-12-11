@@ -20,7 +20,7 @@ const path=localeUrl(lang,kind);
 const styles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgframe20261205'];
 ---
 <BaseLayout {lang} active={kind} {title} {description} canonical={path} zhHref={localeUrl('zh',kind)} enHref={localeUrl('en',kind)} {styles} pageClass="site-section-page">
- <main id="content" class="site-section-main">
+ <main id="content" class="site-section-main" data-catalogue-kind={kind}>
    <div class="shell">
      <header class="site-page-heading"><p class="site-section-kicker">{kind==='projects'?'BUILT & SHIPPED':'REUSABLE KNOW-HOW'}</p>
      <h1>{heading}</h1><p class="site-section-lead site-page-lead">{description}</p>
