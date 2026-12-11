@@ -31,11 +31,24 @@ The following roles already exist in the portfolio theme:
 
 The portfolio root tokens currently have light and dark theme mappings. Do not assume a token is suitable for a new role merely because its hue looks close. Inspect its meaning and actual consumers. / Portfolio 根变量目前包含浅色、深色主题映射。不要仅因颜色相近就把变量挪作新用途，必须检查其语义和实际使用位置。
 
+## Dedicated semantic fill tokens / 独立语义填充变量
+
+These existing tokens represent semantic color fills rather than the general Liquid Glass material:
+
+| Token / 变量 | Role / 语义 | Rule / 规则 |
+| --- | --- | --- |
+| `--color-action-fill` | Primary-action and active-control fill / 主要操作与激活控件填充色 | Used by primary buttons, active switch tracks and progress accents. Preserve by default; recolor only when that action/active-state fill is explicitly in scope. |
+| `--color-status-fill` | Shared subtle blue accent tint / 通用淡蓝强调底色 | Currently used for pressed controls, accent badges and notice icons. Despite its name, it is not a complete success/warning/danger surface palette. Preserve by default; do not reuse it for a different status meaning without an explicit role decision. |
+
+When explicitly authorized, change only the dedicated token's color value. Preserve alpha/opacity, dimensions, layer structure, glass optics, and the paired foreground contrast. Shared aliases such as `--ui-primary-bg` and `--ui-action-tint` should continue to reference the source token, not become a second source of truth.
+
+**Current mapping gap:** the shared theme declares `--color-success`, `--color-warning`, and `--color-danger`, but does not yet define a dedicated information/discovery foreground or a full set of per-status surface fills and paired `on-*` foreground tokens. In the shared UI component stylesheet, danger is currently applied to the destructive button; a complete set of status-colored notice/validation components is not yet mapped. The existing blue `--color-status-fill` is a shared accent tint, not a complete status palette. Do not infer that it means success, warning, or danger. Add a dedicated role only when a real component requires it, and map/test both themes.
+
 ## Tokens outside color-only scope / 不属于纯颜色修改范围的变量
 
-These tokens affect fills, materials, or optical appearance. Preserve them during semantic foreground/stroke work:
+These tokens affect materials or optical appearance. Preserve them during all semantic color work:
 
-- `--color-action-fill`, `--color-status-fill`, `--color-active-glow`
+- `--color-active-glow`
 - `--crystal-thin`, `--crystal-regular`, `--crystal-thick`, `--crystal-reflection`, `--crystal-selection`, `--crystal-selected-shadow`
 - `--ui-surface-thin`, `--ui-surface-regular`, `--ui-surface-thick`, `--ui-control-bg`, `--ui-dialog-tint`
 - `--apple-glass-border`, `--apple-glass-shadow`, and the glass filter, overlay, specular, lens, and reflection tokens.
@@ -47,5 +60,5 @@ Some tokens whose names include "border" or "line" can be optical material edges
 1. Reuse the existing semantic tokens and theme mapping first. / 优先复用现有语义变量和主题映射。
 2. Add a missing role only when a real interface need exists and the current tokens cannot represent it clearly. / 只有真实界面需求无法由现有变量表达时才新增角色。
 3. Do not rename the current token system or create a second palette. / 不重命名现有变量体系，也不创建第二套色板。
-4. Keep changes to text, links, icon foregrounds, ordinary separators, component boundaries, and focus colors only when the task authorizes color-only work. / 纯颜色任务只在授权范围内修改文字、链接、图标前景、普通分隔线、组件边界和焦点颜色。
-5. Never change the Liquid Glass material, optical rim, surface tint, opacity, blur, saturation, reflection, or background to solve a color issue. / 绝不通过修改 Liquid Glass 材质、光学边缘、表面色调、透明度、模糊、饱和度、反射或背景来解决颜色问题。
+4. In ordinary color-only work, change text, links, icon foregrounds, ordinary separators, component boundaries, and focus colors; change a dedicated semantic fill only when that specific fill change is authorized. / 普通纯颜色任务只修改文字、链接、图标前景、普通分隔线、组件边界和焦点颜色；只有明确授权时才修改独立语义填充色。
+5. Never change the general Liquid Glass material, optical rim, glass surface tint, opacity, blur, saturation, reflection, page background, or layout to solve a color issue. / 绝不通过修改通用 Liquid Glass 材质、光学边缘、玻璃表面色调、透明度、模糊、饱和度、反射、页面背景或布局来解决颜色问题。

@@ -8,13 +8,13 @@ https://developer.apple.com/design/human-interface-guidelines/color
 
 Adopted:
 - Use color to communicate brand, continuity, status, feedback, and relationships.
-- Avoid using the same color to mean different things in one interface.
-- Use dynamic semantic roles rather than treating colors as fixed hex values.
+- Use semantic/dynamic roles rather than treating colors as fixed hex values.
 - Do not rely on color alone; pair it with labels or glyphs.
 - Consider cultural interpretation. Red may mean danger in some contexts and positive movement in others.
-- Use color sparingly on Liquid Glass and preserve legibility over colorful content.
+- Keep Liquid Glass largely neutral; reserve colored glass fills for meaningful emphasis such as a primary action or status indicator.
+- When a colored fill is used, choose readable symbols/text and test the content behind the glass.
 
-Licat application: keep the existing Crystal Clear material intact; use semantic foreground and stroke roles without changing glass tint, opacity, blur, refraction, or optical edges.
+Licat application: keep the existing Crystal Clear material intact. Use semantic foreground and stroke roles by default; recolor a dedicated semantic fill only when that specific scope is authorized. Never change glass tint, alpha/opacity, blur, refraction, or optical edges.
 
 ## Apple Human Interface Guidelines — Dark Mode
 
@@ -27,7 +27,7 @@ Adopted:
 
 ## Atlassian Design System — Color
 
-https://atlassian.design/foundations/color/
+https://atlassian.design/guidelines/product/foundations/color/
 
 Adopted:
 - Distinguish neutral, brand, information, success, warning, danger, discovery, accent, inverse, and input roles.
@@ -59,7 +59,7 @@ Adopted:
 
 ## Adobe Spectrum — Design Tokens
 
-https://spectrum.adobe.com/foundations/design-data/design-tokens
+https://spectrum.adobe.com/page/design-tokens/
 
 Adopted:
 - Encode meaning in tokens such as positive, negative, informative, and accent.
@@ -89,14 +89,22 @@ Adopted:
 ## W3C — WCAG 2.2
 
 https://www.w3.org/TR/WCAG22/
-https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
-https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum
-https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast
+https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
 
 Adopted normative criteria:
 - SC 1.4.1 Use of Color: color is not the only visual means of communicating information, action, response, or distinction.
 - SC 1.4.3 Contrast (Minimum): ordinary text requires 4.5:1; large text requires 3:1.
 - SC 1.4.11 Non-text Contrast: visual information needed to identify UI components, states, or meaningful graphics requires 3:1 against adjacent colors, where the criterion applies.
+
+## Surface and foreground pairing / 表面色与前景配对
+
+Apple, Atlassian, Material 3, Radix, and Adobe all describe color roles that apply to surfaces/fills as well as foreground content. A robust semantic system therefore needs both:
+- A surface role that says what a filled area means (brand, information, success, warning, danger, selected, inverse).
+- A paired foreground role that says which text/icon color is readable on that surface (for example, on-brand or on-success).
+
+This does not mean recoloring every panel. Use neutral surfaces for ordinary content, subtle semantic fills for state containers, and strong colored fills only for deliberate emphasis. On Licat, semantic fills are a separately authorized color decision; the existing glass material remains protected.
 
 ## Research synthesis / 研究结论
 

@@ -2,7 +2,25 @@
 
 This matrix is a practical vocabulary, not a requirement to implement every token. Map each role to the existing project's naming system. / 本表是实用语义词汇，不要求每个项目都实现全部变量。应映射到项目已有的命名体系。
 
-## 1. Text and foreground roles / 文字与前景角色
+## 1. Surface roles / 表面角色
+
+Surface roles describe the meaning and hierarchy of a colored area. Keep semantic fills separate from translucent glass materials.
+
+| Token role / 角色 | Meaning / 含义 | Use / 使用位置 | Notes / 注意 |
+| --- | --- | --- | --- |
+| surface.canvas | Main page/canvas area / 页面或画布底层 | App/page background / 应用或页面背景 | Theme-aware neutral / 随主题变化的中性色 |
+| surface.content | Default content area / 普通内容区域 | Content groups, tables / 内容分组、表格 | Keep low emphasis / 保持低强调 |
+| surface.brand | Brand-colored surface / 品牌色表面 | Primary action or brand emphasis / 主要操作或品牌强调 | Use only for intentional emphasis / 仅用于明确强调 |
+| surface.raised | Visually elevated area / 抬升区域 | Menus, popovers, dialogs / 菜单、弹出层、对话框 | Do not confuse with a specific glass material / 不等于某种玻璃材质 |
+| surface.overlay | Temporary overlay area / 临时浮层 | Dialog or overlay content / 对话框或浮层内容 | Pair with the relevant foreground / 与对应前景配对 |
+| surface.inverse | High-contrast inverse area / 反色区域 | Inverse controls or emphasis areas / 反色控件或强调区域 | Requires an on-inverse foreground / 需要配对 on-inverse 前景 |
+| surface.selected | Selected area / 选中区域 | Selected item or tab / 选中项或标签 | Keep distinct from focus / 与键盘焦点区分 |
+| surface.information | Informational surface / 信息表面 | Info notice or status container / 信息通知或状态容器 | Usually subtle / 通常采用淡色 |
+| surface.success | Success surface / 成功表面 | Success notice or valid state / 成功通知或有效状态 | Usually subtle / 通常采用淡色 |
+| surface.warning | Warning surface / 警告表面 | Warning notice or caution / 警告通知或注意事项 | Preserve readable foreground / 保证前景可读 |
+| surface.danger | Danger surface / 危险表面 | Error notice or destructive warning / 错误通知或危险操作提示 | Use strong treatment only when warranted / 仅在确有必要时使用强强调 |
+
+## 2. Text and foreground roles / 文字与前景角色
 
 | Token role / 角色 | Meaning / 含义 | Use / 使用位置 | Avoid / 避免 |
 | --- | --- | --- | --- |
@@ -14,7 +32,20 @@ This matrix is a practical vocabulary, not a requirement to implement every toke
 | text.brand | Brand-specific emphasis / 品牌强调 | Brand signature or selected emphasis / 品牌标识、选中强调 | All headings or every link / 所有标题或所有链接 |
 | text.link | Navigational/actionable text / 可导航或可操作文字 | Inline links, text actions / 行内链接、文字操作 | Noninteractive copy styled as links / 非交互文字 |
 
-## 2. Icon roles / 图标角色
+## 3. Foreground-on-surface roles / 表面配对前景角色
+
+| Token role / 角色 | Meaning / 含义 | Pair with / 配对表面 |
+| --- | --- | --- |
+| foreground.on-brand | Readable text/icon on brand fill / 品牌填充上的可读前景 | surface.brand |
+| foreground.on-information | Readable text/icon on information fill / 信息填充上的可读前景 | surface.information |
+| foreground.on-success | Readable text/icon on success fill / 成功填充上的可读前景 | surface.success |
+| foreground.on-warning | Readable text/icon on warning fill / 警告填充上的可读前景 | surface.warning |
+| foreground.on-danger | Readable text/icon on danger fill / 危险填充上的可读前景 | surface.danger |
+| foreground.on-inverse | Readable text/icon on inverse surface / 反色表面上的可读前景 | surface.inverse |
+
+Always test the actual foreground/background pair. Do not assume white text works on every saturated hue, or dark text works on every pale tint. / 必须检查实际前景与背景配对；不能假设白字适用于所有鲜艳色，也不能假设深色文字适用于所有浅色底。
+
+## 4. Icon roles / 图标角色
 
 | Token role / 角色 | Meaning / 含义 | Use / 使用位置 |
 | --- | --- | --- |
@@ -27,7 +58,7 @@ This matrix is a practical vocabulary, not a requirement to implement every toke
 | icon.danger | Error or destructive / 错误或危险 | Invalid, failed, destructive / 无效、失败、危险操作 |
 | icon.disabled | Unavailable control / 不可用控件 | Disabled controls / 禁用控件 |
 
-## 3. Lines and borders / 线条与边框
+## 5. Lines and borders / 线条与边框
 
 | Token role / 角色 | Meaning / 含义 | Use / 使用位置 |
 | --- | --- | --- |
@@ -42,7 +73,7 @@ This matrix is a practical vocabulary, not a requirement to implement every toke
 
 Do not substitute a semantic border for an optical glass rim. Glass rims and specular edges belong to material tokens. / 不得用语义边框替代玻璃光学边缘；玻璃边缘和高光属于材质变量。
 
-## 4. Status roles / 状态角色
+## 6. Status roles / 状态角色
 
 | Role / 角色 | User interpretation / 用户理解 | Common hue convention / 常见色彩惯例 | Typical copy / 典型文案 |
 | --- | --- | --- | --- |
@@ -54,7 +85,7 @@ Do not substitute a semantic border for an optical glass rim. Glass rims and spe
 
 These hue associations are conventions, not universal rules. Confirm the audience and domain. A stock chart, for example, may use a different positive/negative convention in different markets. / 这些色彩联想是惯例，不是普遍规则；必须结合受众和行业确认。例如不同市场的股票图表可能采用不同的涨跌颜色约定。
 
-## 5. Category accents / 内容分类色
+## 7. Category accents / 内容分类色
 
 Category accents distinguish *what kind* of content something is, not *what state* it is in.
 
@@ -67,7 +98,7 @@ Category accents distinguish *what kind* of content something is, not *what stat
 
 Do not use success green to mean "client project" or danger red to mean "urgent topic" unless the product's explicit state semantics also match. A category accent should be replaceable by another accent without changing the meaning of the content. / 不要用成功绿表示“客户项目”，也不要用危险红表示“紧急主题”，除非内容本身确实表达对应状态。分类色可以替换为另一种强调色而不改变类别本身的含义。
 
-## 6. Data visualization / 数据可视化
+## 8. Data visualization / 数据可视化
 
 | Scale / 色彩体系 | Encodes / 表达内容 | Design rule / 设计规则 |
 | --- | --- | --- |

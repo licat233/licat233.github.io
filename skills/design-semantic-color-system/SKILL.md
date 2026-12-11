@@ -1,9 +1,9 @@
 ---
 name: design-semantic-color-system
-description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
+description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, semantic surface fills and paired foregrounds, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
 metadata:
   author: Licat
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Semantic Color System / 语义化颜色系统
@@ -37,26 +37,29 @@ This skill focuses on semantic color decisions and, when authorized, color-only 
 - Border color / 边框颜色
 - Focus-indicator color / 焦点指示器颜色
 - Semantic status and category accents / 状态色与内容分类强调色
+- Semantic surface/fill colors and their paired foreground colors / 语义表面色、填充色及其配对前景色
 - Light/dark theme values for these roles / 上述颜色角色在浅色、深色主题中的对应值
 
-Do not assume permission to change background fills, layout, typography, component structure, or materials. Clarify scope if a request does not specify what may change. / 不要默认获得修改背景填充、布局、字体、组件结构或材质的授权。任务没有明确范围时，先确认允许修改的内容。
+Do not assume permission to change page backgrounds, general surface fills, layout, typography, component structure, or materials. A semantic fill is a role-based color (for example, a success-state tint), not a general glass-material adjustment. Clarify scope if a request does not specify what may change. / 不要默认获得修改页面背景、通用表面填充、布局、字体、组件结构或材质的授权。语义填充色是具有明确用途的颜色（例如成功状态的淡色底），不等于修改玻璃材质。任务没有明确范围时，先确认允许修改的内容。
 
 ### Licat hard boundary
 
-For Licat website work, preserve the approved **Crystal Clear Liquid Glass** visual style exactly. When the task is semantic-color work or a color-only request, change only the permitted foreground or stroke color values.
+For Licat website work, preserve the approved **Crystal Clear Liquid Glass** visual style exactly. A normal color-only task may change foreground and ordinary stroke colors only. A semantic fill—such as a primary-action fill or a status tint—may be recolored only when the user explicitly authorizes that scope or the request clearly requires it. In that case, change only the dedicated semantic fill token's color value; preserve its alpha/opacity, geometry, layering, gradients, reflections, blur/refraction, optical rim, material hierarchy, and behavior.
 
-**Allowed:** text `color`, icon `fill` / `stroke`, link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim.
+**Allowed by default in color-only work:** text `color`, icon `fill` / `stroke`, link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim.
+
+**Allowed only with explicit semantic-fill authorization:** the color value of a dedicated semantic fill token (for example, a primary-action fill or status tint), paired with a suitable foreground token. Do not alter the fill's alpha/opacity or turn a subtle tint into a new opaque panel.
 
 **Protected — do not change:**
 
 - Glass material, three-layer structure, refraction, specular highlights, reflection, optical rim, and glass edge treatment.
-- `background`, `background-color`, gradients, image overlays, material tint, transparency, opacity, or alpha values.
+- Page backgrounds, general glass-surface fills/tints, image overlays, glass gradients, transparency, opacity, or alpha values. Dedicated semantic fills are the narrow exception above; never recolor a general material token.
 - `backdrop-filter`, blur, saturation, filters, compositing, and blend modes.
 - Glass shadows, lens effects, glow, and optical lighting.
 - Border width, border style, radius, dimensions, spacing, layout, typography, component structure, animation, or interaction behavior.
 - Existing `--crystal-*`, `--apple-glass-*`, `--ui-surface-*`, and other material tokens.
 
-In particular, do not change the glass rim token merely because its CSS property is a border. Optical glass edges are part of the material, not ordinary semantic component borders. If a requested border is ambiguous, inspect its role before editing. / 特别注意：不能因为某个玻璃边缘使用了 CSS border，就把它当成普通语义边框修改。玻璃光学边缘属于材质；只有普通控件边界、分隔线或明确授权的语义边框才属于本 Skill 的颜色范围。
+In particular, do not change the glass rim token merely because its CSS property is a border. Optical glass edges are part of the material, not ordinary semantic component borders. If a requested border is ambiguous, inspect its role before editing. Likewise, do not recolor a general glass tint when changing a semantic status fill. / 特别注意：不能因为某个玻璃边缘使用了 CSS border，就把它当成普通语义边框修改。玻璃光学边缘属于材质；只有普通控件边界、分隔线或明确授权的语义边框才属于本 Skill 的颜色范围。同样，修改状态填充色时，也不能顺手改变通用玻璃色调。
 
 This scope rule takes precedence over generic color recommendations. Do not redesign or "improve" Liquid Glass while performing color work. / 本范围约束优先于通用配色建议。执行颜色工作时，不得顺便重新设计或“优化”Liquid Glass。
 
@@ -64,16 +67,29 @@ This scope rule takes precedence over generic color recommendations. Do not rede
 
 Use these role families as a vocabulary. A project does not need every role.
 
+### Surface and foreground pairing / 表面色与前景色配对
+
+A complete semantic system defines both the color of a meaningful surface and the foreground that sits on it. Never choose a fill and its text/icon colors independently.
+
+- **Neutral surfaces:** page/canvas, content, raised/container, overlay, inverse, and selected surfaces. These describe hierarchy and placement, not status.
+- **Semantic surfaces:** brand, information, success, warning, and danger fills. Use subtle tints for low-emphasis status containers; reserve bold fills for deliberate high-emphasis actions or states.
+- **Paired foregrounds:** define `on-brand`, `on-information`, `on-success`, `on-warning`, and `on-danger` roles for text/icons on their corresponding fills. A generic `text.inverse` is not automatically suitable for every colored surface.
+- **Material is separate:** a glass surface's transparency, blur, refraction, reflection, and optical rim belong to material tokens. Semantic surface color tokens describe meaning; they must not become a second glass-material system.
+
+A useful pairing vocabulary is `surface.success.subtle` + `foreground.on-success`, or `surface.brand.bold` + `foreground.on-brand`. Verify each actual pair against WCAG requirements. / 完整的语义化颜色体系必须同时定义有意义的表面填充色，以及其上方文字和图标的前景色。不能独立挑选填充色与文字色。中性表面描述页面层级；语义表面表达品牌或状态；`on-*` 前景变量必须与对应表面配对。玻璃透明度、模糊、折射、反射和光学边缘仍属于独立的材质变量，不得混为一谈。
+
 | Family / 角色组 | Meaning / 含义 | Typical use / 常见用途 |
 | --- | --- | --- |
 | Brand / 品牌 | Identity and primary product emphasis / 品牌识别与主要强调 | Primary links, primary actions, selected navigation / 主要链接、核心操作、选中导航 |
 | Neutral / 中性 | Information hierarchy without status meaning / 不带状态含义的信息层级 | Main text, secondary text, muted metadata, default icons and lines / 主文字、次级文字、辅助信息、默认图标与线条 |
-| Information / 信息 | Helpful information or an in-progress state / 信息提示或进行中的状态 | Informational text, icon, border, progress label / 信息文字、图标、边框、进度标签 |
+| Surface / 表面 | Background role and visual hierarchy of an area / 区域背景角色与视觉层级 | Page, content, raised, overlay, inverse and selected surfaces / 页面、内容、抬升、浮层、反色及选中表面 |
+| Information / 信息 | Helpful information or an in-progress state / 信息提示或进行中的状态 | Informational text, icon, border, progress label and—when needed—subtle status fill / 信息文字、图标、边框、进度标签，以及必要时的淡色状态底 |
 | Success / 成功 | A favorable completed or validated outcome / 正向完成或验证成功 | Success message, valid field, completed status / 成功提示、有效字段、完成状态 |
 | Warning / 警告 | Caution that deserves attention before a harmful outcome / 可能导致问题、需要留意的情况 | Warning text, icon, validation border / 警告文字、图标、校验边框 |
 | Danger / 危险 | Error, failure, destructive action, or serious risk / 错误、失败、破坏性操作或严重风险 | Error message, destructive action, invalid field / 错误提示、危险操作、无效字段 |
 | Discovery / 新发现（可选） | New capability, onboarding, or something worth discovering / 新功能、引导或值得探索的内容 | What's new, onboarding, newly added feature / 新功能提示、引导、新增功能 |
 | Category accent / 分类强调 | Distinguishes a content group without implying success or failure / 区分内容类别，不代表好坏状态 | Project types, topic labels, product groups / 项目类型、主题标签、产品分组 |
+| Input / 输入控件 | Form-control role and validation / 表单控件与校验语义 | Field text, placeholder, boundaries and validation states / 输入文字、占位符、控件边界与校验状态 |
 | Data visualization / 数据可视化 | Encodes data relationships / 表达数据关系 | Categorical, sequential, diverging charts / 分类、顺序、发散型图表 |
 
 ### Common status conventions / 常见状态色约定
@@ -187,6 +203,12 @@ Examples:
 - `color.border.subtle`
 - `color.border.focus`
 - `color.separator.default`
+- `color.surface.success.subtle`
+- `color.surface.brand.bold`
+- `color.foreground.on-success`
+- `color.foreground.on-brand`
+
+Use emphasis levels only where the interface needs them; do not create every possible combination. Pair each colored surface with an explicit foreground role.
 
 CSS projects may use names such as `--color-text-primary` or their established naming convention. Do not force a naming migration when the project already has a clear token system.
 
@@ -213,11 +235,12 @@ CSS projects may use names such as `--color-text-primary` or their established n
 - [ ] Brand, status, and category colors are not confused. / 品牌色、状态色和分类色没有混用。
 - [ ] Same semantic roles remain consistent across pages and components. / 同一语义在全站保持一致。
 - [ ] Text, links, icons, lines, borders, and focus states have clear hierarchy. / 文字、链接、图标、线条、边框和焦点状态层级清晰。
+- [ ] Semantic fills have an explicit authorization scope and a tested paired foreground color. / 语义填充色有明确授权范围，并与配对前景色完成对比度检查。
 - [ ] Light and dark values are mapped and tested separately. / 浅色和深色变量分别映射并完成检查。
 - [ ] Text and meaningful non-text contrast meet the selected WCAG target. / 文字和重要非文字元素达到选定的 WCAG 对比度要求。
 - [ ] Meaning is not conveyed by color alone. / 语义没有仅依赖颜色表达。
 - [ ] Category colors do not imply success or failure. / 分类色不会被误解为成功或失败。
-- [ ] For Licat, Liquid Glass material, optical edges, transparency, backgrounds, and layout remain unchanged. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、背景和布局均保持不变。
+- [ ] For Licat, Liquid Glass material, optical edges, transparency, general page backgrounds, and layout remain unchanged; only specifically authorized semantic fills may change. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、通用页面背景和布局均保持不变；只有明确授权的语义填充色可以调整。
 - [ ] No unrelated components, content, or interactions were changed. / 没有修改无关组件、内容或交互。
 
 ## References / 参考资料
