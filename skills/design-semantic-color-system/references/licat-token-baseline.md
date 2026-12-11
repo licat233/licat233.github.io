@@ -24,8 +24,9 @@ The following roles already exist in the portfolio theme:
 | `--color-success` | Success state / 成功状态 |
 | `--color-warning` | Warning state / 警告状态 |
 | `--color-danger` | Danger/error state / 危险与错误状态 |
+| `--color-information` | Informational status foreground / 信息状态前景 |
 | `--color-focus` | Focus indicator / 焦点指示 |
-| `--ui-ink`, `--ui-body`, `--ui-muted`, `--ui-accent` | Shared component aliases / 公共组件别名 |
+| `--ui-ink`, `--ui-body`, `--ui-muted`, `--ui-accent`, `--ui-on-accent` | Shared component aliases / 公共组件别名 |
 | `--ui-control-line` | Shared control-line alias / 公共控件线条别名 |
 | `--ui-line` | General UI line alias / 通用 UI 线条别名 |
 
@@ -42,7 +43,7 @@ These existing tokens represent semantic color fills rather than the general Liq
 
 When explicitly authorized, change only the dedicated token's color value. Preserve alpha/opacity, dimensions, layer structure, glass optics, and the paired foreground contrast. Shared aliases such as `--ui-primary-bg` and `--ui-action-tint` should continue to reference the source token, not become a second source of truth.
 
-**Current mapping gap:** the shared theme declares `--color-success`, `--color-warning`, and `--color-danger`, but does not yet define a dedicated information/discovery foreground or a full set of per-status surface fills and paired `on-*` foreground tokens. In the shared UI component stylesheet, danger is currently applied to the destructive button; a complete set of status-colored notice/validation components is not yet mapped. The existing blue `--color-status-fill` is a shared accent tint, not a complete status palette. Do not infer that it means success, warning, or danger. Add a dedicated role only when a real component requires it, and map/test both themes.
+**Current mapping:** the theme provides information, success, warning, and danger foreground tokens. Toast status icons use these shared values in both themes; the generic Notice icon uses the information foreground while retaining the existing blue tint. There is no current shared component requiring per-status surface fills or paired `on-*` foreground tokens, so these are intentionally not added. The existing blue `--color-status-fill` remains a shared accent tint, not a complete status palette. Add a dedicated surface or paired foreground only when a real component requires it, and map/test both themes.
 
 ## Tokens outside color-only scope / 不属于纯颜色修改范围的变量
 

@@ -20,6 +20,7 @@
   --color-success:#08633d;
   --color-warning:#845000;
   --color-danger:#a51d32;
+  --color-information:#075da8;
   --color-action-fill:#0069c5;
   --color-status-fill:rgba(0,105,197,.12);
   --color-focus:#005395;
@@ -48,6 +49,7 @@
   --color-success:#85efb5;
   --color-warning:#ffd17b;
   --color-danger:#ff9da7;
+  --color-information:#8bc5ff;
   --color-action-fill:#86d8ff;
   --color-status-fill:rgba(103,206,255,.18);
   --color-focus:#8edaff;
@@ -556,7 +558,7 @@
 }
 .hero-resources.liquid-demo > .hero-resource:last-child { border-bottom: 0; }
 .hero-resources.liquid-demo > .hero-resource:focus-visible {
-  outline: 2px solid #168aab;
+  outline: 2px solid var(--color-focus);
   outline-offset: -2px;
   border-radius: .375rem;
 }
@@ -673,7 +675,7 @@
 .site-footer .footer-row {
   text-shadow: 0 1px 1px rgba(255,255,255,.66);
 }
-.site-footer a:focus-visible { outline: 2px solid #168aab; outline-offset: 5px; border-radius: .1875rem; }
+.site-footer a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; border-radius: .1875rem; }
 
 /* Dark-mode geometry remains identical; only material + text contrast change. */
 :root[data-theme="dark"] #journey {

@@ -89,7 +89,7 @@ const copy = en ? {
       </div>
       <div class="services-series-grid">
         {serviceSeries.map(series => (
-          <Card as="section" class="service-series-card" material="regular">
+          <Card as="section" class={`service-series-card service-series-card--${series.id}`} material="regular">
             <h2>{en ? series.enTitle : series.zhTitle}</h2>
             <p>{en ? series.enDescription : series.zhDescription}</p>
             <div class="service-series-list">

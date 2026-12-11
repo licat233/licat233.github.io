@@ -306,19 +306,19 @@
 }
 .contact-submit:hover > span:last-child { transform: translate(2px, -2px); }
 .contact-submit:active { transform: translateY(0); }
-.contact-submit:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.contact-submit:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .contact-sent {
   display: none;
   margin: 0 0 1.5rem;
   padding: 1rem 1.125rem;
-  border: 1px solid rgba(0, 119, 200, .27);
+  border: 1px solid color-mix(in srgb,var(--color-success) 27%,transparent);
   border-radius: .875rem;
-  background: rgba(32, 155, 184, .09);
+  background: color-mix(in srgb,var(--color-success) 9%,transparent);
   color: var(--contact-ink);
 }
 .contact-sent:target { display: block; scroll-margin-top: 10rem; }
-.contact-failed { border-color: rgba(192, 91, 64, .36); background: rgba(192, 91, 64, .08); }
-.contact-sent-icon { margin-right: .45rem; color: var(--blue); font-weight: 850; }
+.contact-failed { border-color: color-mix(in srgb,var(--color-danger) 36%,transparent); background: color-mix(in srgb,var(--color-danger) 8%,transparent); }
+.contact-sent-icon { margin-right: .45rem; color: var(--color-success); font-weight: 850; }
 .contact-sent strong { font-size: .875rem; }
 .contact-sent p { margin: .4rem 0 0; color: var(--contact-secondary); font-size: .8125rem; line-height: 1.6; }
 

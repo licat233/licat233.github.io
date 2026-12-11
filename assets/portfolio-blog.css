@@ -177,9 +177,9 @@
 :root[data-theme="dark"] .home-blog-read,
 :root[data-theme="dark"] .home-blog-item__meta > span,
 :root[data-theme="dark"] .home-blog-item__arrow,
-:root[data-theme="dark"] .home-blog-footer a { color: #70cbe9; }
+:root[data-theme="dark"] .home-blog-footer a { color: var(--color-accent); }
 :root[data-theme="dark"] .home-blog-feature__content p,
-:root[data-theme="dark"] .home-blog-item p { color: #b7cbd4; }
+:root[data-theme="dark"] .home-blog-item p { color: var(--color-ink-secondary); }
 
 @media (max-width: 760px) {
   .home-blog-section { padding-block: 4rem; }

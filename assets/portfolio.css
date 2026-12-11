@@ -771,7 +771,7 @@ html[lang="zh-CN"] .hero-title {
 }
 .hero-cta:not(.hero-cta-dark):hover,
 .github-cta:hover { box-shadow: 0 12px 28px rgba(24,65,87,.16), var(--apple-glass-inner-rim); }
-.theme-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.theme-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .hero-cta-dark b { color: var(--text); }
 
 .hero-resources {
