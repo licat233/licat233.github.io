@@ -1,11 +1,11 @@
 name: marketing-article-strategy
 order: 5
-featured_zh_domain: "内容营销 / 客户心理"
-featured_en_domain: "CONTENT MARKETING / CUSTOMER PSYCHOLOGY"
-featured_zh_summary: "帮助 AI 从真实客户研究出发，设计读者心理推进与文章叙事路径，创作自然、有说服力的软性营销和 B2B 产品内容。"
-featured_en_summary: "Help AI research real customer motivations, design a connected reader journey, and create persuasive advertorials and B2B product marketing content."
-featured_zh_usage: ["客户需求、购买动机与使用场景研究","软性营销文章与信息流落地页策划","B2B 产品营销、叙事设计与读者视角审稿"]
-featured_en_usage: ["Customer needs, buying motivations and use-case research","Advertorials and paid-social landing-page planning","B2B product marketing, narrative design and reader-perspective review"]
-zh_description: "从真实客户研究开始，设计连贯的阅读与说服路径，帮助 AI 创作自然、有吸引力的营销文章。"
-en_description: "Research real customer motivations and design a connected reading and persuasion journey for natural, persuasive marketing content."
+featured_zh_domain: "内容营销 / 故事文案"
+featured_en_domain: "CONTENT MARKETING / STORYTELLING"
+featured_zh_summary: "从客户心理出发，用生动场景、需求放大、夸张修辞与故事转折，创作让读者愿意读下去的营销文章。"
+featured_en_summary: "Turn customer insight into vivid scenes, emotional hooks and persuasive stories that readers want to finish."
+featured_zh_usage: ["洞察客户心理、购买动机与使用场景","软性营销与信息流广告落地页创作","营销修辞、悬念、故事节奏与自然转化"]
+featured_en_usage: ["Customer psychology, buying motives and real use cases","Advertorials and paid-social landing-page copy","Hooks, vivid scenes, narrative momentum and natural conversion"]
+zh_description: "学习客户洞察、故事创作、痛点与收益放大、夸张修辞及自然转化，写出有画面感、有感染力的营销文章。"
+en_description: "Learn customer insight, vivid storytelling, demand amplification, expressive copy and natural conversion for persuasive marketing articles."
 source: /skills/marketing-article-strategy/SKILL.md
