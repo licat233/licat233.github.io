@@ -1,293 +1,251 @@
 ---
 name: marketing-article-strategy
-description: Research real customer motivations, design connected reader-state transitions, and create persuasive advertorials, B2B product articles, landing pages, and conversion-focused content without relying on rigid copywriting templates.
+description: Create compelling advertorials and marketing articles by understanding customer psychology, amplifying demand, building narrative momentum, and turning product value into a natural next action.
 metadata:
   author: Licat
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Marketing Article Strategy & Copywriting / 营销文章策划与创作
+# Marketing Article Strategy & Copywriting
 
-## Purpose / 目标
+## What this Skill teaches
 
-This Skill is a practical workflow for understanding customers, designing a complete reading experience, and writing persuasive marketing content. It is not a collection of copywriting formulas and does not guarantee conversion.
+Great marketing copy is not a set of product features in persuasive clothing. It is a reading experience: the right person stops, recognizes themselves, becomes more invested, discovers a possible answer, gains confidence, and wants to take the next step.
 
-这项 Skill 的目标，是帮助 AI 从真实客户研究开始，设计读者的心理变化与整篇文章的叙事路径，再完成创作和检验。它不是营销公式合集，也不能仅凭自审保证转化效果。
+This Skill teaches the craft of making that journey happen on the page. The goal is not to produce a tidy marketing outline; it is to write something people actually want to read.
 
-**The unit of design is the reader's changing state, not the article section.**
+Use it for advertorials, paid-social landing pages, conversion-focused articles, product marketing, B2B buying guides, and editorial-style commercial storytelling.
 
-**真正需要设计的不是文章分成几个章节，而是读者在阅读过程中发生了什么变化。**
+For the language and editing baseline, use [Making AI Sound Natural — Guide V1.7.0](https://licat.xyz/prompts/ai-natural-communication/). The related [prompt](https://licat.xyz/prompts/marketing-article-strategy/) is a shorter, ready-to-copy instruction; this Skill provides the hands-on writing techniques.
 
-Use this Skill when a user requests an advertorial, paid-social landing page, soft-sell article, B2B product marketing article, product page copy, campaign narrative, or another piece of content intended to generate inquiries, leads, or sales.
+## 1. Find the human reason to care
 
-普通文章、技术说明、知识教程如果没有明确的营销转化目标，不要强行套用本 Skill。
+Start with one specific audience in one recognizable buying situation. A retailer, for example, could be preparing a seasonal promotion, modernizing a chain of stores, or building a single premium display. Each situation creates a different reason to buy.
 
-## 1. Operating principles / 工作原则
+Get close enough to the reader's world to answer:
 
-1. Understand the customer before choosing the story. Do not begin with a product feature list or a familiar copywriting framework.
-2. Design one connected reading journey. Every major beat must grow naturally from what came before.
-3. Reveal information at the right time. Give readers a reason to continue, but never hide material facts or conditions merely to manufacture suspense.
-4. Let the product enter as a useful answer to a need already established in the article.
-5. Use real evidence. Never invent customer stories, quotations, testimonials, credentials, test results, or performance claims.
-6. Judge the writing from the target reader's perspective, not by whether a checklist or formula has been completed.
-7. Treat actual campaign results and customer feedback as the final evidence of commercial performance. AI self-review is not market validation.
+- What were they trying to achieve before this product became relevant?
+- What are they doing today? What is irritating, costly, exciting, or difficult about it?
+- What have they already tried? What still feels unsolved?
+- What result would make them feel relieved, proud, more capable, or commercially successful?
+- Which question would immediately make them think, “That's exactly what I'm dealing with”?
+- What would make the next step feel worthwhile?
 
-## 2. Understand the customer / 先理解客户
+Look for the customer's own words in sales inquiries, reviews, support questions, project records, industry discussions and the material the user provides. Study actual situations rather than filling out an imaginary demographic persona.
 
-### 2.1 Choose one primary reader and one buying situation
+The working chain is:
 
-Identify the person the article must persuade and the situation in which they may act. A broad category such as “retailers”, “consumers”, or “procurement teams” is not a sufficient audience definition.
+**Buying motivation → Situation → Consequences or opportunity → Desired change → Decision criteria.**
 
-Determine, as relevant:
+Pain is powerful, but customers also buy for pleasure, ambition, identity, growth, quality, convenience, and new possibilities. Find the real motive, then choose the emotional angle.
 
-- Their role in the decision: user, buyer, decision-maker, technical evaluator, influencer, distributor, or integrator.
-- What triggered the need now.
-- What they are trying to accomplish in that specific situation.
-- What they currently do instead, including manual workarounds and competing solutions.
-- What frustrates them, what they value, and what a successful outcome looks like.
-- What constraints shape the decision: budget, time, installation, compatibility, maintenance, risk, internal approval, or supplier capability.
-- What makes them hesitate and what evidence would help them decide.
+## 2. Build the invisible persuasion journey
 
-### 2.2 Use jobs and situations, not demographics alone
+Before drafting, sketch the changing reader state, not a rigid six-paragraph structure. A common progression is:
 
-A customer's need is not always caused by a pain point. It may come from building a new capability, replacing something, improving efficiency or quality, expanding a business, meeting a project requirement, or wanting a better experience.
+**Curiosity → Recognition → Emotional investment → Stronger desire → Search for an answer → Confidence → Action.**
 
-Use the sequence:
+What matters is why one moment makes the next moment interesting.
 
-**Underlying job or motivation → Use case → Conditions of use → Specific requirements → Suitable solution.**
+For every major beat, ask:
 
-The same customer may need different solutions in different situations. Two customers buying the same product may also have very different reasons for buying it.
+1. What is the reader thinking or feeling **right now**?
+2. What is the most interesting unanswered question?
+3. What can the next paragraph show, reveal or explain?
+4. What will make them want one more paragraph?
 
-Do not invent a persona's age, income, personality, private thoughts, or buying history when those details do not affect the decision. Focus on the job, context, desired outcome, alternatives, and decision criteria.
+A storyline may travel through a personal experience, an everyday moment, a seemingly small operational failure, an expert's discovery, a buying decision, a field experiment, or a contrast between two ways of doing the job. Choose the narrative that best suits the audience and available material.
 
-### 2.3 Research before making claims
+In a cold-traffic advertorial, the opening often has to create the need for reading. In a search article, the reader already has a question and wants a useful answer promptly. In B2B content, the person may be deciding on behalf of an organization; their story can still carry tension, professional pride, uncertainty and relief.
 
-Use the information already available to you:
+**A strong transition is a change in the reader's question.** If a paragraph ends with “So what?”, the next must answer that concern or reveal a more interesting one. If the only reason the next section exists is “because the template says so”, revise the journey.
 
-- User-supplied product documents, specifications, images, project records, and approved case studies.
-- Existing website pages, articles, product categories, and company capabilities.
-- Real sales conversations, customer questions, inquiry records, reviews, and feedback when accessible.
-- Reliable industry research, trade publications, academic studies, and competitor materials when external research would materially improve understanding.
+## 3. Write a hook that earns the next sentence
 
-Prefer primary sources and traceable evidence. When quoting customer language, retain its real source and meaning. Do not manufacture “what customers usually say”.
+The headline is a promise of relevance, revelation or payoff. The first paragraph must deliver a taste of that promise.
 
-Create a simple evidence distinction while researching:
+### Three practical ways to open
 
-- **Fact:** directly supported by a source.
-- **Inference:** a reasonable interpretation of one or more facts.
-- **Unknown:** information that has not been verified.
+**A familiar pain, suddenly made visible**
 
-Do not silently turn an inference into a fact. If a missing detail would materially change the audience, angle, product claim, or CTA, ask one or two concise questions. Otherwise proceed using clearly bounded assumptions.
+Flat: “Low-temperature electronic shelf labels may experience performance issues.”
 
-## 3. Design the reader journey / 设计读者的心理推进
+Stronger: “The promotion has started. Every shelf price has changed—except the ones inside the freezer. Now the staff are back to printing paper tags.”
 
-Before writing, decide what the reader should think, feel, understand, or want at each important point.
+The second opening uses a moment, a contrast and a consequence. It gives a particular buyer a reason to keep reading.
 
-For each beat, identify:
+**A surprising turn**
 
-1. The reader's current state: what they know, believe, feel, or want.
-2. The unresolved question, tension, desire, or decision holding their attention.
-3. The information, scene, explanation, or evidence this beat contributes.
-4. The new question or expectation that makes the next beat worth reading.
+Flat: “Display power supply is important.”
 
-This can be recorded as brief planning notes. Use a table only if it genuinely makes a complex sequence easier to compare. The final article should not become a table of marketing stages.
+Stronger: “The retailer approved the beautiful full-color shelf display. The installation team had just one question: Where does it get its power?”
 
-### 3.1 Start with a reason to stop
+A small question hints at a larger story.
 
-The headline and opening have a specific job: make the right reader recognize the relevance or feel a genuine reason to continue.
+**A desirable outcome**
 
-Possible openings include:
+Flat: “Our displays support promotional content.”
 
-- A specific situation the reader knows well.
-- A frustration or hidden cost they have experienced.
-- An unexpected observation that challenges an assumption.
-- A desired result they care about.
-- A practical question that reveals an overlooked issue.
-- A real story or turning point.
+Stronger: “Imagine a shelf that can introduce the product, show the offer and change its story with the next campaign—without replacing another printed strip.”
 
-A pain point is one route to resonance, not a mandatory opening formula. If the audience is motivated by opportunity, growth, quality, convenience, or aspiration, start there instead.
+The image comes first. Product technology can come later.
 
-Avoid generic openings such as “Have you ever wondered…?” unless the question is genuinely specific and compelling. The headline must be fulfilled by the article; curiosity is useful, misleading promises are not.
+Try multiple opening angles in your working notes. Select the one that would catch *this* audience, not the one that sounds most dramatic in isolation.
 
-### 3.2 Amplify demand in the way that fits the customer
+## 4. Turn abstract benefits into scenes
 
-Choose the relevant mechanisms rather than forcing all of them into one article:
+Readers recognize a scene faster than an abstract business benefit.
 
-- **Pain and consequences:** show what the current problem costs in real work or life.
-- **Desired benefits:** make the improved outcome concrete.
-- **Opportunity:** reveal something the customer could gain or do that they may not have considered.
-- **Ideal state:** help the reader picture a better result or experience.
-- **Contrast:** show the meaningful difference between current and alternative approaches.
-- **Hidden costs:** expose labor, maintenance, time, energy, rework, or opportunity costs beyond the purchase price.
-- **Use-case discovery:** reveal additional situations where the solution may create value.
-- **Future requirements:** connect today's decision to expansion, scale, or changing needs.
+To create one, build from four ingredients:
 
-Do not exaggerate consequences, manufacture fear, or create a need that the customer does not actually have.
+**Moment + Object or action + Friction or desire + Human reaction.**
 
-### 3.3 Choose a narrative engine, not a fixed formula
+Example:
 
-Choose the form that best fits the evidence and audience:
+“The system is inefficient” is an assessment.
 
-- A real customer's journey.
-- A problem discovered during a project.
-- A day-in-the-life or recognizable work situation.
-- An expert investigation or explanation.
-- A comparison between competing approaches.
-- A product-selection decision.
-- A documented implementation or testing process.
-- A useful guide that progressively reveals a larger issue.
+“It's opening week. The pricing team has finished the campaign, but two people are still walking down the frozen-food aisle with fresh paper labels” is a scene.
 
-AIDA, PAS, FAB, and other models may help as private reference points, but they must not dictate the visible structure. Do not turn every article into the same sequence of pain, consequences, product, testimonials, and CTA.
+Choose two or three details that do real work. “A drawer of half-used bottles” expresses frustration and wasted purchases without a financial spreadsheet. “A red-marked drawing returned from the installer” can express expensive B2B rework without inventing a loss figure.
 
-### 3.4 Control information release and transitions
+Use dialogue when it sharpens the tension:
 
-A strong article does not unload every fact at the beginning. It introduces information when the reader has a reason to care about it.
+> “Can we reuse the existing rail?”
+>
+> “Not until we work out how the screens are powered.”
 
-Use curiosity and open questions responsibly:
+Dialogue can make an illustrative scenario vivid. Do not pass such a scene off as a verbatim customer quotation.
 
-- Introduce a question when it grows naturally from the current scene or explanation.
-- Resolve important questions before they become frustrating.
-- Do not withhold essential specifications, limitations, pricing conditions, or safety information to force contact.
-- Do not add a new topic merely because it is another product selling point.
-- Make every transition feel like the next thought a reader would naturally have.
+## 5. Amplify demand by layers, not volume
 
-**Transition test:** after each paragraph or major beat, ask why the reader would want to read the next one. If the answer is only “because the outline says so”, redesign the sequence.
+The reader must feel why the issue is worth resolving. Repeating “this is a serious problem” five times is not amplification.
 
-## 4. Make storytelling credible / 让故事真实可信
+### Pain: surface trouble → immediate consequences → deeper stakes
 
-A story is useful when it helps readers recognize their own situation, understand a problem, or follow a meaningful change.
+Suppose ordinary displays fail during a cold-storage price update:
 
-When using a story:
+1. **Surface trouble:** Some labels update slowly or stop responding.
+2. **Direct consequence:** Staff must revisit the aisle and replace tags manually.
+3. **Deeper stake:** Store operations become less predictable during the very promotion that was supposed to run smoothly.
 
-- Keep the people, setting, decisions, and details relevant to the target reader.
-- Use concrete details instead of piles of emotional adjectives.
-- Let each event change what the reader knows or expects.
-- Build tension from a real constraint, unanswered question, trade-off, or decision.
-- Resolve the tension with information or evidence that the article can support.
+Tell it through escalating events and details rather than writing three headings in the finished article.
 
-If no real case is available, use a clearly illustrative scenario or a hypothetical project. Do not write it as a first-person experience or imply that a customer actually experienced it.
+### Gain: useful feature → changed experience → larger possibility
 
-Never fabricate a customer, expert, named employee, quotation, comment thread, before-and-after result, or testimonial. Do not impersonate an independent publication or create fake editorial authority. A brand-owned article can use an editorial voice without pretending to be third-party journalism.
+A more visual shelf-edge display can be introduced as:
 
-Read [the anonymized advertorial case analysis](references/advertorial-case-study.md) when planning a long-form soft-sell article. It explains the persuasive mechanisms observed in a user-provided historical campaign and separates reusable narrative methods from tactics that must not be copied.
+1. A product image and colorful offer appear next to the item.
+2. Campaign content becomes part of the shelf experience, not a separate sign elsewhere.
+3. The retailer gains a new place to tell the product story and change it for future promotions.
 
-## 5. Introduce the product as a natural answer / 让产品自然成为解决方案
+### Other demand-building tools
 
-Do not begin by listing product features. First establish what the reader is trying to achieve and what a suitable solution must do.
+- **Contrast:** show yesterday's manual workflow beside a better process.
+- **Hidden costs:** connect small recurring inconveniences to accumulated work or rework.
+- **Opportunity:** let the reader discover something they could achieve with a different approach.
+- **Aspirational future:** make a better daily experience or business result easy to imagine.
+- **Scene expansion:** show how a need changes across a freezer, cosmetics counter, pharmacy shelf or temporary display.
+- **Future growth:** follow the decision from one fixture to a larger rollout.
 
-Connect each important capability through:
+Pick the methods that make the buyer's actual motivation feel more important. A strong article may use only two of them.
 
-**Customer task or need → Product capability → Practical effect in that situation → Applicable conditions and evidence.**
+## 6. Use the full expressive range of marketing language
 
-A specification becomes meaningful when the reader understands what it changes in their actual work. Explain what it enables, what it makes easier, what it avoids, or what decision it helps them make.
+Marketing copy can and should be vivid. Use metaphor, hyperbole, personification, contrast, rhythm, emotional language, suspense and reversal when they make the reader *feel* the situation.
 
-Keep technical claims within the evidence:
+Compare:
 
-- Do not infer compatibility from appearance or category names.
-- Do not convert a rated specification into a guarantee beyond its stated conditions.
-- Do not invent integrations, media formats, certifications, lifetime, savings, ROI, or performance.
-- Explain material installation, power, software, maintenance, and compatibility requirements where they affect the decision.
-- If a product is suitable only for certain use cases, say so. Honest qualification builds trust and improves lead quality.
+- “Manual updates require labor.” → “One promotion, a hundred labels, and another afternoon disappears into the aisle.”
+- “The product improves visual presentation.” → “Give your shelf a voice.”
+- “The launch was delayed by installation issues.” → “The screens were ready for opening day. The shelf wasn't.”
 
-Do not force the product into every paragraph. Let the article provide useful information even before the reader reaches the product introduction.
+These are expressive ways of presenting a recognizable situation, not measured promises.
 
-## 6. Build trust and handle objections / 建立信任并回应疑虑
+**Creative freedom and factual accuracy belong together:** exaggerate the feeling, sharpen the image, play with language; keep specifications, real results, customer identities and numerical performance claims accurate. One clear rule is enough—there is no need to surround the article with warnings.
 
-Use the strongest evidence actually available:
+The strongest hyperbole often comes from a tiny detail rather than a giant adjective. An unfinished drawing at midnight can convey urgency better than “catastrophic losses”.
 
-- Real customer projects and authorized feedback.
-- Documented tests with their conditions.
-- Product specifications, drawings, manuals, and certifications.
-- Verifiable engineering or manufacturing experience.
-- Product demonstrations and sample evaluations.
-- Reliable research or third-party evidence.
+## 7. Control tension, pacing and revelation
 
-Distinguish a real deployment from a factory rendering, concept image, illustrative scenario, proposed pilot, or unverified claim. Never describe one as another.
+The next paragraph should feel like the answer to a question created by the previous one.
 
-Anticipate the concerns that naturally arise from the article's argument. Answer them where they matter instead of dumping every possible concern into a long FAQ at the end.
+Use several rhythm changes:
 
-If there is no customer case, do not invent one. Offer a practical way to evaluate the product: what to test, under which conditions, and what decision the result will help the customer make.
+- **Zoom in:** slow down at the decisive moment with an object, action or line of dialogue.
+- **Zoom out:** explain why this small moment matters to the bigger goal.
+- **Pay off:** answer the question you raised; give the reader progress.
+- **Open a new question:** when the answer creates a genuine next consideration, let that question carry the story.
+- **Change tempo:** alternate compact, decisive lines with fuller explanatory paragraphs.
 
-## 7. Design the CTA for the reader's current stage / CTA 要符合读者的决策阶段
+The user-provided historical advertorial provides a useful illustration: a personal concern becomes a drawer full of unsuitable products; earlier attempts lead to finding a knowledgeable person; an initial improvement creates a new question; that new question leads to deeper consultation. The narrative keeps moving because each discovery changes what the reader wants to know.
 
-A CTA should be the natural next step after the value and trust already established.
+Do not mechanically reproduce its structure. Learn the movement: **relevance → lived detail → unresolved need → discovery → partial payoff → next question → action**.
 
-Match the request to the reader's readiness:
+Read [the detailed case study](references/advertorial-case-study.md). Chinese readers can use [案例拆解中文版](references/advertorial-case-study.zh-CN.md).
 
-- **Exploring:** read a useful guide, view a demonstration, or learn a method.
-- **Evaluating:** request selection advice, a compatibility review, a configuration suggestion, or a project assessment.
-- **Ready to specify:** share drawings, quantities, conditions, or requirements and request a quote or sample.
-- **Ready to buy:** provide a clear purchase or sales-contact route.
+## 8. Let the product arrive at the right moment
 
-Tell readers what to do and what useful outcome they can expect. Do not repeatedly interrupt the article with the same sales prompt. Claims such as free, guaranteed, limited-time, or zero-risk must be true and supported.
+A product is much more persuasive after the reader understands why its capability matters.
 
-## 8. Write and review / 写作与验收
+Use this internal translation:
 
-### Drafting
+**Technical feature → What it changes on site → Why that matters to the buyer.**
 
-- Write for the actual channel and awareness level. Cold paid traffic, search visitors, product-page visitors, and sales-follow-up recipients need different openings and pacing.
-- Keep one clear reader and one central narrative spine.
-- Prefer natural paragraphs and varied rhythm. Use headings only when they help navigation or mark a real change of subject.
-- Do not use tables for a few simple facts. Use them only when a real comparison or repeated fields become easier to scan.
-- Avoid generic marketing language, repeated claims, empty transitions, and obvious template phrases.
-- Keep the article's useful information intact. Do not cut valuable explanation just to make it look concise.
+Flat: “The display has a 320 × 240 full-color IPS screen.”
 
-### Reader-perspective review
+Better: “The shelf edge is no longer limited to a price. A compact color screen can show the product image, the offer and campaign artwork right where shoppers are choosing what to pick up.”
 
-Read the article continuously from the headline as if you were the target customer:
+Then, when useful, explain the relevant technical specifications.
 
-- Would this reader stop?
-- Does the opening feel relevant to their actual situation?
-- Does each new section add a reason to continue?
-- Does the demand develop naturally rather than being artificially inflated?
-- Does the story feel credible and connected?
-- Does the product appear at a believable moment?
-- Are the claims supported?
-- Are the important doubts answered?
-- Does the CTA feel like a useful next step rather than an abrupt sales command?
+For technical products, a limitation can even sharpen the story. A full-color ESL that receives wireless content but requires a powered rail creates a genuine installation decision. Explain it as part of the buyer's project, not as a detached warning paragraph.
 
-Then perform a transition review. Read only the last sentence of each paragraph and the first sentence of the next. If the sequence feels stitched together, repair the narrative rather than adding more headings.
+A product introduction can be direct, a little delayed, or woven through the story. The right timing depends on what the reader already wants to know.
 
-### Commercial feedback
+## 9. Build trust inside the narrative
 
-When actual campaign data is available, use it to identify where the article works or loses readers. Depending on the channel, useful signals may include:
+Trust is an experience, not a compulsory “social proof” section.
 
-- Headline and creative click-through rate.
-- Opening engagement and early-page exits.
-- Scroll depth and reading completion.
-- CTA clicks and inquiry completion.
-- Lead relevance, qualification, and sales follow-through.
-- Customer questions and objections after publication.
+Show how a solution works. Explain a difficult choice in plain language. Let a real demonstration, documented case, practical tip or informed answer do the convincing.
 
-Do not optimize for clicks alone if they produce poor-fit inquiries. Do not claim that a copy change caused a result unless the available test design supports that conclusion. Use real feedback to revise the next version.
+Useful routes include a first-hand project account, a technical insight the customer has not considered, actual customer results, a well-explained demonstration, or a small evaluation plan that helps the buyer make a decision.
 
-## 9. Final quality gate / 最终质量门槛
+If you have an illustrative story, make its illustrative nature clear in context without repeating a disclaimer in every paragraph. The story can still be lively, emotionally recognizable and useful.
 
-Do not pass an article because it contains all the expected marketing elements.
+When the reader thinks “Will this work for my fixture?”, introduce compatibility. When they wonder “Who will maintain it?”, explain the workflow. Address the concern when it arises.
 
-A strong article should have:
+## 10. Make the call to action feel earned
 
-- A clear and specific reader.
-- A compelling reason to stop.
-- A recognizable customer situation or desire.
-- A demand that develops for a real reason.
-- One connected narrative rather than disconnected marketing blocks.
-- Natural information release and meaningful transitions.
-- Product value tied to customer tasks and supported by evidence.
-- Credible trust signals and honest objection handling.
-- A CTA that fits the reader's decision stage.
-- Natural expression consistent with [Making AI Sound Natural — Guide V1.7.0](https://licat.xyz/prompts/ai-natural-communication/).
+Match the action to the reader's psychological progress.
 
-**The test is not whether the AI can explain why the article is persuasive. The test is whether the intended reader has a reason to keep reading and a reason to act.**
+A reader who is merely intrigued may want a useful guide. A buyer comparing systems may want to review a drawing. Someone planning a rollout may be ready to request a sample or quote.
 
-Real conversion performance must be assessed with real readers and market data.
+Weak: “Contact us for more information.”
 
-## References / 参考资料
+Stronger: “Send us your shelf drawing and planned display quantity. We'll help work out the rail, power and mounting arrangement before you finalize the fixture.”
 
-- [Licat: Customer-Centric Product Marketing](https://licat.xyz/blog/customer-centric-product-marketing/) — understand jobs, use cases, and customer value.
-- [Making AI Sound Natural — Guide V1.7.0](https://licat.xyz/prompts/ai-natural-communication/) — language and reader-comprehension standard.
-- [IAB Europe: In-Store Retail Media](https://iabeurope.eu/wp-content/uploads/retail-media-in-store-overview.pdf) — in-store media formats, benefits, and infrastructure challenges.
-- [EuroShop: Graphic LCD ESLs](https://www.euroshop-tradefair.com/en/media-news/euroshopmag/retail-technology/graphic-lcd-esls-bridging-digital-shelf-labels-and-interactive-shelf-edge-displays) — current retail use cases for graphic LCD shelf-edge displays.
-- [Journal of Marketing: In-Store Advertising with Digital Signage](https://journals.sagepub.com/doi/10.1177/00222429251351578) — field evidence on in-store digital signage; findings must not be generalized to a specific product without matching evidence.
+The action is specific, and the benefit follows naturally from the article.
 
-Author: [Licat](https://licat.xyz/)
+Long-form landing pages may offer several entry points as the reader becomes ready. A short product article may need only one. Use the rhythm of the content, not a fixed button quota.
+
+## 11. A simple repeatable workflow
+
+1. **Research:** Choose a real audience and buying situation. Find the words, frustrations, ambitions and unanswered questions that matter.
+2. **Plan:** Sketch a single narrative spine and the reader-state changes from hook to CTA. Design the handoffs between moments.
+3. **Write:** Produce an engaging headline and opening, vivid scenes, progressive demand, natural product value, credible trust and an appropriate action.
+4. **Edit as a reader:** Read without the outline. Mark where curiosity dies, the scene feels generic, the product enters too abruptly, or the next paragraph has no reason to exist. Rewrite those passages.
+5. **Learn from response:** Use actual audience feedback and campaign results to see which hooks, explanations and actions deserve further work.
+
+Do the creative draft first. Check concrete product facts and commercial promises in a focused final pass; avoid turning the writing process into a running compliance review.
+
+### Final reader test
+
+Would the right person stop? Do the details feel familiar? Does each part make the next part interesting? Is there an emotional or practical reason to care more by the middle? Does the product feel like a natural answer? Is the next action worth taking?
+
+The finished page should feel like a compelling piece of reading—even though every important moment is doing marketing work.
+
+## References
+
+- [Historical advertorial case study](references/advertorial-case-study.md)
+- [案例拆解中文版](references/advertorial-case-study.zh-CN.md)
+- [Customer-Centric Product Marketing](https://licat.xyz/blog/customer-centric-product-marketing/)
+- [Making AI Sound Natural — V1.7.0](https://licat.xyz/prompts/ai-natural-communication/)
