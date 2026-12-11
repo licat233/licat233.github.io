@@ -185,6 +185,55 @@
 .services-index-page .licat-case-metric { border-color: var(--ui-line); }
 .services-index-page .armor-case-bottom,
 .services-index-page .licat-case-bottom { border-top-color: var(--ui-line); }
-.services-index-page .armor-case-metric:nth-child(-n+2) strong,
-.services-index-page .licat-case-metric:nth-child(-n+2) strong { color: var(--color-success); }
+/* Case results: gradient foregrounds only, keyed to the actual metric role. */
+.services-index-page [data-case-metric="performance"] {
+  --metric-start: #07552c;
+  --metric-end: #00645a;
+}
+.services-index-page [data-case-metric="inquiries"] {
+  --metric-start: #765000;
+  --metric-end: #983d0c;
+}
+.services-index-page [data-case-metric="growth"] {
+  --metric-start: #004c90;
+  --metric-end: #6534a8;
+}
+:root[data-theme="dark"] .services-index-page [data-case-metric="performance"] {
+  --metric-start: #aff6ad;
+  --metric-end: #42d9af;
+}
+:root[data-theme="dark"] .services-index-page [data-case-metric="inquiries"] {
+  --metric-start: #ffe4a0;
+  --metric-end: #ffb45f;
+}
+:root[data-theme="dark"] .services-index-page [data-case-metric="growth"] {
+  --metric-start: #8bd5ff;
+  --metric-end: #d5a4ff;
+}
+.services-index-page [data-case-metric] > strong {
+  color: var(--metric-start);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .services-index-page [data-case-metric] > strong {
+    /* Keep the ramp on the glyphs, including single-digit results. */
+    justify-self: start;
+    background-color: var(--metric-start);
+    background-image: linear-gradient(110deg, var(--metric-start), var(--metric-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .services-index-page [data-case-metric] > strong {
+    background: none;
+    color: CanvasText;
+  }
+}
+@media print {
+  .services-index-page [data-case-metric] > strong {
+    background: none;
+    color: #222;
+  }
+}
 

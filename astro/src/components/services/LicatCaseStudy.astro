@@ -14,9 +14,9 @@ const copy = en ? {
   title: "Licat.xyz — Original UI/UX & Website Development",
   description: "The information architecture, visual system, UI/UX, front-end implementation, interactions and content platform were designed and built independently by Licat, without relying on a pre-made website template.",
   metrics: [
-    { value: "100/100", label: "PageSpeed Insights · Mobile" },
-    { value: "100/100", label: "PageSpeed Insights · Desktop" },
-    { value: "0 → 4", label: "Semrush Authority Score · First 6 months" }
+    { role: "performance", value: "100/100", label: "PageSpeed Insights · Mobile" },
+    { role: "performance", value: "100/100", label: "PageSpeed Insights · Desktop" },
+    { role: "growth", value: "0 → 4", label: "Semrush Authority Score · First 6 months" }
   ],
   result: "Launched in April 2026. Within six months, Semrush Authority Score grew from 0 to 4 as the site built its early organic search presence.",
   link: "Explore licat.xyz"
@@ -25,9 +25,9 @@ const copy = en ? {
   title: "Licat.xyz｜原创 UI/UX 设计与网站开发",
   description: "从信息架构、视觉体系和 UI/UX，到前端开发、交互组件与内容平台，均由 Licat 自主设计和实现，没有套用现成网站模板。",
   metrics: [
-    { value: "100/100", label: "PageSpeed Insights · 移动端" },
-    { value: "100/100", label: "PageSpeed Insights · 桌面端" },
-    { value: "0 → 4", label: "SEMrush Authority Score · 上线约半年" }
+    { role: "performance", value: "100/100", label: "PageSpeed Insights · 移动端" },
+    { role: "performance", value: "100/100", label: "PageSpeed Insights · 桌面端" },
+    { role: "growth", value: "0 → 4", label: "SEMrush Authority Score · 上线约半年" }
   ],
   result: "网站于 2026 年 4 月上线。运营半年后，SEMrush Authority Score 从 0 增长至 4，体现了网站从零开始积累 SEO 表现的阶段性成果。",
   link: "访问 licat.xyz"
@@ -43,7 +43,7 @@ const copy = en ? {
     </div>
     <div class="licat-case-metrics" aria-label={en ? "Project results" : "项目成果"}>
       {copy.metrics.map(metric => (
-        <div class="licat-case-metric">
+        <div class="licat-case-metric" data-case-metric={metric.role}>
           <strong>{metric.value}</strong>
           <span>{metric.label}</span>
         </div>
