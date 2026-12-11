@@ -449,8 +449,8 @@ test('single Astro prompt catalogue powers SSR cards and search without second J
    const data=await page.locator('#prompt-catalogue').textContent();
    const payload=JSON.parse(data!);
    expect(payload.items).toHaveLength(19);
-   expect(payload.translatedEnglish).toHaveLength(18);
-   await expect(page.locator('#prompt-grid [data-open]')).toHaveCount(18);
+   expect(payload.translatedEnglish).toHaveLength(19);
+   await expect(page.locator('#prompt-grid [data-open]')).toHaveCount(19);
    await page.locator('#search').fill(lang?'memory':'记忆');
    await expect(page.locator('#prompt-grid [data-open]').first()).toBeVisible();
    await page.locator('#search').fill('');
