@@ -20,9 +20,11 @@ const en = lang === "en";
 const copy = service[lang];
 const canonical = localizedPath(lang,"services",service.slug);
 const series = getServiceSeries(service.series)!;
-const projects = (await getProjects()).filter(project => service.relatedProjectNames.includes(project.name));
-const showArmorCase = ["website-development", "website-operations", "website-optimization"].includes(service.slug);
 const showLicatCase = ["website-development", "custom-website-development", "website-operations", "website-optimization"].includes(service.slug);
+const projects = (await getProjects()).filter(project =>
+  service.relatedProjectNames.includes(project.name) && !(showLicatCase && project.name === "Licat.xyz")
+);
+const showArmorCase = ["website-development", "website-operations", "website-optimization"].includes(service.slug);
 const labels = en ? {
   back: "All services",
   bestFor: "Who this is for",
