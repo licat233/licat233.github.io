@@ -824,6 +824,9 @@ html[lang="zh-CN"] .hero-title {
   border: 1px solid var(--apple-glass-border);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.93), inset 0 -1px 0 rgba(33,103,133,.10);
 }
+/* Nested icon: R=16px, B=15px; actual card inset is 25px / 21px. */
+.project.licat-card .project-icon { border-radius:10.9167px; }
+@media(max-width:640px){.project.licat-card .project-icon{border-radius:8.5833px}}
 .project-icon svg { width: var(--space-5); height: var(--space-5); }
 .project-arrow { color: #80919b; font-size: var(--space-4); }
 .project h3 { margin: 1.625rem 0 .625rem; font-size: clamp(1.1875rem,1.7vw,1.5625rem); line-height: 1.08; letter-spacing: -.025em; }
