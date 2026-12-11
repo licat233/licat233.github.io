@@ -80,7 +80,8 @@ test('short pages show the dock and keep it 50px above the footer',async({page})
       const footer=document.querySelector<HTMLElement>('.site-footer')!;
       const rect=dock.getBoundingClientRect();
       const footerTop=footer.getBoundingClientRect().top;
-      return {footerTop,dockBottom:rect.bottom,gap:footerTop-rect.bottom,scrollY:window.scrollY,open:dock.dataset.open};
+      const headerBottom=document.querySelector<HTMLElement>('.site-header')!.getBoundingClientRect().bottom;
+      return {footerTop,headerBottom,dockBottom:rect.bottom,gap:footerTop-rect.bottom,scrollY:window.scrollY,open:dock.dataset.open};
     });
     expect(geometry.footerTop).toBeLessThan(850);
     expect(Math.abs(geometry.gap-50)).toBeLessThan(2);
@@ -90,6 +91,7 @@ test('short pages show the dock and keep it 50px above the footer',async({page})
     if(width===390)await dock.locator('[data-utility-toggle]').click();
     await expect(panel).toBeVisible();
     const panelBox=await panel.boundingBox();
+    expect(panelBox!.y).toBeGreaterThanOrEqual(geometry.headerBottom+12);
     expect(panelBox!.y+panelBox!.height).toBeLessThanOrEqual(geometry.footerTop-50);
   }
 });
@@ -138,13 +140,18 @@ test('desktop dock clears the hero, keeps its position and restores manual prefe
     await expect(dock).toBeHidden();
     await page.evaluate(()=>window.scrollTo(0,window.innerHeight/4));
     await expect(dock).toBeHidden();
-    await page.evaluate(()=>window.scrollTo(0,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-10));
-    await expect(dock).toBeHidden();
-    expect(await reachDock(page)).toBe(true);
+    await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-450,behavior:'instant'}));
     await expect(dock).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded','true');
-    const rect=await toggle.boundingBox();
-    expect(Math.abs(rect!.y+rect!.height/2-850*2/3)).toBeLessThan(3);
+    const geometry=await page.evaluate(()=>{
+      const header=document.querySelector<HTMLElement>('.site-header')!;
+      const hero=document.querySelector<HTMLElement>('.hero-wrap')!;
+      const toggle=document.querySelector<HTMLElement>('[data-utility-toggle]')!;
+      const panel=document.querySelector<HTMLElement>('[data-site-utilities] .floating-tools-panel')!;
+      return {headerBottom:header.getBoundingClientRect().bottom,heroBottom:hero.getBoundingClientRect().bottom,toggle:toggle.getBoundingClientRect().toJSON(),panel:panel.getBoundingClientRect().toJSON()};
+    });
+    expect(geometry.panel.y).toBeGreaterThanOrEqual(Math.max(geometry.headerBottom+12,geometry.heroBottom+16)-2);
+    expect(Math.abs(geometry.toggle.y+geometry.toggle.height/2-850*2/3)).toBeLessThan(3);
     const panel=dock.locator('.floating-tools-panel');
     expect((await panel.boundingBox())!.width).toBeLessThanOrEqual(50);
     const y=await page.evaluate(()=>window.scrollY);
@@ -175,6 +182,26 @@ test('desktop dock clears the hero, keeps its position and restores manual prefe
     await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThanOrEqual(2);
     await expect(dock).toBeHidden();
   }
+});
+
+test('mobile dock panel stays below the header and Hero, and above the footer',async({page})=>{
+  await page.setViewportSize({width:390,height:850});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  const dock=page.locator('[data-site-utilities]');
+  await expect(dock).toBeHidden();
+  await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-450,behavior:'instant'}));
+  await expect(dock).toBeVisible();
+  const toggle=dock.locator('[data-utility-toggle]');
+  await expect(toggle).toHaveAttribute('aria-expanded','false');
+  await toggle.click();
+  const panel=await dock.locator('.floating-tools-panel').boundingBox();
+  const safe=await page.evaluate(()=>({
+    top:Math.max(document.querySelector('.site-header')!.getBoundingClientRect().bottom+12,document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+16),
+    bottom:Math.min(innerHeight-12,document.querySelector('.site-footer')!.getBoundingClientRect().top-50)
+  }));
+  expect(panel!.y).toBeGreaterThanOrEqual(safe.top-2);
+  expect(panel!.y+panel!.height).toBeLessThanOrEqual(safe.bottom+2);
 });
 
 test('dock follows the content edge on wide screens',async({page})=>{
