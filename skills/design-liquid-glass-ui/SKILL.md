@@ -1,7 +1,7 @@
 ---
 name: design-liquid-glass-ui
-description: Design, prototype, implement, and visually validate restrained Liquid Glass interfaces for websites and web apps. Use when asked for glassmorphism, frosted/translucent navigation, glass cards, glass buttons, optical edge highlights, brand-based color palettes, or improving an existing glass UI. Guides crystal-clear optical layering, role-based minimal blur, pinned scenic backgrounds, text contrast, brand palettes, single-surface geometry, responsive QA, visual approval, and safe deployment; does not grant code or deployment permissions. Includes native glass infographic reconstruction, quiet neutral carriers, and responsive SVG-to-DOM auditing, contrast-first text repairs without whitening glass, and one shared page background.
-version: 1.7.0
+description: Design, prototype, implement, and visually validate restrained Liquid Glass interfaces for websites and web apps. Use when asked for glassmorphism, frosted/translucent navigation, glass cards, glass buttons, optical edge highlights, brand-based color palettes, or improving an existing glass UI. Guides crystal-clear optical layering, role-based minimal blur, pinned scenic backgrounds, text contrast, brand palettes, single-surface geometry, nested corner radii, responsive QA, visual approval, and safe deployment; does not grant code or deployment permissions. Includes native glass infographic reconstruction, quiet neutral carriers, and responsive SVG-to-DOM auditing, contrast-first text repairs without whitening glass, and one shared page background.
+version: 1.8.0
 author: Enterprise AI Office
 metadata:
   hermes:
@@ -34,6 +34,61 @@ Follow Apple HIG color roles rather than copying OS color values: use readable n
 For text, search, password, number, textarea and select, express interaction through the existing contour: neutral 1px at rest, a continuous 2px accent edge on pointer and keyboard focus, and semantic danger color for confirmed invalid values. Keep the same size, radius and clear recessed glass. Use a 1px border plus a flush 1px inset of the same color (or an equivalent single-edge implementation); never combine a colored border with an offset outline, detached ring or glow. Keep transitions short (150–200ms), respect reduced motion, and use a visible inset system Highlight outline in forced colors. Generic focus styles must defer to specialized fields. Inspect the actual rendered contour, not merely whether focus is technically present.
 
 文本、搜索、密码、数字、多行输入及下拉框只保留一圈连续边缘：默认中性细边，鼠标或键盘聚焦时原位加粗，确认错误时使用语义化危险色。保持尺寸、圆角和晶莹剔透的内凹材质不变。禁止间隔式双层描边、外扩光环、发光或缩放。焦点必须清晰可辨，支持高对比模式及减少动态效果。全局焦点规则不得覆盖公共输入控件的专用样式。
+
+### Nested corner radii / 相邻嵌套圆角
+
+When two visible rounded contours are visually nested, preserve the layout, colors,
+border widths, padding and component dimensions. Adjust only the inner radius.
+Use the actual rendered outer radius `R > 0`, outer border thickness `S`,
+clear inset/padding `P` between that border and the inner element's outer edge,
+and `d = S + P`. Include any intervening spacing in P. Let `B` be the
+inner component's established standalone radius, not its previously corrected
+nested radius. Measure in consistent CSS pixel units.
+
+相邻可见圆角形成嵌套关系时，保持布局、颜色、描边、内间距和组件尺寸，
+只调整需要匹配的内圆角。R 为实际外圆角，S 为外描边厚度，P 为外描边
+内侧至内组件外缘的实际净间距（含中间间隔），d = S + P；B 为内组件独立
+使用时的基础圆角，不得用已经修正过的嵌套圆角反复计算。统一使用 CSS 像素。
+
+Apply the following project design rule / 执行以下项目设计规则：
+
+| Distance / 距离 | Inner radius / 内圆角 r |
+|---|---|
+| `0 <= d <= 0.5R` | `R - d` |
+| `0.5R < d <= 1.25R` | `0.5R` |
+| `1.25R < d < 2R` | `0.5R + (B - 0.5R) * (d - 1.25R) / (0.75R)` |
+| `d >= 2R` | `B` |
+
+Examples / 示例（px）: R=16, S=1, P=6 gives r=9; R=16, S=1, P=16
+gives r=8; R=16, S=1, P=24, B=15 gives r≈10.92; at d=32,
+r returns to B=15.
+
+- Apply to genuinely adjacent nested contours, not every descendant of a card.
+  Preserve deliberate standalone pills, circles, badges, switch/slider parts
+  and passive optical layers of the same surface. For an asymmetric inset,
+  inspect the relevant adjacent corner; do not average unrelated gaps or
+  invent a concentric relationship. For pills, use the rendered effective
+  radius rather than a CSS sentinel such as 999px when measuring.
+- Reuse existing radius tokens and scoped CSS; use responsive values where
+  actual inset changes. Do not add runtime measurement scripts just to
+  calculate known static geometry.
+- Compare rendered before/after values for R, S, P and r at relevant desktop
+  and mobile widths and both themes. Check that layout, dimensions, colors
+  and borders are unchanged; label screenshots or clearly identified
+  geometric diagrams with the measurements. Do not claim untested states pass.
+
+- 只处理视觉上真正相邻的嵌套轮廓，不对卡片内所有后代元素机械套用。
+  保留独立胶囊、圆形、徽章、开关与滑块部件，以及同一玻璃表面的被动光学层。
+  非对称间距按实际相邻角判断，不平均无关间距；测量胶囊时使用实际有效圆角，
+  不直接使用 CSS 中的 999px 等占位值。
+- 优先复用既有圆角变量和局部 CSS，响应式间距变化时对应调整内圆角。
+  已知的静态尺寸无需额外引入运行时测量脚本。
+- 对比相关桌面端、移动端和浅深色主题的实际渲染参数，标注修改前后
+  R、描边 S、内间距 P 与 r，确保布局、尺寸、颜色、描边不变。
+  使用实拍网页截图或明确标为示意图的几何对比；未测试状态不得声称通过。
+
+This is the Licat project convention, not an official Apple HIG formula.
+这是 Licat 项目的设计规范，不是 Apple 官方圆角计算公式。
 
 ## Entry conditions
 

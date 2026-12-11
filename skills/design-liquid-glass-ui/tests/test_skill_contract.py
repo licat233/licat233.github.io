@@ -52,7 +52,7 @@ class DesignGlassSkillContract(unittest.TestCase):
         header = match.group(1)
         self.assertRegex(header, r"(?m)^name:\s+design-liquid-glass-ui$")
         self.assertRegex(header, r"(?m)^description:\s+.+$")
-        self.assertRegex(header, r"(?m)^version:\s+1\.4\.0$")
+        self.assertRegex(header, r"(?m)^version:\s+1\.8\.0$")
         self.assertIn("hermes:", header)
         self.assertIn("frontend", header)
 
