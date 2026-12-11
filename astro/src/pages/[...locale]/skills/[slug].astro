@@ -23,7 +23,12 @@ const {lang,skill}=Astro.props;
 const en=lang==='en';
 const root=path.resolve(process.cwd(),'..');
 const folder=path.join(root,'skills',skill.name);
-const raw=await readFile(path.join(folder,'SKILL.md'),'utf8');
+let sourceFile='SKILL.md';
+if(!en){
+  try{await access(path.join(folder,'SKILL.zh-CN.md'));sourceFile='SKILL.zh-CN.md'}catch{}
+}
+const localizedSource='/skills/'+skill.name+'/'+sourceFile;
+const raw=await readFile(path.join(folder,sourceFile),'utf8');
 const body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/,'').trim();
 const md=new MarkdownIt({html:false,linkify:true});
 const rendered=sanitizeHtml(md.render(body),{
@@ -55,7 +60,7 @@ const title=skill.name;
 const description=en?skill.en_description:skill.zh_description;
 const canonical=localizedPath(lang,'skills',skill.name);
 const gh='https://github.com/licat233/licat233.github.io';
-const t=en?{back:'All skills',read:'Read',raw:'Raw Markdown',copy:'Copy SKILL.md',copied:'Copied',download:'Download SKILL.md',zip:'Download ZIP',source:'Source repository',files:'Skill files',usage:'Use cases',original:'The skill instructions are shown in their original language.',other:'Other skills'}:{back:'全部 Skills',read:'阅读',raw:'Markdown 原文',copy:'复制 SKILL.md',copied:'已复制',download:'下载 SKILL.md',zip:'下载 ZIP',source:'源代码目录',files:'技能文件',usage:'适用场景',original:'技能正文保留原始语言。',other:'其他 Skills'};
+const t=en?{back:'All skills',read:'Read',raw:'Raw Markdown',copy:'Copy SKILL.md',copied:'Copied',download:'Download SKILL.md',zip:'Download ZIP',source:'Source repository',files:'Skill files',usage:'Use cases',original:'The skill instructions are shown in their original language.',other:'Other skills'}:{back:'全部 Skills',read:'阅读',raw:'Markdown 原文',copy:'复制 SKILL.md',copied:'已复制',download:'下载 SKILL.md',zip:'下载 ZIP',source:'源代码目录',files:'技能文件',usage:'适用场景',original:'优先显示中文版技能正文；其他 Skill 保留原始语言。',other:'其他 Skills'};
 const related=(await getSkills()).filter(s=>s.name!==skill.name);
 ---
 <BaseLayout {lang} active="skills" title={title} description={description} canonical={canonical} zhHref={localizedPath('zh','skills',skill.name)} enHref={localizedPath('en','skills',skill.name)} pageClass="site-section-page">
@@ -65,8 +70,8 @@ const related=(await getSkills()).filter(s=>s.name!==skill.name);
     {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
     <div class="skill-actions-row">
       {zip&&<Button variant="primary" href={'/skills/'+skill.name+'.zip'} download>{t.zip}</Button>}
-      <Button variant={zip?'secondary':'primary'} href={skill.source} download>{t.download}</Button>
-      <CopyForAI {lang} kind="skill" {title} url={canonical} source={skill.source}/>
+      <Button variant={zip?'secondary':'primary'} href={localizedSource} download>{t.download}</Button>
+      <CopyForAI {lang} kind="skill" {title} url={canonical} source={localizedSource}/>
       <Button variant="ghost" type="button" data-skill-copy>{t.copy}</Button>
       <BookmarkAction {lang} url={canonical} {title} compact/>
       <Button variant="text" href={gh+'/tree/main/skills/'+skill.name} target="_blank" rel="noopener noreferrer">{t.source} ↗</Button>
