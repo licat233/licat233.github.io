@@ -1,0 +1,11 @@
+name: design-semantic-color-system
+order: 4
+featured_zh_domain: "界面设计 / 语义化颜色"
+featured_en_domain: "UI DESIGN / SEMANTIC COLOR"
+featured_zh_summary: "为文字、链接、图标、边框、分割线和状态建立明确的颜色语义，统一浅色与深色主题，并保留现有 UI 材质风格。"
+featured_en_summary: "Define consistent semantic roles for text, links, icons, borders, separators and status colors across light and dark themes while preserving the existing UI materials."
+featured_zh_usage: ["全站文字、链接、图标与边框配色","品牌色、状态色和内容分类色规范","浅色/深色主题及 WCAG 对比度检查"]
+featured_en_usage: ["Site-wide text, link, icon and border colors","Brand, status and content-category color semantics","Light/dark theme mapping and WCAG contrast checks"]
+zh_description: 建立语义明确、全站一致且兼顾可读性的 UI 颜色规范。
+en_description: Build a consistent, accessible UI color system with clear semantic roles.
+source: /skills/design-semantic-color-system/SKILL.md
