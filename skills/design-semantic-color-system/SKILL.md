@@ -3,7 +3,7 @@ name: design-semantic-color-system
 description: Define, audit, document, and apply semantic UI color roles across a broad, role-based palette with deliberate color placement and visual hierarchy while preserving a consistent brand visual language. Use when reviewing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve Crystal Clear Liquid Glass and established component geometry; change color properties only.
 metadata:
   author: Licat
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Semantic Color System / 语义化颜色系统
@@ -56,6 +56,18 @@ Before changing code, identify the intended focal point, the element that carrie
 
 See the [placement guide and examples](references/color-placement.md) for practical element-by-element defaults and review guidance. / 具体元素的用色默认策略与案例见配套色彩位置指南。
 
+### Gradient color design / 渐变色设计
+
+A gradient is a continuous color composition, not a mandatory decoration or a separate semantic role. Choose the intended expression first: light and depth, a coherent theme, a relationship, or a deliberate editorial focal point. A single hue with controlled lightness and chroma variation may be more refined than a multicolor gradient. Solid colors remain equally valid when clarity or stable recognition matters. / 渐变是一种连续的色彩构图，不是必加装饰，也不是独立的语义角色。先明确表达目的：光感与层次、统一主题、内容关系或编辑视觉焦点。同一色相的明度与彩度变化可能比多色渐变更精致；强调清晰度与稳定识别时，单色同样有效。
+
+- **Design the transition / 设计过渡：** Choose coherent hues, lightness and chroma; inspect intermediate colors, stop placement and direction. Use an intentional perceptual interpolation method when it improves the result. Avoid muddy midpoints, unintended abrupt bands, and default blue-purple gradients with no content purpose. / 选择协调的色相、明度和彩度；检查中间色、色标位置和方向。需要时选择更合适的感知插值方式。避免浑浊中间色、无意的突变色带及缺乏内容目的的万能蓝紫渐变。
+- **Choose the right carrier / 选择适当载体：** Consider display headlines, selected words, expressive content icons, key figures, illustrations and meaningful diagram paths. Ordinary reading text and functional navigation usually benefit from solid colors; warning, error and success signals should preserve unambiguous state recognition. / 优先考虑展示标题、重点词语、表现性内容图标、关键数字、插画及有信息意义的图解路径。普通阅读文字与功能导航通常采用单色；警告、错误及成功信号应保持明确的状态辨识度。
+- **Compose at page scale / 整页构图：** Balance the gradient's area, contrast, number of stops, frequency and nearby accents. No fixed gradient count, stop count or hue limit applies. Use a gradient where it does more expressive work than a solid color, not everywhere a gradient is technically possible. / 平衡渐变面积、对比度、色标数量、出现频率与附近色彩。不限渐变数量、色标数量或色相数量；渐变应带来比单色更有价值的表达，而不是所有能做渐变的地方都做渐变。
+- **Pair with the actual background / 根据实际背景配对：** Design separate light/dark foregrounds when needed, checking intermediate colors and representative video frames, not merely the endpoints. For a fixed light icon plate, use its light-surface pairing in both themes. / 按需分别设计浅深主题前景，检查中间色及代表性视频帧，而非只检查首尾色。固定浅色图标底板在两种主题中均使用适合浅底的前景。
+- **Preserve Crystal Clear Liquid Glass / 保护玻璃材质：** Text-clipped gradients and SVG content fills or strokes are foreground expressions. They must not recolor the glass, optical edges, overlays or material gradients. Ordinary button/status fills remain outside the default foreground-only scope. / 裁剪至文字的渐变、SVG 内容图形填充与描边属于前景表达，不得改变玻璃、光学边缘、遮罩或材质渐变。普通按钮及状态填充仍不属于默认纯前景修改范围。
+
+See [Gradient color design](references/gradient-color-design.md) for practical families, placement, implementation and review examples. / 渐变类型、应用位置、实现及审阅案例见配套渐变色设计指南。
+
 ## 2. Scope and preservation rules / 工作范围与保护规则
 
 ### General scope
@@ -78,7 +90,7 @@ Do not assume permission to change page backgrounds, general surface fills, layo
 
 For Licat website work, preserve the approved **Crystal Clear Liquid Glass** visual style exactly. A normal color-only task may change foreground and ordinary stroke colors only. A semantic fill—such as a primary-action fill or a status tint—may be recolored only when the user explicitly authorizes that scope or the request clearly requires it. In that case, change only the dedicated semantic fill token's color value; preserve its alpha/opacity, geometry, layering, gradients, reflections, blur/refraction, optical rim, material hierarchy, and behavior.
 
-**Allowed by default in color-only work:** text `color`, icon `fill` / `stroke`, link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim.
+**Allowed by default in color-only work:** text `color`, text-only clipped gradient foregrounds, content/icon `fill` / `stroke` (including scoped SVG gradients), link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim. A clipped foreground gradient is permitted only when it remains within the existing content geometry and never paints the general component surface.
 
 **Allowed only with explicit semantic-fill authorization:** the color value of a dedicated semantic fill token (for example, a primary-action fill or status tint), paired with a suitable foreground token. Do not alter the fill's alpha/opacity or turn a subtle tint into a new opaque panel.
 
@@ -292,6 +304,8 @@ CSS projects may use names such as `--color-text-primary` or their established n
 - [ ] For Licat, Liquid Glass material, optical edges, transparency, general page backgrounds, and layout remain unchanged; only specifically authorized semantic fills may change. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、通用页面背景和布局均保持不变；只有明确授权的语义填充色可以调整。
 - [ ] No unrelated components, content, or interactions were changed. / 没有修改无关组件、内容或交互。
 
+- [ ] Gradients have a specific expressive purpose, coherent intermediate colors and an appropriate visual weight. Their entire visible range is readable on representative actual backgrounds; text stays semantic and has a solid fallback, including forced-colors mode. No protected material gradients are changed. / 渐变具有明确表达目的，中间色协调，视觉权重合适；整个可见范围在代表性真实背景上可读，文字保持语义并具有纯色回退，包括强制颜色模式；不修改受保护的材质渐变。
+
 ## References / 参考资料
 
-See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), [the placement guide](references/color-placement.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵、色彩位置指南及 Licat 现有颜色变量基线见配套参考文件。
+See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), [the placement guide](references/color-placement.md), [the gradient design guide](references/gradient-color-design.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵、色彩位置指南、渐变色设计指南及 Licat 现有颜色变量基线见配套参考文件。

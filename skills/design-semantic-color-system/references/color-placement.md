@@ -58,3 +58,5 @@ Use text-only treatments within the approved color scope. If a gradient is chose
 Do not impose a numerical cap on colors or a compulsory percentage of colored pixels. Use judgment about the actual composition. / 不规定颜色数量上限或强制彩色面积比例，依据实际构图作出设计判断。
 
 See [research sources](research-sources.md) and [role matrix](color-role-matrix.md). / 研究依据及角色语义见相关参考文件。
+
+For gradient-specific decisions, see [Gradient color design](gradient-color-design.md). A gradient headline is an intentional content focal point, not a requirement to replace solid headings or recolor glass. / 渐变的具体设计决策参见渐变色设计指南。渐变标题是有意设置的内容焦点，不要求替换所有纯色标题或为玻璃染色。
