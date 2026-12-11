@@ -180,7 +180,6 @@ html[data-project="updates"] .hero h1 em { --display-start:var(--content-knowled
 .eaf-page .eaf-wordmark { --display-start:var(--content-development); --display-end:var(--content-automation); }
 html[data-project="writing"] .hero h1 em { --display-start:var(--display-coral); --display-end:var(--display-amber); }
 html[data-project="memory"] .hero h1 em { --display-start:var(--content-ai); --display-end:var(--content-writing); }
-[data-project-headline="eao"] { --display-start:var(--content-automation); --display-end:var(--content-marketing); }
 .prompts-page #page-title { --display-mid:#4145bc; }
 :root[data-theme="dark"] .prompts-page #page-title { --display-mid:#99b0ff; }
 .prompts-page #page-title,
@@ -211,8 +210,7 @@ html[data-project="greenram"] .hero h1 em,
 html[data-project="updates"] .hero h1 em,
 .eaf-page .eaf-wordmark,
 html[data-project="writing"] .hero h1 em,
-html[data-project="memory"] .hero h1 em,
-[data-project-headline="eao"] { color:var(--display-start); }
+html[data-project="memory"] .hero h1 em { color:var(--display-start); }
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
 .prompts-page #page-title,
 .services-index-page .service-series-card--enterprise-ai h2,
@@ -242,8 +240,7 @@ html[data-project="greenram"] .hero h1 em,
 html[data-project="updates"] .hero h1 em,
 .eaf-page .eaf-wordmark,
 html[data-project="writing"] .hero h1 em,
-html[data-project="memory"] .hero h1 em,
-[data-project-headline="eao"] { background-color:var(--display-start); background-image:linear-gradient(105deg,var(--display-start),var(--display-mid,var(--display-start)) 40%,var(--display-end)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+html[data-project="memory"] .hero h1 em { background-color:var(--display-start); background-image:linear-gradient(105deg,var(--display-start),var(--display-mid,var(--display-start)) 40%,var(--display-end)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 }
 @media (forced-colors:active), print {
 .prompts-page #page-title,
@@ -274,8 +271,7 @@ html[data-project="greenram"] .hero h1 em,
 html[data-project="updates"] .hero h1 em,
 .eaf-page .eaf-wordmark,
 html[data-project="writing"] .hero h1 em,
-html[data-project="memory"] .hero h1 em,
-[data-project-headline="eao"] { background:none; color:CanvasText; }
+html[data-project="memory"] .hero h1 em { background:none; color:CanvasText; }
 }
 /* Meaningful category names and labels, not body copy or action arrows. */
 .site-section-main[data-catalogue-kind] .site-section-card[data-content-tone] h2,

@@ -194,7 +194,7 @@ export function initExtraTool() {
     qrCanvas.hidden=false;setOutput(text);
   }
   async function run(){
-    if(busy)return;busy=true;if(runButton){runButton.disabled=true;runButton.setAttribute('aria-busy','true');}status.textContent=t.working;
+    if(busy)return;busy=true;if(runButton){runButton.disabled=true;runButton.setAttribute('aria-busy','true');}status.textContent=t.working;delete status.dataset.resultTone;
     try{
       const input=get('input'),mode=get('mode');
       if(slug==='prompt-template')renderPrompt();
@@ -210,7 +210,7 @@ export function initExtraTool() {
         if(!desc.trim()||Array.from(desc).length>1024)errors.push(en?'Description must contain 1–1024 characters.':'描述须为 1–1024 字符。');
         if(!input.slice(match![0].length).trim())errors.push(en?'Missing instruction body.':'缺少技能正文。');
         setOutput(errors.length?errors.join('\n'):t.valid+'\n'+t.name+': '+name+'\n'+t.description+': '+desc);
-        if(errors.length){status.textContent=t.invalid;return;}
+        if(errors.length){status.textContent=t.invalid;status.dataset.resultTone='error';return;}
       }else if(slug==='slug-generator'){
         let value=input.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
         value=(mode==='unicode'?value.replace(/[^\p{L}\p{N}]+/gu,'-'):value.replace(/[^a-z0-9]+/g,'-')).replace(/^-+|-+$/g,'');
@@ -241,8 +241,8 @@ export function initExtraTool() {
       else if(slug==='pdf-tools')await processPDF();
       else if(slug==='qr-generator')await qr();
       else calculate();
-      status.textContent='';toast.success(t.success);
-    }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));toast.error(t.failed);}
+      status.textContent=slug==='skill-checker'?t.valid:'';status.dataset.resultTone='success';toast.success(t.success);
+    }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));status.dataset.resultTone='error';toast.error(t.failed);}
     finally{busy=false;if(runButton){runButton.disabled=false;runButton.removeAttribute('aria-busy');}}
   }
   function live(){
@@ -252,8 +252,8 @@ export function initExtraTool() {
       else if(slug==='glass-designer')glass();
       else if(['profit-calculator','marketing-calculator','cbm-calculator'].includes(slug))calculate();
       else if(qrCanvas)qrCanvas.hidden=true;
-      status.textContent='';
-    }catch{setOutput('');status.textContent=t.invalid;}
+      status.textContent='';delete status.dataset.resultTone;
+    }catch{setOutput('');status.textContent=t.invalid;status.dataset.resultTone='error';}
   }
   function example(){
     const samples:Record<string,string>={

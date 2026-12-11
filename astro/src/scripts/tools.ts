@@ -12,7 +12,7 @@ export function initTool() {
   function json(action = 'format') {
     if (!output) return;
     const input = value('[data-input]');
-    if (!input.trim()) { output.value = ''; status.textContent = ''; return; }
+    if (!input.trim()) { output.value = ''; status.textContent = ''; delete status.dataset.resultTone; return; }
     try { output.value = JSON.stringify(JSON.parse(input), null, action === 'minify' ? undefined : 2); status.textContent = t.valid; status.dataset.resultTone='success'; }
     catch(error) { output.value = ''; status.textContent = t.invalid + ': ' + (error instanceof Error ? error.message : String(error)); status.dataset.resultTone='error'; }
   }

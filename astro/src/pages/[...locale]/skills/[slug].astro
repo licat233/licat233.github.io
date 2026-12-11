@@ -7,6 +7,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BookmarkAction from '../../../components/BookmarkAction.astro';
 import CopyForAI from '../../../components/CopyForAI.astro';
 import { getSkills, type Skill } from '../../../lib/catalog';
+import { skillTopic } from '../../../lib/content-colors';
 import { localePaths } from '../../../lib/locale-routes';
 import { localizedPath, type Lang } from '../../../lib/site';
 import { readFile, readdir, access } from 'node:fs/promises';
@@ -64,7 +65,7 @@ const t=en?{back:'All skills',read:'Read',raw:'Raw Markdown',copy:'Copy SKILL.md
 const related=(await getSkills()).filter(s=>s.name!==skill.name);
 ---
 <BaseLayout {lang} active="skills" title={title} description={description} canonical={canonical} zhHref={localizedPath('zh','skills',skill.name)} enHref={localizedPath('en','skills',skill.name)} pageClass="site-section-page">
-  <main class="skill-detail" data-skill-detail data-content-tone={skill.name.startsWith("design-") ? "design" : skill.name.startsWith("marketing-") ? "marketing" : "development"}>
+  <main class="skill-detail" data-skill-detail data-content-tone={skillTopic(skill.name)}>
     <a class="skill-back" href={localizedPath(lang,'skills')}>← {t.back}</a>
     <header class="site-page-heading"><p class="skill-kicker">AGENT SKILL</p><h1>{title}</h1><p class="site-page-lead">{description}</p></header>
     {(en?skill.featured_en_usage:skill.featured_zh_usage)?.length && <section class="skill-use"><h2>{t.usage}</h2><ul>{(en?skill.featured_en_usage:skill.featured_zh_usage)?.map(item=><li>{item}</li>)}</ul></section>}
