@@ -31,11 +31,22 @@ The following roles already exist in the portfolio theme:
 
 The portfolio root tokens currently have light and dark theme mappings. Do not assume a token is suitable for a new role merely because its hue looks close. Inspect its meaning and actual consumers. / Portfolio 根变量目前包含浅色、深色主题映射。不要仅因颜色相近就把变量挪作新用途，必须检查其语义和实际使用位置。
 
+## Dedicated semantic fill tokens / 独立语义填充变量
+
+These existing tokens represent semantic color fills rather than the general Liquid Glass material:
+
+| Token / 变量 | Role / 语义 | Rule / 规则 |
+| --- | --- | --- |
+| `--color-action-fill` | Primary action fill / 主要操作填充色 | Preserve by default; recolor only when a primary-action fill change is explicitly authorized. |
+| `--color-status-fill` | Subtle status fill / 淡色状态填充 | Preserve by default; recolor only when a semantic status-fill change is explicitly authorized. |
+
+When explicitly authorized, change only the dedicated token's color value. Preserve alpha/opacity, dimensions, layer structure, glass optics, and the paired foreground contrast. Shared aliases such as `--ui-primary-bg` and `--ui-action-tint` should continue to reference the source token, not become a second source of truth.
+
 ## Tokens outside color-only scope / 不属于纯颜色修改范围的变量
 
-These tokens affect fills, materials, or optical appearance. Preserve them during semantic foreground/stroke work:
+These tokens affect materials or optical appearance. Preserve them during all semantic color work:
 
-- `--color-action-fill`, `--color-status-fill`, `--color-active-glow`
+- `--color-active-glow`
 - `--crystal-thin`, `--crystal-regular`, `--crystal-thick`, `--crystal-reflection`, `--crystal-selection`, `--crystal-selected-shadow`
 - `--ui-surface-thin`, `--ui-surface-regular`, `--ui-surface-thick`, `--ui-control-bg`, `--ui-dialog-tint`
 - `--apple-glass-border`, `--apple-glass-shadow`, and the glass filter, overlay, specular, lens, and reflection tokens.
