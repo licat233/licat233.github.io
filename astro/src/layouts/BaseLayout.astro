@@ -58,7 +58,7 @@ const {
   ogType = 'website',
 } = Astro.props;
 const defaultStyles = ['/assets/bundle-content.css?v=20261110-nav-bookmark-perf1-bgframe20261205'];
-const styles = (Astro.props.styles ?? defaultStyles).map(href => href.replace(/(bundle-(?:home|content|prompts|blog|resources)\.css)(?:\?[^#]*)?$/, "$1?v=20261206-prompt-actions"));
+const styles = (Astro.props.styles ?? defaultStyles).map(href => href.replace(/(bundle-(?:home|content|prompts|blog|resources)\.css)(?:\?[^#]*)?$/, "$1?v=20261207-breadcrumb-polish"));
 const deferredStyles = Astro.props.deferredStyles ?? [];
 const alternateZh = Astro.props.alternateZh !== undefined
   ? Astro.props.alternateZh : (zhHref || (lang === 'zh' ? canonical : null));
@@ -209,14 +209,22 @@ if (Astro.currentLocale !== lang) {
   {contentJsonLd && <script type="application/ld+json" set:html={contentJsonLd}></script>}
 
   <style is:global>
-    .seo-breadcrumbs { width:min(1190px,calc(100% - 48px));margin:14px auto 0; color:var(--muted,var(--ink2,#6b7b85));font-size:12px;line-height:1.6 }
-    .seo-breadcrumbs ol {display:flex;align-items:center;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0}
-    .seo-breadcrumbs li {display:flex;align-items:center;gap:7px;min-width:0}
-    .seo-breadcrumbs li+li::before {content:'›';opacity:.65}
-    .seo-breadcrumbs a {color:inherit;text-decoration:none}
-    .seo-breadcrumbs a:hover {color:var(--blue,#087ac2);text-decoration:underline;text-underline-offset:3px}
-    .seo-breadcrumbs [aria-current='page'] {color:var(--text,#222);font-weight:650;overflow-wrap:anywhere}
-    @media(max-width:650px){.seo-breadcrumbs{width:calc(100% - 36px);margin-top:10px}}
+    .seo-breadcrumbs {
+      width:min(1190px,calc(100% - 48px)); margin:14px auto 0;
+      color:var(--color-ink-secondary,var(--muted,#293d4e)); font-size:.875rem; line-height:1.5;
+    }
+    .seo-breadcrumbs ol { display:flex; align-items:center; flex-wrap:wrap; gap:2px 8px; list-style:none; padding:0; margin:0; }
+    .seo-breadcrumbs li { display:flex; align-items:center; gap:8px; min-width:0; max-width:100%; }
+    .seo-breadcrumbs .breadcrumb-chevron { width:14px; height:14px; flex:none; opacity:.7; }
+    .seo-breadcrumbs .breadcrumb-home { width:16px; height:16px; flex:none; }
+    .seo-breadcrumbs a { display:inline-flex; align-items:center; gap:6px; min-height:28px; color:inherit; text-decoration:none; font-weight:500; border-radius:4px; }
+    .seo-breadcrumbs a:hover { color:var(--color-accent,#005395); text-decoration:underline; text-underline-offset:3px; }
+    .seo-breadcrumbs a:focus-visible { outline:2px solid var(--color-focus,#005395); outline-offset:3px; }
+    .seo-breadcrumbs [aria-current='page'] { color:var(--color-ink-primary,var(--text,#0b1420)); font-weight:650; overflow-wrap:anywhere; }
+    @media(max-width:720px) {
+      .seo-breadcrumbs { width:calc(100% - 32px); margin-top:10px; font-size:.8125rem; }
+      .seo-breadcrumbs ol, .seo-breadcrumbs li { column-gap:6px; }
+    }
   </style>
   <slot name="head" />
 </head>
@@ -360,8 +368,9 @@ if (Astro.currentLocale !== lang) {
       <ol>
         {breadcrumbItems.map((item,index) => (
           <li>
+            {index > 0 && <svg class="breadcrumb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>}
             {index < breadcrumbItems.length - 1 ?
-              <a href={item.url}>{item.name}</a> :
+              <a href={item.url}>{index === 0 && <svg class="breadcrumb-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg>}{item.name}</a> :
               <span aria-current="page">{item.name}</span>}
           </li>
         ))}
