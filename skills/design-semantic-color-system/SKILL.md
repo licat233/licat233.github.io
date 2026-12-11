@@ -3,7 +3,7 @@ name: design-semantic-color-system
 description: Define, audit, document, and apply semantic UI color roles across a broad, role-based palette with deliberate color placement and visual hierarchy while preserving a consistent brand visual language. Use when reviewing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve Crystal Clear Liquid Glass and established component geometry; change color properties only.
 metadata:
   author: Licat
-  version: "1.2.0"
+  version: "1.4.0"
 ---
 
 # Semantic Color System / 语义化颜色系统
@@ -44,15 +44,29 @@ This is Licat's design synthesis inspired by observing Apple's interfaces, not a
 A valid semantic mapping is necessary but not sufficient for good visual design. Decide whether an element needs color, where that color should appear, and how much visual weight it should carry in the complete page. / 语义映射正确不代表配色设计优秀。还应判断元素是否需要颜色、颜色应该出现在哪里，以及它在整张页面中应占据怎样的视觉权重。
 
 - **Separate functional chrome from content expression.** Navigation, toolbars and ordinary controls should be quiet by default; reserve interaction color for meaningful actions and states. Content imagery, diagrams, illustrations, category identifiers and deliberate focal points may be expressive. / 区分功能界面与内容表达：导航、工具栏和普通控件默认克制；交互色服务于真实操作与状态。图片、图解、插画、分类标识和有意设置的焦点可以大胆用色。
-- **Protect the reading hierarchy.** Default page, section and card headings to primary ink; descriptions and metadata use their corresponding neutral roles. A colored headline can be justified by a hero message, editorial emphasis, or a genuinely meaningful category heading, but should not become the default for every card. / 保护阅读层级：页面、板块、卡片标题默认使用主文字色，描述和元数据使用相应中性色。Hero 宣传语、编辑性强调或确实承担分类作用的标题可以着色，但不能默认给每张卡片标题着色。
-- **Choose the carrier before applying the hue.** A category icon, explicit category label, diagram node or small marker can carry classification. Use the carrier that is already meaningful and recognizable. Do not propagate a category token to every descendant or color unrelated technical tags, dates, ordinal numbers or action arrows. / 先选载体再用色：分类图标、明确的分类标签、图解节点或小标识可以承担分类表达。优先选择本身具有明确意义的载体，不向所有子元素扩散分类色，也不为无关技术标签、日期、序号或操作箭头染色。
+- **Protect the reading hierarchy without suppressing expressive typography.** Ordinary navigation, repeated card titles, article-reading titles and descriptions normally use the appropriate neutral ink. Hero headlines, page and section display headings, promotional copy, genuine category headings and key results can carry deliberate color when they are the natural visual focus. A heading's H1/H2/H3 rank does not determine whether it may be colored. / 保护阅读层级，但不要压制标题的色彩表现力。普通导航、重复排列的卡片标题、文章阅读标题及描述通常使用相应中性色；Hero 标题、页面及板块展示标题、宣传文案、真实分类标题和关键成果，若是自然视觉焦点，则可以主动使用色彩。H1/H2/H3 层级本身不决定标题能否着色。
+- **Choose the carrier before applying the hue.** Consider the headline itself alongside category icons, explicit labels, diagrams and markers. A large, bold headline can carry emphasis more effectively than many tiny colorful elements. Select the natural carrier for the message rather than automatically moving all color into icons or tags. Do not propagate a category token to unrelated descendants. / 先选载体再用色：将标题本身与分类图标、明确标签、图解和标识一起纳入考虑。大字号、粗字重标题可能比许多细小彩色元素更有效地表达重点。根据内容选择自然载体，不自动把所有颜色转移到图标或标签，也不将分类色扩散到无关子元素。
 - **Avoid redundant emphasis, not useful repetition.** A dominant category icon may be accompanied by a quiet matching label if it helps recognition. Repetition across a legend and its data, or a state icon and its message, can be necessary. Do not color the title, every tag, rim and control merely because they share a card. / 避免无效重复强调，而非禁止有意义的重复。分类图标可搭配低权重的分类标签；图例与数据、状态图标与提示文字的重复可能是必要的。不要只因元素同属一张卡片，就给标题、所有标签、边缘及控件统一染色。
 - **Compose the whole viewport and scrolling sequence.** Give each region a recognizable focal point; balance chromatic area, saturation, lightness, frequency and spacing of accents. Allow quiet reading regions between expressive regions. No fixed number of accents, palette-size cap, or mandatory 60/30/10 ratio. / 以完整视口和连续滚动页面为单位组织色彩：让各区域有明确焦点，平衡彩色面积、饱和度、明度、出现频率和分布间隔，在富有表现力的区域之间保留安静的阅读空间。不强制强调色数量、色板上限或 60/30/10 比例。
 - **Respect the existing visual environment.** Images, videos, logos and the colors seen through glass already contribute to the composition. Evaluate their combined effect. Choose the foreground for the actual surface, not the theme name: a light icon plate may require a dark accent in both themes. / 尊重既有视觉环境：图片、视频、标志及透过玻璃看到的色彩都是构图的一部分，应综合判断。按实际承载表面选择前景色，而不是只按主题名称决定；深色主题中的浅色图标底板仍可能需要深色前景。
 
+**Expressive typography / 表现性文字用色：** For display and editorial headings, actively consider four treatments: a solid colored headline, colored key words within a neutral headline, a deliberate text gradient, or neutral main/secondary phrase contrast. Choose according to the message, surrounding media and visual hierarchy, not a quota of colored elements. A text gradient is an optional foreground treatment, not a glass or panel gradient; keep semantic heading markup and readable text, provide a solid readable fallback, and check every part of the text against representative backgrounds in both themes. Do not change type scale, weight, layout or material just to introduce color. / 对展示型、编辑型标题，主动考虑四种处理：整句纯色、在中性标题中突出关键词、有明确表达目的的文字渐变、主次语句的中性明度对比。依据内容、周边媒体和视觉层级选择，不规定彩色元素数量。文字渐变是可选的前景表达，不是玻璃或面板渐变；保留标题语义和真实可读文字，提供可读纯色回退，并检查浅深主题代表性背景中各段文字的对比度。不得为增加色彩擅自改变字体大小、字重、布局或材质。
+
 Before changing code, identify the intended focal point, the element that carries each color role, the elements that should remain neutral, and any meaningful exceptions. Review the result at both card and page scale; passing a contrast calculation or confirming a CSS variable does not establish good composition. / 修改前明确视觉焦点、每种颜色的承载元素、应保持中性的元素及合理例外。验收时同时检查组件与整页，不能把对比度通过或 CSS 变量生效等同于色彩构图合格。
 
 See the [placement guide and examples](references/color-placement.md) for practical element-by-element defaults and review guidance. / 具体元素的用色默认策略与案例见配套色彩位置指南。
+
+### Gradient color design / 渐变色设计
+
+A gradient is a continuous color composition, not a mandatory decoration or a separate semantic role. Choose the intended expression first: light and depth, a coherent theme, a relationship, or a deliberate editorial focal point. A single hue with controlled lightness and chroma variation may be more refined than a multicolor gradient. Solid colors remain equally valid when clarity or stable recognition matters. / 渐变是一种连续的色彩构图，不是必加装饰，也不是独立的语义角色。先明确表达目的：光感与层次、统一主题、内容关系或编辑视觉焦点。同一色相的明度与彩度变化可能比多色渐变更精致；强调清晰度与稳定识别时，单色同样有效。
+
+- **Design the transition / 设计过渡：** Choose coherent hues, lightness and chroma; inspect intermediate colors, stop placement and direction. Use an intentional perceptual interpolation method when it improves the result. Avoid muddy midpoints, unintended abrupt bands, and default blue-purple gradients with no content purpose. / 选择协调的色相、明度和彩度；检查中间色、色标位置和方向。需要时选择更合适的感知插值方式。避免浑浊中间色、无意的突变色带及缺乏内容目的的万能蓝紫渐变。
+- **Choose the right carrier / 选择适当载体：** Consider display headlines, selected words, expressive content icons, key figures, illustrations and meaningful diagram paths. Ordinary reading text and functional navigation usually benefit from solid colors; warning, error and success signals should preserve unambiguous state recognition. / 优先考虑展示标题、重点词语、表现性内容图标、关键数字、插画及有信息意义的图解路径。普通阅读文字与功能导航通常采用单色；警告、错误及成功信号应保持明确的状态辨识度。
+- **Compose at page scale / 整页构图：** Balance the gradient's area, contrast, number of stops, frequency and nearby accents. No fixed gradient count, stop count or hue limit applies. Use a gradient where it does more expressive work than a solid color, not everywhere a gradient is technically possible. / 平衡渐变面积、对比度、色标数量、出现频率与附近色彩。不限渐变数量、色标数量或色相数量；渐变应带来比单色更有价值的表达，而不是所有能做渐变的地方都做渐变。
+- **Pair with the actual background / 根据实际背景配对：** Design separate light/dark foregrounds when needed, checking intermediate colors and representative video frames, not merely the endpoints. For a fixed light icon plate, use its light-surface pairing in both themes. / 按需分别设计浅深主题前景，检查中间色及代表性视频帧，而非只检查首尾色。固定浅色图标底板在两种主题中均使用适合浅底的前景。
+- **Preserve Crystal Clear Liquid Glass / 保护玻璃材质：** Text-clipped gradients and SVG content fills or strokes are foreground expressions. They must not recolor the glass, optical edges, overlays or material gradients. Ordinary button/status fills remain outside the default foreground-only scope. / 裁剪至文字的渐变、SVG 内容图形填充与描边属于前景表达，不得改变玻璃、光学边缘、遮罩或材质渐变。普通按钮及状态填充仍不属于默认纯前景修改范围。
+
+See [Gradient color design](references/gradient-color-design.md) for practical families, placement, implementation and review examples. / 渐变类型、应用位置、实现及审阅案例见配套渐变色设计指南。
 
 ## 2. Scope and preservation rules / 工作范围与保护规则
 
@@ -76,7 +90,7 @@ Do not assume permission to change page backgrounds, general surface fills, layo
 
 For Licat website work, preserve the approved **Crystal Clear Liquid Glass** visual style exactly. A normal color-only task may change foreground and ordinary stroke colors only. A semantic fill—such as a primary-action fill or a status tint—may be recolored only when the user explicitly authorizes that scope or the request clearly requires it. In that case, change only the dedicated semantic fill token's color value; preserve its alpha/opacity, geometry, layering, gradients, reflections, blur/refraction, optical rim, material hierarchy, and behavior.
 
-**Allowed by default in color-only work:** text `color`, icon `fill` / `stroke`, link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim.
+**Allowed by default in color-only work:** text `color`, text-only clipped gradient foregrounds, content/icon `fill` / `stroke` (including scoped SVG gradients), link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim. A clipped foreground gradient is permitted only when it remains within the existing content geometry and never paints the general component surface.
 
 **Allowed only with explicit semantic-fill authorization:** the color value of a dedicated semantic fill token (for example, a primary-action fill or status tint), paired with a suitable foreground token. Do not alter the fill's alpha/opacity or turn a subtle tint into a new opaque panel.
 
@@ -275,7 +289,7 @@ CSS projects may use names such as `--color-text-primary` or their established n
 - [ ] A neutral foundation organizes the interface without banning expressive colors. / 中性色负责组织界面，但不排斥丰富的色彩表达。
 - [ ] Color emphasis is controlled by visual weight, area, placement, saturation, and contrast—not by a fixed hue count. / 通过视觉权重、面积、位置、饱和度和对比度控制颜色强调，而不是限制色相数量。
 - [ ] Licat's Crystal Clear material, shared corner-radius family, component proportions, typography, spacing, iconography, and interaction language remain consistent. / Licat 的 Crystal Clear 材质、统一圆角体系、组件比例、字体、间距、图标和交互语言保持一致。
-- [ ] Ordinary reading titles and text remain neutral unless a specific expressive role justifies coloring them. / 普通阅读标题和文字保持中性，确有表达目的时例外。
+- [ ] Ordinary reading text remains clear; display headings are considered as possible color focal points. Neither neutralizing all headings nor coloring all headings is a valid automatic rule. / 普通阅读文字清晰；展示标题纳入色彩焦点选择。不得机械地将所有标题恢复中性，也不得机械地给所有标题着色。
 - [ ] Category color is carried by meaningful identifiers, not automatically by every heading, tag, number, link or border in the container. / 分类色由有意义的标识承载，不自动扩散至容器内所有标题、标签、序号、链接和边框。
 - [ ] Functional controls retain their interaction meaning; color does not compete unnecessarily with imagery or repeat the same emphasis across adjacent elements. / 功能控件保留交互语义；颜色不与图像无谓竞争，也不在相邻元素中重复强调。
 - [ ] Review actual rendered components and complete page compositions in light and dark themes, including narrow layouts and representative dynamic backgrounds; verify meaningful foregrounds against their actual surfaces. / 检查浅深主题的实际组件及完整页面构图，包括窄屏及代表性动态背景，并根据实际表面检查重要前景色。
@@ -290,6 +304,8 @@ CSS projects may use names such as `--color-text-primary` or their established n
 - [ ] For Licat, Liquid Glass material, optical edges, transparency, general page backgrounds, and layout remain unchanged; only specifically authorized semantic fills may change. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、通用页面背景和布局均保持不变；只有明确授权的语义填充色可以调整。
 - [ ] No unrelated components, content, or interactions were changed. / 没有修改无关组件、内容或交互。
 
+- [ ] Gradients have a specific expressive purpose, coherent intermediate colors and an appropriate visual weight. Their entire visible range is readable on representative actual backgrounds; text stays semantic and has a solid fallback, including forced-colors mode. No protected material gradients are changed. / 渐变具有明确表达目的，中间色协调，视觉权重合适；整个可见范围在代表性真实背景上可读，文字保持语义并具有纯色回退，包括强制颜色模式；不修改受保护的材质渐变。
+
 ## References / 参考资料
 
-See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), [the placement guide](references/color-placement.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵、色彩位置指南及 Licat 现有颜色变量基线见配套参考文件。
+See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), [the placement guide](references/color-placement.md), [the gradient design guide](references/gradient-color-design.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵、色彩位置指南、渐变色设计指南及 Licat 现有颜色变量基线见配套参考文件。
