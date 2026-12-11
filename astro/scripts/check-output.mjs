@@ -478,7 +478,7 @@ for(const id of ['ai-natural-communication-v1.3.1','ai-high-value-writing-audit-
  const body=file.split('<!-- prompt:begin -->')[1].split('<!-- prompt:end -->')[0];
  assert(!/[\u3400-\u9fff]/.test(body),'New English prompt still contains Chinese body text: '+id);
 }
-console.log('ASTRO_PROMPT_SINGLE_SOURCE_PASS: 18 localized records, 18 real English prompt files, SSR/client parity');
+console.log('ASTRO_PROMPT_SINGLE_SOURCE_PASS: 19 localized records, 19 real English prompt files, SSR/client parity');
 
 const preservedDemo=await read('demo/index.html');
 assert(preservedDemo.includes('name="robots" content="noindex,follow"'),
