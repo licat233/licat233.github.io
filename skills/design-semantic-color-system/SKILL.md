@@ -1,6 +1,6 @@
 ---
 name: design-semantic-color-system
-description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
+description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, semantic surface fills and paired foregrounds, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
 metadata:
   author: Licat
   version: "1.0.0"
@@ -239,7 +239,7 @@ CSS projects may use names such as `--color-text-primary` or their established n
 - [ ] Text and meaningful non-text contrast meet the selected WCAG target. / 文字和重要非文字元素达到选定的 WCAG 对比度要求。
 - [ ] Meaning is not conveyed by color alone. / 语义没有仅依赖颜色表达。
 - [ ] Category colors do not imply success or failure. / 分类色不会被误解为成功或失败。
-- [ ] For Licat, Liquid Glass material, optical edges, transparency, backgrounds, and layout remain unchanged. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、背景和布局均保持不变。
+- [ ] For Licat, Liquid Glass material, optical edges, transparency, general page backgrounds, and layout remain unchanged; only specifically authorized semantic fills may change. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、通用页面背景和布局均保持不变；只有明确授权的语义填充色可以调整。
 - [ ] No unrelated components, content, or interactions were changed. / 没有修改无关组件、内容或交互。
 
 ## References / 参考资料
