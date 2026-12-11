@@ -148,8 +148,8 @@
     "skills": {
       "title": "Agent Skills",
       "heading": "可复用的 Agent Skills",
-      "description": "这里收录从真实项目中整理出来的可复用 Agent Skills，主要涉及界面设计、视觉规范和滚动动画。每项 Skill 都提供原始说明文件，方便阅读适用场景、执行要求和具体工作方法，并在自己的 AI Agent 工作流中复用。",
-      "metaTwo": "两项公开维护的 Skill 与原始规范",
+      "description": "这里收录从真实项目中整理出来的可复用 Agent Skills，涵盖界面设计、视觉规范、交互动画和内容营销等工作领域。每项 Skill 都提供原始说明文件，方便阅读适用场景、执行要求和具体工作方法，并在自己的 AI Agent 工作流中复用。",
+      "metaTwo": "五项公开维护的 Skill 与原始规范",
       "metaPrefix": "",
       "metaSuffix": " 项公开维护的 Skill 与原始规范",
       "explore": "阅读 SKILL.md"
@@ -157,7 +157,7 @@
     "back": "← 返回个人主页"
   },
   "homeSkills": {
-    "note": "把真实项目中验证过的设计与工程经验，沉淀为 AI Agent 可直接遵循的工作规范。",
+    "note": "把真实项目中验证过的设计、内容与工程经验，沉淀为 AI Agent 可直接遵循的工作规范。",
     "usage": "适用场景",
     "read": "阅读 SKILL.md",
     "browse": "浏览源文件",
@@ -181,7 +181,7 @@
     "explore": "查看内容",
     "back": "← 返回个人主页",
     "cards": {
-      "skills": "经过真实项目验证的设计、交互和工程工作规范，可直接阅读原始 SKILL.md。",
+      "skills": "经过真实项目验证的设计、交互、内容营销和工程工作规范，可直接阅读原始 SKILL.md。",
       "prompts": "经过整理的提示词，支持搜索、查看、分享和复制。",
       "toolscout": "公开的 Rust CLI / MCP 工具实践：让 Agent 先发现成熟工具，再决定是否编写代码。",
       "eaf": "企业 AI 基础设施：在授权范围内连接企业原始文件与知识库，保持模型与 Agent 独立。",
