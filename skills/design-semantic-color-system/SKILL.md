@@ -1,0 +1,225 @@
+---
+name: design-semantic-color-system
+description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
+metadata:
+  author: Licat
+  version: "1.0.0"
+---
+
+# Semantic Color System / 语义化颜色系统
+
+Color is an interface language, not decoration. Choose the meaning first, then choose the value. A semantic color system gives each recurring color a stable role across pages, components, interaction states, and themes.
+
+颜色是一种界面语言，不是装饰。先确定颜色要表达的含义，再决定具体颜色值。语义化颜色系统要求同一种颜色角色在不同页面、组件、交互状态和主题中保持一致。
+
+## 1. Core principles / 核心原则
+
+1. **Role before hue / 先定语义，再定色相。** A color token describes what a color does, not merely what it looks like. / 颜色变量应表达用途，而不只是记录一个色值。
+2. **One meaning, consistent treatment / 同一语义保持一致。** Do not let the same color imply conflicting states or actions in the same product. / 不要让同一种颜色在同一产品中表达互相冲突的状态或操作。
+3. **Separate brand, status, and category / 区分品牌色、状态色和分类色。** Brand color expresses identity and primary interaction; status colors communicate outcomes; category accents distinguish content groups. They are not interchangeable. / 品牌色表达品牌与主要交互，状态色表达结果，分类色区分内容类别，三者不能随意混用。
+4. **Neutrals carry most of the interface / 中性色承担主要信息。** Use neutral ink for most text, icons, lines, and borders. Reserve saturated colors for meaningful emphasis. / 大部分文字、图标、线条和边框应使用中性色，鲜明颜色留给真正需要强调的信息。
+5. **Themes change values, not meanings / 主题改变色值，不改变语义。** Light and dark themes need separate, tested values for the same semantic role. Do not blindly invert colors. / 浅色和深色主题应为同一语义角色提供各自合适的色值，不能简单反色。
+6. **Color is never the only signal / 颜色不能成为唯一提示。** Pair color with text, icon shape, underline, border style, or another visible cue. / 颜色应与文字、图标形状、下划线、边框样式等其他提示配合使用。
+7. **Use the smallest useful palette / 使用足够小的颜色体系。** Add a role only when the interface has a real, recurring need for it. Do not invent a color for every component. / 只有存在真实、重复的使用需求时才增加颜色角色，不要为每个组件单独造色。
+
+Semantic meaning is a product convention, not a universal psychological law. Common hue associations are useful starting points, but culture, industry, data conventions, and audience can change interpretation. Confirm context before assigning meaning. / 颜色语义是产品约定，不是普遍适用的心理学定律。常见色彩联想可以作为起点，但文化、行业、数据习惯和受众都可能改变理解方式，确定语义前必须考虑具体场景。
+
+## 2. Scope and preservation rules / 工作范围与保护规则
+
+### General scope
+
+This skill focuses on semantic color decisions and, when authorized, color-only implementation:
+
+- Text color and text hierarchy / 文字颜色与层级
+- Link color and link states / 链接颜色及状态
+- Icon foreground color (SVG fill/stroke or icon color) / 图标前景色
+- Separator and line color / 分割线与线条颜色
+- Border color / 边框颜色
+- Focus-indicator color / 焦点指示器颜色
+- Semantic status and category accents / 状态色与内容分类强调色
+- Light/dark theme values for these roles / 上述颜色角色在浅色、深色主题中的对应值
+
+Do not assume permission to change background fills, layout, typography, component structure, or materials. Clarify scope if a request does not specify what may change. / 不要默认获得修改背景填充、布局、字体、组件结构或材质的授权。任务没有明确范围时，先确认允许修改的内容。
+
+### Licat hard boundary
+
+For Licat website work, preserve the approved **Crystal Clear Liquid Glass** visual style exactly. When the task is semantic-color work or a color-only request, change only the permitted foreground or stroke color values.
+
+**Allowed:** text `color`, icon `fill` / `stroke`, link decoration color, semantic `border-color`, separator color, and focus `outline-color`—only where the target is not part of the optical glass rim.
+
+**Protected — do not change:**
+
+- Glass material, three-layer structure, refraction, specular highlights, reflection, optical rim, and glass edge treatment.
+- `background`, `background-color`, gradients, image overlays, material tint, transparency, opacity, or alpha values.
+- `backdrop-filter`, blur, saturation, filters, compositing, and blend modes.
+- Glass shadows, lens effects, glow, and optical lighting.
+- Border width, border style, radius, dimensions, spacing, layout, typography, component structure, animation, or interaction behavior.
+- Existing `--crystal-*`, `--apple-glass-*`, `--ui-surface-*`, and other material tokens.
+
+In particular, do not change the glass rim token merely because its CSS property is a border. Optical glass edges are part of the material, not ordinary semantic component borders. If a requested border is ambiguous, inspect its role before editing. / 特别注意：不能因为某个玻璃边缘使用了 CSS border，就把它当成普通语义边框修改。玻璃光学边缘属于材质；只有普通控件边界、分隔线或明确授权的语义边框才属于本 Skill 的颜色范围。
+
+This scope rule takes precedence over generic color recommendations. Do not redesign or "improve" Liquid Glass while performing color work. / 本范围约束优先于通用配色建议。执行颜色工作时，不得顺便重新设计或“优化”Liquid Glass。
+
+## 3. Semantic role families / 语义角色分类
+
+Use these role families as a vocabulary. A project does not need every role.
+
+| Family / 角色组 | Meaning / 含义 | Typical use / 常见用途 |
+| --- | --- | --- |
+| Brand / 品牌 | Identity and primary product emphasis / 品牌识别与主要强调 | Primary links, primary actions, selected navigation / 主要链接、核心操作、选中导航 |
+| Neutral / 中性 | Information hierarchy without status meaning / 不带状态含义的信息层级 | Main text, secondary text, muted metadata, default icons and lines / 主文字、次级文字、辅助信息、默认图标与线条 |
+| Information / 信息 | Helpful information or an in-progress state / 信息提示或进行中的状态 | Informational text, icon, border, progress label / 信息文字、图标、边框、进度标签 |
+| Success / 成功 | A favorable completed or validated outcome / 正向完成或验证成功 | Success message, valid field, completed status / 成功提示、有效字段、完成状态 |
+| Warning / 警告 | Caution that deserves attention before a harmful outcome / 可能导致问题、需要留意的情况 | Warning text, icon, validation border / 警告文字、图标、校验边框 |
+| Danger / 危险 | Error, failure, destructive action, or serious risk / 错误、失败、破坏性操作或严重风险 | Error message, destructive action, invalid field / 错误提示、危险操作、无效字段 |
+| Discovery / 新发现（可选） | New capability, onboarding, or something worth discovering / 新功能、引导或值得探索的内容 | What's new, onboarding, newly added feature / 新功能提示、引导、新增功能 |
+| Category accent / 分类强调 | Distinguishes a content group without implying success or failure / 区分内容类别，不代表好坏状态 | Project types, topic labels, product groups / 项目类型、主题标签、产品分组 |
+| Data visualization / 数据可视化 | Encodes data relationships / 表达数据关系 | Categorical, sequential, diverging charts / 分类、顺序、发散型图表 |
+
+### Common status conventions / 常见状态色约定
+
+These are conventional starting points, not fixed rules:
+
+- Information: often blue or cyan. / 信息：常见蓝色或青色。
+- Success: often green or teal. / 成功：常见绿色或蓝绿色。
+- Warning: often amber, yellow, or orange. / 警告：常见琥珀色、黄色或橙色。
+- Danger: often red. / 危险：常见红色。
+- Discovery: may use purple or another distinctive accent when the product needs this role. / 新发现：产品确有需要时可使用紫色或其他有辨识度的强调色。
+- Neutral, pending, disabled, and secondary information usually use the neutral scale unless the product has a clearly defined state model. / 中性、待处理、禁用及次级信息通常使用中性色，除非产品已有明确的状态模型。
+
+Never assign a hue solely because it is fashionable. For example, do not use green for a client-project category simply because the project was successful; category color and success state communicate different things. / 不要因为某个颜色流行就赋予它语义。例如，不能因为客户项目取得成功，就把绿色作为客户项目分类色；项目类别和成功状态表达的是不同信息。
+
+See [Color Role Matrix](references/color-role-matrix.md) for the full role-to-property matrix. / 完整的角色与属性对应关系见参考文件。
+
+## 4. Text, links, icons, lines, and borders / 文字、链接、图标、线条与边框
+
+### Text hierarchy / 文字层级
+
+Use a small, consistent hierarchy:
+
+- **Primary text:** titles, key values, and essential content. / **主文字：** 标题、关键数值、核心内容。
+- **Secondary text:** descriptions and supporting explanations. / **次级文字：** 描述、补充说明。
+- **Tertiary or muted text:** metadata, timestamps, hints, and low-priority labels. Keep it readable; "muted" does not mean faint. / **辅助文字：** 元数据、时间、提示及低优先级标签。辅助不等于模糊难读。
+- **Disabled text:** unavailable controls only. Do not use disabled color for ordinary secondary content. / **禁用文字：** 仅用于不可操作的控件，不要把普通辅助文字做成禁用状态。
+- **Inverse text:** text placed on a deliberately strong colored foreground. Pair it with that specific foreground token. / **反白文字：** 用于明确的高强调色前景，并与对应前景颜色配对。
+- **Brand/link text:** use for actual interactive or brand-significant content, not arbitrary decorative headings. / **品牌/链接文字：** 用于真实交互入口或需要品牌强调的内容，不要随意装饰普通标题。
+
+### Links and interaction / 链接与交互
+
+- Links must be recognizable as links. Use a consistent link color and retain an additional cue such as underline, clear hover treatment, or established link styling. / 链接必须容易识别；统一链接颜色，并保留下划线、明确悬停效果或既有链接样式等辅助提示。
+- Keep brand, link, selected, and focus roles distinct even when they share a base hue. Their meaning comes from the role and state, not hue alone. / 即使品牌、链接、选中和焦点使用相近色相，也要保留不同角色；含义来自角色与状态，而不只是色相。
+- Focus indicators must be visibly distinct from ordinary borders and hover. Preserve their geometry; color-only tasks may change only the focus color. / 焦点指示器必须区别于普通边框和悬停状态；保留原有形状，只在颜色任务中调整其颜色。
+- Disabled is a state, not a decorative gray style. It must remain distinguishable from enabled, selected, and focused states. / 禁用是一种状态，不是装饰性的灰色风格；必须与启用、选中和焦点状态区分。
+- Do not use brand color for every icon. Default icons should normally follow the text hierarchy; semantic icons inherit the relevant status role. / 不要让所有图标都使用品牌色；普通图标通常跟随文字层级，状态图标使用对应语义色。
+
+### Lines and borders / 线条与边框
+
+Separate the purpose of each stroke:
+
+- **Subtle separator:** divides adjacent content without suggesting an interactive boundary. / **弱分割线：** 分隔内容，不暗示可交互边界。
+- **Default component border:** helps identify a field, control, or bounded component. / **普通组件边框：** 帮助识别输入框、控件或组件边界。
+- **Strong boundary:** emphasizes an important grouping or selected region when needed. / **强调边界：** 必要时突出重要分组或选中区域。
+- **Focus border/outline:** identifies keyboard focus; use the dedicated focus role. / **焦点边框：** 标识键盘焦点，使用独立焦点语义。
+- **Semantic border:** supports a warning, error, success, or information state and must match its text/icon role. / **状态边框：** 辅助表达警告、错误、成功或信息状态，并与文字和图标保持一致。
+
+Do not make every border vivid. Most separators and ordinary boundaries should remain neutral; reserve semantic border colors for cases where the state genuinely matters. / 不要把所有边框都做成鲜艳颜色。大多数分割线和普通边界应保持中性，只有真正需要表达状态时才使用语义边框色。
+
+## 5. Category color is not status color / 分类色不等于状态色
+
+Category accents distinguish types of content; they do not tell users whether something is good, bad, complete, or dangerous.
+
+- Choose category colors for clear visual separation and harmony with the brand. / 分类色应有辨识度，并与品牌色协调。
+- Keep the same category mapped to the same color wherever it appears. / 同一类别在全站保持相同颜色。
+- Keep category colors separate from success, warning, danger, and information roles. / 分类色与成功、警告、危险、信息状态色分开。
+- Do not add category colors when neutral labels already distinguish the content adequately. / 中性标签已经足够区分内容时，不要额外增加分类色。
+- Check the palette in light and dark themes and in common color-vision deficiencies. / 检查分类色在浅色、深色主题及常见色觉差异下的辨识度。
+
+For example, a website may distinguish "client work" and "original projects" with two stable category accents. A separate green success indicator can still mean that a performance or validation target was achieved. / 例如，网站可以用两种固定分类色区分“客户项目”和“自有项目”；另一个绿色成功标识仍然只表达性能或验证目标达成。
+
+## 6. Data visualization / 数据可视化
+
+Do not reuse a UI status palette as a chart palette without checking its meaning.
+
+- **Categorical:** unrelated series or groups; choose distinct, balanced colors. / **分类型：** 区分互不连续的数据组，使用容易辨识且协调的颜色。
+- **Sequential:** one ordered quantity from low to high; use a perceptually ordered lightness or intensity scale. / **顺序型：** 表达由低到高的连续数值，使用感知顺序明确的明暗或强度梯度。
+- **Diverging:** values around a meaningful midpoint; use two contrasting directions with a neutral midpoint. / **发散型：** 表达围绕有意义中点的两种方向，使用两端对比色和中性中点。
+- Do not rely on red/green alone for positive/negative data. Check the conventions of the domain and audience. / 不要仅靠红绿区分正负数据，先确认行业和受众的数据习惯。
+- Provide labels, legends, patterns, or direct values where needed. / 必要时提供标签、图例、纹理或直接数值。
+
+## 7. Light and dark themes / 浅色与深色主题
+
+A semantic role remains stable while its color value adapts to the theme.
+
+- Define a light and dark value for every used foreground, link, icon, line, border, focus, and status token. / 每个实际使用的文字、链接、图标、线条、边框、焦点和状态变量都应有浅色、深色对应值。
+- Do not simply invert hex values or reuse the same color in both themes. / 不要简单反转 HEX，也不要不加检查地在两种主题中复用同一色值。
+- Maintain hierarchy: primary text remains strongest; secondary and muted text remain readable but subordinate. / 保持层级：主文字最突出，次级和辅助文字可读但弱化。
+- Check status colors against the actual surface and neighboring text in each theme. / 在两种主题中检查状态色与实际表面及相邻文字的对比。
+- Test selected, hover, focus, disabled, and validation states in both themes. / 两种主题都要检查选中、悬停、焦点、禁用和校验状态。
+
+## 8. Contrast and inclusive color / 对比度与包容性设计
+
+Use WCAG 2.2 AA as the default reference for web text and meaningful controls:
+
+- Normal text: contrast ratio at least **4.5:1**. / 普通文字：对比度至少 **4.5:1**。
+- Large text: at least **3:1**. / 大号文字：至少 **3:1**。
+- Meaningful UI component boundaries and graphical indicators: at least **3:1** against adjacent colors where WCAG 1.4.11 applies. / 适用 WCAG 1.4.11 的重要控件边界和图形指示：与相邻颜色的对比度至少 **3:1**。
+- Color must not be the only way to communicate status, required fields, errors, selection, or link affordance. / 状态、必填、错误、选中和链接提示不能只靠颜色传达。
+
+For translucent or glass interfaces, test the **actual composited foreground/background pair** in the rendered page, not the hex value in isolation. Test representative bright and dark content behind the glass, both themes, and relevant interaction states. Do not claim WCAG compliance from a token pair alone. / 对透明或玻璃界面，必须检查页面实际渲染后的前景与背景合成结果，不能只检查孤立的 HEX 色值；要覆盖玻璃背后的明暗内容、两种主题和相关交互状态。不能仅凭变量配对就宣称符合 WCAG。
+
+If contrast fails in a color-only task, first adjust the permitted text, icon, line, or border color. Do not silently change the material or surface to force a pass. If the protected material prevents a viable result, report the exact conflict and ask for a separate scope decision. / 如果颜色任务中对比度不合格，先调整允许修改的文字、图标、线条或边框颜色。不得擅自改变材质或表面来强行通过；若受保护材质导致无法解决，应明确说明具体冲突，等待单独的范围决定。
+
+## 9. Design-token rules / 设计变量规则
+
+Choose tokens by semantic intent, not by visually matching a hex value.
+
+A useful naming model is:
+
+`color.<property>.<role>.<emphasis>.<state>`
+
+Examples:
+
+- `color.text.primary`
+- `color.text.secondary`
+- `color.text.success`
+- `color.icon.warning`
+- `color.link.default`
+- `color.border.subtle`
+- `color.border.focus`
+- `color.separator.default`
+
+CSS projects may use names such as `--color-text-primary` or their established naming convention. Do not force a naming migration when the project already has a clear token system.
+
+- Inspect existing tokens and their actual consumers before adding anything. / 新增变量前先检查现有变量及其实际使用位置。
+- Reuse or extend the existing source of truth; do not create parallel palettes or duplicate aliases without need. / 复用并扩展现有单一数据源，不要无故建立平行色板或重复别名。
+- Keep semantic tokens separate from raw palette primitives. Components should reference role tokens, not scattered hex literals. / 语义变量与基础色板分离；组件使用语义变量，不要到处散落 HEX 色值。
+- Add a new role only when an actual UI need cannot be represented clearly by an existing role. / 只有现有角色无法清晰表达真实需求时才增加新角色。
+- Document the role, intended use, theme values, and allowed foreground/background pairing. / 记录角色含义、使用场景、主题色值和允许的前景/背景配对。
+
+## 10. Workflow / 工作流程
+
+1. **Inspect / 检查：** Review the page, computed styles, existing tokens, component usage, light/dark themes, and actual rendered background. Identify which colors are ambiguous or inconsistent. / 检查页面、计算样式、现有变量、组件使用、浅深主题及实际背景，找出语义模糊或不一致的颜色。
+2. **Inventory / 盘点：** List each current color and where it is used. Separate brand, neutral, status, category, and decorative/material colors. / 列出现有颜色及使用位置，区分品牌、中性、状态、分类和装饰/材质颜色。
+3. **Assign roles / 分配语义：** Define what each role means and where it may appear. Identify conflicting uses of the same color. / 明确每种颜色的含义与使用位置，找出同色异义问题。
+4. **Map tokens / 映射变量：** Map roles to existing tokens first. Add only missing tokens and keep one source of truth. / 优先映射到现有变量，只补充真正缺失的变量。
+5. **Check values / 检查色值：** Calculate contrast ratios programmatically or with a reliable contrast tool. Never estimate character counts or contrast by eye. / 使用程序或可靠工具计算对比度，不凭感觉估算。
+6. **Review context / 场景验收：** Inspect real page rendering in both themes, on desktop and mobile, over representative backgrounds and states. / 在真实页面中检查两种主题、桌面与移动端、代表性背景和交互状态。
+7. **Implement authorized colors only / 仅实施授权颜色：** Change only the allowed color properties. Preserve all protected visual and behavioral properties. / 只修改授权的颜色属性，完整保留受保护的视觉和交互属性。
+8. **Report / 汇报：** Deliver the role map, token changes, contrast results, and any unresolved conflict. Do not include unrelated redesign proposals. / 交付语义映射、变量变更、对比度结果和未解决问题，不夹带无关改版建议。
+
+## 11. Acceptance checklist / 验收清单
+
+- [ ] Every recurring color has a defined role. / 每种重复使用的颜色都有明确语义。
+- [ ] Brand, status, and category colors are not confused. / 品牌色、状态色和分类色没有混用。
+- [ ] Same semantic roles remain consistent across pages and components. / 同一语义在全站保持一致。
+- [ ] Text, links, icons, lines, borders, and focus states have clear hierarchy. / 文字、链接、图标、线条、边框和焦点状态层级清晰。
+- [ ] Light and dark values are mapped and tested separately. / 浅色和深色变量分别映射并完成检查。
+- [ ] Text and meaningful non-text contrast meet the selected WCAG target. / 文字和重要非文字元素达到选定的 WCAG 对比度要求。
+- [ ] Meaning is not conveyed by color alone. / 语义没有仅依赖颜色表达。
+- [ ] Category colors do not imply success or failure. / 分类色不会被误解为成功或失败。
+- [ ] For Licat, Liquid Glass material, optical edges, transparency, backgrounds, and layout remain unchanged. / 对 Licat，Liquid Glass 材质、光学边缘、透明度、背景和布局均保持不变。
+- [ ] No unrelated components, content, or interactions were changed. / 没有修改无关组件、内容或交互。
+
+## References / 参考资料
+
+See [research sources and adopted principles](references/research-sources.md), [the role matrix](references/color-role-matrix.md), and [Licat's existing color-token baseline](references/licat-token-baseline.md). / 研究来源、角色矩阵及 Licat 现有颜色变量基线见配套参考文件。
