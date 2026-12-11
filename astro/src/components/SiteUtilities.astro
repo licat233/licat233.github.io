@@ -149,6 +149,7 @@ const rows=[
     const main=document.querySelector<HTMLElement>('body > main');
     const rail=main?.querySelector<HTMLElement>('.hero-wrap .shell')||main;
     const footer=document.querySelector<HTMLElement>('.site-footer');
+    const dockTriggerHeight=48;
     const disabled=/^\/(?:en\/)?(?:tools\/[^/]+|lottery-calculate|404|3xx)\/?$/.test(location.pathname);
     const introSelector='.hero-wrap,section.hero,header.hero,.eaf-hero,.site-page-heading,.detail-header,.blog-article-header,.blog-article-cover,.blog-series,.blog-toc-mobile,.rd-page-head,.catalogue-heading,#filters';
     let compact=false,compactMeasured=false,desktopOpen=true,compactOpen=false,frame=0;
@@ -187,11 +188,33 @@ const rows=[
       const typing=width<=760&&!!focused?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable="true"]');
       const modal=!!document.querySelector('dialog[open],.brt-panel:not([hidden]),[aria-modal="true"]:not([hidden])');
       const focusMode=document.documentElement.classList.contains('brt-focus');
-      const intro=Array.from(main?.querySelectorAll(introSelector)||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>(root.hidden?-16:0));
+      const defaultDockCenter=height*2/3;
+      const footerTop=footer?.getBoundingClientRect().top??Number.POSITIVE_INFINITY;
+      const introThreshold=root.hidden?-16:0;
+      const heroVisible=Array.from(main?.querySelectorAll('.hero-wrap,section.hero,header.hero,.eaf-hero')||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>introThreshold);
+      const intro=Array.from(main?.querySelectorAll(introSelector)||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>introThreshold);
+      // A short page may keep its title in view while the footer is already
+      // visible. Allow the dock beside that content, but never over a hero.
+      const shortPageIntro=footerTop<height&&!heroVisible;
       const scene=Array.from(main?.querySelectorAll('[data-dock-exclude]')||[]).some(intersectsViewport);
-      const nearFooter=footer&&footer.getBoundingClientRect().top<height+(root.hidden?24:0);
-      const scrollGate=height*(root.hidden ? .75 : .70);
-      const visible=!!main&&!disabled&&!focusMode&&!modal&&!typing&&!document.fullscreenElement&&!intro&&!scene&&!nearFooter&&window.scrollY>=scrollGate;
+      // Keep the dock at its approved two-thirds viewport position until the
+      // footer enters its 50px clearance zone, then move the trigger upward.
+      const dockCenter=Math.min(defaultDockCenter,footerTop-50-dockTriggerHeight/2);
+      const footerDocked=!!footer&&footerTop<height;
+      const panelAvailable=width<=600&&!footerDocked
+        ?Math.max(0,2*Math.min(dockCenter-12,height-dockCenter-12))
+        :Math.max(0,dockCenter-dockTriggerHeight/2-8-12);
+      root.dataset.footerDocked=String(footerDocked);
+      root.style.setProperty('--dock-center-y',`${dockCenter}px`);
+      root.style.setProperty('--dock-panel-available',`${panelAvailable}px`);
+      const dockFits=dockCenter>=dockTriggerHeight/2+12&&panelAvailable>=48;
+      // Scale the existing scroll threshold to the page's available scroll range.
+      // Long pages keep the same threshold; short pages no longer have an
+      // unreachable viewport-height requirement.
+      const maxScroll=Math.max(0,document.documentElement.scrollHeight-height);
+      const scrollRange=Math.min(height,maxScroll);
+      const scrollGate=footerTop<height?0:scrollRange*(root.hidden ? .75 : .70);
+      const visible=!!main&&!disabled&&!focusMode&&!modal&&!typing&&!document.fullscreenElement&&(!intro||shortPageIntro)&&!scene&&dockFits&&window.scrollY>=scrollGate;
       if(!visible&&root.contains(focused))(focused as HTMLElement).blur();
       if(root.hidden!==!visible)root.hidden=!visible;
       if(root.dataset.open!==String(desiredOpen))root.dispatchEvent(new CustomEvent('licat:dock-set',{detail:desiredOpen}));
@@ -219,7 +242,7 @@ const rows=[
       const observer=new MutationObserver(schedule);
       observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
       for(const el of document.querySelectorAll('dialog,.brt-panel,#library-view,#detail-view,[aria-modal]'))observer.observe(el,{attributes:true,attributeFilter:['open','hidden','aria-modal']});
-      if(window.scrollY>0)schedule();
+      schedule();
     };
     // Set the compact control state immediately; this measures only the dock rail,
     // not the page layout. Full visibility/layout scanning remains deferred.
@@ -229,7 +252,9 @@ const rows=[
     window.addEventListener('scroll',initialize,{once:true,passive:true});
     const scheduleInitialize=()=>{
       if('requestIdleCallback'in window)window.requestIdleCallback(initialize,{timeout:2500});
-      else window.setTimeout(initialize,1000);
+      // Keep a timer fallback as some pages stay continuously busy and never
+      // reach an idle period; initialize is guarded and runs only once.
+      window.setTimeout(initialize,1000);
     };
     if(document.readyState==='complete')scheduleInitialize();
     else window.addEventListener('load',scheduleInitialize,{once:true});

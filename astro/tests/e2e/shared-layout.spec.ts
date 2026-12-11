@@ -45,7 +45,7 @@ async function reachDock(page:import('@playwright/test').Page){
   });
 }
 
-test('footer reaches the document bottom without floating tools',async({page})=>{
+test('footer reaches the document bottom',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   for(const prefix of ['', '/en']){
     for(const path of ['/','/tools/','/projects/','/blog/','/prompts/','/resources/','/eaf/','/blog/website-seo-geo-basics/']){
@@ -55,8 +55,42 @@ test('footer reaches the document bottom without floating tools',async({page})=>
       await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
       const gap=await footer.evaluate(el=>document.documentElement.scrollHeight-el.getBoundingClientRect().bottom-window.scrollY);
       expect(Math.abs(gap),prefix+path).toBeLessThanOrEqual(2);
-      await expect(page.locator('body > [data-site-utilities]')).not.toBeVisible();
     }
+  }
+});
+
+test('short pages show the dock and keep it 50px above the footer',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:850});
+    await page.goto('/me/');
+    await expect(page.locator('html')).toHaveClass(/has-site-dock/);
+    await page.addStyleTag({content:`
+      body > main{width:min(calc(100% - 48px),1200px)!important;height:120px!important;min-height:0!important;flex:0 0 120px!important;margin:0 auto!important;padding:0!important;overflow:hidden!important}
+      body > main *{visibility:hidden!important}
+      body > main .site-page-heading{visibility:visible!important}
+      .site-footer{margin-top:0!important}
+    `});
+    await page.evaluate(()=>{window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new Event('resize'))});
+    await expect(page.locator('.site-page-heading')).toBeVisible();
+    const dock=page.locator('[data-site-utilities]');
+    await expect(dock).toBeVisible();
+    const geometry=await page.evaluate(()=>{
+      const dock=document.querySelector<HTMLElement>('[data-site-utilities]')!;
+      const footer=document.querySelector<HTMLElement>('.site-footer')!;
+      const rect=dock.getBoundingClientRect();
+      const footerTop=footer.getBoundingClientRect().top;
+      return {footerTop,dockBottom:rect.bottom,gap:footerTop-rect.bottom,scrollY:window.scrollY,open:dock.dataset.open};
+    });
+    expect(geometry.footerTop).toBeLessThan(850);
+    expect(Math.abs(geometry.gap-50)).toBeLessThan(2);
+    expect(geometry.scrollY).toBe(0);
+    expect(geometry.open).toBe(width===1440?'true':'false');
+    const panel=dock.locator('.floating-tools-panel');
+    if(width===390)await dock.locator('[data-utility-toggle]').click();
+    await expect(panel).toBeVisible();
+    const panelBox=await panel.boundingBox();
+    expect(panelBox!.y+panelBox!.height).toBeLessThanOrEqual(geometry.footerTop-50);
   }
 });
 
@@ -89,7 +123,16 @@ test('desktop dock clears the hero, keeps its position and restores manual prefe
     await toggle.click();
     await expect(panel).toBeVisible();
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-    await expect(dock).toBeHidden();
+    await expect(dock).toHaveAttribute('data-footer-docked','true');
+    const dockState=await page.evaluate(()=>{
+      const root=document.querySelector<HTMLElement>('[data-site-utilities]')!;
+      const footer=document.querySelector<HTMLElement>('.site-footer')!;
+      return {hidden:root.hidden,gap:footer.getBoundingClientRect().top-root.getBoundingClientRect().bottom};
+    });
+    if(!dockState.hidden){
+      expect(dockState.gap).toBeGreaterThanOrEqual(49);
+      await expect(toggle).toHaveAttribute('aria-expanded','true');
+    }
     await page.evaluate(y=>window.scrollTo(0,y),y);
     await expect(dock).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded','true');
@@ -168,7 +211,17 @@ test('compact dock does not expand automatically on phones or narrow windows',as
     await toggle.click();
     await expect(dock.locator('.floating-tools-panel')).toBeHidden();
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-    await expect(dock).toBeHidden();
+    await expect(page.locator('html')).toHaveClass(/has-site-dock/);
+    await expect(dock).toHaveAttribute('data-footer-docked','true');
+    const dockState=await page.evaluate(()=>{
+      const root=document.querySelector<HTMLElement>('[data-site-utilities]')!;
+      const footer=document.querySelector<HTMLElement>('.site-footer')!;
+      return {hidden:root.hidden,gap:footer.getBoundingClientRect().top-root.getBoundingClientRect().bottom};
+    });
+    if(!dockState.hidden){
+      expect(dockState.gap).toBeGreaterThanOrEqual(49);
+      await expect(toggle).toHaveAttribute('aria-expanded','false');
+    }
   }
   // A short desktop viewport has a safe side rail, but must still start compact.
   await page.setViewportSize({width:1440,height:600});
