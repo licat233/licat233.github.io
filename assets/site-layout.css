@@ -22,7 +22,7 @@
   --site-video-tint: rgba(12,22,30,.35);
   --site-focus: var(--color-focus);
 }
-@media(max-width:1050px) {
+@media(max-width:1150px) {
   :root { --site-nav-clearance: 9.25rem; }
 }
 @media(max-width:720px) {

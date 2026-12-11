@@ -4,6 +4,7 @@ import { dictionary } from '../lib/translation';
 interface Props { lang: Lang; active: NavKey; zhHref?: string; enHref?: string; }
 const { lang, active, zhHref = localeUrl('zh', active), enHref = localeUrl('en', active) } = Astro.props;
 import GlassSurface from './GlassSurface.astro';
+import Button from './ui/Button.astro';
 import PersonalMenu from './PersonalMenu.astro';
 import SiteSearch from './SiteSearch.astro';
 const t=dictionary(lang).header;
@@ -38,26 +39,22 @@ const navIcons: Partial<Record<NavKey, string>> = {
     </div>
     <div class="nav-actions">
       <SiteSearch {lang} />
-      <GlassSurface class="nav-preferences" material="ultra-thin">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false">
-        
+      <Button variant="ghost" iconOnly class="theme-toggle" id="theme-toggle" type="button" aria-label={lang === 'en' ? 'Dark mode' : '夜间模式'} aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2L20 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.2 8.2 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         </span>
-      </button>
-      <span class="nav-preference-divider" aria-hidden="true"></span>
+      </Button>
       <div class="lang">
-        <button type="button" class="nav-language-trigger" aria-expanded="false" aria-controls="site-language-menu" aria-label={lang==='en'?'Change language':'切换语言'} title={lang==='en'?'Change language':'切换语言'}>
+        <Button variant="ghost" type="button" class="nav-language-trigger" aria-expanded="false" aria-controls="site-language-menu" aria-label={lang==='en'?'Change language':'切换语言'}>
           <svg class="nav-language-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 5c0 5 3 8 9 11M13 5c0 5-4 9-10 12M13 21l4.5-11L22 21M15 17h5"/></svg>
           <svg class="nav-language-chevron" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-        </button>
+        </Button>
         <GlassSurface class="nav-language-menu" id="site-language-menu" material="regular" hidden>
           <a data-locale="zh" href={zhHref} lang="zh-CN" aria-current={lang === 'zh' ? 'page' : undefined}>简体中文<span class="nav-language-check" aria-hidden="true">✓</span></a>
           <a data-locale="en" href={enHref} lang="en" aria-current={lang === 'en' ? 'page' : undefined}>English<span class="nav-language-check" aria-hidden="true">✓</span></a>
         </GlassSurface>
       </div>
-      </GlassSurface>
       <PersonalMenu {lang} />
     </div>
   </nav>
