@@ -165,3 +165,33 @@
   .licat-case-metric strong { font-size:clamp(18px,5vw,25px); }
   .licat-case-bottom { align-items:flex-start; flex-direction:column; gap:10px; }
 }
+
+/* Services index semantic colors. Keep this scope separate from service detail pages. */
+.services-index-page .services-main {
+  --services-line: var(--ui-line);
+  --services-category-development: #00152b;
+  --services-category-growth: #00564f;
+  --services-category-ai: #3b1f5f;
+}
+:root[data-theme="dark"] .services-index-page .services-main {
+  --services-category-development: #9cddff;
+  --services-category-growth: #73e0d1;
+  --services-category-ai: #c0a8ff;
+}
+.services-index-page .services-eyebrow { color: var(--ui-accent); }
+.services-index-page .services-section-heading p,
+.services-index-page .services-bottom-cta p { color: var(--ui-body); }
+.services-index-page .services-main > section.services-section:first-of-type .services-section-heading p { color: var(--ui-ink); }
+.services-index-page .service-series-card:nth-child(1) h2 { color: var(--services-category-development); }
+.services-index-page .service-series-card:nth-child(2) h2 { color: var(--services-category-growth); }
+.services-index-page .service-series-card:nth-child(3) h2 { color: var(--services-category-ai); }
+.services-index-page .service-series-list a { border-top-color: var(--services-line); }
+.services-index-page .service-process-card span { color: var(--ui-muted); }
+.services-index-page .services-bottom-cta { border-color: var(--services-line); }
+.services-index-page .armor-case-metric,
+.services-index-page .licat-case-metric { border-color: var(--services-line); }
+.services-index-page .armor-case-bottom,
+.services-index-page .licat-case-bottom { border-top-color: var(--services-line); }
+.services-index-page .armor-case-metric:nth-child(-n+2) strong,
+.services-index-page .licat-case-metric:nth-child(-n+2) strong { color: var(--color-success); }
+
