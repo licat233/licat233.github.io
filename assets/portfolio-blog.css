@@ -38,7 +38,7 @@
 
 .home-blog-feature:focus-visible,
 .home-blog-item:focus-visible {
-  outline: 3px solid rgba(0,119,200,.30);
+  outline: 3px solid color-mix(in srgb,var(--color-focus) 30%,transparent);
   outline-offset: 4px;
 }
 .home-blog-feature__top,
