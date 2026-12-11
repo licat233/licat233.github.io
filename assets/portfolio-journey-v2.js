@@ -8,6 +8,7 @@
   const { gsap, ScrollTrigger, DrawSVGPlugin, MorphSVGPlugin, MotionPathPlugin } = window;
   if (!story || !frame || !gsap || !ScrollTrigger || !DrawSVGPlugin || !MorphSVGPlugin || !MotionPathPlugin) {
     // The HTML and complete SVG form a readable static fallback when plugins are unavailable.
+    document.documentElement.classList.remove('journey-motion-enabled');
     document.documentElement.classList.add('static-story');
     return;
   }
@@ -22,6 +23,9 @@
     return;
   }
 
+  const responsive = gsap.matchMedia();
+  responsive.add({ mobile: '(max-width: 760px)', desktop: '(min-width: 761px)' }, ({ conditions }) => {
+  const mobile = conditions.mobile;
   const core = '#node-core', tools = '#node-tools', delivery = '#node-delivery';
   const knowledge = '#node-knowledge', governance = '#node-governance';
   const mesh = gsap.utils.toArray('.mesh-wire');
@@ -39,9 +43,8 @@
   gsap.set(traveler, { scale: 0, transformOrigin: '50% 50%' });
   gsap.set(fill, { scaleX: 0, transformOrigin: 'left' });
 
-  const updateMonitor = progress => {
+  const updateMonitor = index => {
     // Only informational text state changes; visible chapter text is never hidden.
-    const index = progress < .28 ? 0 : progress < .64 ? 1 : 2;
     const stages = [['01', 'BUILD'], ['02', 'AUTOMATE'], ['03', 'ORCHESTRATE']];
     const [n, label] = stages[index];
     if (monitorIndex.textContent !== n) {
@@ -51,14 +54,14 @@
   };
   const tl = gsap.timeline({
     defaults: { ease: 'power2.inOut' },
-    scrollTrigger: {
+    ...(mobile ? { paused: true } : { scrollTrigger: {
       trigger: story,
-      start: () => innerWidth <= 760 ? 'top 9%' : 'top 45%',
+      start: 'top 45%',
       end: 'bottom 65%',
       scrub: 0.45,
       invalidateOnRefresh: true,
-      onUpdate: self => updateMonitor(self.progress)
-    }
+      onUpdate: self => updateMonitor(self.progress < .28 ? 0 : self.progress < .64 ? 1 : 2)
+    } })
   });
 
   // Chapter 1 — foundational system forms from one coherent nucleus.
@@ -105,14 +108,63 @@
   tl.to(mesh, { drawSVG: '100%', duration: .66, ease: 'power1.inOut',
     stagger: { each: .075 } }, 'orchestrate+=.41');
 
-  // No ScrollTrigger on nested children, no custom requestAnimationFrame ticker,
-  // no pinned spacer, no per-element scroll observer, no runtime layout writes.
+  // Mobile uses the same SVG timeline. Map actual chapter positions to its
+  // completed states instead of stretching desktop percentages over the phone.
+  let mobileTrigger;
+  const steps = story.querySelector('.journey-story-steps');
+  if (mobile) {
+    const phases = gsap.utils.toArray('.phase', steps);
+    const header = document.querySelector('.site-header');
+    const measureHeader = () => {
+      const top = Math.ceil(header?.getBoundingClientRect().bottom || 0) + 12;
+      story.style.setProperty('--journey-sticky-top', `${top}px`);
+    };
+    let anchors = [], storyTop = 0, stickyBottom = 0, storyHeight = 0;
+    const measure = () => {
+      const y = window.scrollY;
+      storyTop = story.getBoundingClientRect().top + y;
+      storyHeight = story.offsetHeight;
+      stickyBottom = parseFloat(getComputedStyle(frame).top) + frame.offsetHeight;
+      const gap = parseFloat(getComputedStyle(story).getPropertyValue('--journey-gap'));
+      anchors = phases.map(phase => phase.getBoundingClientRect().top + y - stickyBottom - gap);
+    };
+    const times = [.88, 2.20, tl.duration()];
+    const update = self => {
+      const y = self.scroll();
+      // Complete each diagram exactly when its corresponding chapter aligns below it.
+      let time = gsap.utils.mapRange(self.start, anchors[0], 0, times[0], y);
+      let index = 0;
+      for (let i = 1; i < anchors.length; i++) {
+        if (y >= anchors[i - 1]) {
+          time = gsap.utils.mapRange(anchors[i - 1], anchors[i], times[i - 1], times[i], y);
+          if (y >= (anchors[i - 1] + anchors[i]) / 2) index = i;
+        }
+      }
+      tl.time(gsap.utils.clamp(0, tl.duration(), time));
+      updateMonitor(index);
+      // Clip only text passing behind the clear sticky glass; no layout change.
+      const clip = gsap.utils.clamp(0, storyHeight, y + stickyBottom - storyTop);
+      steps.style.clipPath = `inset(${clip}px -16px -16px -16px)`;
+    };
+    measureHeader();
+    measure();
+    mobileTrigger = ScrollTrigger.create({
+      trigger: story,
+      start: 'top 75%',
+      end: () => storyTop + storyHeight - stickyBottom,
+      onRefreshInit: () => { measureHeader(); measure(); },
+      onRefresh: self => { measure(); update(self); },
+      onUpdate: update
+    });
+  }
   ScrollTrigger.refresh();
   window.__gsapJourneyV2 = {
     timeline: tl,
+    trigger: mobileTrigger || tl.scrollTrigger,
     stageLabels: ['build', 'automate', 'orchestrate'],
     staticFallback: false,
     destroy() {
+      mobileTrigger?.kill();
       tl.scrollTrigger?.kill();
       tl.kill();
       gsap.set([core, tools, delivery, knowledge, governance], { clearProps: 'all' });
@@ -121,4 +173,9 @@
       gsap.set(traveler, { clearProps: 'all' });
     }
   };
+  return () => {
+    story.style.removeProperty('--journey-sticky-top');
+    steps.style.removeProperty('clip-path');
+  };
+  });
 })();

@@ -142,3 +142,49 @@ test('desktop defers below-fold motion while preserving project and journey anim
  expect(errors).toEqual([]);
  page.off('pageerror',onError);
 });
+
+test('mobile journey keeps the diagram aligned with each chapter in both scroll directions', async ({page}) => {
+  test.setTimeout(90000);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  for (const {route,width,height} of [{route:'/',width:390,height:844},{route:'/en/',width:320,height:568}]) {
+    await page.setViewportSize({width,height});
+    await page.goto(route,{waitUntil:'load'});
+    expect(await page.evaluate(()=>Boolean((window as any).__gsapJourneyV2))).toBe(false);
+    await page.locator('#journey').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+    await expect.poll(()=>page.evaluate(()=>Boolean((window as any).__gsapJourneyV2)),{timeout:15000}).toBe(true);
+    const positions = await page.evaluate(()=>{
+      const story=document.querySelector('#story') as HTMLElement;
+      const frame=document.querySelector('#stage-frame') as HTMLElement;
+      const bottom=parseFloat(getComputedStyle(frame).top)+frame.offsetHeight;
+      const gap=parseFloat(getComputedStyle(story).getPropertyValue('--journey-gap'));
+      return Array.from(story.querySelectorAll('.phase'),el=>el.getBoundingClientRect().top+scrollY-bottom-gap);
+    });
+    for(const index of [0,1,2,1,0]) {
+      await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),positions[index]);
+      await expect(page.locator('#monitor-phase')).toHaveText(`0${index+1}`);
+      await expect.poll(()=>page.evaluate(index=>{
+        const tl=(window as any).__gsapJourneyV2.timeline;
+        return Math.abs(tl.time()-[.88,2.20,tl.duration()][index]);
+      },index)).toBeLessThan(.03);
+      const layout=await page.evaluate(index=>{
+        const frame=document.querySelector('#stage-frame')!.getBoundingClientRect();
+        const header=document.querySelector('.site-header')!.getBoundingClientRect();
+        const phase=document.querySelectorAll('#story .phase')[index].getBoundingClientRect();
+        const card=document.querySelectorAll('#story .phase-glass')[index].getBoundingClientRect();
+        const timeline=(window as any).__gsapJourneyV2.timeline;
+        return {headerBottom:header.bottom,frameTop:frame.top,frameBottom:frame.bottom,phaseTop:phase.top,cardBottom:card.bottom,time:timeline.time(),duration:timeline.duration(),overflow:document.documentElement.scrollWidth-innerWidth};
+      },index);
+      console.log('MOBILE_JOURNEY',JSON.stringify({route,width,height,index,...layout}));
+      expect(layout.frameTop-layout.headerBottom).toBeGreaterThanOrEqual(8);
+      expect(Math.abs(layout.phaseTop-layout.frameBottom-12)).toBeLessThanOrEqual(3);
+      expect(layout.cardBottom).toBeLessThanOrEqual(height+2);
+      expect(layout.overflow).toBeLessThanOrEqual(2);
+      expect(Math.abs(layout.time-[.88,2.20,layout.duration][index])).toBeLessThan(.03);
+    }
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await expect(page.locator('#stage-frame')).toHaveCSS('position','relative');
+  await expect(page.locator('#story .phase')).toHaveCount(3);
+  expect(await page.evaluate(()=>Boolean((window as any).__gsapJourneyV2))).toBe(false);
+});

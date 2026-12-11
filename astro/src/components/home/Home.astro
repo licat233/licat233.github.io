@@ -557,7 +557,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
         navPills.forEach(p=>{const target=getNavTarget(p);if(target)observer.observe(target);});
       });
       if (reduced.matches) { root.classList.add('static-story'); return; }
-      if (mobile.matches) return;
+      root.classList.add('journey-motion-enabled');
       const vendor='/assets/vendor/gsap/3.15.0/';
       const requests=new Map();
       const load=src=>{
@@ -578,10 +578,17 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
       })().catch(error=>{console.warn('Optional scroll motion unavailable; leaving static content.',error);});
       const startJourney=async()=>{
         try {
-          await startScroll();
+          if (mobile.matches) {
+            await core();
+            await load(vendor+'ScrollTrigger.min.js');
+          } else await startScroll();
           await Promise.all(['MorphSVGPlugin.min.js','DrawSVGPlugin.min.js','MotionPathPlugin.min.js'].map(file=>load(vendor+file)));
-          await load('/assets/portfolio-journey-v2.js?v=20261110-seo2');
-        } catch(error) { console.warn('Journey motion unavailable; leaving static content.',error); }
+          await load('/assets/portfolio-journey-v2.js?v=20261211-mobile-sync');
+        } catch(error) {
+          root.classList.remove('journey-motion-enabled');
+          root.classList.add('static-story');
+          console.warn('Journey motion unavailable; leaving static content.',error);
+        }
       };
       const watch=(target,margin,callback)=>{
         if (!target) return;
@@ -597,7 +604,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
       const startOffscreen=()=>{
         if(offscreenStarted)return;
         offscreenStarted=true;
-        startScroll();
+        if (!mobile.matches) startScroll();
         watch(document.querySelector('#journey'),'800px 0px',startJourney);
       };
       const onScroll=()=>{
