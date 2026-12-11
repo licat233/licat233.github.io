@@ -11,7 +11,7 @@ const recent=(await getSiteUpdates(lang)).filter(item=>item.type!=='resource').s
 <section class="section home-useful" id="useful">
  <div class="shell">
   <div class="section-head"><div><p class="kicker">WORK & LEARN</p><h2>{en?'Useful shortcuts':'实用功能入口'}</h2></div><a href={localizedPath(lang,'tools')}>{en?'All online tools':'全部在线工具'} ↗</a></div>
-  <div class="home-useful-grid">{tools.filter(tool=>featured.includes(tool.slug)).map(tool=><Card as="a" size="compact" href={localizedPath(lang,'tools',tool.slug)}><strong>{tool[lang].title}</strong><small>{tool[lang].description}</small></Card>)}</div>
+  <div class="home-useful-grid">{tools.filter(tool=>featured.includes(tool.slug)).map(tool=><Card as="a" size="compact" data-tool-card={tool.category} href={localizedPath(lang,'tools',tool.slug)}><strong>{tool[lang].title}</strong><small>{tool[lang].description}</small></Card>)}</div>
   <div class="home-useful-links"><a href={localizedPath(lang,'topics')}>{en?'Learning topics':'学习专题'} ↗</a><a href={localizedPath(lang,'updates')}>{en?'Latest updates':'最新动态'} ↗</a><a href={localizedPath(lang,'me')}>{en?'My space':'我的空间'} ↗</a></div>
   <div class="home-useful-split"><div><h3>{en?'Recently updated':'近期更新'}</h3>{recent.map(item=><p><time datetime={item.date}>{item.date.slice(0,10)}</time> <a href={item.url}>{item.title}</a></p>)}</div><div data-home-recent hidden><h3>{en?'Continue exploring':'继续上次访问'}</h3><div data-home-recent-items></div></div></div>
  </div>

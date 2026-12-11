@@ -1,0 +1,113 @@
+/* Content accents are semantic foregrounds, not new glass materials.
+   Keep brand, action, focus, status and optical tokens untouched. */
+:root {
+  --content-development: #0055a6;
+  --content-automation: #00685c;
+  --content-ai: #6534a8;
+  --content-design: #a02c61;
+  --content-knowledge: #805000;
+  --content-marketing: #176436;
+  --content-utilities: #a3450d;
+  --content-maintenance: #3d5696;
+  --content-writing: #913c68;
+}
+:root[data-theme="dark"] {
+  --content-development: #80c3ff;
+  --content-automation: #75e0ca;
+  --content-ai: #c8a5ff;
+  --content-design: #ff9ec8;
+  --content-knowledge: #ffca80;
+  --content-marketing: #91e5ab;
+  --content-utilities: #ffb280;
+  --content-maintenance: #aabfff;
+  --content-writing: #f7a7cf;
+}
+
+/* Stable IDs from the existing catalogues; unclassified content stays neutral. */
+[data-content-tone="development"], [data-category="web-development"], [data-tool-card="dev"], [data-resource-category="development-engineering"] { --content-tone: var(--content-development); }
+[data-content-tone="automation"], [data-tool-card="office"] { --content-tone: var(--content-automation); }
+[data-content-tone="ai"], [data-category="artificial-intelligence"], [data-prompt-category="agent"], [data-tool-card="ai"], [data-resource-category="ai-automation"] { --content-tone: var(--content-ai); }
+[data-content-tone="design"], [data-prompt-category="design"], [data-tool-card="design"], [data-tool-card="image"], [data-resource-category="design-creative"] { --content-tone: var(--content-design); }
+[data-content-tone="knowledge"], [data-prompt-category="learning"], [data-resource-category="learning-knowledge"], [data-resource-category="research-market-intelligence"] { --content-tone: var(--content-knowledge); }
+[data-content-tone="marketing"], [data-category="digital-marketing"], [data-category="seo-geo"], [data-tool-card="seo"], [data-resource-category="marketing-growth"] { --content-tone: var(--content-marketing); }
+[data-content-tone="utilities"], [data-tool-card="pdf"], [data-resource-category="productivity-utilities"], [data-category="business-operations"], [data-tool-card="business"] { --content-tone: var(--content-utilities); }
+[data-content-tone="maintenance"], [data-category="technical-guides"] { --content-tone: var(--content-maintenance); }
+[data-content-tone="writing"], [data-prompt-category="thinking"] { --content-tone: var(--content-writing); }
+
+/* Homepage: color the visible content anchors, not just tiny utility links. */
+.home-page #projects .project[data-content-tone] :is(.project-icon, h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #projects .project[data-content-tone] .tag {
+  color: var(--content-tone,var(--color-ink-secondary));
+}
+.home-page #skills .skill-card[data-content-tone] :is(.skill-domain, h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #skills .skill-card[data-content-tone] .skill-usage li::before {
+  background-color: var(--content-tone,var(--color-ink-secondary));
+}
+.home-page #prompts .prompt-showcase-card :is(.prompt-showcase-kicker,.prompt-showcase-art span) {
+  color: var(--content-ai);
+}
+.home-page #prompts .prompt-showcase-card h2 { color: var(--content-ai); }
+.home-page #prompts .prompt-showcase-art::before { border-color: color-mix(in srgb,var(--content-ai) 40%,transparent); }
+.home-page #prompts .prompt-showcase-art::after { border-color: color-mix(in srgb,var(--content-design) 40%,transparent); }
+
+.home-page #journey .phase[data-content-tone] :is(h3,time,.phase-dot) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #journey .phase[data-content-tone] .phase-dot { border-color: var(--content-tone,var(--color-control-border)); }
+.home-page #journey .phase[data-content-tone]::before { border-color: var(--content-tone,var(--color-control-border)); }
+/* Preserve SVG fills, geometry and reversible-scroll timing; diversify content strokes. */
+#journey #node-core :is(.node-primary,#morph-core) { stroke: var(--content-development); }
+#journey #node-core .node-title { fill: var(--content-development); }
+#journey :is(#node-tools,#node-delivery) :is(.node-surface,.node-icon) { stroke: var(--content-automation); }
+#journey :is(#node-tools,#node-delivery) .node-title { fill: var(--content-automation); }
+#journey :is(#node-knowledge,#node-governance) :is(.node-surface,.node-icon) { stroke: var(--content-ai); }
+#journey :is(#node-knowledge,#node-governance) .node-title { fill: var(--content-ai); }
+#journey #process-line { stroke: var(--content-automation); }
+.home-page #journey .phase-monitor-number { color: var(--content-automation); }
+.home-page #journey .phase-progress span { background-color: var(--content-automation); }
+
+.home-page #principles .principle[data-content-tone] :is(.principle-icon,.principle-no,h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #blog :is(.home-blog-feature,.home-blog-item)[data-category] h3 {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #blog :is(.home-blog-read,.home-blog-item__arrow) {
+  color: var(--content-tone,var(--color-accent));
+}
+.home-page #useful .home-useful-grid [data-tool-card] strong {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+/* Same category on its corresponding public catalogue. */
+.site-section-main .site-section-card[data-content-tone] :is(.site-section-card__index,h2) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.prompts-page .prompt-card[data-prompt-category] :is(.card-kicker,h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.blog-index .blog-index-item[data-category] [data-category-label] {
+  color: var(--content-tone,var(--color-ink-secondary));
+}
+.tool-library .tools-card[data-tool-card] :is(.licat-badge,.licat-card-title) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.rd-card[data-resource-category] :is(.rd-card-kicker,.rd-icon-fallback) {
+  color: var(--content-tone,var(--color-ink-secondary));
+}
+@media (forced-colors: active) {
+  :root,:root[data-theme="dark"] {
+    --content-development: CanvasText;
+    --content-automation: CanvasText;
+    --content-ai: CanvasText;
+    --content-design: CanvasText;
+    --content-knowledge: CanvasText;
+    --content-marketing: CanvasText;
+    --content-utilities: CanvasText;
+    --content-maintenance: CanvasText;
+    --content-writing: CanvasText;
+  }
+}
