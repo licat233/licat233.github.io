@@ -620,42 +620,43 @@
     }
   },
   {
-    "id": "marketing-article-strategy-v1.0.0",
+    "id": "marketing-article-strategy-v1.1.0",
     "slug": "marketing-article-strategy",
     "category": "thinking",
     "companion": "ai-natural-communication-v1.7.0",
     "translatedEnglish": true,
     "zh": {
-      "title": "高转化营销文章策划与创作 V1.0.0",
+      "title": "高转化营销文章策划与创作 V1.1.0",
       "label": "营销与内容创作",
-      "type": "营销策略与写作流程 · V1.0.0",
-      "summary": "帮助 AI 从真实客户研究开始，设计读者心理推进与整篇文章的叙事路径，再完成创作和读者视角验收。适用于软性营销、信息流落地页、B2B 产品文章和转化型内容，避免套用固定公式、拼接营销模块或编造案例。",
+      "type": "直接回应式营销创作 · V1.1.0",
+      "summary": "帮助 AI 从客户心理出发，运用画面感、夸张修辞、需求放大、故事转折和叙事节奏，写出让目标读者愿意读完并自然采取行动的营销文章。适用于信息流广告、软文及 B2B/B2C 营销。",
       "tags": [
         "营销文案",
-        "客户研究",
-        "软性营销",
-        "B2B营销",
-        "叙事设计",
-        "需求放大",
+        "软文创作",
+        "直接回应式营销",
+        "客户心理",
+        "夸张修辞",
+        "故事叙事",
         "转化写作"
       ],
-      "seoTitle": "高转化营销文章策划与创作指南 | Licat"
+      "seoTitle": "高转化营销文章策划与创作指南 | Licat",
+      "dateModified": "2026-12-11T13:00:00Z"
     },
     "en": {
-      "title": "High-Converting Marketing Article Strategy V1.0.0",
+      "title": "High-Converting Marketing Article Strategy V1.1.0",
       "label": "Marketing & Content",
-      "type": "Marketing strategy and writing workflow · V1.0.0",
-      "summary": "Research customer needs, map a connected reader journey, and write persuasive advertorials and B2B marketing content without rigid formulas or fabricated proof.",
+      "type": "Direct-response storytelling · V1.1.0",
+      "summary": "Write marketing articles readers want to finish. Learn emotional hooks, vivid scenes, demand amplification, storytelling and natural calls to action.",
       "tags": [
-        "marketing copywriting",
-        "customer research",
+        "direct response",
         "advertorial",
-        "B2B marketing",
         "storytelling",
-        "demand creation",
+        "emotional copy",
+        "demand amplification",
         "conversion"
       ],
-      "seoTitle": "High-Converting Marketing Article Strategy | Licat"
+      "seoTitle": "High-Converting Marketing Article Strategy | Licat",
+      "dateModified": "2026-12-11T13:00:00Z"
     }
   }
 ]

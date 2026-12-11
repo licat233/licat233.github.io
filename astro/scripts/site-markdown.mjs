@@ -103,8 +103,14 @@ export function siteMarkdown() {
           const original=sourceLinks(raw,origin+sourcePath).replace(/^# [^\n]+\n+/, '').replace(/^<!-- prompt:(?:begin|end) -->\s*$/gm,'');
           markdown='# '+title+'\n\n'+metadata+'\n\n'+description+'\n\n'+(en?'Source: ':'源文件：')+origin+sourcePath+'\n\n---\n\n'+original;
         } else if(section==='skills'&&slug) {
-          const sourcePath='/skills/'+slug+'/SKILL.md';
-          const raw=await readFile(path.join(dist,sourcePath.slice(1)),'utf8');
+          let sourcePath='/skills/'+slug+(en?'/SKILL.md':'/SKILL.zh-CN.md');
+          let raw;
+          try{raw=await readFile(path.join(dist,sourcePath.slice(1)),'utf8')}
+          catch(error){
+            if(en||error?.code!=='ENOENT')throw error;
+            sourcePath='/skills/'+slug+'/SKILL.md';
+            raw=await readFile(path.join(dist,sourcePath.slice(1)),'utf8');
+          }
           // Keep original frontmatter, instructions, and reference-file links.
           root.find('.skill-content').remove();
           const intro=cleanBody($,root,canonical);

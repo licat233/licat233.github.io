@@ -32,7 +32,8 @@
     'ai-natural-communication-v1.3.3':'ai-natural-communication-v1.7.0',
     'ai-natural-communication-v1.3.4':'ai-natural-communication-v1.7.0',
     'ai-natural-communication-v1.4.0':'ai-natural-communication-v1.7.0',
-    'ai-natural-communication-v1.5.0':'ai-natural-communication-v1.7.0'
+    'ai-natural-communication-v1.5.0':'ai-natural-communication-v1.7.0',
+    'marketing-article-strategy-v1.0.0':'marketing-article-strategy-v1.1.0'
   };
   const resolveId=id=>legacyIds[id]||bySlug.get(id)?.id||id;
   const $=selector=>document.querySelector(selector);
