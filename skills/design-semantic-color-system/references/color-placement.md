@@ -6,8 +6,8 @@ The palette is a vocabulary; placement is composition. Start with a neutral read
 
 | Element / 元素 | Default / 默认策略 | Meaningful exception / 合理例外 |
 | --- | --- | --- |
-| Page and section titles / 页面及板块标题 | Primary neutral ink / 中性主文字 | Hero emphasis, editorial headline or actual category heading / Hero 强调、编辑标题或真实分类标题 |
-| Card title / 卡片标题 | Primary neutral ink / 中性主文字 | A deliberately featured headline; no automatic coloring from the card category / 有意设置的精选焦点，不随卡片类别自动染色 |
+| Page and section display titles / 页面及板块展示标题 | Choose neutral ink or intentional expressive foreground based on the message and surrounding composition / 按内容和整体构图选择中性文字或表现性前景色 | Solid color, key-word emphasis, text gradient or tonal contrast can be the principal visual focus / 纯色、关键词强调、文字渐变或明度对比均可成为主要视觉焦点 |
+| Card title / 卡片标题 | Neutral for repeated reading cards / 重复排列的阅读卡片默认中性 | A real category heading, featured editorial title or deliberate visual anchor can carry color / 真实分类标题、精选编辑标题或有意设置的视觉焦点可以着色 |
 | Description and reading text / 描述与正文 | Neutral reading hierarchy / 中性阅读层级 | Inline link, state message or a genuinely emphasized phrase / 链接、状态信息或确有意义的局部强调 |
 | Category icon or label / 分类图标或标签 | Expressive, stable category accent when useful / 有辨识价值时使用稳定的分类色 | Neutral when no distinction is needed / 不需要区分时可用中性色 |
 | Technical tags, dates, ordinal indices / 技术标签、日期、顺序编号 | Neutral metadata / 中性辅助文字 | A real category tag, meaningful milestone or measured result / 真实分类标签、有意义的里程碑或数值成果 |
@@ -31,7 +31,22 @@ The palette is a vocabulary; placement is composition. Start with a neutral read
 
 **Editorial list / 文章列表：** a topic label or genuine content illustration may carry color, but the article title remains easy to scan. A “Latest” or “Featured” label denotes recency or editorial selection, not topic. A read arrow is an action, not a category identifier. / 主题标签或真实内容插画可以承载色彩，文章标题应易于扫读。“最新”或“精选”表达时效或编辑选择，不等于文章主题；阅读箭头表达操作，不是分类标识。
 
-**Compact shortcut / 紧凑快捷入口：** if the existing design only has a title and description, a neutral card is valid. Do not force a colored title solely to avoid having an uncolored card. Introduce a separate visual carrier only if its design and scope actually warrant it. / 若现有入口仅有标题与描述，中性卡片完全合理。不要为避免无色卡片而强行着色标题。只有实际设计需要且获得相应范围授权时，才引入独立的颜色载体。
+**Compact shortcut / 紧凑快捷入口：** if the existing design only has a title and description, a neutral card is valid. A meaningful shortcut title can carry color when it improves recognition, but do not force it solely to avoid an uncolored card. Introduce a separate visual carrier only if its design and scope actually warrant it. / 若现有入口仅有标题与描述，中性卡片完全合理。若标题着色能提升辨识度，可以采用；不要仅为避免无色卡片而强行着色。只有实际设计需要且获得相应范围授权时，才引入独立的颜色载体。
+
+## Expressive headline treatments / 表现性标题的四种用色方式
+
+| Treatment / 方式 | When it works / 适用情境 | Licat example / Licat 示例 |
+| --- | --- | --- |
+| Solid color / 整句纯色 | A display heading owns a coherent color theme or becomes the dominant focal point / 展示标题具有明确色彩主题或承担主要视觉焦点 | “智能，让创意发生。” in the AI purple / 以 AI 紫色表达“智能，让创意发生。” |
+| Selective color / 关键词着色 | One phrase carries the message and the rest provides reading context / 一个短语承担主要信息，其余文字提供阅读语境 | Let **AI** be your productivity partner; emphasize AI alone / “让 AI 成为你的生产力”仅强调 AI |
+| Text gradient / 文字渐变 | A distinctive promotional message benefits from a coherent color transition / 具有鲜明表达目的的宣传语适合连贯的色彩过渡 | An innovation headline moving from blue through purple to rose / 创新主题标题由蓝经紫过渡至玫红 |
+| Tonal contrast / 明度对比 | A two-part heading needs clear primary and supporting emphasis without additional hues / 双句标题需要主次层级而不必增加色相 | “Powerful tools.” in primary ink, “Simple experience.” in secondary ink / “强大的工具。”使用主文字色，“简单的使用体验。”使用次级文字色 |
+
+These are original design examples, not Apple product artwork or mandatory styles. / 这些是原创设计示例，不是 Apple 产品宣传素材，也不是强制样式。
+
+Let the title carry color when it is the strongest natural focal point. Do not turn a neutral default into an absolute rule, or replace a meaningful colored headline with several tiny colored labels simply to satisfy a guideline. Repeated reading titles remain neutral unless they have an actual expressive role. / 标题是最自然的视觉焦点时，应允许标题承担色彩。不能把中性默认策略变成绝对规则，也不能仅为遵循规范而将有意义的彩色标题替换成多个细小彩色标签。重复排列的阅读标题默认中性，有实际表达职责时可例外。
+
+Use text-only treatments within the approved color scope. If a gradient is chosen, preserve live semantic text, solid foreground fallback and readable forced-colors behavior; check the complete gradient against the actual glass/video background. Never modify the protected glass gradients or opacity. / 在获准的颜色范围内使用文字前景表达。采用文字渐变时，保留真实语义文字、纯色回退和强制颜色模式的可读性；在真实玻璃及视频背景上检查整个渐变的对比度，不修改受保护的玻璃渐变或透明度。
 
 ## Page composition review / 整页构图审阅
 

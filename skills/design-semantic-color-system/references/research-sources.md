@@ -172,3 +172,7 @@ The sources agree on the role-based approach, but they do not define one univers
 ### Placement synthesis / 用色位置结论
 
 Licat's application of these sources is a design synthesis, not a claim that Apple or IBM mandates the same placement for every web interface. Separate functional chrome from expressive content, choose an appropriate color carrier, keep normal reading titles neutral by default, and assess the combined visual emphasis of the full page. Allow exceptions for actual editorial focus, meaning, and data relationships. / Licat 将这些来源提炼为自身设计方法，并不声称 Apple 或 IBM 对所有网页规定统一的着色位置。区分功能界面与内容表达，选定合适的色彩载体，普通阅读标题默认中性，并审视整页的综合色彩权重；允许实际编辑焦点、内容语义和数据关系所需的例外。
+
+### Expressive typography / 表现性文字
+
+Apple's [Color HIG](https://developer.apple.com/design/human-interface-guidelines/color) includes visionOS guidance favoring color on bold text and larger areas. Its [Typography HIG](https://developer.apple.com/design/human-interface-guidelines/typography) emphasizes legibility and appropriate typographic hierarchy. These are platform-specific guidelines, not a universal instruction to color headings on websites. Licat's transferable lesson is to consider large, bold text as a natural color carrier rather than limiting expression to tiny accents. The four headline treatments in the placement guide are Licat design options, not claims that Apple mandates them. / Apple 的颜色指南在 visionOS 场景中建议优先将颜色用于粗体文字和较大区域，字体指南强调可读性与恰当的文字层级。这些是具体平台的设计建议，并非网站标题必须着色的通用命令。Licat 借鉴的原则是：把大字号、粗字重文字视作自然的色彩载体，不将色彩表达限制在细小点缀上。色彩位置指南中的四种标题处理为 Licat 自身设计选项，不是 Apple 的强制规定。
