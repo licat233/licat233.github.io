@@ -1,15 +1,24 @@
 /* Content accents are semantic foregrounds, not new glass materials.
    Keep brand, action, focus, status and optical tokens untouched. */
 :root {
-  --content-development: #0055a6;
-  --content-automation: #00685c;
-  --content-ai: #6534a8;
-  --content-design: #a02c61;
-  --content-knowledge: #805000;
-  --content-marketing: #176436;
-  --content-utilities: #a3450d;
-  --content-maintenance: #3d5696;
-  --content-writing: #913c68;
+  --content-development-on-light: #0055a6;
+  --content-development: var(--content-development-on-light);
+  --content-automation-on-light: #00685c;
+  --content-automation: var(--content-automation-on-light);
+  --content-ai-on-light: #6534a8;
+  --content-ai: var(--content-ai-on-light);
+  --content-design-on-light: #a02c61;
+  --content-design: var(--content-design-on-light);
+  --content-knowledge-on-light: #805000;
+  --content-knowledge: var(--content-knowledge-on-light);
+  --content-marketing-on-light: #176436;
+  --content-marketing: var(--content-marketing-on-light);
+  --content-utilities-on-light: #a3450d;
+  --content-utilities: var(--content-utilities-on-light);
+  --content-maintenance-on-light: #3d5696;
+  --content-maintenance: var(--content-maintenance-on-light);
+  --content-writing-on-light: #913c68;
+  --content-writing: var(--content-writing-on-light);
 }
 :root[data-theme="dark"] {
   --content-development: #80c3ff;
@@ -24,19 +33,23 @@
 }
 
 /* Stable IDs from the existing catalogues; unclassified content stays neutral. */
-[data-content-tone="development"], [data-category="web-development"], [data-tool-card="dev"], [data-resource-category="development-engineering"] { --content-tone: var(--content-development); }
-[data-content-tone="automation"], [data-tool-card="office"] { --content-tone: var(--content-automation); }
-[data-content-tone="ai"], [data-category="artificial-intelligence"], [data-prompt-category="agent"], [data-tool-card="ai"], [data-resource-category="ai-automation"] { --content-tone: var(--content-ai); }
-[data-content-tone="design"], [data-prompt-category="design"], [data-tool-card="design"], [data-tool-card="image"], [data-resource-category="design-creative"] { --content-tone: var(--content-design); }
-[data-content-tone="knowledge"], [data-prompt-category="learning"], [data-resource-category="learning-knowledge"], [data-resource-category="research-market-intelligence"] { --content-tone: var(--content-knowledge); }
-[data-content-tone="marketing"], [data-category="digital-marketing"], [data-category="seo-geo"], [data-tool-card="seo"], [data-resource-category="marketing-growth"] { --content-tone: var(--content-marketing); }
-[data-content-tone="utilities"], [data-tool-card="pdf"], [data-resource-category="productivity-utilities"], [data-category="business-operations"], [data-tool-card="business"] { --content-tone: var(--content-utilities); }
-[data-content-tone="maintenance"], [data-category="technical-guides"] { --content-tone: var(--content-maintenance); }
-[data-content-tone="writing"], [data-prompt-category="thinking"] { --content-tone: var(--content-writing); }
+[data-content-tone="development"], [data-category="web-development"], [data-tool-card="dev"], [data-resource-category="development-engineering"] { --content-tone: var(--content-development); --content-tone-on-light: var(--content-development-on-light); }
+[data-content-tone="automation"], [data-tool-card="office"] { --content-tone: var(--content-automation); --content-tone-on-light: var(--content-automation-on-light); }
+[data-content-tone="ai"], [data-category="artificial-intelligence"], [data-prompt-category="agent"], [data-tool-card="ai"], [data-resource-category="ai-automation"] { --content-tone: var(--content-ai); --content-tone-on-light: var(--content-ai-on-light); }
+[data-content-tone="design"], [data-prompt-category="design"], [data-tool-card="design"], [data-tool-card="image"], [data-resource-category="design-creative"] { --content-tone: var(--content-design); --content-tone-on-light: var(--content-design-on-light); }
+[data-content-tone="knowledge"], [data-prompt-category="learning"], [data-resource-category="learning-knowledge"], [data-resource-category="research-market-intelligence"] { --content-tone: var(--content-knowledge); --content-tone-on-light: var(--content-knowledge-on-light); }
+[data-content-tone="marketing"], [data-category="digital-marketing"], [data-category="seo-geo"], [data-tool-card="seo"], [data-resource-category="marketing-growth"] { --content-tone: var(--content-marketing); --content-tone-on-light: var(--content-marketing-on-light); }
+[data-content-tone="utilities"], [data-tool-card="pdf"], [data-resource-category="productivity-utilities"], [data-category="business-operations"], [data-tool-card="business"] { --content-tone: var(--content-utilities); --content-tone-on-light: var(--content-utilities-on-light); }
+[data-content-tone="maintenance"], [data-category="technical-guides"] { --content-tone: var(--content-maintenance); --content-tone-on-light: var(--content-maintenance-on-light); }
+[data-content-tone="writing"], [data-prompt-category="thinking"] { --content-tone: var(--content-writing); --content-tone-on-light: var(--content-writing-on-light); }
 
 /* Homepage: color the visible content anchors, not just tiny utility links. */
-.home-page #projects .project[data-content-tone] :is(.project-icon, h3) {
+.home-page #projects .project[data-content-tone] h3 {
   color: var(--content-tone,var(--color-ink-primary));
+}
+/* The existing project icon plate remains light in both themes. */
+.home-page #projects .project[data-content-tone] .project-icon {
+  color: var(--content-tone-on-light,var(--color-ink-primary));
 }
 .home-page #projects .project[data-content-tone] .tag {
   color: var(--content-tone,var(--color-ink-secondary));
@@ -101,13 +114,22 @@
 @media (forced-colors: active) {
   :root,:root[data-theme="dark"] {
     --content-development: CanvasText;
+    --content-development-on-light: CanvasText;
     --content-automation: CanvasText;
+    --content-automation-on-light: CanvasText;
     --content-ai: CanvasText;
+    --content-ai-on-light: CanvasText;
     --content-design: CanvasText;
+    --content-design-on-light: CanvasText;
     --content-knowledge: CanvasText;
+    --content-knowledge-on-light: CanvasText;
     --content-marketing: CanvasText;
+    --content-marketing-on-light: CanvasText;
     --content-utilities: CanvasText;
+    --content-utilities-on-light: CanvasText;
     --content-maintenance: CanvasText;
+    --content-maintenance-on-light: CanvasText;
     --content-writing: CanvasText;
+    --content-writing-on-light: CanvasText;
   }
 }
