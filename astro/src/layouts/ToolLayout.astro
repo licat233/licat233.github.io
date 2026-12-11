@@ -11,7 +11,7 @@ const seo = tool ? toolSeo[tool.slug]?.[lang] : undefined;
 const parts = tool ? ['tools', tool.slug] : ['tools'];
 ---
 <BaseLayout {lang} active="tools" title={seo?.title ?? title} description={seo?.description ?? description} breadcrumbTitle={title} canonical={localizedPath(lang,...parts)} zhHref={localizedPath('zh',...parts)} enHref={localizedPath('en',...parts)} pageClass="site-section-page">
-  <main id="content" class="tools-main">
+  <main id="content" class="tools-main" data-tool-card={tool?.category} data-tool-page={tool?.slug ?? "index"}>
     {tool && <div class="tools-detail-actions"><a class="tools-back" href={localizedPath(lang,'tools')}>← {lang === 'en' ? 'All tools' : '全部工具'}</a><BookmarkAction {lang} url={localizedPath(lang,...parts)} {title}/></div>}
     <header class="site-page-heading"><h1>{title}</h1><p class="tools-lead site-page-lead">{description}</p></header>
     <slot />

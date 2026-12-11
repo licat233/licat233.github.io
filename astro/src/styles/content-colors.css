@@ -144,3 +144,159 @@
     --content-writing-on-light: CanvasText;
   }
 }
+
+/* Expressive foregrounds: selected page focal points only. Glass materials are unchanged. */
+:root { --display-cyan:#006578; --display-amber:#983d0c; --display-coral:#a33c31; }
+:root[data-theme="dark"] { --display-cyan:#8cddf5; --display-amber:#ffb45f; --display-coral:#ffa89a; }
+.prompts-page #page-title,
+.services-index-page .service-series-card--enterprise-ai h2,
+.service-detail-main[data-service-slug="enterprise-ai-systems"] .service-detail-hero h1 { --display-start:var(--content-ai); --display-end:#a02c85; }
+:root[data-theme="dark"] .prompts-page #page-title,
+:root[data-theme="dark"] .services-index-page .service-series-card--enterprise-ai h2,
+:root[data-theme="dark"] .service-detail-main[data-service-slug="enterprise-ai-systems"] .service-detail-hero h1 { --display-end:#ffa3dd; }
+.home-page #skills #skills-heading,
+[data-catalogue-kind="skills"] .site-page-heading h1,
+[data-ai-hub] .site-page-heading h1,
+[data-gradient-sample="ai"],
+.services-index-page .services-main h1,
+[data-catalogue-kind="projects"] .site-page-heading h1 { --display-start:var(--content-development); --display-end:var(--content-ai); }
+.home-page #journey .section-head h2,
+.rd-page-title,
+.updates-main .site-page-heading h1 { --display-start:var(--display-cyan); --display-end:var(--content-automation); }
+.services-index-page .service-series-card--website-development h2,
+.service-detail-main:is([data-service-slug="website-development"],[data-service-slug="custom-website-development"]) .service-detail-hero h1,
+.tools-main[data-tool-page="index"] .site-page-heading h1,
+.blog-index-page #blog-heading,
+html[data-project="opencore"] .hero h1 em,
+[data-project-headline="toolscout"] { --display-start:var(--content-development); --display-end:var(--display-cyan); }
+.services-index-page .service-series-card--website-growth h2,
+.service-detail-main:is([data-service-slug="website-operations"],[data-service-slug="website-optimization"]) .service-detail-hero h1,
+[data-gradient-sample="growth"],
+html[data-project="greenram"] .hero h1 em { --display-start:var(--content-marketing); --display-end:var(--content-automation); }
+.service-detail-main[data-service-slug="advertising-management"] .service-detail-hero h1,
+.learning-main .site-page-heading h1,
+.vip-main .site-page-heading h1,
+html[data-project="updates"] .hero h1 em { --display-start:var(--content-knowledge); --display-end:var(--display-amber); }
+.eaf-page .eaf-wordmark { --display-start:var(--content-development); --display-end:var(--content-automation); }
+html[data-project="writing"] .hero h1 em { --display-start:var(--display-coral); --display-end:var(--display-amber); }
+html[data-project="memory"] .hero h1 em { --display-start:var(--content-ai); --display-end:var(--content-writing); }
+.prompts-page #page-title { --display-mid:#4145bc; }
+:root[data-theme="dark"] .prompts-page #page-title { --display-mid:#99b0ff; }
+.prompts-page #page-title,
+.services-index-page .service-series-card--enterprise-ai h2,
+.service-detail-main[data-service-slug="enterprise-ai-systems"] .service-detail-hero h1,
+.home-page #skills #skills-heading,
+[data-catalogue-kind="skills"] .site-page-heading h1,
+[data-ai-hub] .site-page-heading h1,
+[data-gradient-sample="ai"],
+.services-index-page .services-main h1,
+[data-catalogue-kind="projects"] .site-page-heading h1,
+.home-page #journey .section-head h2,
+.rd-page-title,
+.updates-main .site-page-heading h1,
+.services-index-page .service-series-card--website-development h2,
+.service-detail-main:is([data-service-slug="website-development"],[data-service-slug="custom-website-development"]) .service-detail-hero h1,
+.tools-main[data-tool-page="index"] .site-page-heading h1,
+.blog-index-page #blog-heading,
+html[data-project="opencore"] .hero h1 em,
+[data-project-headline="toolscout"],
+.services-index-page .service-series-card--website-growth h2,
+.service-detail-main:is([data-service-slug="website-operations"],[data-service-slug="website-optimization"]) .service-detail-hero h1,
+[data-gradient-sample="growth"],
+html[data-project="greenram"] .hero h1 em,
+.service-detail-main[data-service-slug="advertising-management"] .service-detail-hero h1,
+.learning-main .site-page-heading h1,
+.vip-main .site-page-heading h1,
+html[data-project="updates"] .hero h1 em,
+.eaf-page .eaf-wordmark,
+html[data-project="writing"] .hero h1 em,
+html[data-project="memory"] .hero h1 em { color:var(--display-start); }
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+.prompts-page #page-title,
+.services-index-page .service-series-card--enterprise-ai h2,
+.service-detail-main[data-service-slug="enterprise-ai-systems"] .service-detail-hero h1,
+.home-page #skills #skills-heading,
+[data-catalogue-kind="skills"] .site-page-heading h1,
+[data-ai-hub] .site-page-heading h1,
+[data-gradient-sample="ai"],
+.services-index-page .services-main h1,
+[data-catalogue-kind="projects"] .site-page-heading h1,
+.home-page #journey .section-head h2,
+.rd-page-title,
+.updates-main .site-page-heading h1,
+.services-index-page .service-series-card--website-development h2,
+.service-detail-main:is([data-service-slug="website-development"],[data-service-slug="custom-website-development"]) .service-detail-hero h1,
+.tools-main[data-tool-page="index"] .site-page-heading h1,
+.blog-index-page #blog-heading,
+html[data-project="opencore"] .hero h1 em,
+[data-project-headline="toolscout"],
+.services-index-page .service-series-card--website-growth h2,
+.service-detail-main:is([data-service-slug="website-operations"],[data-service-slug="website-optimization"]) .service-detail-hero h1,
+[data-gradient-sample="growth"],
+html[data-project="greenram"] .hero h1 em,
+.service-detail-main[data-service-slug="advertising-management"] .service-detail-hero h1,
+.learning-main .site-page-heading h1,
+.vip-main .site-page-heading h1,
+html[data-project="updates"] .hero h1 em,
+.eaf-page .eaf-wordmark,
+html[data-project="writing"] .hero h1 em,
+html[data-project="memory"] .hero h1 em { background-color:var(--display-start); background-image:linear-gradient(105deg,var(--display-start),var(--display-mid,var(--display-start)) 40%,var(--display-end)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+}
+@media (forced-colors:active), print {
+.prompts-page #page-title,
+.services-index-page .service-series-card--enterprise-ai h2,
+.service-detail-main[data-service-slug="enterprise-ai-systems"] .service-detail-hero h1,
+.home-page #skills #skills-heading,
+[data-catalogue-kind="skills"] .site-page-heading h1,
+[data-ai-hub] .site-page-heading h1,
+[data-gradient-sample="ai"],
+.services-index-page .services-main h1,
+[data-catalogue-kind="projects"] .site-page-heading h1,
+.home-page #journey .section-head h2,
+.rd-page-title,
+.updates-main .site-page-heading h1,
+.services-index-page .service-series-card--website-development h2,
+.service-detail-main:is([data-service-slug="website-development"],[data-service-slug="custom-website-development"]) .service-detail-hero h1,
+.tools-main[data-tool-page="index"] .site-page-heading h1,
+.blog-index-page #blog-heading,
+html[data-project="opencore"] .hero h1 em,
+[data-project-headline="toolscout"],
+.services-index-page .service-series-card--website-growth h2,
+.service-detail-main:is([data-service-slug="website-operations"],[data-service-slug="website-optimization"]) .service-detail-hero h1,
+[data-gradient-sample="growth"],
+html[data-project="greenram"] .hero h1 em,
+.service-detail-main[data-service-slug="advertising-management"] .service-detail-hero h1,
+.learning-main .site-page-heading h1,
+.vip-main .site-page-heading h1,
+html[data-project="updates"] .hero h1 em,
+.eaf-page .eaf-wordmark,
+html[data-project="writing"] .hero h1 em,
+html[data-project="memory"] .hero h1 em { background:none; color:CanvasText; }
+}
+/* Meaningful category names and labels, not body copy or action arrows. */
+.site-section-main[data-catalogue-kind] .site-section-card[data-content-tone] h2,
+.learning-main .learning-section[data-category] h2,
+.learning-main .learning-section[data-content-tone] h2,
+.blog-article-header[data-category] .blog-category,
+.skill-detail[data-content-tone] .skill-kicker,
+.detail-header[data-prompt-category] .detail-type { color:var(--content-tone,var(--color-ink-primary)); }
+[data-ai-hub] [data-ai-topic="skills"] h2 {color:var(--content-development);}
+[data-ai-hub] [data-ai-topic="prompts"] h2 {color:var(--content-ai);}
+[data-ai-hub] [data-ai-topic="toolscout"] h2 {color:var(--content-automation);}
+[data-ai-hub] [data-ai-topic="eaf"] h2 {color:var(--content-maintenance);}
+[data-ai-hub] [data-ai-topic="memory"] h2 {color:var(--content-knowledge);}
+.service-detail-main .service-deliverables-title {color:var(--content-marketing);}
+.service-detail-main[data-service-slug="enterprise-ai-systems"] .service-deliverables-title {color:var(--content-ai);}
+.service-detail-main:is([data-service-slug="website-development"],[data-service-slug="custom-website-development"]) .service-deliverables-title {color:var(--content-development);}
+.updates-list [data-update-type="blog"] small {color:var(--content-writing);}
+.updates-list [data-update-type="prompt"] small {color:var(--content-ai);}
+.updates-list [data-update-type="resource"] small {color:var(--content-automation);}
+.personal-account-section h2,.vip-intro h2 {color:var(--content-knowledge);}
+.tool-key-result strong {font-size:1.7em;color:var(--color-ink-primary);}
+.tool-key-result[data-result-tone="positive"] strong {color:var(--color-success);}
+.tool-key-result[data-result-tone="negative"] strong {color:var(--color-danger);}
+.tool-key-result[data-result-tone="neutral"] strong {color:var(--content-development);}
+.tool-key-result[data-result-tone="volume"] strong {color:var(--content-automation);}
+[data-result-tone="success"]:not(.tool-key-result) {color:var(--color-success);}
+[data-result-tone="warning"]:not(.tool-key-result) {color:var(--color-warning);}
+[data-result-tone="error"]:not(.tool-key-result) {color:var(--color-danger);}

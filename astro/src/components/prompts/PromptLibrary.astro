@@ -91,7 +91,7 @@ const cataloguePayload=JSON.stringify({items,translatedEnglish:translatedIds}).r
   <section class="detail-view" id="detail-view" hidden={!selected} aria-labelledby="detail-title">
     <div class="shell detail-shell">
       <Button variant="text" class="back-link" id="back-link" type="button">{t.back}</Button>
-      <div class="detail-header">
+      <div class="detail-header" data-prompt-category={selected?.category}>
         <div class="detail-topline"><span class="detail-type" id="detail-type">AI PROMPT</span><span class="detail-index" id="detail-index"></span></div>
         {selected ? <h1 id="detail-title">{selectedMeta?.title}</h1> : <h2 id="detail-title">{selectedMeta?.title}</h2>}
         <p class="detail-summary" id="detail-summary">{selectedMeta?.summary}</p>

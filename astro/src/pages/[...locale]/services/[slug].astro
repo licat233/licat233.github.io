@@ -65,7 +65,7 @@ const schema = JSON.stringify({
 ---
 <BaseLayout {lang} active="services" title={copy.seoTitle} exactTitle description={copy.description} canonical={canonical} zhHref={localizedPath("zh","services",service.slug)} enHref={localizedPath("en","services",service.slug)} breadcrumbTitle={copy.title} styles={["/assets/bundle-content.css?v=20261207-services","/assets/bundle-contact.css?v=20261207-services"]} pageClass="services-page">
   <script type="application/ld+json" set:html={schema}></script>
-  <main class="services-main service-detail-main">
+  <main class="services-main service-detail-main" data-service-slug={service.slug}>
     <header class="service-detail-hero">
       <a class="service-back-link" href={localizedPath(lang,"services")}>← {labels.back}</a>
       <p class="services-eyebrow">{en ? series.enTitle : series.zhTitle}</p>
@@ -93,7 +93,7 @@ const schema = JSON.stringify({
     </section>
 
     <section class="service-detail-section">
-      <h2>{labels.deliverables}</h2>
+      <h2 class="service-deliverables-title">{labels.deliverables}</h2>
       <Card material="regular">
         <ul class="service-deliverable-list">{copy.deliverables.map(item => <li>{item}</li>)}</ul>
       </Card>

@@ -11,7 +11,15 @@ export function initExtraTool() {
   const num = (name: string) => get(name).trim() === '' ? NaN : Number(get(name));
   const status = root.querySelector<HTMLElement>('[data-extra-status]')!;
   const output = field('output') as HTMLTextAreaElement|null;
-  const setOutput = (text: string) => { if(output) output.value=text; };
+  const keyResult = root.querySelector<HTMLElement>('[data-key-result]');
+  const setOutput = (text: string) => { if(output) output.value=text; if(keyResult) keyResult.hidden=true; };
+  function highlightResult(label:string,value:string,tone:string){
+    if(!keyResult)return;
+    keyResult.querySelector('[data-key-result-label]')!.textContent=label;
+    keyResult.querySelector('[data-key-result-value]')!.textContent=value;
+    keyResult.dataset.resultTone=tone;
+    keyResult.hidden=false;
+  }
   const downloads = root.querySelector<HTMLElement>('[data-extra-downloads]');
   const filesNode = root.querySelector<HTMLElement>('[data-extra-files]');
   const fileInput = field('files') as HTMLInputElement|null;
@@ -108,15 +116,18 @@ export function initExtraTool() {
       if(!positive(price))fail();
       const profit=price-cost;
       setOutput(t.quote+': '+number(price)+'\n'+t.profit+': '+number(profit)+'\n'+t.margin+': '+percent(profit/price)+'\n'+t.markup+': '+percent(cost>0?profit/cost:NaN));
+      highlightResult(t.margin,percent(profit/price),profit<0?'negative':profit>0?'positive':'neutral');
     }else if(slug==='marketing-calculator'){
       const ad=num('ad'),revenue=num('revenue'),customers=num('customers'),gross=num('gross')/100;
       if(!positive(ad)||!nonnegative(revenue,customers,gross)||gross>1||!Number.isInteger(customers))fail();
       setOutput(t.roas+': '+number(revenue/ad)+'×\n'+t.roi+': '+percent((revenue*gross-ad)/ad)+'\n'+t.cac+': '+number(customers>0?ad/customers:NaN)+'\n'+t.breakeven+': '+(gross>0?number(1/gross)+'×':'—'));
+      highlightResult(t.roas,number(revenue/ad)+'×','neutral');
     }else{
       const l=num('length'),w=num('width'),h=num('height'),count=num('count'),divisor=num('divisor');
       if(!positive(l,w,h,count,divisor)||!Number.isInteger(count))fail();
       const cm3=l*w*h;
       setOutput(t.perCarton+': '+number(cm3/1e6,6)+'\n'+t.volume+': '+number(cm3*count/1e6,6)+'\n'+t.weight+': '+number(cm3*count/divisor,3));
+      highlightResult(t.volume,number(cm3*count/1e6,6),'volume');
     }
   }
   async function processImage(){
@@ -183,7 +194,7 @@ export function initExtraTool() {
     qrCanvas.hidden=false;setOutput(text);
   }
   async function run(){
-    if(busy)return;busy=true;if(runButton){runButton.disabled=true;runButton.setAttribute('aria-busy','true');}status.textContent=t.working;
+    if(busy)return;busy=true;if(runButton){runButton.disabled=true;runButton.setAttribute('aria-busy','true');}status.textContent=t.working;delete status.dataset.resultTone;
     try{
       const input=get('input'),mode=get('mode');
       if(slug==='prompt-template')renderPrompt();
@@ -199,7 +210,7 @@ export function initExtraTool() {
         if(!desc.trim()||Array.from(desc).length>1024)errors.push(en?'Description must contain 1–1024 characters.':'描述须为 1–1024 字符。');
         if(!input.slice(match![0].length).trim())errors.push(en?'Missing instruction body.':'缺少技能正文。');
         setOutput(errors.length?errors.join('\n'):t.valid+'\n'+t.name+': '+name+'\n'+t.description+': '+desc);
-        if(errors.length){status.textContent=t.invalid;return;}
+        if(errors.length){status.textContent=t.invalid;status.dataset.resultTone='error';return;}
       }else if(slug==='slug-generator'){
         let value=input.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
         value=(mode==='unicode'?value.replace(/[^\p{L}\p{N}]+/gu,'-'):value.replace(/[^a-z0-9]+/g,'-')).replace(/^-+|-+$/g,'');
@@ -230,8 +241,8 @@ export function initExtraTool() {
       else if(slug==='pdf-tools')await processPDF();
       else if(slug==='qr-generator')await qr();
       else calculate();
-      status.textContent='';toast.success(t.success);
-    }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));toast.error(t.failed);}
+      status.textContent=slug==='skill-checker'?t.valid:'';status.dataset.resultTone='success';toast.success(t.success);
+    }catch(error){setOutput('');status.textContent=t.failed+': '+(error instanceof Error?error.message:String(error));status.dataset.resultTone='error';toast.error(t.failed);}
     finally{busy=false;if(runButton){runButton.disabled=false;runButton.removeAttribute('aria-busy');}}
   }
   function live(){
@@ -241,8 +252,8 @@ export function initExtraTool() {
       else if(slug==='glass-designer')glass();
       else if(['profit-calculator','marketing-calculator','cbm-calculator'].includes(slug))calculate();
       else if(qrCanvas)qrCanvas.hidden=true;
-      status.textContent='';
-    }catch{setOutput('');status.textContent=t.invalid;}
+      status.textContent='';delete status.dataset.resultTone;
+    }catch{setOutput('');status.textContent=t.invalid;status.dataset.resultTone='error';}
   }
   function example(){
     const samples:Record<string,string>={

@@ -64,7 +64,7 @@ const tocCount = en ? tocItems.length + ' chapters' : tocItems.length + ' 个章
   <main id="content" class="blog-main">
     <div class="blog-article-layout">
       <article class="blog-article">
-        <header class="blog-article-header">
+        <header class="blog-article-header" data-category={post.data.category}>
           <a class="blog-category" href={categoryUrl}>{getCategoryLabel(post.data.category, lang)}</a>
           <h1>{post.data.title}</h1>
           <div class="blog-article-meta">
