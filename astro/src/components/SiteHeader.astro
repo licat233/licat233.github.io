@@ -39,7 +39,7 @@ const navIcons: Partial<Record<NavKey, string>> = {
     </div>
     <div class="nav-actions">
       <SiteSearch {lang} />
-      <Button variant="ghost" iconOnly class="theme-toggle" id="theme-toggle" type="button" aria-label={lang === 'en' ? 'Dark mode' : '夜间模式'} aria-pressed="false">
+      <Button variant="ghost" iconOnly pressedVisual="icon" class="theme-toggle" id="theme-toggle" type="button" aria-label={lang === 'en' ? 'Dark mode' : '夜间模式'} aria-pressed="false">
         <span class="theme-toggle-track" aria-hidden="true">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2L20 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.2 8.2 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>

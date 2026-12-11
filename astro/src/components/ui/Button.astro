@@ -1,13 +1,13 @@
 ---
 import GlassSurface from '../GlassSurface.astro';
 import '../../styles/ui.css';
-interface Props { href?:string; variant?:'glass'|'primary'|'quiet'|'secondary'|'ghost'|'text'|'destructive'; size?:'small'|'default'|'large'; iconOnly?:boolean; tooltip?:string; loading?:boolean; disabled?:boolean; backdropBlur?:boolean; type?:'button'|'submit'|'reset'; class?:string; [attr:string]:unknown }
-const {href,variant= 'glass',size='default',iconOnly=false,tooltip,loading=false,disabled=false,backdropBlur=true,type='button',class:extra='',...attrs}=Astro.props;
+interface Props { href?:string; variant?:'glass'|'primary'|'quiet'|'secondary'|'ghost'|'text'|'destructive'; size?:'small'|'default'|'large'; iconOnly?:boolean; pressedVisual?:'selection'|'icon'; tooltip?:string; loading?:boolean; disabled?:boolean; backdropBlur?:boolean; type?:'button'|'submit'|'reset'; class?:string; [attr:string]:unknown }
+const {href,variant= 'glass',size='default',iconOnly=false,pressedVisual='selection',tooltip,loading=false,disabled=false,backdropBlur=true,type='button',class:extra='',...attrs}=Astro.props;
 const Tag=href?'a':'button';
 const role=variant==='glass'?'secondary':variant==='quiet'?'ghost':variant;
 const raised=role==='primary'||role==='secondary';
 const classes=['licat-button','licat-button--'+role,role!==variant?'licat-button--'+variant:'','licat-button--'+size,iconOnly?'licat-button--icon':'',extra].filter(Boolean).join(' ');
 const unavailable=disabled||loading;
-const attributes={...attrs,...(href?{href:unavailable?undefined:href,role:unavailable?'link':attrs.role,'aria-disabled':unavailable?true:undefined,tabindex:unavailable?-1:attrs.tabindex}:{type,disabled:unavailable}),'aria-busy':loading?true:attrs['aria-busy'],'data-tooltip':tooltip??attrs['data-tooltip']};
+const attributes={...attrs,...(href?{href:unavailable?undefined:href,role:unavailable?'link':attrs.role,'aria-disabled':unavailable?true:undefined,tabindex:unavailable?-1:attrs.tabindex}:{type,disabled:unavailable}),'aria-busy':loading?true:attrs['aria-busy'],'data-tooltip':tooltip??attrs['data-tooltip'],'data-pressed-visual':pressedVisual==='icon'?'icon':undefined};
 ---
 {raised?<GlassSurface as={Tag} material="regular" {backdropBlur} class={classes} {...attributes}><span class="licat-button-content"><slot /></span>{loading&&<span class="licat-button-spinner" aria-hidden="true"/>}</GlassSurface>:<Tag {...attributes} class={classes}><span class="licat-button-content"><slot /></span>{loading&&<span class="licat-button-spinner" aria-hidden="true"/>}</Tag>}

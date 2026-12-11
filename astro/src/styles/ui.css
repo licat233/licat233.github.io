@@ -107,8 +107,9 @@
   .licat-button--text:not(:disabled):hover {text-decoration:underline}
 }
 .licat-button:not(:disabled,[aria-disabled="true"]):active {transform:scale(.97)}
-.licat-button[aria-pressed="true"]:not(.liquid-demo) {background:var(--color-status-fill);color:var(--color-accent-strong)}
-.licat-button.liquid-demo[aria-pressed="true"] > :is(.lg-glass-filter,.lg-glass-overlay,.lg-glass-specular) {display:none}
+/* An icon-changing toggle keeps its ordinary role styling even when pressed. */
+.licat-button[aria-pressed="true"]:not(.liquid-demo,[data-pressed-visual="icon"]) {background:var(--color-status-fill);color:var(--color-accent-strong)}
+.licat-button.liquid-demo[aria-pressed="true"]:not([data-pressed-visual="icon"]) > :is(.lg-glass-filter,.lg-glass-overlay,.lg-glass-specular) {display:none}
 .licat-button:is(:disabled,[aria-disabled="true"]) {cursor:not-allowed;box-shadow:none;color:var(--color-disabled)}
 .licat-button:is(:disabled,[aria-disabled="true"]) .licat-button-content {color:var(--color-disabled)}
 .licat-button--icon,.licat-button--icon.liquid-demo {width:var(--button-size);min-width:var(--button-size);padding:0;height:var(--button-size)}
@@ -119,7 +120,7 @@
 @keyframes licat-button-spin {to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.licat-button-spinner,.licat-button[aria-busy="true"]::after{animation:none}}
 @media(pointer:coarse),(max-width:640px){.licat-button,.licat-button.liquid-demo{min-height:44px}.licat-button--icon,.licat-button--icon.liquid-demo{min-width:44px;width:44px;height:44px}}
-@media(forced-colors:active){.licat-button:focus-visible{outline:2px solid Highlight}.licat-button[aria-pressed="true"]{outline:1px solid Highlight}.licat-button--destructive{color:LinkText}}
+@media(forced-colors:active){.licat-button:focus-visible{outline:2px solid Highlight}.licat-button[aria-pressed="true"]:not([data-pressed-visual="icon"]){outline:1px solid Highlight}.licat-button--destructive{color:LinkText}}
 .licat-badge { display:inline-flex; align-items:center; gap:.3rem; border:1px solid var(--ui-raised-rim); border-radius:var(--radius-pill,999px); padding:.2rem .65rem; color:var(--ui-muted); background:var(--ui-surface-thin); font-size:.76rem; line-height:1.45; }
 .licat-badge { background-image:linear-gradient(145deg,var(--ui-field-sheen),transparent 65%); box-shadow:var(--ui-raised-shadow); }
 .licat-badge--accent { background:var(--ui-action-tint); color:var(--ui-primary-ink); border-color:var(--ui-raised-rim); }

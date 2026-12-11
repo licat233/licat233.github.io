@@ -17,6 +17,7 @@ test('public navigation keeps quiet controls and responsive geometry', async ({ 
       for (const theme of ['light','dark']) {
         await page.evaluate(t => document.documentElement.dataset.theme = t, theme);
         await toggle.evaluate((el, t) => el.setAttribute('aria-pressed', String(t === 'dark')), theme);
+        await expect(toggle).toHaveCSS('color', theme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(11, 20, 32)');
         await expect(toggle).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
         await expect(toggle).toHaveCSS('box-shadow', 'none');
         await expect(toggle).toHaveCSS('backdrop-filter', 'none');
@@ -45,5 +46,26 @@ test('public navigation keeps quiet controls and responsive geometry', async ({ 
       await page.keyboard.press('Escape');
       await expect(menu).toBeHidden();
     }
+  }
+});
+
+// Exercise actual theme changes and persisted state, not just synthetic attributes.
+test('theme icon changes without a selected background on home and content pages', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce',colorScheme:'light'});
+  for(const route of ['/','/en/resources/']) {
+    await page.goto(route);
+    const toggle=page.locator('.site-header .theme-toggle');
+    const check=async (dark:boolean)=>{
+      await page.mouse.move(0,0);
+      await expect(page.locator('html')).toHaveAttribute('data-theme',dark?'dark':'light');
+      await expect(toggle).toHaveAttribute('aria-pressed',String(dark));
+      await expect(toggle).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+      await expect(toggle).toHaveCSS('color',dark?'rgb(255, 255, 255)':'rgb(11, 20, 32)');
+      await expect(toggle.locator(dark?'.theme-icon-moon':'.theme-icon-sun')).toHaveCSS('opacity','1');
+    };
+    await check(false);
+    await toggle.click();await check(true);
+    await page.reload();await check(true);
+    await toggle.click();await check(false);
   }
 });
