@@ -148,8 +148,8 @@
     "skills": {
       "title": "Agent Skills",
       "heading": "Reusable Agent Skills",
-      "description": "Browse reusable Agent Skills for interface design, visual standards and scroll animation. Read original instructions and use cases for your own workflows.",
-      "metaTwo": "Two maintained Skills with source instructions",
+      "description": "Explore reusable Skills for design, interaction, engineering and content marketing. Read original instructions and use them in your own AI workflows.",
+      "metaTwo": "Five maintained Skills with source instructions",
       "metaPrefix": "",
       "metaSuffix": " maintained Skills with source instructions",
       "explore": "Read SKILL.md"
@@ -157,7 +157,7 @@
     "back": "← Back to the homepage"
   },
   "homeSkills": {
-    "note": "Reusable instructions from real design and engineering work, ready for AI agents to follow and validate.",
+    "note": "Reusable design, content and engineering methods from real projects, ready for AI agents to follow and validate.",
     "usage": "USE IT FOR",
     "read": "Read SKILL.md",
     "browse": "Browse source",
@@ -181,7 +181,7 @@
     "explore": "Explore",
     "back": "← Back to the homepage",
     "cards": {
-      "skills": "Reusable design, interaction and engineering procedures, with original SKILL.md source files.",
+      "skills": "Reusable design, interaction, content-marketing and engineering workflows, with original SKILL.md files.",
       "prompts": "Curated prompts that can be searched, read, shared and copied.",
       "toolscout": "A published Rust CLI / MCP tool experiment for tool discovery before writing custom code.",
       "eaf": "Model- and agent-independent enterprise AI infrastructure for governed access to source files and knowledge.",

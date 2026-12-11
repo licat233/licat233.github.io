@@ -62,6 +62,11 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
      .evaluate(el=>Math.round(el.getBoundingClientRect().height));
    const projectHeightOffset=(c.url==='/'||c.url==='/en/')
      ? await projectHeight(page)-await projectHeight(live) : 0;
+   // Adding a Skill changes the height of the home Skills section, just as adding a project does.
+   const skillsHeight=async(p:typeof page)=>p.locator('#skills')
+     .evaluate(el=>Math.round(el.getBoundingClientRect().height));
+   const skillsHeightOffset=(c.url==='/'||c.url==='/en/')
+     ? await skillsHeight(page)-await skillsHeight(live) : 0;
    // The new Useful shortcuts section intentionally shifts the existing journey
    // and later sections. Measure the inserted space including normal margins.
    const usefulOffset=async(p:typeof page)=>p.evaluate(()=>{
@@ -93,7 +98,7 @@ test('shared GlassSurface preserves live site card/header geometry and optics',a
        (dim==='top'&&selector==='.site-section-card'?breadcrumbOffset:0)+
        (dim==='top'&&followsHomepageProjects?projectHeightOffset:0)+
        (dim==='top'&&['#projects .project','#skills .skill-card','.phase-glass','.principle','.site-footer'].includes(selector)?homeNavOffset:0)+
-       (dim==='top'&&['.phase-glass','.principle','.site-footer'].includes(selector)?usefulHeightOffset:0);
+       (dim==='top'&&['.phase-glass','.principle','.site-footer'].includes(selector)?skillsHeightOffset+usefulHeightOffset:0);
       if(Math.abs(expected-after[dim])>5)
        errors.push(c.url+': layout drift '+selector+' '+dim+' expected='+expected+' new='+after[dim]);
      }
