@@ -14,7 +14,7 @@ Adopted:
 - Keep Liquid Glass largely neutral; reserve colored glass fills for meaningful emphasis such as a primary action or status indicator.
 - When a colored fill is used, choose readable symbols/text and test the content behind the glass.
 
-Licat application: keep the existing Crystal Clear material intact. Use semantic foreground and stroke roles by default; recolor a dedicated semantic fill only when that specific scope is authorized. Never change glass tint, alpha/opacity, blur, refraction, or optical edges.
+Licat application: keep the existing Crystal Clear material intact. Use semantic foreground and stroke roles by default; recolor a dedicated semantic fill only when that specific scope is authorized. Never change glass tint, alpha/opacity, blur, refraction, or optical edges. Keep the structural interface neutral-led, but do not mistake this for a small fixed palette: purposeful category and data colors can be varied while glass controls and ordinary structure remain restrained. Apple's advice to apply color sparingly to Liquid Glass is guidance about the material/control layer, not a universal four-color limit for all content.
 
 ## Apple Human Interface Guidelines — Dark Mode
 
@@ -24,6 +24,39 @@ Adopted:
 - Dark-mode colors are not simply inverted light-mode colors.
 - Foreground and background roles should adapt to the appearance.
 - Use theme-aware semantic colors.
+
+## Apple Human Interface Guidelines — Materials
+
+https://developer.apple.com/design/human-interface-guidelines/materials
+
+Adopted:
+- Materials establish hierarchy between foreground controls and the content/background behind them.
+- Liquid Glass is a distinct functional layer; standard materials serve other kinds of visual grouping in Apple's platform guidance.
+- Materials let environmental color pass through, so the surrounding content affects the final appearance and legibility.
+- Use Liquid Glass effects with intention rather than applying them indiscriminately.
+
+Licat application: this is Apple platform guidance, not a requirement to copy Apple's native layer model into the website. Licat's approved Crystal Clear Liquid Glass system remains the implementation authority. The transferable lesson is to preserve material identity and hierarchy while allowing meaningful content color to remain visible.
+
+## Apple Human Interface Guidelines — Design Principles
+
+https://developer.apple.com/design/human-interface-guidelines/design-principles/
+
+Adopted:
+- Keep visual and interaction patterns consistent after establishing them.
+- Simplicity is not the same as minimalism; include what the experience needs while maintaining clear hierarchy.
+- Treat craft as an ongoing practice of deliberate decisions and iteration.
+
+Licat application: brand recognition should come from a coherent visual grammar—material, geometry, corner-radius family, component proportions, typography, spacing, iconography, and interaction—not from restricting the interface to a tiny set of hues.
+
+## Apple Human Interface Guidelines — Layout
+
+https://developer.apple.com/design/human-interface-guidelines/layout
+
+Adopted:
+- Establish hierarchy through order, alignment, grouping, and deliberate use of space.
+- Keep layout relationships familiar and consistent as the interface adapts to different sizes and contexts.
+
+Licat application: color is one layer of hierarchy, not a substitute for layout, spacing, component geometry, or typography.
 
 ## Atlassian Design System — Color
 
@@ -113,8 +146,10 @@ Across these systems, the common pattern is consistent:
 1. Assign a semantic role before choosing a hue. / 先确定语义角色，再选择色相。
 2. Keep brand, neutral, status, category, and data-visualization colors separate. / 区分品牌、中性、状态、分类和数据可视化颜色。
 3. Name reusable tokens by purpose and map them to light/dark values. / 按用途命名可复用变量，并分别映射浅色、深色值。
-4. Keep most of the interface neutral; use saturated color for deliberate meaning. / 大部分界面保持中性，鲜艳颜色只用于明确语义。
-5. Verify real contrast and never rely on color alone. / 检查实际对比度，不依赖颜色单独传达信息。
-6. Adapt conventions to the product, industry, culture, and audience instead of copying a universal palette. / 根据产品、行业、文化和受众调整惯例，不照搬所谓通用色板。
+4. Keep the structural interface neutral-led without treating neutrality as a ban on color. / 以中性色组织界面，但不把中性主导误解为禁止彩色表达。
+5. Allow a broad palette when real content roles need it; control hierarchy through area, saturation, lightness, contrast, and placement rather than an arbitrary hue count. / 真实内容需要时允许丰富色彩；通过面积、饱和度、明度、对比度和位置管理层级，而不是人为限制色相数量。
+6. Keep material, geometry, corner-radius family, typography, spacing, iconography, and interaction patterns consistent as colors vary. / 颜色变化时，材质、几何形态、圆角体系、字体、间距、图标和交互方式保持统一。
+7. Verify real contrast and never rely on color alone. / 检查实际对比度，不依赖颜色单独传达信息。
+8. Adapt conventions to the product, industry, culture, and audience instead of copying a universal palette. / 根据产品、行业、文化和受众调整惯例，不照搬所谓通用色板。
 
 The sources agree on the role-based approach, but they do not define one universal color-to-meaning mapping for every product. The final palette must be based on the project's own semantics and users. / 各来源认同按角色管理颜色的方法，但并没有为所有产品规定一套普遍适用的“颜色—含义”映射。最终色板必须根据项目自身语义和用户确定。
