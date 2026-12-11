@@ -369,8 +369,8 @@ assert(skillFiles.some(file=>file.endsWith('.yaml')),'Missing curated Skill cont
 console.log('ASTRO_ARCHITECTURE_PASS: one bilingual home component, shared cards and prompt templates');
 
 const prompts=JSON.parse(await readFile(new URL('../src/data/prompts.json',import.meta.url),'utf8'));
-assert(prompts.length===18 && new Set(prompts.map(x=>x.id)).size===18,
- 'Prompt metadata must contain 18 unique records');
+assert(prompts.length===19 && new Set(prompts.map(x=>x.id)).size===19,
+ 'Prompt metadata must contain 19 unique records');
 assert(prompts.some(x=>x.id==='ai-coding-minimal-defensive-v1' && x.category==='design' && x.translatedEnglish===true),
  'Missing AI coding guideline in Astro prompt catalogue');
 assert(prompts.some(x=>x.id==='ai-normal-working-principles-v1' && x.slug==='ai-normal-working-principles' && x.category==='agent' && x.translatedEnglish===true),
