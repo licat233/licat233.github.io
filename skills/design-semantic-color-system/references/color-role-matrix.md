@@ -121,3 +121,7 @@ The practical rule is **neutral-led, not neutral-only**: let neutrals organize t
 | Diverging / 发散 | Values around a meaningful midpoint / 围绕中点的正负变化 | Two directions plus a neutral midpoint / 两个方向色加中性中点 |
 
 Use labels, legends, markers, and direct values so data is not encoded by hue alone. / 使用标签、图例、标记和直接数值，避免只依赖色相表达数据。
+
+## 10. Placement is a separate decision / 用色位置是独立的设计决策
+
+A token's meaning does not authorize its use on every eligible property. First choose a meaningful carrier, then determine emphasis in the full composition. A category can remain neutral where a colored cue provides little benefit. Prefer category icons and explicit labels; ordinary titles, technical tags, dates, ordinal numbers and action arrows retain their own roles. See [Color placement and visual hierarchy](color-placement.md) for element defaults and examples. / 变量含义并不意味着可以在所有属性上使用该颜色。先选择有意义的载体，再判断其在整页构图中的权重。若色彩提示没有实际收益，分类也可以使用中性色。优先使用分类图标或明确标签；普通标题、技术标签、日期、排序编号和操作箭头保留自身语义。具体策略见色彩位置指南。
