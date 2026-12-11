@@ -62,3 +62,9 @@ Some tokens whose names include "border" or "line" can be optical material edges
 3. Do not rename the current token system or create a second palette. / 不重命名现有变量体系，也不创建第二套色板。
 4. In ordinary color-only work, change text, links, icon foregrounds, ordinary separators, component boundaries, and focus colors; change a dedicated semantic fill only when that specific fill change is authorized. / 普通纯颜色任务只修改文字、链接、图标前景、普通分隔线、组件边界和焦点颜色；只有明确授权时才修改独立语义填充色。
 5. Never change the general Liquid Glass material, optical rim, glass surface tint, opacity, blur, saturation, reflection, page background, or layout to solve a color issue. / 绝不通过修改通用 Liquid Glass 材质、光学边缘、玻璃表面色调、透明度、模糊、饱和度、反射、页面背景或布局来解决颜色问题。
+
+## Stable visual-language invariants / 稳定的视觉语言约束
+
+Color freedom does not mean visual inconsistency. Licat's identity is carried by the approved Crystal Clear Liquid Glass material, shared corner-radius family, component proportions, typography, spacing, iconography, and interaction language. These remain stable while semantic, category, and data colors can vary as needed. / 色彩自由不等于视觉风格可以随意变化。Licat 的识别特征由已批准的 Crystal Clear Liquid Glass 材质、统一圆角体系、组件比例、字体、间距、图标和交互语言共同建立；语义色、分类色和数据色可以按需变化，但这些基础特征保持稳定。
+
+This color-token baseline does not define geometry. Reuse existing shared radius and component tokens; do not introduce or change radius values during a color-only task. See [Design Liquid Glass UI](../../design-liquid-glass-ui/SKILL.md) for material rules and [Design Button UI](../../design-button-ui/SKILL.md) for control geometry. / 本文件只记录颜色变量，不定义几何规范。纯颜色任务应复用现有圆角和组件变量，不得新增或修改圆角值。材质规则参见 Liquid Glass UI Skill，控件几何参见 Button UI Skill。

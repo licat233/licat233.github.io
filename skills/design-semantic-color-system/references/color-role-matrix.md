@@ -98,7 +98,21 @@ Category accents distinguish *what kind* of content something is, not *what stat
 
 Do not use success green to mean "client project" or danger red to mean "urgent topic" unless the product's explicit state semantics also match. A category accent should be replaceable by another accent without changing the meaning of the content. / 不要用成功绿表示“客户项目”，也不要用危险红表示“紧急主题”，除非内容本身确实表达对应状态。分类色可以替换为另一种强调色而不改变类别本身的含义。
 
-## 8. Data visualization / 数据可视化
+## 8. Color breadth and visual weight / 色彩丰富度与视觉权重
+
+There is no universal or Licat-wide maximum number of hues. Do not apply an arbitrary four-color limit. Distinguish the number of **semantic roles** from the number of **actual color values**: keep roles purposeful and reusable, while allowing each role to use theme-appropriate values and allowing a broad categorical or data palette when the content needs it. / 不存在适用于所有界面或 Licat 全站的统一色彩数量上限，不采用“四种颜色以内”之类的人为限制。应区分**语义角色数量**与**实际色值数量**：语义角色要有明确用途并可复用；每个角色可以在不同主题中使用不同色值，内容确有需要时也可以使用丰富的分类色或数据色板。
+
+| Dimension / 维度 | Rule / 规则 |
+| --- | --- |
+| Neutral foundation / 中性基础 | Keep ordinary page structure, text, default icons, separators, and quiet controls neutral. In dark mode, use dark neutrals rather than reversing the light palette mechanically. / 页面结构、普通文字、默认图标、分隔线和低干扰控件保持中性；深色模式使用深中性色，不机械反转浅色色板。 |
+| Color expression / 色彩表达 | Use different hues for real brand, status, category, discovery, and data needs. A hue must have a role; do not invent a different color for every component. / 根据真实的品牌、状态、分类、新发现和数据需求使用不同色相。每种颜色都必须有角色，不要为每个组件随意造色。 |
+| Visual weight / 视觉权重 | Use area, saturation, lightness, contrast, position, and repetition to establish emphasis. A small vivid accent can be strong; a larger colored region is appropriate only when its purpose is clear. / 通过面积、饱和度、明度、对比度、位置和重复频率建立主次。小面积鲜艳点缀也可以很突出；较大彩色区域必须有明确目的。 |
+| Material boundary / 材质边界 | Do not confuse colorful content or semantic accents with permission to tint every glass surface. Keep Licat's Crystal Clear material and optical treatment unchanged. / 内容色彩和语义强调不代表可以给所有玻璃表面染色；Licat 的 Crystal Clear 材质及光学效果保持不变。 |
+| Brand consistency / 品牌一致性 | Keep material, geometry, corner radii, component proportions, typography, spacing, iconography, and interaction patterns consistent while the palette varies. / 色彩可以变化，但材质、几何形态、圆角、组件比例、字体、间距、图标和交互方式必须统一。 |
+
+The practical rule is **neutral-led, not neutral-only**: let neutrals organize the interface and let purposeful colors carry meaning. / 实践原则是**中性色主导，而非中性色垄断**：由中性色组织界面，由有明确用途的颜色表达含义。
+
+## 9. Data visualization / 数据可视化
 
 | Scale / 色彩体系 | Encodes / 表达内容 | Design rule / 设计规则 |
 | --- | --- | --- |

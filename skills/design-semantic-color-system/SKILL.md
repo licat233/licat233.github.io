@@ -1,9 +1,9 @@
 ---
 name: design-semantic-color-system
-description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, semantic surface fills and paired foregrounds, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
+description: Define, audit, document, and apply semantic UI color roles across a broad, role-based palette while preserving a consistent brand visual language. Use when reviewing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve Crystal Clear Liquid Glass and established component geometry; change color properties only.
 metadata:
   author: Licat
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Semantic Color System / 语义化颜色系统
@@ -20,9 +20,24 @@ Color is an interface language, not decoration. Choose the meaning first, then c
 4. **Neutrals carry most of the interface / 中性色承担主要信息。** Use neutral ink for most text, icons, lines, and borders. Reserve saturated colors for meaningful emphasis. / 大部分文字、图标、线条和边框应使用中性色，鲜明颜色留给真正需要强调的信息。
 5. **Themes change values, not meanings / 主题改变色值，不改变语义。** Light and dark themes need separate, tested values for the same semantic role. Do not blindly invert colors. / 浅色和深色主题应为同一语义角色提供各自合适的色值，不能简单反色。
 6. **Color is never the only signal / 颜色不能成为唯一提示。** Pair color with text, icon shape, underline, border style, or another visible cue. / 颜色应与文字、图标形状、下划线、边框样式等其他提示配合使用。
-7. **Use the smallest useful palette / 使用足够小的颜色体系。** Add a role only when the interface has a real, recurring need for it. Do not invent a color for every component. / 只有存在真实、重复的使用需求时才增加颜色角色，不要为每个组件单独造色。
+7. **Use the smallest useful role system, not an arbitrary color-count cap / 管理语义角色，不限制颜色数量。** Add a role or hue only when it serves a real need, but do not impose a fixed maximum such as four colors. Palette breadth is not the measure of consistency; stable role mapping, hierarchy, distribution, and a shared visual language are. / 只为真实需求增加语义角色或色彩，不设置“四种颜色以内”之类的人为上限。颜色数量不决定设计是否统一；真正决定一致性的是稳定的语义映射、视觉层级、颜色分布和统一的设计语言。
+8. **Neutral-led, not neutral-only / 中性色主导，而非中性色垄断。** Neutrals organize the structural foundation—ordinary surfaces, text, default icons, separators, and quiet controls. Use expressive hues for meaningful brand, status, category, discovery, and data roles when they help people understand content. The foundation adapts by theme: light themes use light neutrals; dark themes use dark neutrals. / 中性色负责组织界面基础层，包括普通表面、文字、默认图标、分隔线和低干扰控件；品牌、状态、分类、新发现和数据等角色可以按需使用丰富色彩。浅色主题以浅中性色为基础，深色主题以深中性色为基础。
+9. **Color may vary; the visual grammar stays consistent / 颜色可以变化，视觉语法保持统一。** A recognizable product is defined by its complete design language—not by limiting itself to a tiny palette. Keep material, geometry, corner-radius family, proportions, typography, spacing, iconography, and interaction patterns coherent while colors express different meanings. / 产品识别依靠完整的设计语言，而不是依靠少数几种颜色。材质、几何形态、圆角体系、比例、字体、间距、图标和交互方式保持统一，颜色负责表达不同含义。
+10. **Control visual weight, not color count / 管理视觉权重，而不是颜色数量。** Use placement, area, saturation, lightness, contrast, and repetition to establish emphasis. A vivid accent can be effective; a large colored surface can also be appropriate when it has a clear purpose. Avoid random per-component colors, competing accents, and coloring every card or glass surface. / 通过位置、面积、饱和度、明度、对比度和重复频率建立视觉主次。鲜明点缀可以大胆使用；有明确目的时，也可以使用较大面积的颜色。避免组件各自随意选色、强调色互相竞争，以及给每张卡片或每块玻璃都染色。
 
 Semantic meaning is a product convention, not a universal psychological law. Common hue associations are useful starting points, but culture, industry, data conventions, and audience can change interpretation. Confirm context before assigning meaning. / 颜色语义是产品约定，不是普遍适用的心理学定律。常见色彩联想可以作为起点，但文化、行业、数据习惯和受众都可能改变理解方式，确定语义前必须考虑具体场景。
+
+### Broad palette, consistent visual language / 丰富色彩，统一视觉语言
+
+Licat's guiding principle is **Colors are Free. Design Language is Consistent. / 颜色可以自由，视觉语言必须统一。**
+
+- **Foundation / 基础层：** Let neutral colors organize the page, ordinary content surfaces, primary and secondary text, default icons, separators, and quiet controls. This is a neutral foundation, not a ban on color.
+- **Expression / 表达层：** Use a broad range of hues when brand identity, status, category, discovery, illustrations, or data genuinely benefit from them. No fixed four-color or other arbitrary palette limit applies.
+- **Visual weight / 视觉权重：** Decide how prominent a color should be through its area, saturation, lightness, contrast, position, and repetition—not by counting how many hues appear.
+- **Consistency / 一致性：** Keep the same semantic role mapped consistently. Keep the established material, geometry, corner-radius family, component proportions, typography, spacing, icon style, and interaction language coherent.
+- **Restraint / 克制：** A rich palette does not mean every card, control, or glass surface needs its own fill color. Use color where it adds meaning or focus; let neutral structure and the existing material remain visible.
+
+This is Licat's design synthesis inspired by observing Apple's interfaces, not a quotation or a claim that Apple prescribes a universal palette rule. Apple HIG guidance should be read in context: it discusses semantic color, contrast, and restrained color on Liquid Glass; it does not replace Licat's own approved web design system. / 这是 Licat 从 Apple 界面设计中提炼的自身原则，不是 Apple 的原文，也不代表 Apple 规定了统一的色彩数量。Apple HIG 应结合具体场景理解：它强调颜色语义、对比度以及在 Liquid Glass 材质上的克制使用；Licat 仍以自身已批准的网站设计体系为准。
 
 ## 2. Scope and preservation rules / 工作范围与保护规则
 
@@ -60,6 +75,12 @@ For Licat website work, preserve the approved **Crystal Clear Liquid Glass** vis
 - Existing `--crystal-*`, `--apple-glass-*`, `--ui-surface-*`, and other material tokens.
 
 In particular, do not change the glass rim token merely because its CSS property is a border. Optical glass edges are part of the material, not ordinary semantic component borders. If a requested border is ambiguous, inspect its role before editing. Likewise, do not recolor a general glass tint when changing a semantic status fill. / 特别注意：不能因为某个玻璃边缘使用了 CSS border，就把它当成普通语义边框修改。玻璃光学边缘属于材质；只有普通控件边界、分隔线或明确授权的语义边框才属于本 Skill 的颜色范围。同样，修改状态填充色时，也不能顺手改变通用玻璃色调。
+
+### Licat visual-language invariants / Licat 视觉语言保护规则
+
+For Licat, color is an expressive layer within a stable brand grammar. The recognizable signatures include **Crystal Clear Liquid Glass**, its established optical treatment, the shared corner-radius family, component proportions, typography, spacing, iconography, and interaction patterns. These characteristics must remain coherent even when the palette becomes more expressive. / 对 Licat 而言，颜色是稳定品牌视觉语法中的表达层。品牌识别特征包括 **Crystal Clear Liquid Glass**、既有光学效果、统一圆角体系、组件比例、字体、间距、图标和交互方式。即使色彩更加丰富，这些特征也必须保持一致。
+
+This Skill governs color only. It does not define new radii, shapes, component sizes, spacing, typography, motion, or materials. Reuse the established shared geometry; consult [Design Liquid Glass UI](../design-liquid-glass-ui/SKILL.md) for material rules and [Design Button UI](../design-button-ui/SKILL.md) for button/control geometry. / 本 Skill 只管理颜色，不负责重新定义圆角、形状、组件尺寸、间距、字体、动效或材质。必须复用现有统一几何规范；材质规则参见 Liquid Glass UI Skill，按钮和控件几何规范参见 Button UI Skill。
 
 This scope rule takes precedence over generic color recommendations. Do not redesign or "improve" Liquid Glass while performing color work. / 本范围约束优先于通用配色建议。执行颜色工作时，不得顺便重新设计或“优化”Liquid Glass。
 
@@ -149,6 +170,8 @@ Category accents distinguish types of content; they do not tell users whether so
 - Keep category colors separate from success, warning, danger, and information roles. / 分类色与成功、警告、危险、信息状态色分开。
 - Do not add category colors when neutral labels already distinguish the content adequately. / 中性标签已经足够区分内容时，不要额外增加分类色。
 - Check the palette in light and dark themes and in common color-vision deficiencies. / 检查分类色在浅色、深色主题及常见色觉差异下的辨识度。
+- Do not impose a fixed maximum number of category colors. The number follows the real content taxonomy; every category accent must have a stable mapping and remain distinguishable in context. / 不设置分类色数量上限，数量由真实内容分类决定；每种分类色都必须有稳定映射，并在实际界面中容易区分。
+- When many categories exist, retain labels or icons as additional cues. If colors become difficult to distinguish, refine the palette or use another visual cue instead of forcing more saturated fills. / 分类较多时，保留文字标签或图标作为辅助提示；如果颜色难以区分，应调整色板或增加其他视觉提示，而不是一味提高饱和度。
 
 For example, a website may distinguish "client work" and "original projects" with two stable category accents. A separate green success indicator can still mean that a performance or validation target was achieved. / 例如，网站可以用两种固定分类色区分“客户项目”和“自有项目”；另一个绿色成功标识仍然只表达性能或验证目标达成。
 
@@ -169,6 +192,7 @@ A semantic role remains stable while its color value adapts to the theme.
 - Define a light and dark value for every used foreground, link, icon, line, border, focus, and status token. / 每个实际使用的文字、链接、图标、线条、边框、焦点和状态变量都应有浅色、深色对应值。
 - Do not simply invert hex values or reuse the same color in both themes. / 不要简单反转 HEX，也不要不加检查地在两种主题中复用同一色值。
 - Maintain hierarchy: primary text remains strongest; secondary and muted text remain readable but subordinate. / 保持层级：主文字最突出，次级和辅助文字可读但弱化。
+- Keep the structural foundation neutral in both themes. Light mode may use white or near-white neutrals; dark mode should use its established dark-neutral hierarchy rather than a white palette simply inverted. / 两种主题都应保持中性色基础层。浅色模式可使用白色或近白中性色；深色模式应使用既有的深中性色层级，而不是简单反转浅色主题。
 - Check status colors against the actual surface and neighboring text in each theme. / 在两种主题中检查状态色与实际表面及相邻文字的对比。
 - Test selected, hover, focus, disabled, and validation states in both themes. / 两种主题都要检查选中、悬停、焦点、禁用和校验状态。
 
@@ -225,13 +249,17 @@ CSS projects may use names such as `--color-text-primary` or their established n
 3. **Assign roles / 分配语义：** Define what each role means and where it may appear. Identify conflicting uses of the same color. / 明确每种颜色的含义与使用位置，找出同色异义问题。
 4. **Map tokens / 映射变量：** Map roles to existing tokens first. Add only missing tokens and keep one source of truth. / 优先映射到现有变量，只补充真正缺失的变量。
 5. **Check values / 检查色值：** Calculate contrast ratios programmatically or with a reliable contrast tool. Never estimate character counts or contrast by eye. / 使用程序或可靠工具计算对比度，不凭感觉估算。
-6. **Review context / 场景验收：** Inspect real page rendering in both themes, on desktop and mobile, over representative backgrounds and states. / 在真实页面中检查两种主题、桌面与移动端、代表性背景和交互状态。
-7. **Implement authorized colors only / 仅实施授权颜色：** Change only the allowed color properties. Preserve all protected visual and behavioral properties. / 只修改授权的颜色属性，完整保留受保护的视觉和交互属性。
-8. **Report / 汇报：** Deliver the role map, token changes, contrast results, and any unresolved conflict. Do not include unrelated redesign proposals. / 交付语义映射、变量变更、对比度结果和未解决问题，不夹带无关改版建议。
+6. **Check visual grammar / 检查视觉语法：** Confirm that color changes preserve the established material, corner-radius family, component proportions, typography, spacing, iconography, and interaction patterns. / 确认颜色调整没有破坏既有材质、统一圆角、组件比例、字体、间距、图标和交互方式。
+7. **Review context / 场景验收：** Inspect real page rendering in both themes, on desktop and mobile, over representative backgrounds and states. Check the distribution and visual weight of accents, not just the number of hues. / 在真实页面中检查两种主题、桌面与移动端、代表性背景和交互状态；检查强调色的分布和视觉权重，而不是统计色相数量。
+8. **Implement authorized colors only / 仅实施授权颜色：** Change only the allowed color properties. Preserve all protected visual and behavioral properties. / 只修改授权的颜色属性，完整保留受保护的视觉和交互属性。
+9. **Report / 汇报：** Deliver the role map, token changes, contrast results, and any unresolved conflict. Do not include unrelated redesign proposals. / 交付语义映射、变量变更、对比度结果和未解决问题，不夹带无关改版建议。
 
 ## 11. Acceptance checklist / 验收清单
 
-- [ ] Every recurring color has a defined role. / 每种重复使用的颜色都有明确语义。
+- [ ] Every recurring color has a defined role; there is no arbitrary fixed maximum palette size. / 每种重复使用的颜色都有明确语义，不设置人为的色彩数量上限。
+- [ ] A neutral foundation organizes the interface without banning expressive colors. / 中性色负责组织界面，但不排斥丰富的色彩表达。
+- [ ] Color emphasis is controlled by visual weight, area, placement, saturation, and contrast—not by a fixed hue count. / 通过视觉权重、面积、位置、饱和度和对比度控制颜色强调，而不是限制色相数量。
+- [ ] Licat's Crystal Clear material, shared corner-radius family, component proportions, typography, spacing, iconography, and interaction language remain consistent. / Licat 的 Crystal Clear 材质、统一圆角体系、组件比例、字体、间距、图标和交互语言保持一致。
 - [ ] Brand, status, and category colors are not confused. / 品牌色、状态色和分类色没有混用。
 - [ ] Same semantic roles remain consistent across pages and components. / 同一语义在全站保持一致。
 - [ ] Text, links, icons, lines, borders, and focus states have clear hierarchy. / 文字、链接、图标、线条、边框和焦点状态层级清晰。
