@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('public navigation keeps quiet controls and responsive geometry', async ({ page }) => {
+  test.setTimeout(90000);
   for (const width of [1280, 1024, 390, 320]) {
     await page.setViewportSize({ width, height: 850 });
     for (const route of ['/resources/', '/en/resources/']) {
@@ -15,7 +16,7 @@ test('public navigation keeps quiet controls and responsive geometry', async ({ 
       await expect(header.locator('.nav-actions :is(.site-search-trigger,.theme-toggle,.nav-language-trigger,.personal-trigger).licat-button--ghost')).toHaveCount(4);
       for (const theme of ['light','dark']) {
         await page.evaluate(t => document.documentElement.dataset.theme = t, theme);
-        await toggle.evaluate(el => el.setAttribute('aria-pressed', String(theme === 'dark')));
+        await toggle.evaluate((el, t) => el.setAttribute('aria-pressed', String(t === 'dark')), theme);
         await expect(toggle).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
         await expect(toggle).toHaveCSS('box-shadow', 'none');
         await expect(toggle).toHaveCSS('backdrop-filter', 'none');

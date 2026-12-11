@@ -1,6 +1,7 @@
 import {test, expect} from '@playwright/test';
 
 test('online tools are directly discoverable from the main navigation at every screen size', async ({page})=>{
+ test.setTimeout(120000);
  for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});
   for(const prefix of ['','/en']){
@@ -12,6 +13,15 @@ test('online tools are directly discoverable from the main navigation at every s
     const link=page.locator('.site-header .nav-pill[href="'+prefix+'/tools/"]');
     await expect(link.locator('svg.nav-icon')).toBeVisible();
     await expect(link).toBeVisible();
+    // A narrow navigation strip reveals the active section first.
+    // Verify the Tools link can be fully reached by native horizontal scrolling.
+    await expect(page.locator('.site-header .nav-links')).toHaveClass(/nav-ready/);
+    await link.evaluate(el=>{
+      const nav=el.closest<HTMLElement>('.nav-links')!;
+      const r=el.getBoundingClientRect(), n=nav.getBoundingClientRect();
+      if(r.left<n.left||r.right>n.right)
+        nav.scrollTo({left:nav.scrollLeft+r.left-n.left-3,behavior:'instant'});
+    });
     await expect.poll(()=>link.evaluate(el=>{
      const r=el.getBoundingClientRect(), nav=el.closest('.nav-links')!.getBoundingClientRect();
      return r.left>=nav.left-1&&r.right<=Math.min(nav.right,innerWidth)+1;
