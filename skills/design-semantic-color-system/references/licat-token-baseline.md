@@ -42,7 +42,7 @@ These existing tokens represent semantic color fills rather than the general Liq
 
 When explicitly authorized, change only the dedicated token's color value. Preserve alpha/opacity, dimensions, layer structure, glass optics, and the paired foreground contrast. Shared aliases such as `--ui-primary-bg` and `--ui-action-tint` should continue to reference the source token, not become a second source of truth.
 
-**Current mapping gap:** the shared theme declares `--color-success`, `--color-warning`, and `--color-danger`, but does not yet define a full set of per-status surface fills and paired `on-*` foreground tokens. The current shared UI component stylesheet also does not provide a complete status-color component mapping. Do not infer that the existing blue accent tint means success, warning, or danger. Add a dedicated role only when a real component requires it, and map/test both themes.
+**Current mapping gap:** the shared theme declares `--color-success`, `--color-warning`, and `--color-danger`, but does not yet define a dedicated information/discovery foreground or a full set of per-status surface fills and paired `on-*` foreground tokens. In the shared UI component stylesheet, danger is currently applied to the destructive button; a complete set of status-colored notice/validation components is not yet mapped. The existing blue `--color-status-fill` is a shared accent tint, not a complete status palette. Do not infer that it means success, warning, or danger. Add a dedicated role only when a real component requires it, and map/test both themes.
 
 ## Tokens outside color-only scope / 不属于纯颜色修改范围的变量
 
