@@ -3,7 +3,7 @@ name: design-semantic-color-system
 description: Define, audit, document, and apply semantic UI color roles for text, links, icons, borders, separators, focus indicators, status feedback, semantic surface fills and paired foregrounds, and content categories. Use when reviewing or changing interface colors, building design tokens, or checking light/dark themes and contrast. For Licat, preserve the existing Crystal Clear Liquid Glass material and change color properties only.
 metadata:
   author: Licat
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Semantic Color System / 语义化颜色系统
@@ -89,6 +89,7 @@ A useful pairing vocabulary is `surface.success.subtle` + `foreground.on-success
 | Danger / 危险 | Error, failure, destructive action, or serious risk / 错误、失败、破坏性操作或严重风险 | Error message, destructive action, invalid field / 错误提示、危险操作、无效字段 |
 | Discovery / 新发现（可选） | New capability, onboarding, or something worth discovering / 新功能、引导或值得探索的内容 | What's new, onboarding, newly added feature / 新功能提示、引导、新增功能 |
 | Category accent / 分类强调 | Distinguishes a content group without implying success or failure / 区分内容类别，不代表好坏状态 | Project types, topic labels, product groups / 项目类型、主题标签、产品分组 |
+| Input / 输入控件 | Form-control role and validation / 表单控件与校验语义 | Field text, placeholder, boundaries and validation states / 输入文字、占位符、控件边界与校验状态 |
 | Data visualization / 数据可视化 | Encodes data relationships / 表达数据关系 | Categorical, sequential, diverging charts / 分类、顺序、发散型图表 |
 
 ### Common status conventions / 常见状态色约定
