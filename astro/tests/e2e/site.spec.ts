@@ -540,7 +540,8 @@ test('shared GlassSurface keeps link, button, nav, and footer semantics',async (
  for(const route of ['/','/en/']){
    await page.goto(route);
    await expect(page.locator('header.site-header.liquid-demo nav')).toBeVisible();
-   await expect(page.locator('.nav-preferences.liquid-demo button.theme-toggle')).toHaveCount(1);
+   await expect(page.locator('.site-header button.theme-toggle.licat-button--ghost')).toHaveCount(1);
+    await expect(page.locator('.nav-preferences')).toHaveCount(0);
    await expect(page.locator('.site-header a.github-cta')).toHaveCount(0);
    await expect(page.locator('.site-footer a[href="https://github.com/licat233"]')).toBeVisible();
    await expect(page.locator('.hero-actions a.hero-cta.liquid-demo')).toHaveAttribute('href',route==='/en/'?'/en/eaf/':'/eaf/');

@@ -43,74 +43,54 @@
 [data-content-tone="maintenance"], [data-category="technical-guides"] { --content-tone: var(--content-maintenance); --content-tone-on-light: var(--content-maintenance-on-light); }
 [data-content-tone="writing"], [data-prompt-category="thinking"] { --content-tone: var(--content-writing); --content-tone-on-light: var(--content-writing-on-light); }
 
-/* Homepage: color the visible content anchors, not just tiny utility links. */
-.home-page #projects .project[data-content-tone] h3 {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-/* The existing project icon plate remains light in both themes. */
-.home-page #projects .project[data-content-tone] .project-icon {
-  color: var(--content-tone-on-light,var(--color-ink-primary));
-}
-.home-page #projects .project[data-content-tone] .tag {
-  color: var(--content-tone,var(--color-ink-secondary));
-}
-.home-page #skills .skill-card[data-content-tone] :is(.skill-domain, h3) {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.home-page #skills .skill-card[data-content-tone] .skill-usage li::before {
-  background-color: var(--content-tone,var(--color-ink-secondary));
-}
-.home-page #prompts .prompt-showcase-card :is(.prompt-showcase-kicker,.prompt-showcase-art span) {
-  color: var(--content-ai);
-}
-.home-page #prompts .prompt-showcase-card h2 { color: var(--content-ai); }
+/* Color placement: expressive content identifiers, neutral reading hierarchy.
+   Category colors do not automatically propagate to titles, technical tags, indices or actions. */
+.home-page #projects .project[data-content-tone] h3 { color: var(--color-ink-primary); }
+/* Existing icon plates are light in both themes. */
+.home-page #projects .project[data-content-tone] .project-icon { color: var(--content-tone-on-light,var(--color-ink-primary)); }
+.home-page #projects .project[data-content-tone] .tag { color: var(--color-ink-secondary); }
+.home-page #skills .skill-card[data-content-tone] .skill-domain { color: var(--content-tone,var(--color-ink-muted)); }
+.home-page #skills .skill-card[data-content-tone] h3 { color: var(--color-ink-primary); }
+.home-page #skills .skill-card[data-content-tone] .skill-usage li::before { background-color: var(--color-ink-muted); }
+
+/* The AI promotional headline is a deliberate editorial focal point. */
+.home-page #prompts .prompt-showcase-card .prompt-showcase-kicker { color: var(--color-ink-muted); }
+.home-page #prompts .prompt-showcase-card :is(h2,.prompt-showcase-art span) { color: var(--content-ai); }
 .home-page #prompts .prompt-showcase-art::before { border-color: color-mix(in srgb,var(--content-ai) 40%,transparent); }
 .home-page #prompts .prompt-showcase-art::after { border-color: color-mix(in srgb,var(--content-design) 40%,transparent); }
 
-.home-page #journey .phase[data-content-tone] :is(h3,time,.phase-dot) {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.home-page #journey .phase[data-content-tone] .phase-dot { border-color: var(--content-tone,var(--color-control-border)); }
+/* Stage markers and meaningful diagram strokes carry the stage colors. */
+.home-page #journey .phase[data-content-tone] h3 { color: var(--color-ink-primary); }
+.home-page #journey .phase[data-content-tone] time { color: var(--color-ink-muted); }
+.home-page #journey .phase[data-content-tone] .phase-dot { color: var(--content-tone,var(--color-ink-primary)); border-color: var(--content-tone,var(--color-control-border)); }
 .home-page #journey .phase[data-content-tone]::before { border-color: var(--content-tone,var(--color-control-border)); }
-/* Preserve SVG fills, geometry and reversible-scroll timing; diversify content strokes. */
 #journey #node-core :is(.node-primary,#morph-core) { stroke: var(--content-development); }
-#journey #node-core .node-title { fill: var(--content-development); }
 #journey :is(#node-tools,#node-delivery) :is(.node-surface,.node-icon) { stroke: var(--content-automation); }
-#journey :is(#node-tools,#node-delivery) .node-title { fill: var(--content-automation); }
 #journey :is(#node-knowledge,#node-governance) :is(.node-surface,.node-icon) { stroke: var(--content-ai); }
-#journey :is(#node-knowledge,#node-governance) .node-title { fill: var(--content-ai); }
+.home-page #journey .node-title { fill: var(--color-ink-primary); }
 #journey #process-line { stroke: var(--content-automation); }
-.home-page #journey .phase-monitor-number { color: var(--content-automation); }
-.home-page #journey .phase-progress span { background-color: var(--content-automation); }
+.home-page #journey .phase-monitor-number { color: var(--color-accent); }
+.home-page #journey .phase-progress span { background-color: var(--color-action-fill); }
 
-.home-page #principles .principle[data-content-tone] :is(.principle-icon,.principle-no,h3) {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.home-page #blog :is(.home-blog-feature,.home-blog-item)[data-category] h3 {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.home-page #blog :is(.home-blog-read,.home-blog-item__arrow) {
-  color: var(--content-tone,var(--color-accent));
-}
-.home-page #useful .home-useful-grid [data-tool-card] strong {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-/* Same category on its corresponding public catalogue. */
-.site-section-main .site-section-card[data-content-tone] :is(.site-section-card__index,h2) {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.prompts-page .prompt-card[data-prompt-category] :is(.card-kicker,h3) {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.blog-index .blog-index-item[data-category] [data-category-label] {
-  color: var(--content-tone,var(--color-ink-secondary));
-}
-.tool-library .tools-card[data-tool-card] :is(.licat-badge,.licat-card-title) {
-  color: var(--content-tone,var(--color-ink-primary));
-}
-.rd-card[data-resource-category] :is(.rd-card-kicker,.rd-icon-fallback) {
-  color: var(--content-tone,var(--color-ink-secondary));
-}
+.home-page #principles .principle[data-content-tone] .principle-icon { color: var(--content-tone,var(--color-ink-primary)); }
+.home-page #principles .principle[data-content-tone] h3 { color: var(--color-ink-primary); }
+.home-page #principles .principle[data-content-tone] .principle-no { color: var(--color-ink-muted); }
+.home-page #blog :is(.home-blog-feature,.home-blog-item)[data-category] h3 { color: var(--color-ink-primary); }
+.home-page #blog .home-blog-category { color: var(--content-tone,var(--color-ink-muted)); }
+.home-page #blog .home-blog-label { color: var(--color-ink-muted); }
+.home-page #blog :is(.home-blog-read,.home-blog-item__arrow) { color: var(--color-accent); }
+.home-page #useful .home-useful-grid [data-tool-card] strong { color: var(--color-ink-primary); }
+
+/* Catalogues: color real category labels, not ordinal numbers or titles. */
+.site-section-main .site-section-card[data-content-tone] h2 { color: var(--color-ink-primary); }
+.site-section-main .site-section-card[data-content-tone] .site-section-card__index { color: var(--color-ink-muted); }
+.prompts-page .prompt-card[data-prompt-category] .card-kicker { color: var(--content-tone,var(--color-ink-muted)); }
+.prompts-page .prompt-card[data-prompt-category] h3 { color: var(--color-ink-primary); }
+.blog-index .blog-index-item[data-category] [data-category-label] { color: var(--content-tone,var(--color-ink-secondary)); }
+.tool-library .tools-card[data-tool-card] .licat-badge { color: var(--content-tone,var(--color-ink-muted)); }
+.tool-library .tools-card[data-tool-card] .licat-card-title { color: var(--color-ink-primary); }
+.rd-card[data-resource-category] .rd-card-kicker { color: var(--content-tone,var(--color-ink-secondary)); }
+.rd-card[data-resource-category] .rd-icon-fallback { color: var(--color-ink-secondary); }
 @media (forced-colors: active) {
   :root,:root[data-theme="dark"] {
     --content-development: CanvasText;

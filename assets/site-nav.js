@@ -71,7 +71,8 @@
     const surfaceRect = surface.getBoundingClientRect();
     const indicatorX = surfaceRect.left - navRect.left + nav.scrollLeft;
     const indicatorWidth = surfaceRect.width;
-    const shouldCenter = options.center && !matchMedia("(max-width: 760px)").matches && nav.scrollWidth > nav.clientWidth + 2;
+    const shouldCenter = options.center && nav.scrollWidth > nav.clientWidth + 2 &&
+      (surfaceRect.left < navRect.left + 2 || surfaceRect.right > navRect.right - 2);
     const centerLeft = shouldCenter
       ? Math.max(0, indicatorX - (nav.clientWidth - indicatorWidth) / 2)
       : null;
@@ -83,7 +84,7 @@
     if (shouldCenter) {
       nav.scrollTo({
         left: centerLeft,
-        behavior: !options.instant && !reducedMotion.matches ? "smooth" : "auto"
+        behavior: !options.instant && !reducedMotion.matches ? "smooth" : "instant"
       });
     }
     if (options.instant) requestAnimationFrame(() => requestAnimationFrame(() =>
@@ -127,7 +128,7 @@
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(() => moveNavIndicator(
       pills.find(pill => pill.classList.contains("active")) || pills[0],
-      { instant: true }));
+      { instant: true, center: true }));
   });
   window.addEventListener("hashchange", () => {
     const pill = pills.find(item => item.dataset.navTarget === decodeURIComponent(location.hash.slice(1)));

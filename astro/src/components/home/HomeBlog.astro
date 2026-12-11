@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Card from '../ui/Card.astro';
 import { blogSlug, localizedPath, type Lang } from '../../lib/site';
 import { dictionary } from '../../lib/translation';
+import { getCategoryLabel } from '../../lib/blog-taxonomy';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -45,7 +46,7 @@ const featured = posts[0];
             href={articleHref(featured)}>
             <div class="home-blog-feature__top">
               <span class="home-blog-label">{t.blogLatest}</span>
-              <span class="home-blog-index">01 / {String(posts.length).padStart(2, '0')}</span>
+              <span class="home-blog-index home-blog-category">{getCategoryLabel(featured.data.category, lang)}</span>
             </div>
             <div class="home-blog-feature__content">
               <time datetime={formatDateValue(featured.data.date)}>{formatDate(featured.data.date)}</time>
@@ -58,10 +59,10 @@ const featured = posts[0];
 
         {posts.length > 1 && (
           <div class="home-blog-list">
-            {posts.slice(1).map((post, index) => (
+            {posts.slice(1).map((post) => (
               <Card as="a" class="home-blog-item" data-category={post.data.category} contentClass="home-blog-item-layout" href={articleHref(post)}>
                 <div class="home-blog-item__meta">
-                  <span>{String(index + 2).padStart(2, '0')}</span>
+                  <span class="home-blog-category">{getCategoryLabel(post.data.category, lang)}</span>
                   <time datetime={formatDateValue(post.data.date)}>{formatDate(post.data.date)}</time>
                 </div>
                 <h3>{post.data.title}</h3>
