@@ -14,7 +14,7 @@ Adopted:
 - Keep Liquid Glass largely neutral; reserve colored glass fills for meaningful emphasis such as a primary action or status indicator.
 - When a colored fill is used, choose readable symbols/text and test the content behind the glass.
 
-Licat application: keep the existing Crystal Clear material intact; use semantic foreground and stroke roles without changing glass tint, opacity, blur, refraction, or optical edges.
+Licat application: keep the existing Crystal Clear material intact. Use semantic foreground and stroke roles by default; recolor a dedicated semantic fill only when that specific scope is authorized. Never change glass tint, alpha/opacity, blur, refraction, or optical edges.
 
 ## Apple Human Interface Guidelines — Dark Mode
 
