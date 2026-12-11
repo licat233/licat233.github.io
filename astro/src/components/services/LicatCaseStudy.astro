@@ -1,0 +1,64 @@
+---
+import Card from "../ui/Card.astro";
+
+interface Props {
+  lang: "zh" | "en";
+  compact?: boolean;
+}
+
+const { lang, compact = false } = Astro.props;
+const en = lang === "en";
+
+const copy = en ? {
+  eyebrow: "ORIGINAL PROJECT / DESIGN & ORGANIC SEARCH GROWTH",
+  title: "Licat.xyz — Original UI/UX & Website Development",
+  description: "The information architecture, visual system, UI/UX, front-end implementation, interactions and content platform were designed and built independently by Licat, without relying on a pre-made website template.",
+  metrics: [
+    { value: "100/100", label: "PageSpeed Insights · Mobile" },
+    { value: "100/100", label: "PageSpeed Insights · Desktop" },
+    { value: "0 → 4", label: "Semrush Authority Score · First 6 months" }
+  ],
+  result: "Launched in April 2026. Over roughly six months, Semrush Authority Score grew from 0 to 4, tracking the site's early progress in organic search visibility and domain authority signals.",
+  note: "Semrush Authority Score is a third-party domain metric based on backlink signals, estimated organic traffic and spam signals—not a Google ranking score.",
+  link: "Explore licat.xyz"
+} : {
+  eyebrow: "自有项目 / 原创设计与 SEO 增长",
+  title: "Licat.xyz｜原创 UI/UX 设计与网站开发",
+  description: "从信息架构、视觉体系和 UI/UX，到前端开发、交互组件与内容平台，均由 Licat 自主设计和实现，没有套用现成网站模板。",
+  metrics: [
+    { value: "100/100", label: "PageSpeed Insights · 移动端" },
+    { value: "100/100", label: "PageSpeed Insights · 桌面端" },
+    { value: "0 → 4", label: "SEMrush Authority Score · 上线约半年" }
+  ],
+  result: "网站于 2026 年 4 月上线。运营约半年后，SEMrush Authority Score 从 0 增长至 4，记录了新网站从零开始积累自然搜索表现与域名权威信号的过程。",
+  note: "SEMrush Authority Score 是结合外链、预估自然搜索流量及垃圾信号计算的第三方域名指标，并非 Google 排名分数。",
+  link: "访问 licat.xyz"
+};
+---
+
+<Card as="article" class={`licat-case-card ${compact ? "licat-case-card--compact" : ""}`} material="regular">
+  <div class="licat-case-content">
+    <div class="licat-case-copy">
+      <p class="licat-case-eyebrow">{copy.eyebrow}</p>
+      <h3>{copy.title}</h3>
+      <p class="licat-case-description">{copy.description}</p>
+    </div>
+    <div class="licat-case-metrics" aria-label={en ? "Project results" : "项目成果"}>
+      {copy.metrics.map(metric => (
+        <div class="licat-case-metric">
+          <strong>{metric.value}</strong>
+          <span>{metric.label}</span>
+        </div>
+      ))}
+    </div>
+    <div class="licat-case-bottom">
+      <div>
+        <p class="licat-case-result">{copy.result}</p>
+        <p class="licat-case-note">{copy.note}</p>
+      </div>
+      <a class="licat-case-link" href="https://licat.xyz/" target="_blank" rel="noopener noreferrer">
+        {copy.link} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</Card>
