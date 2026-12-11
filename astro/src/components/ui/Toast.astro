@@ -5,7 +5,7 @@ import type { Lang } from '../../lib/site';
 const {lang}=Astro.props as {lang:Lang};
 const en=lang==='en';
 ---
-<div class="licat-toast-stack" data-toast-stack data-close-label={en?'Dismiss notification':'关闭通知'} aria-label={en?'Notifications':'通知'}></div>
+<div class="licat-toast-stack" data-toast-stack data-close-label={en?'Dismiss notification':'关闭通知'}></div>
 <template id="licat-toast-template">
   <GlassSurface material="regular" class="licat-toast">
     <div class="licat-toast-content">
@@ -19,10 +19,12 @@ const en=lang==='en';
   </GlassSurface>
 </template>
 <script>
-  import {toast,type ToastType} from '../../lib/toast';
-  document.addEventListener('licat:toast',event=>{
-    const {type,message}=(event as CustomEvent<{type:ToastType;message:string}>).detail;
-    if(Object.hasOwn(toast,type)&&typeof message==='string')toast[type](message);
+  import type { ToastType } from '../../lib/toast';
+  document.addEventListener('licat:toast', async event => {
+    const {type,message} = (event as CustomEvent<{type:ToastType;message:string}>).detail;
+    if (!['success','info','warning','error'].includes(type) || typeof message !== 'string') return;
+    const {toast} = await import('../../lib/toast');
+    toast[type](message);
   });
 </script>
 <style is:global>
