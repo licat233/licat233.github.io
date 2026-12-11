@@ -180,7 +180,7 @@ for (const slug of projectSlugs) {
  }
 }
 const promptCatalogue = JSON.parse(await readFile(new URL('../src/data/prompts.json', import.meta.url), 'utf8'));
-assert(promptCatalogue.length === 18, 'Expected 18 unique prompt pages including both original and V2.0 DetailFlow prompts');
+assert(promptCatalogue.length === 19, 'Expected 19 unique prompt pages including both original and V2.0 DetailFlow prompts');
 const promptSlugs = promptCatalogue.map(item => item.slug);
 assert(promptSlugs.every(slug => typeof slug === 'string' && slug && !/-v[0-9]/i.test(slug)),
   'Every prompt must have a permanent version-free slug');
