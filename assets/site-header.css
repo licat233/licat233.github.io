@@ -174,22 +174,11 @@
 
 
 .site-header .nav-actions {position:relative;z-index:4;display:flex;align-items:center;gap:4px;flex:none;color:var(--color-ink-primary)}
-/* Theme is an immediate preference, not a selected navigation item.
-   Use the shared Ghost button; only the sun/moon glyph indicates its state. */
-.site-header .theme-toggle[aria-pressed="true"] {background:transparent;color:var(--color-ink-primary)}
 .site-header .nav-language-trigger {padding-inline:8px}
 .site-header .nav-language-trigger .licat-button-content {gap:4px}
 .site-header .nav-language-trigger .nav-language-chevron {width:11px;height:11px;transition:transform var(--ui-fast) var(--ui-ease)}
 .site-header .nav-language-trigger[aria-expanded="true"] {background:color-mix(in srgb,currentColor 9%,transparent)}
 .site-header .nav-language-trigger[aria-expanded="true"] .nav-language-chevron {transform:rotate(180deg)}
-@media (hover:hover) and (pointer:fine) {
-  .site-header .theme-toggle[aria-pressed="true"]:hover {background:color-mix(in srgb,currentColor 9%,transparent)}
-}
-.site-header .theme-toggle[aria-pressed="true"]:active {background:color-mix(in srgb,currentColor 9%,transparent)}
-@media(forced-colors:active) {
-  .site-header .theme-toggle[aria-pressed="true"] {outline:0}
-  .site-header .theme-toggle:focus-visible {outline:2px solid Highlight}
-}
 .site-header .theme-toggle-track {
   position: relative;
   width: var(--button-icon,18px);
