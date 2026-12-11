@@ -34,7 +34,7 @@ const shortcuts = [
 ];
 ---
 <div class="site-search" data-site-search data-index={localizedPath(lang, 'site-search.json').replace(/\/$/, '')} data-labels={JSON.stringify(t)}>
-  <Button variant="quiet" class="site-search-trigger" type="button" data-search-open aria-label={t.open} tooltip={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
+  <Button variant="ghost" class="site-search-trigger" type="button" data-search-open aria-label={t.open} tooltip={t.open + ' (Ctrl/⌘ K)'} aria-keyshortcuts="Control+K Meta+K">
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg>
     <span class="nav-search-label">{en?'Search':'搜索'}</span><kbd class="nav-search-key" aria-hidden="true">Ctrl K</kbd>
   </Button>
@@ -84,7 +84,7 @@ const shortcuts = [
   .site-search-dialog .licat-dialog-content{padding:0}
   .site-search-row .licat-field{flex:1;min-width:0}
   .site-search-dialog .licat-button{min-width:0;font-size:.8rem}
-  .site-header .site-search-trigger.licat-button{gap:0;white-space:nowrap}
+  .site-header .site-search-trigger.licat-button{padding-inline:8px;white-space:nowrap}
   .nav-search-key{font:500 10px/1.2 inherit;font-family:inherit;padding:3px 5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:5px;opacity:.8}
   @media(max-width:760px){.site-header .site-search-trigger.licat-button{width:44px;min-height:44px;padding:0}.nav-search-label,.nav-search-key{display:none}}
 </style>

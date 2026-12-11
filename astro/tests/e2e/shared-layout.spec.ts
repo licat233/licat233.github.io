@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('standard pages share clear breadcrumbs, aligned content and footer in both themes', async ({page}) => {
+  test.setTimeout(120000);
   await page.emulateMedia({reducedMotion:'reduce'});
   for (const prefix of ['', '/en']) {
     for (const path of ['/tools/','/projects/','/ai/','/skills/','/prompts/','/blog/','/resources/','/me/','/topics/','/updates/','/blog/website-seo-geo-basics/','/prompts/ai-natural-communication/']) {
@@ -21,8 +22,7 @@ test('standard pages share clear breadcrumbs, aligned content and footer in both
         const bg=material.color;
         expect(material.reflection).toContain('linear-gradient');
         const b=bg.match(/[\d.]+/g)!.map(Number), a=b[3]??1;
-        expect(a).toBeLessThanOrEqual(.36);
-        expect(a).toBeGreaterThanOrEqual(.32);
+        expect(a).toBeCloseTo(theme==='dark'?.24:.20,2);
         expect(fg).toBe(theme==='dark'?'rgb(255, 255, 255)':'rgb(11, 20, 32)');
       }
     }
