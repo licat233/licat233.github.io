@@ -433,10 +433,10 @@ test('featured project grid keeps an unpaired final card readable at desktop and
  }
 });
 
-test('both prompt languages render the shared catalog UI and all 18 items',async ({page})=>{
+test('both prompt languages render the shared catalog UI and all 19 items',async ({page})=>{
  for(const url of ['/prompts/','/en/prompts/']){
    await page.goto(url);
-   await expect(page.locator('#prompt-grid .prompt-card')).toHaveCount(18);
+   await expect(page.locator('#prompt-grid .prompt-card')).toHaveCount(19);
    await expect(page.locator('#filters [data-filter]')).toHaveCount(5);
    await expect(page.locator('#copy-btn')).toBeAttached();
    await expect(page.locator('#share-btn')).toBeAttached();
@@ -448,7 +448,7 @@ test('single Astro prompt catalogue powers SSR cards and search without second J
    await page.goto('/'+lang+'prompts/');
    const data=await page.locator('#prompt-catalogue').textContent();
    const payload=JSON.parse(data!);
-   expect(payload.items).toHaveLength(18);
+   expect(payload.items).toHaveLength(19);
    expect(payload.translatedEnglish).toHaveLength(18);
    await expect(page.locator('#prompt-grid [data-open]')).toHaveCount(18);
    await page.locator('#search').fill(lang?'memory':'记忆');
