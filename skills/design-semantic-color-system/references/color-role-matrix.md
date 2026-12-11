@@ -10,6 +10,7 @@ Surface roles describe the meaning and hierarchy of a colored area. Keep semanti
 | --- | --- | --- | --- |
 | surface.canvas | Main page/canvas area / 页面或画布底层 | App/page background / 应用或页面背景 | Theme-aware neutral / 随主题变化的中性色 |
 | surface.content | Default content area / 普通内容区域 | Content groups, tables / 内容分组、表格 | Keep low emphasis / 保持低强调 |
+| surface.brand | Brand-colored surface / 品牌色表面 | Primary action or brand emphasis / 主要操作或品牌强调 | Use only for intentional emphasis / 仅用于明确强调 |
 | surface.raised | Visually elevated area / 抬升区域 | Menus, popovers, dialogs / 菜单、弹出层、对话框 | Do not confuse with a specific glass material / 不等于某种玻璃材质 |
 | surface.overlay | Temporary overlay area / 临时浮层 | Dialog or overlay content / 对话框或浮层内容 | Pair with the relevant foreground / 与对应前景配对 |
 | surface.inverse | High-contrast inverse area / 反色区域 | Inverse controls or emphasis areas / 反色控件或强调区域 | Requires an on-inverse foreground / 需要配对 on-inverse 前景 |
