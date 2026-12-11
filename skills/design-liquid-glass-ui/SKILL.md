@@ -1,7 +1,7 @@
 ---
 name: design-liquid-glass-ui
 description: Design, prototype, implement, and visually validate restrained Liquid Glass interfaces for websites and web apps. Use when asked for glassmorphism, frosted/translucent navigation, glass cards, glass buttons, optical edge highlights, brand-based color palettes, or improving an existing glass UI. Guides crystal-clear optical layering, role-based minimal blur, pinned scenic backgrounds, text contrast, brand palettes, single-surface geometry, responsive QA, visual approval, and safe deployment; does not grant code or deployment permissions. Includes native glass infographic reconstruction, quiet neutral carriers, and responsive SVG-to-DOM auditing, contrast-first text repairs without whitening glass, and one shared page background.
-version: 1.6.0
+version: 1.7.0
 author: Enterprise AI Office
 metadata:
   hermes:
@@ -28,6 +28,12 @@ For Licat, the required material is **Crystal Clear Liquid Glass (晶莹剔透)*
 ### Licat semantic color
 
 Follow Apple HIG color roles rather than copying OS color values: use readable neutral ink, reserve vivid accent for primary actions and active marks, keep selected navigation optically clear, and distinguish disabled by subdued color and absent glow. Reuse --color-* tokens in the shared theme. Preserve the four-state switch inversion and approved optical lighting. Evaluate 4.5:1 ordinary text, 3:1 large text and essential control marks on the rendered background; do not whiten the entire glass surface to correct contrast.
+
+### Single-edge input focus / 输入控件单层焦点
+
+For text, search, password, number, textarea and select, express interaction through the existing contour: neutral 1px at rest, a continuous 2px accent edge on pointer and keyboard focus, and semantic danger color for confirmed invalid values. Keep the same size, radius and clear recessed glass. Use a 1px border plus a flush 1px inset of the same color (or an equivalent single-edge implementation); never combine a colored border with an offset outline, detached ring or glow. Keep transitions short (150–200ms), respect reduced motion, and use a visible inset system Highlight outline in forced colors. Generic focus styles must defer to specialized fields. Inspect the actual rendered contour, not merely whether focus is technically present.
+
+文本、搜索、密码、数字、多行输入及下拉框只保留一圈连续边缘：默认中性细边，鼠标或键盘聚焦时原位加粗，确认错误时使用语义化危险色。保持尺寸、圆角和晶莹剔透的内凹材质不变。禁止间隔式双层描边、外扩光环、发光或缩放。焦点必须清晰可辨，支持高对比模式及减少动态效果。全局焦点规则不得覆盖公共输入控件的专用样式。
 
 ## Entry conditions
 

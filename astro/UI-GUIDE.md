@@ -36,7 +36,7 @@ Normal sections and detail pages inherit BaseLayout and the shared layout styles
 
 - Select: native form semantics, fixed single-line trigger (44px), one custom right-aligned chevron with a fixed center; opening only rotates it. Suppress the built-in picker icon when using customizable select. Match picker surfaces to floating glass menus, use navigation-style selection and an explicit checkmark; preserve native picker fallback where customization is unsupported.
 
-- Text fields, search, textarea and select focus illuminate one edge with a soft optical glow. Keyboard focus strengthens the same edge using an inset outline; do not stack an external focus outline and a colored border. Focus must not alter control geometry or container material. Retain forced-colors focus.
+- Text, search, password, number, textarea and select fields use one continuous contour: a neutral 1px border at rest, a contiguous 2px accent edge on pointer or keyboard focus (1px border + 1px flush inset), and the danger color for explicit or user-validated errors. No offset outline, detached ring, halo, scaling or layout shift. Retain clear recessed glass, shared radii, a short 160ms color transition and reduced-motion support. In forced colors, use a visible inset system Highlight outline. Generic focus rules must not override specialized field styles. / 输入控件只保留一圈连续轮廓：默认中性细边，聚焦原位加粗，错误使用危险色；禁止外扩双层描边和发光。保留内凹玻璃、统一圆角及可辨认的键盘焦点。
 
 - The design-system index uses the same convex selection material as header navigation, tabs and pressed buttons. Selected text and icons inherit the shared active ink; hover must not introduce a dark control outline.
 

@@ -133,6 +133,7 @@
   border:1px solid var(--ui-control-line); border-radius:var(--ui-control-radius);
   color:var(--ui-ink); background:linear-gradient(160deg,var(--ui-field-sheen),transparent 64%),var(--ui-surface-thin);
   box-shadow:var(--ui-recessed-shadow);
+  transition:border-color var(--ui-fast),box-shadow var(--ui-fast);
   font:inherit;
 }
 .licat-field-shell:has(input[type=search])::before {
@@ -165,19 +166,24 @@
 .licat-field-shell > textarea { min-height:112px; resize:vertical; }
 .licat-field small { color:var(--ui-muted); }
 .licat-field :is(input,textarea,select):disabled { cursor:not-allowed; opacity:.75; border-style:dashed; }
-/* One illuminated edge: a soft optical glow, never a second external ring. */
-.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea):focus,.licat-input:focus {
-  border-color:var(--color-focus); outline:none; outline-offset:0;
-  box-shadow:inset 0 1px 3px var(--ui-lens-shadow),inset 0 -1px 0 var(--ui-lens-rim),0 0 10px color-mix(in srgb,var(--color-focus) 24%,transparent);
+/* One continuous 2px focus edge: the existing border and a flush 1px inset.
+   The neutral optical depth stays; no outer outline, gap, glow or geometry change. */
+:is(.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea),.licat-input,.contact-field > :is(input,textarea)):focus {
+  --ui-field-state:var(--color-focus);
+  border-color:var(--ui-field-state); outline:none;
+  box-shadow:inset 0 0 0 1px var(--ui-field-state),var(--ui-field-shadow,var(--ui-recessed-shadow));
 }
-/* Keyboard focus strengthens the same edge, without drawing a second border. */
-.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea):focus-visible,.licat-input:focus-visible {
-  outline:2px solid var(--color-focus); outline-offset:-2px;
+:is(.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea),.licat-input,.contact-field > :is(input,textarea)):is([aria-invalid="true"],:user-invalid) {
+  --ui-field-state:var(--color-danger);
+  border-color:var(--ui-field-state);
 }
 @media(forced-colors:active) {
-  .licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea):focus,.licat-input:focus {
+  :is(.licat-field-shell > :is(input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea),.licat-input,.contact-field > :is(input,textarea)):focus {
     outline:2px solid Highlight; outline-offset:-2px; border-color:Highlight; box-shadow:none;
   }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.licat-field-shell > :is(input,select,textarea),.licat-input,.contact-field > :is(input,textarea)) { transition:none; }
 }
 @supports (appearance:base-select) {
   .licat-field-shell > select,.licat-field-shell > select::picker(select) { appearance:base-select; }
