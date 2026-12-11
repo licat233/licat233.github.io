@@ -1,0 +1,59 @@
+---
+import Card from "../ui/Card.astro";
+
+interface Props {
+  lang: "zh" | "en";
+  compact?: boolean;
+}
+
+const { lang, compact = false } = Astro.props;
+const en = lang === "en";
+
+const copy = en ? {
+  eyebrow: "CLIENT CASE / WEBSITE & ORGANIC GROWTH",
+  title: "ARMOR — Smart Retail Shelf System",
+  description: "A bilingual B2B website built around ARMOR's smart retail shelf solutions, supported by ongoing SEO and content operations.",
+  metrics: [
+    { value: "100/100", label: "PageSpeed Insights · Mobile" },
+    { value: "100/100", label: "PageSpeed Insights · Desktop" },
+    { value: "7", label: "Commercial inquiries · First month" }
+  ],
+  result: "The site generated seven commercial inquiries in its first month without paid advertising, using organic search to attract visitors.",
+  link: "Visit armorltg.com"
+} : {
+  eyebrow: "真实客户案例 / 官网建设与自然搜索运营",
+  title: "ARMOR｜智能零售货架系统官网",
+  description: "围绕 ARMOR 的智能零售货架业务，完成中英文企业官网建设，并持续开展 SEO 与内容运营。",
+  metrics: [
+    { value: "100/100", label: "PageSpeed Insights · 移动端" },
+    { value: "100/100", label: "PageSpeed Insights · 桌面端" },
+    { value: "7", label: "上线首月商业询盘" }
+  ],
+  result: "网站上线首月收到 7 封商业询盘，期间没有投放付费广告，通过自然搜索获取流量。",
+  link: "访问 armorltg.com"
+};
+---
+
+<Card as="article" class={`armor-case-card ${compact ? "armor-case-card--compact" : ""}`} material="regular">
+  <div class="armor-case-content">
+    <div class="armor-case-copy">
+      <p class="armor-case-eyebrow">{copy.eyebrow}</p>
+      <h3>{copy.title}</h3>
+      <p class="armor-case-description">{copy.description}</p>
+    </div>
+    <div class="armor-case-metrics" aria-label={en ? "Project results" : "项目成果"}>
+      {copy.metrics.map(metric => (
+        <div class="armor-case-metric">
+          <strong>{metric.value}</strong>
+          <span>{metric.label}</span>
+        </div>
+      ))}
+    </div>
+    <div class="armor-case-bottom">
+      <p class="armor-case-result">{copy.result}</p>
+      <a class="armor-case-link" href="https://armorltg.com/" target="_blank" rel="noopener noreferrer">
+        {copy.link} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</Card>
