@@ -4,6 +4,7 @@ import Button from "../../../components/ui/Button.astro";
 import Card from "../../../components/ui/Card.astro";
 import ServiceInquiryForm from "../../../components/services/ServiceInquiryForm.astro";
 import ArmorCaseStudy from "../../../components/services/ArmorCaseStudy.astro";
+import LicatCaseStudy from "../../../components/services/LicatCaseStudy.astro";
 import { localePaths } from "../../../lib/locale-routes";
 import { localizedPath, type Lang } from "../../../lib/site";
 import { getProjects } from "../../../lib/catalog";
@@ -19,10 +20,11 @@ const en = lang === "en";
 const copy = service[lang];
 const canonical = localizedPath(lang,"services",service.slug);
 const series = getServiceSeries(service.series)!;
-const projects = (await getProjects()).filter(project => service.relatedProjectNames.includes(project.name));
-const showOwnSite = service.relatedProjectNames.includes("Licat.xyz");
+const showLicatCase = ["website-development", "custom-website-development", "website-operations", "website-optimization"].includes(service.slug);
+const projects = (await getProjects()).filter(project =>
+  service.relatedProjectNames.includes(project.name) && !(showLicatCase && project.name === "Licat.xyz")
+);
 const showArmorCase = ["website-development", "website-operations", "website-optimization"].includes(service.slug);
-const siteCopy = en ? "Licat's own bilingual website and content platform." : "Licat 自有的中英文网站与内容平台。";
 const labels = en ? {
   back: "All services",
   bestFor: "Who this is for",
@@ -131,19 +133,14 @@ const schema = JSON.stringify({
       <h2>{labels.work}</h2>
       <div class="service-related-grid">
         {showArmorCase && <ArmorCaseStudy lang={lang} compact />}
-
-        {showOwnSite && (
-          <Card as="a" class="service-related-card" material="regular" href={localizedPath(lang,"home")}>
-            <strong>Licat.xyz</strong><p>{siteCopy}</p>
-          </Card>
-        )}
+        {showLicatCase && <LicatCaseStudy lang={lang} compact />}
         {projects.map(project => (
           <Card as="a" class="service-related-card" material="regular" href={en ? project.en_url : project.zh_url}>
             <strong>{project.name}</strong><p>{en ? project.en_description : project.zh_description}</p>
           </Card>
         ))}
       </div>
-      {!showOwnSite && projects.length === 0 && !showArmorCase && <p>{labels.noCase}</p>}
+      {!showLicatCase && projects.length === 0 && !showArmorCase && <p>{labels.noCase}</p>}
     </section>
 
     <section class="service-detail-section">

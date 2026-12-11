@@ -4,6 +4,7 @@ import Button from "../../../components/ui/Button.astro";
 import Card from "../../../components/ui/Card.astro";
 import ServiceInquiryForm from "../../../components/services/ServiceInquiryForm.astro";
 import ArmorCaseStudy from "../../../components/services/ArmorCaseStudy.astro";
+import LicatCaseStudy from "../../../components/services/LicatCaseStudy.astro";
 import { localePaths } from "../../../lib/locale-routes";
 import { localizedPath, type Lang } from "../../../lib/site";
 import { getProjects } from "../../../lib/catalog";
@@ -27,12 +28,11 @@ const copy = en ? {
   intro: "From business websites and custom workflows to search visibility and enterprise AI. Start with the work your business needs, agree on a clear scope and build what is useful.",
   services: "Services",
   servicesIntro: "Choose the kind of help that matches the job you need to get done.",
-  caseTitle: "Client case: ARMOR",
-  caseIntro: "A real website and organic-growth project, with measurable results from its first month.",
+  caseTitle: "Selected work: client results & original design",
+  caseIntro: "Two complementary projects: measurable lead generation for a B2B business, and an independently designed website with its own SEO growth.",
   work: "Public projects & working examples",
   workIntro: "A selection of systems and tools that can be explored directly.",
-  workNote: "This section includes Licat's own public projects and working examples alongside the client case above.",
-  ownSite: "The live bilingual website you are browsing, built with Astro and a maintainable content structure.",
+  workNote: "Explore these additional public projects and working examples.",
   process: "How we work",
   processIntro: "A direct process with clear scope and practical deliverables.",
   steps: [
@@ -52,11 +52,11 @@ const copy = en ? {
   intro: "从企业官网、定制业务功能，到搜索可见性和企业 AI。先理解业务需要完成什么，再确定清晰的工作范围和交付内容。",
   services: "服务内容",
   servicesIntro: "根据你当前需要完成的工作，选择合适的服务。",
-  caseTitle: "客户案例：ARMOR",
-  caseIntro: "真实企业官网建设与自然搜索运营项目，上线首月就取得了可量化的成果。",
+  caseTitle: "代表案例：企业获客成果与原创网站设计",
+  caseIntro: "两个不同方向的真实项目：为企业建设能够带来询盘的官网，以及从设计到开发完全自主完成的原创网站。",
   work: "其他公开项目与实践",
   workIntro: "可以直接查看的系统、工具和实际实现。",
-  workNote: "这里展示 Licat 自有项目与公开实践；ARMOR 的真实客户案例已单独列出。",
+  workNote: "还可以继续查看以下公开项目与实际开发成果。",
   ownSite: "你正在访问的中英文网站，使用 Astro 构建，并采用可持续维护的内容结构。",
   process: "合作方式",
   processIntro: "沟通直接，范围清楚，交付结果明确。",
@@ -109,7 +109,10 @@ const copy = en ? {
         <h2 id="armor-case-title">{copy.caseTitle}</h2>
         <p>{copy.caseIntro}</p>
       </div>
-      <ArmorCaseStudy lang={lang} />
+      <div class="services-case-grid">
+        <ArmorCaseStudy lang={lang} />
+        <LicatCaseStudy lang={lang} />
+      </div>
     </section>
 
     <section class="services-section" aria-labelledby="services-work-title">
@@ -118,10 +121,6 @@ const copy = en ? {
         <p>{copy.workIntro}</p>
       </div>
       <div class="services-work-grid">
-        <Card as="a" class="service-work-card" material="regular" href={localizedPath(lang,"home")}>
-          <strong>Licat.xyz</strong>
-          <p>{copy.ownSite}</p>
-        </Card>
         {showcase.map(project => (
           <Card as="a" class="service-work-card" material="regular" href={en ? project.en_url : project.zh_url}>
             <strong>{project.name}</strong>
