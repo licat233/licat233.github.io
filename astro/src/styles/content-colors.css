@@ -55,7 +55,38 @@
 
 /* The AI promotional headline is a deliberate editorial focal point. */
 .home-page #prompts .prompt-showcase-card .prompt-showcase-kicker { color: var(--color-ink-muted); }
-.home-page #prompts .prompt-showcase-card :is(h2,.prompt-showcase-art span) { color: var(--content-ai); }
+.home-page #prompts .prompt-showcase-art span { color: var(--content-ai); }
+.home-page #prompts .prompt-showcase-card h2 {
+  --prompt-title-start: var(--content-ai);
+  --prompt-title-mid: #4145bc;
+  --prompt-title-end: #a02c85;
+  color: var(--content-ai);
+}
+:root[data-theme="dark"] .home-page #prompts .prompt-showcase-card h2 {
+  --prompt-title-mid: #99b0ff;
+  --prompt-title-end: #ffa3dd;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .home-page #prompts .prompt-showcase-card h2 {
+    background-color: var(--content-ai);
+    background-image: linear-gradient(90deg, var(--prompt-title-start), var(--prompt-title-mid) 58%, var(--prompt-title-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .home-page #prompts .prompt-showcase-card h2 {
+    background: none;
+    color: CanvasText;
+  }
+}
+@media print {
+  .home-page #prompts .prompt-showcase-card h2 {
+    background: none;
+    color: #222;
+  }
+}
 .home-page #prompts .prompt-showcase-art::before { border-color: color-mix(in srgb,var(--content-ai) 40%,transparent); }
 .home-page #prompts .prompt-showcase-art::after { border-color: color-mix(in srgb,var(--content-design) 40%,transparent); }
 
