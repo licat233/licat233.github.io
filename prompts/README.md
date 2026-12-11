@@ -71,6 +71,7 @@
 - [AI 说人话指南 V1.7.0](content/ai-natural-communication-v1.7.0.md)：以读者理解为中心，把复杂知识讲清楚，保留学习所需的案例、解释和细节；新增自然段落优先、表格按需使用的明确规则。
 - [AI 高价值内容生成与自审指令 V1.1](content/ai-high-value-writing-audit-v1.1.md)：将上述原则用于正式内容创作，覆盖写作前事实判断、写作、价值审稿、局部修订及 SEO 与配图。
 - 两个条目在网页详情页互相提供「配套阅读」链接；均保留全文并可单独复制、分享。
+- [高转化营销文章策划与创作 V1.0.0](content/marketing-article-strategy-v1.0.0.md)：先研究真实客户与购买场景，再设计读者心理推进、信息释放和叙事衔接，适用于软性营销、信息流落地页及 B2B 产品营销；配套 [Marketing Article Strategy & Copywriting Skill](../skills/marketing-article-strategy/)。
 
 ## SEO 字符数验证提示词
 
@@ -125,6 +126,6 @@
 ## English version
 
 - English catalogue: [English Prompt Library](../en/prompts/).
-- All 18 currently listed entries have independent Chinese and English Markdown files. Both language pages use the shared Astro component and catalogue.
+- All 19 currently listed entries have independent Chinese and English Markdown files. Both language pages use the shared Astro component and catalogue.
 - Historical `?p=slug` share links redirect to the new path-based detail pages while preserving language selection.
 - Chinese files under `prompts/content/` remain the original texts. Do not silently overwrite originals during translation.
