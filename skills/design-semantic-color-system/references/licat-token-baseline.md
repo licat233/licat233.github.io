@@ -37,10 +37,12 @@ These existing tokens represent semantic color fills rather than the general Liq
 
 | Token / 变量 | Role / 语义 | Rule / 规则 |
 | --- | --- | --- |
-| `--color-action-fill` | Primary action fill / 主要操作填充色 | Preserve by default; recolor only when a primary-action fill change is explicitly authorized. |
-| `--color-status-fill` | Subtle status fill / 淡色状态填充 | Preserve by default; recolor only when a semantic status-fill change is explicitly authorized. |
+| `--color-action-fill` | Primary-action and active-control fill / 主要操作与激活控件填充色 | Used by primary buttons, active switch tracks and progress accents. Preserve by default; recolor only when that action/active-state fill is explicitly in scope. |
+| `--color-status-fill` | Shared subtle blue accent tint / 通用淡蓝强调底色 | Currently used for pressed controls, accent badges and notice icons. Despite its name, it is not a complete success/warning/danger surface palette. Preserve by default; do not reuse it for a different status meaning without an explicit role decision. |
 
 When explicitly authorized, change only the dedicated token's color value. Preserve alpha/opacity, dimensions, layer structure, glass optics, and the paired foreground contrast. Shared aliases such as `--ui-primary-bg` and `--ui-action-tint` should continue to reference the source token, not become a second source of truth.
+
+**Current mapping gap:** the shared theme declares `--color-success`, `--color-warning`, and `--color-danger`, but does not yet define a full set of per-status surface fills and paired `on-*` foreground tokens. The current shared UI component stylesheet also does not provide a complete status-color component mapping. Do not infer that the existing blue accent tint means success, warning, or danger. Add a dedicated role only when a real component requires it, and map/test both themes.
 
 ## Tokens outside color-only scope / 不属于纯颜色修改范围的变量
 
