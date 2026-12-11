@@ -12,7 +12,7 @@
 
 
 .blog-index button:disabled { cursor: default;}
-.blog-index :is(button,select,a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.blog-index :is(button,a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .blog-index-filters [data-random] { margin-inline-start: auto;}
 .blog-page .blog-index-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 25%); gap: 1.2rem; align-items: start; }
 .blog-index-copy { grid-column: 1; grid-row: 1; min-width: 0; }
