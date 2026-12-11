@@ -1,6 +1,7 @@
 ---
 import { localizedPath, type Lang } from '../../lib/site';
 import { getSkills } from '../../lib/catalog';
+import { skillTopic } from '../../lib/content-colors';
 import { dictionary } from '../../lib/translation';
 interface Props {lang:Lang}
 const {lang}=Astro.props;
@@ -18,7 +19,7 @@ import Card from '../ui/Card.astro';
     </div>
     <div class="skills-grid">
       {skills.map((skill,i) => (
-        <Card as="article" class="skill-card" material="regular" contentClass="skill-card-content">
+        <Card as="article" class="skill-card" data-content-tone={skillTopic(skill.name)} material="regular" contentClass="skill-card-content">
 
 
             <div class="skill-card-top"><span class="skill-index">{String(i+1).padStart(2,'0')}</span><span class="skill-domain">{en?skill.featured_en_domain:skill.featured_zh_domain}</span></div>

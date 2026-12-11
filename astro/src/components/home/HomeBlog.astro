@@ -41,7 +41,7 @@ const featured = posts[0];
 
       <div class={posts.length === 1 ? 'home-blog-grid is-solo' : 'home-blog-grid'}>
         {featured && (
-          <Card as="a" class="home-blog-feature" size="panel" material="regular" contentClass="home-blog-feature-layout"
+          <Card as="a" class="home-blog-feature" data-category={featured.data.category} size="panel" material="regular" contentClass="home-blog-feature-layout"
             href={articleHref(featured)}>
             <div class="home-blog-feature__top">
               <span class="home-blog-label">{t.blogLatest}</span>
@@ -59,7 +59,7 @@ const featured = posts[0];
         {posts.length > 1 && (
           <div class="home-blog-list">
             {posts.slice(1).map((post, index) => (
-              <Card as="a" class="home-blog-item" contentClass="home-blog-item-layout" href={articleHref(post)}>
+              <Card as="a" class="home-blog-item" data-category={post.data.category} contentClass="home-blog-item-layout" href={articleHref(post)}>
                 <div class="home-blog-item__meta">
                   <span>{String(index + 2).padStart(2, '0')}</span>
                   <time datetime={formatDateValue(post.data.date)}>{formatDate(post.data.date)}</time>

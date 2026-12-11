@@ -363,7 +363,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
             <div class="stage-footer"><div class="phase-monitor"><span class="phase-monitor-number" id="monitor-phase">01</span><span class="phase-monitor-name" id="monitor-name">BUILD</span></div><div class="phase-progress"><span id="progress-fill"></span></div><span class="stage-footnote">REVERSIBLE SCROLL</span></div>
           </div>
           <div class="journey-story-steps">
-          <article class="phase">
+          <article class="phase" data-content-tone="development">
             <div class="phase-dot">01</div>
             <GlassSurface class="phase-glass">
 
@@ -372,7 +372,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
             <p>{t.backendDescription}</p>
             </GlassSurface>
           </article>
-          <article class="phase">
+          <article class="phase" data-content-tone="automation">
             <div class="phase-dot">02</div>
             <GlassSurface class="phase-glass">
 
@@ -381,7 +381,7 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
             <p>{t.automationDescription}</p>
             </GlassSurface>
           </article>
-          <article class="phase">
+          <article class="phase" data-content-tone="ai">
             <div class="phase-dot">03</div>
             <GlassSurface class="phase-glass">
 
@@ -405,19 +405,19 @@ const titleTiming = `--hero-second-start:${secondStart}s;--hero-scan-start:${sca
           <p class="section-note">{t.principlesNote}</p>
         </div>
         <div class="principles">
-          <Card as="article" class="principle" material="regular">
+          <Card as="article" class="principle" material="regular" data-content-tone="knowledge">
 
             <span class="principle-icon">◎</span><span class="principle-no">01</span>
             <h3>{t.realTitle}</h3>
             <p>{t.realDescription}</p>
           </Card>
-          <Card as="article" class="principle" material="regular">
+          <Card as="article" class="principle" material="regular" data-content-tone="design">
 
             <span class="principle-icon">◇</span><span class="principle-no">02</span>
             <h3>{t.minimalTitle}</h3>
             <p>{t.minimalDescription}</p>
           </Card>
-          <Card as="article" class="principle" material="regular">
+          <Card as="article" class="principle" material="regular" data-content-tone="maintenance">
 
             <span class="principle-icon">↻</span><span class="principle-no">03</span>
             <h3>{t.maintenanceTitle}</h3>

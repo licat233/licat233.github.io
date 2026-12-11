@@ -2,6 +2,7 @@
 import type { Lang } from '../../lib/site';
 import { getProjects, type Project } from '../../lib/catalog';
 import { projectIcons } from '../../data/project-icons';
+import { projectTopic } from '../../lib/content-colors';
 interface Props {lang:Lang}
 const {lang}=Astro.props;
 const english=lang==='en';
@@ -11,7 +12,7 @@ import Card from '../ui/Card.astro';
 ---
 <div class="projects">
   {items.map((project:Project) => (
-    <Card as="a" class="project" contentClass="project-card-content" material="regular"
+    <Card as="a" class="project" data-content-tone={projectTopic(project.name)} contentClass="project-card-content" material="regular"
        href={english?project.featured_en_url:project.featured_zh_url}>
 
       <div class="project-top">

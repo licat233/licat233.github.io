@@ -1,0 +1,135 @@
+/* Content accents are semantic foregrounds, not new glass materials.
+   Keep brand, action, focus, status and optical tokens untouched. */
+:root {
+  --content-development-on-light: #0055a6;
+  --content-development: var(--content-development-on-light);
+  --content-automation-on-light: #00685c;
+  --content-automation: var(--content-automation-on-light);
+  --content-ai-on-light: #6534a8;
+  --content-ai: var(--content-ai-on-light);
+  --content-design-on-light: #a02c61;
+  --content-design: var(--content-design-on-light);
+  --content-knowledge-on-light: #805000;
+  --content-knowledge: var(--content-knowledge-on-light);
+  --content-marketing-on-light: #176436;
+  --content-marketing: var(--content-marketing-on-light);
+  --content-utilities-on-light: #a3450d;
+  --content-utilities: var(--content-utilities-on-light);
+  --content-maintenance-on-light: #3d5696;
+  --content-maintenance: var(--content-maintenance-on-light);
+  --content-writing-on-light: #913c68;
+  --content-writing: var(--content-writing-on-light);
+}
+:root[data-theme="dark"] {
+  --content-development: #80c3ff;
+  --content-automation: #75e0ca;
+  --content-ai: #c8a5ff;
+  --content-design: #ff9ec8;
+  --content-knowledge: #ffca80;
+  --content-marketing: #91e5ab;
+  --content-utilities: #ffb280;
+  --content-maintenance: #aabfff;
+  --content-writing: #f7a7cf;
+}
+
+/* Stable IDs from the existing catalogues; unclassified content stays neutral. */
+[data-content-tone="development"], [data-category="web-development"], [data-tool-card="dev"], [data-resource-category="development-engineering"] { --content-tone: var(--content-development); --content-tone-on-light: var(--content-development-on-light); }
+[data-content-tone="automation"], [data-tool-card="office"] { --content-tone: var(--content-automation); --content-tone-on-light: var(--content-automation-on-light); }
+[data-content-tone="ai"], [data-category="artificial-intelligence"], [data-prompt-category="agent"], [data-tool-card="ai"], [data-resource-category="ai-automation"] { --content-tone: var(--content-ai); --content-tone-on-light: var(--content-ai-on-light); }
+[data-content-tone="design"], [data-prompt-category="design"], [data-tool-card="design"], [data-tool-card="image"], [data-resource-category="design-creative"] { --content-tone: var(--content-design); --content-tone-on-light: var(--content-design-on-light); }
+[data-content-tone="knowledge"], [data-prompt-category="learning"], [data-resource-category="learning-knowledge"], [data-resource-category="research-market-intelligence"] { --content-tone: var(--content-knowledge); --content-tone-on-light: var(--content-knowledge-on-light); }
+[data-content-tone="marketing"], [data-category="digital-marketing"], [data-category="seo-geo"], [data-tool-card="seo"], [data-resource-category="marketing-growth"] { --content-tone: var(--content-marketing); --content-tone-on-light: var(--content-marketing-on-light); }
+[data-content-tone="utilities"], [data-tool-card="pdf"], [data-resource-category="productivity-utilities"], [data-category="business-operations"], [data-tool-card="business"] { --content-tone: var(--content-utilities); --content-tone-on-light: var(--content-utilities-on-light); }
+[data-content-tone="maintenance"], [data-category="technical-guides"] { --content-tone: var(--content-maintenance); --content-tone-on-light: var(--content-maintenance-on-light); }
+[data-content-tone="writing"], [data-prompt-category="thinking"] { --content-tone: var(--content-writing); --content-tone-on-light: var(--content-writing-on-light); }
+
+/* Homepage: color the visible content anchors, not just tiny utility links. */
+.home-page #projects .project[data-content-tone] h3 {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+/* The existing project icon plate remains light in both themes. */
+.home-page #projects .project[data-content-tone] .project-icon {
+  color: var(--content-tone-on-light,var(--color-ink-primary));
+}
+.home-page #projects .project[data-content-tone] .tag {
+  color: var(--content-tone,var(--color-ink-secondary));
+}
+.home-page #skills .skill-card[data-content-tone] :is(.skill-domain, h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #skills .skill-card[data-content-tone] .skill-usage li::before {
+  background-color: var(--content-tone,var(--color-ink-secondary));
+}
+.home-page #prompts .prompt-showcase-card :is(.prompt-showcase-kicker,.prompt-showcase-art span) {
+  color: var(--content-ai);
+}
+.home-page #prompts .prompt-showcase-card h2 { color: var(--content-ai); }
+.home-page #prompts .prompt-showcase-art::before { border-color: color-mix(in srgb,var(--content-ai) 40%,transparent); }
+.home-page #prompts .prompt-showcase-art::after { border-color: color-mix(in srgb,var(--content-design) 40%,transparent); }
+
+.home-page #journey .phase[data-content-tone] :is(h3,time,.phase-dot) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #journey .phase[data-content-tone] .phase-dot { border-color: var(--content-tone,var(--color-control-border)); }
+.home-page #journey .phase[data-content-tone]::before { border-color: var(--content-tone,var(--color-control-border)); }
+/* Preserve SVG fills, geometry and reversible-scroll timing; diversify content strokes. */
+#journey #node-core :is(.node-primary,#morph-core) { stroke: var(--content-development); }
+#journey #node-core .node-title { fill: var(--content-development); }
+#journey :is(#node-tools,#node-delivery) :is(.node-surface,.node-icon) { stroke: var(--content-automation); }
+#journey :is(#node-tools,#node-delivery) .node-title { fill: var(--content-automation); }
+#journey :is(#node-knowledge,#node-governance) :is(.node-surface,.node-icon) { stroke: var(--content-ai); }
+#journey :is(#node-knowledge,#node-governance) .node-title { fill: var(--content-ai); }
+#journey #process-line { stroke: var(--content-automation); }
+.home-page #journey .phase-monitor-number { color: var(--content-automation); }
+.home-page #journey .phase-progress span { background-color: var(--content-automation); }
+
+.home-page #principles .principle[data-content-tone] :is(.principle-icon,.principle-no,h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #blog :is(.home-blog-feature,.home-blog-item)[data-category] h3 {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.home-page #blog :is(.home-blog-read,.home-blog-item__arrow) {
+  color: var(--content-tone,var(--color-accent));
+}
+.home-page #useful .home-useful-grid [data-tool-card] strong {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+/* Same category on its corresponding public catalogue. */
+.site-section-main .site-section-card[data-content-tone] :is(.site-section-card__index,h2) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.prompts-page .prompt-card[data-prompt-category] :is(.card-kicker,h3) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.blog-index .blog-index-item[data-category] [data-category-label] {
+  color: var(--content-tone,var(--color-ink-secondary));
+}
+.tool-library .tools-card[data-tool-card] :is(.licat-badge,.licat-card-title) {
+  color: var(--content-tone,var(--color-ink-primary));
+}
+.rd-card[data-resource-category] :is(.rd-card-kicker,.rd-icon-fallback) {
+  color: var(--content-tone,var(--color-ink-secondary));
+}
+@media (forced-colors: active) {
+  :root,:root[data-theme="dark"] {
+    --content-development: CanvasText;
+    --content-development-on-light: CanvasText;
+    --content-automation: CanvasText;
+    --content-automation-on-light: CanvasText;
+    --content-ai: CanvasText;
+    --content-ai-on-light: CanvasText;
+    --content-design: CanvasText;
+    --content-design-on-light: CanvasText;
+    --content-knowledge: CanvasText;
+    --content-knowledge-on-light: CanvasText;
+    --content-marketing: CanvasText;
+    --content-marketing-on-light: CanvasText;
+    --content-utilities: CanvasText;
+    --content-utilities-on-light: CanvasText;
+    --content-maintenance: CanvasText;
+    --content-maintenance-on-light: CanvasText;
+    --content-writing: CanvasText;
+    --content-writing-on-light: CanvasText;
+  }
+}

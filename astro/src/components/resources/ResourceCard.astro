@@ -28,7 +28,7 @@ const description = item.description[locale];
 const site = new URL(item.url);
 
 ---
-<Card as="article" size="compact" material="ultra-thin" class={isInitiallyNearViewport?'rd-card is-near-viewport':'rd-card'} contentClass="rd-card-content" id={cardId} data-resource-id={item.id}
+<Card as="article" size="compact" material="ultra-thin" class={isInitiallyNearViewport?'rd-card is-near-viewport':'rd-card'} contentClass="rd-card-content" id={cardId} data-resource-id={item.id} data-resource-category={item.category ?? undefined}
   data-resource-card={isResult ? item.id : undefined}
   data-pricing={item.pricing} data-tags={item.tags.join('|')}
   data-platforms={item.platforms.join('|')}>
