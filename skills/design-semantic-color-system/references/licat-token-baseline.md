@@ -58,5 +58,5 @@ Some tokens whose names include "border" or "line" can be optical material edges
 1. Reuse the existing semantic tokens and theme mapping first. / 优先复用现有语义变量和主题映射。
 2. Add a missing role only when a real interface need exists and the current tokens cannot represent it clearly. / 只有真实界面需求无法由现有变量表达时才新增角色。
 3. Do not rename the current token system or create a second palette. / 不重命名现有变量体系，也不创建第二套色板。
-4. Keep changes to text, links, icon foregrounds, ordinary separators, component boundaries, and focus colors only when the task authorizes color-only work. / 纯颜色任务只在授权范围内修改文字、链接、图标前景、普通分隔线、组件边界和焦点颜色。
-5. Never change the Liquid Glass material, optical rim, surface tint, opacity, blur, saturation, reflection, or background to solve a color issue. / 绝不通过修改 Liquid Glass 材质、光学边缘、表面色调、透明度、模糊、饱和度、反射或背景来解决颜色问题。
+4. In ordinary color-only work, change text, links, icon foregrounds, ordinary separators, component boundaries, and focus colors; change a dedicated semantic fill only when that specific fill change is authorized. / 普通纯颜色任务只修改文字、链接、图标前景、普通分隔线、组件边界和焦点颜色；只有明确授权时才修改独立语义填充色。
+5. Never change the general Liquid Glass material, optical rim, glass surface tint, opacity, blur, saturation, reflection, page background, or layout to solve a color issue. / 绝不通过修改通用 Liquid Glass 材质、光学边缘、玻璃表面色调、透明度、模糊、饱和度、反射、页面背景或布局来解决颜色问题。
