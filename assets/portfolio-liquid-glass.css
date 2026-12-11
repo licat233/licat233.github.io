@@ -813,7 +813,7 @@ body::before {
   opacity: 1;
   filter: none;
   background:
-    linear-gradient(rgba(230, 240, 245, .30), rgba(227, 237, 242, .29)),
+    linear-gradient(var(--site-video-tint), var(--site-video-tint)),
     var(--site-poster) 58% center / cover no-repeat,
     var(--site-poster-preview) 58% center / cover no-repeat;
 }
@@ -826,22 +826,10 @@ body > .site-footer {
  * Hide that duplicated view, keeping the element as an inert animation
  * target for the original motion JS (no JS edits needed). */
 .hero-scene { display: none; }
-.hero-wrap {
-  background:
-    radial-gradient(circle at 14% 22%, rgba(255,255,255,.33), transparent 33%),
-    linear-gradient(180deg, rgba(228,238,243,.15), rgba(228,238,243,.04));
-}
-#projects {
-  background: rgba(230, 239, 243, .07);
-}
-#journey {
-  background:
-    linear-gradient(145deg, rgba(220,232,237,.19), rgba(236,240,238,.22));
-}
-#principles {
-  background:
-    linear-gradient(150deg, rgba(231,238,240,.21), rgba(222,235,238,.17));
-}
+.hero-wrap,
+#projects,
+#journey,
+#principles { background: transparent; }
 /* Scenic details vary behind the small Hero list; avoid washed-out links. */
 .hero-resources.liquid-demo > .hero-resource { color: #294453; }
 .hero-resources.liquid-demo > .hero-resource.active,
@@ -861,22 +849,14 @@ body > .site-footer {
   opacity: 1;
   filter: none;
   background:
-    linear-gradient(rgba(8, 17, 24, .68), rgba(8, 19, 27, .70)),
+    linear-gradient(var(--site-video-tint), var(--site-video-tint)),
     var(--site-poster) 58% center / cover no-repeat,
     var(--site-poster-preview) 58% center / cover no-repeat;
 }
-:root[data-theme="dark"] .hero-wrap {
-  background:
-    radial-gradient(circle at 14% 22%, rgba(20,38,48,.28), transparent 33%),
-    linear-gradient(180deg, rgba(9,20,27,.14), rgba(11,23,29,.04));
-}
-:root[data-theme="dark"] #projects { background: rgba(8,18,26,.08); }
-:root[data-theme="dark"] #journey {
-  background: linear-gradient(145deg, rgba(12,27,35,.20), rgba(17,28,33,.24));
-}
-:root[data-theme="dark"] #principles {
-  background: linear-gradient(150deg, rgba(15,28,36,.24), rgba(10,24,31,.22));
-}
+:root[data-theme="dark"] .hero-wrap,
+:root[data-theme="dark"] #projects,
+:root[data-theme="dark"] #journey,
+:root[data-theme="dark"] #principles { background: transparent; }
 :root[data-theme="dark"] #journey > .shell .section-note,
 :root[data-theme="dark"] #principles > .shell .section-note,
 :root[data-theme="dark"] #projects > .shell .section-note {
@@ -953,10 +933,10 @@ body > .site-footer {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(rgba(230, 240, 245, .30), rgba(227, 237, 242, .29));
+  background: var(--site-video-tint);
 }
 :root[data-theme="dark"] .site-background-video::before {
-  background: linear-gradient(rgba(8, 17, 24, .68), rgba(8, 19, 27, .70));
+  background: var(--site-video-tint);
 }
 @media (prefers-reduced-motion: reduce) {
   .site-background-video { display: none; transition: none; }
