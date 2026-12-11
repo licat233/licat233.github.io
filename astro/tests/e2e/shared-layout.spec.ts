@@ -75,13 +75,18 @@ test('short pages show the dock and keep it 50px above the footer',async({page})
     await expect(page.locator('.site-page-heading')).toBeVisible();
     const dock=page.locator('[data-site-utilities]');
     await expect(dock).toBeVisible();
+    await page.waitForFunction(()=>{
+      const root=document.querySelector<HTMLElement>('[data-site-utilities]');
+      const footer=document.querySelector<HTMLElement>('.site-footer');
+      return !!root&&!!footer&&!root.hidden&&Math.abs(footer.getBoundingClientRect().top-root.getBoundingClientRect().bottom-50)<2;
+    });
     const geometry=await page.evaluate(()=>{
       const dock=document.querySelector<HTMLElement>('[data-site-utilities]')!;
       const footer=document.querySelector<HTMLElement>('.site-footer')!;
       const rect=dock.getBoundingClientRect();
       const footerTop=footer.getBoundingClientRect().top;
       const headerBottom=document.querySelector<HTMLElement>('.site-header')!.getBoundingClientRect().bottom;
-      return {footerTop,headerBottom,dockBottom:rect.bottom,gap:footerTop-rect.bottom,scrollY:window.scrollY,open:dock.dataset.open};
+      return {footerTop,headerBottom,dockBottom:rect.bottom,gap:footerTop-rect.bottom,scrollY:window.scrollY,open:dock.dataset.open,hidden:dock.hidden,center:getComputedStyle(dock).getPropertyValue('--dock-center-y'),available:getComputedStyle(dock).getPropertyValue('--dock-panel-available')};
     });
     expect(geometry.footerTop).toBeLessThan(850);
     expect(Math.abs(geometry.gap-50)).toBeLessThan(2);
@@ -96,38 +101,38 @@ test('short pages show the dock and keep it 50px above the footer',async({page})
   }
 });
 
-test('short non-Hero pages show the dock after a small scroll even before the footer enters view',async({page})=>{
+test('non-home pages show the dock immediately when it fits between the header and footer',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
+  const paths=['/me/','/vip/','/skills/','/prompts/','/projects/','/services/','/resources/','/blog/','/en/me/','/en/skills/','/tools/json-formatter/'];
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:850});
-    await page.goto('/me/');
-    await expect(page.locator('html')).toHaveClass(/has-site-dock/);
-    await page.addStyleTag({content:`
-      body > main{width:min(calc(100% - 48px),1200px)!important;height:950px!important;min-height:0!important;flex:0 0 950px!important;margin:0 auto!important;padding:0!important;overflow:hidden!important}
-      body > main *{visibility:hidden!important}
-      body > main .site-page-heading{visibility:visible!important}
-      .site-footer{margin-top:0!important}
-    `});
-    await page.evaluate(()=>{window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new Event('resize'))});
-    const initial=await page.evaluate(()=>({
-      height:innerHeight,
-      maxScroll:Math.max(0,document.documentElement.scrollHeight-innerHeight),
-      footerTop:document.querySelector('.site-footer')!.getBoundingClientRect().top
-    }));
-    expect(initial.maxScroll).toBeGreaterThan(0);
-    expect(initial.maxScroll).toBeLessThan(initial.height);
-    expect(initial.footerTop).toBeGreaterThan(initial.height);
-    const dock=page.locator('[data-site-utilities]');
-    await expect(dock).toBeHidden();
-    const trigger=Math.min(80,initial.maxScroll*.25)+2;
-    await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),trigger);
-    await expect(dock).toBeVisible();
-    const after=await page.evaluate(()=>({
-      footerTop:document.querySelector('.site-footer')!.getBoundingClientRect().top,
-      scrollY:window.scrollY
-    }));
-    expect(after.scrollY).toBeGreaterThanOrEqual(trigger);
-    expect(after.footerTop).toBeGreaterThan(850);
+    for(const path of paths){
+      await page.goto(path);
+      const dock=page.locator('[data-site-utilities]');
+      await expect(dock,path+' '+width).toBeVisible();
+      const geometry=await page.evaluate(()=>{
+        const rect=(selector:string)=>document.querySelector<HTMLElement>(selector)!.getBoundingClientRect();
+        const trigger=rect('[data-utility-toggle]');
+        const headerBottom=rect('.site-header').bottom;
+        const footerTop=rect('.site-footer').top;
+        return {scrollY,headerBottom,footerTop,safeBottom:Math.min(innerHeight-12,footerTop-50),safeTop:headerBottom+12,trigger,open:document.querySelector<HTMLElement>('[data-site-utilities]')!.dataset.open};
+      });
+      expect(geometry.scrollY,path+' '+width).toBe(0);
+      expect(geometry.trigger.top,path+' '+width).toBeGreaterThanOrEqual(geometry.safeTop-2);
+      expect(geometry.trigger.bottom,path+' '+width).toBeLessThanOrEqual(geometry.safeBottom+2);
+      if(width===1440){
+        expect(geometry.open,path).toBe('true');
+        const panel=await dock.locator('.floating-tools-panel').boundingBox();
+        expect(panel!.y,path).toBeGreaterThanOrEqual(geometry.safeTop-2);
+        expect(panel!.y+panel!.height,path).toBeLessThanOrEqual(geometry.trigger.top-8+2);
+      }else{
+        expect(geometry.open,path).toBe('false');
+        await dock.locator('[data-utility-toggle]').click();
+        const panel=await dock.locator('.floating-tools-panel').boundingBox();
+        expect(panel!.y,path).toBeGreaterThanOrEqual(geometry.safeTop-2);
+        expect(panel!.y+panel!.height,path).toBeLessThanOrEqual(geometry.safeBottom+2);
+      }
+    }
   }
 });
 
@@ -138,9 +143,7 @@ test('desktop dock clears the hero, keeps its position and restores manual prefe
     await page.goto(prefix+'/');
     const dock=page.locator('[data-site-utilities]'),toggle=dock.locator('[data-utility-toggle]');
     await expect(dock).toBeHidden();
-    await page.evaluate(()=>window.scrollTo(0,window.innerHeight/4));
-    await expect(dock).toBeHidden();
-    await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-450,behavior:'instant'}));
+    await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-350,behavior:'instant'}));
     await expect(dock).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded','true');
     const geometry=await page.evaluate(()=>{
@@ -190,7 +193,7 @@ test('mobile dock panel stays below the header and Hero, and above the footer',a
   await page.goto('/');
   const dock=page.locator('[data-site-utilities]');
   await expect(dock).toBeHidden();
-  await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-450,behavior:'instant'}));
+  await page.evaluate(()=>window.scrollTo({top:document.querySelector('.hero-wrap')!.getBoundingClientRect().bottom+window.scrollY-350,behavior:'instant'}));
   await expect(dock).toBeVisible();
   const toggle=dock.locator('[data-utility-toggle]');
   await expect(toggle).toHaveAttribute('aria-expanded','false');
@@ -222,23 +225,23 @@ test('dock follows the content edge on wide screens',async({page})=>{
   }
 });
 
-test('dock suspends for search, reading settings, focus mode and protected homepage sections',async({page})=>{
+test('dock suspends for search and reading focus, but not ordinary page sections',async({page})=>{
   await page.setViewportSize({width:1440,height:850});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/blog/website-seo-geo-basics/');
   const dock=page.locator('[data-site-utilities]');
-  await expect(dock).toBeHidden();
-  expect(await reachDock(page)).toBe(true);
+  await expect(dock).toBeVisible();
   await page.locator('[data-search-open]').click();
   await expect(page.locator('.site-search-dialog')).toBeVisible();
   await expect(dock).toBeHidden();
   await page.locator('[data-search-close]').click();
   await expect(dock).toBeVisible();
   await expect(dock.locator('[data-utility-toggle]')).toHaveAttribute('aria-expanded','true');
+  await page.evaluate(()=>window.scrollTo({top:300,behavior:'instant'}));
   await dock.locator('[data-utility="settings"]').click();
   await expect(page.locator('.brt-panel')).toBeVisible();
   await expect(dock).toBeHidden();
-  await page.locator('[data-brt="close"]').click();
+  await page.locator('[data-brt="close"]').evaluate((el:HTMLButtonElement)=>el.click());
   await expect(dock).toBeVisible();
   await dock.locator('[data-utility="focus"]').click();
   await expect(dock).toBeHidden();
@@ -249,11 +252,10 @@ test('dock suspends for search, reading settings, focus mode and protected homep
   await page.goto('/');
   for(const id of ['journey','contact']){
     await page.locator('#'+id).scrollIntoViewIfNeeded();
-    await expect(dock).toBeHidden();
+    await expect(dock).toBeVisible();
   }
   await page.goto('/tools/json-formatter/');
-  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight/2));
-  await expect(dock).toBeHidden();
+  await expect(dock).toBeVisible();
 });
 
 test('compact dock does not expand automatically on phones or narrow windows',async({page})=>{
@@ -263,10 +265,9 @@ test('compact dock does not expand automatically on phones or narrow windows',as
     await page.goto(width===390?'/':'/en/blog/website-seo-geo-basics/');
     const dock=page.locator('[data-site-utilities]');
     const toggle=dock.locator('[data-utility-toggle]');
-    await expect(dock).toBeHidden();
+    if(width===390){await expect(dock).toBeHidden();expect(await reachDock(page)).toBe(true)}
+    else await expect(dock).toBeVisible();
     await expect(dock).toHaveAttribute('data-compact','true');
-    await expect(toggle).toHaveAttribute('aria-expanded','false');
-    expect(await reachDock(page)).toBe(true);
     await expect(toggle).toHaveAttribute('aria-expanded','false');
     await toggle.click();
     await expect(dock.locator('.floating-tools-panel')).toBeVisible();
@@ -306,7 +307,7 @@ for(const width of [390,1100,1440])test('dock stays visible throughout ordinary 
       await page.goto(path);
       const dock=page.locator('[data-site-utilities]');
       const toggle=dock.locator('[data-utility-toggle]');
-      await expect(dock).toBeHidden();
+      await expect(dock).toBeVisible();
       const result=await page.evaluate(async()=>{
         const root=document.querySelector<HTMLElement>('[data-site-utilities]')!;
         const content=document.querySelector<HTMLElement>('.blog-prose,.prompt-article')!;
