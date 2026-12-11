@@ -11,7 +11,7 @@
   --site-surface: rgba(246,250,253,.88);
   --site-control: rgba(250,253,255,.94);
   /* Keep the moving scenery visible; readability belongs to foreground materials. */
-  --site-video-tint: rgba(237,244,248,.30);
+  --site-video-tint: rgba(237,244,248,.15);
   --site-focus: var(--color-focus);
 }
 :root[data-theme="dark"] {
@@ -19,7 +19,7 @@
   --site-muted: var(--color-ink-muted);
   --site-surface: rgba(19,30,39,.88);
   --site-control: rgba(25,39,50,.94);
-  --site-video-tint: rgba(12,22,30,.50);
+  --site-video-tint: rgba(12,22,30,.35);
   --site-focus: var(--color-focus);
 }
 @media(max-width:1050px) {
@@ -125,8 +125,8 @@ body .site-footer {
   --site-secondary:var(--color-ink-primary);
   --site-muted:var(--color-ink-primary);
   --text:var(--color-ink-primary);
-  --footer-glass-tint:var(--crystal-thick);
-  --footer-glass-reflection:rgba(255,255,255,.12);
+  --footer-glass-tint:var(--crystal-regular);
+  --footer-glass-reflection:rgba(255,255,255,.06);
   --footer-glass-rim:rgba(255,255,255,.86);
   --footer-glass-depth:rgba(29,65,86,.22);
   position:relative; z-index:1; color:var(--text); width:100%;
@@ -135,8 +135,8 @@ body .site-footer {
   --site-secondary:var(--color-ink-primary);
   --site-muted:var(--color-ink-primary);
   --text:var(--color-ink-primary);
-  --footer-glass-tint:var(--crystal-thick);
-  --footer-glass-reflection:rgba(217,239,255,.06);
+  --footer-glass-tint:var(--crystal-regular);
+  --footer-glass-reflection:rgba(217,239,255,.03);
   --footer-glass-rim:rgba(222,243,255,.47);
   --footer-glass-depth:rgba(0,9,18,.35);
 }
@@ -146,7 +146,7 @@ body .site-footer.liquid-demo > .lg-glass-overlay,
 }
 body .site-footer.liquid-demo > .lg-glass-filter,
 :root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-filter {
-  -webkit-backdrop-filter:blur(4px) saturate(125%); backdrop-filter:blur(4px) saturate(125%);
+  -webkit-backdrop-filter:blur(2px) saturate(125%); backdrop-filter:blur(2px) saturate(125%);
 }
 body .site-footer.liquid-demo > .lg-glass-specular,
 :root[data-theme="dark"] body .site-footer.liquid-demo > .lg-glass-specular {
