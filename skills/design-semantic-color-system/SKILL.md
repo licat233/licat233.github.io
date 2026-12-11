@@ -80,7 +80,7 @@ In particular, do not change the glass rim token merely because its CSS property
 
 For Licat, color is an expressive layer within a stable brand grammar. The recognizable signatures include **Crystal Clear Liquid Glass**, its established optical treatment, the shared corner-radius family, component proportions, typography, spacing, iconography, and interaction patterns. These characteristics must remain coherent even when the palette becomes more expressive. / 对 Licat 而言，颜色是稳定品牌视觉语法中的表达层。品牌识别特征包括 **Crystal Clear Liquid Glass**、既有光学效果、统一圆角体系、组件比例、字体、间距、图标和交互方式。即使色彩更加丰富，这些特征也必须保持一致。
 
-This Skill governs color only. It does not define new radii, shapes, component sizes, spacing, typography, motion, or materials. Reuse the established shared geometry; consult skills/design-liquid-glass-ui/SKILL.md for material rules and skills/design-button-ui/SKILL.md for button/control geometry. / 本 Skill 只管理颜色，不负责重新定义圆角、形状、组件尺寸、间距、字体、动效或材质。必须复用现有统一几何规范；材质规则参见 Liquid Glass UI Skill，按钮和控件几何规范参见 Button UI Skill。
+This Skill governs color only. It does not define new radii, shapes, component sizes, spacing, typography, motion, or materials. Reuse the established shared geometry; consult [Design Liquid Glass UI](../design-liquid-glass-ui/SKILL.md) for material rules and [Design Button UI](../design-button-ui/SKILL.md) for button/control geometry. / 本 Skill 只管理颜色，不负责重新定义圆角、形状、组件尺寸、间距、字体、动效或材质。必须复用现有统一几何规范；材质规则参见 Liquid Glass UI Skill，按钮和控件几何规范参见 Button UI Skill。
 
 This scope rule takes precedence over generic color recommendations. Do not redesign or "improve" Liquid Glass while performing color work. / 本范围约束优先于通用配色建议。执行颜色工作时，不得顺便重新设计或“优化”Liquid Glass。
 
