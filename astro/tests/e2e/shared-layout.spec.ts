@@ -94,6 +94,41 @@ test('short pages show the dock and keep it 50px above the footer',async({page})
   }
 });
 
+test('short non-Hero pages show the dock after a small scroll even before the footer enters view',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:850});
+    await page.goto('/me/');
+    await expect(page.locator('html')).toHaveClass(/has-site-dock/);
+    await page.addStyleTag({content:`
+      body > main{width:min(calc(100% - 48px),1200px)!important;height:950px!important;min-height:0!important;flex:0 0 950px!important;margin:0 auto!important;padding:0!important;overflow:hidden!important}
+      body > main *{visibility:hidden!important}
+      body > main .site-page-heading{visibility:visible!important}
+      .site-footer{margin-top:0!important}
+    `});
+    await page.evaluate(()=>{window.scrollTo({top:0,behavior:'instant'});window.dispatchEvent(new Event('resize'))});
+    const initial=await page.evaluate(()=>({
+      height:innerHeight,
+      maxScroll:Math.max(0,document.documentElement.scrollHeight-innerHeight),
+      footerTop:document.querySelector('.site-footer')!.getBoundingClientRect().top
+    }));
+    expect(initial.maxScroll).toBeGreaterThan(0);
+    expect(initial.maxScroll).toBeLessThan(initial.height);
+    expect(initial.footerTop).toBeGreaterThan(initial.height);
+    const dock=page.locator('[data-site-utilities]');
+    await expect(dock).toBeHidden();
+    const trigger=Math.min(80,initial.maxScroll*.25)+2;
+    await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),trigger);
+    await expect(dock).toBeVisible();
+    const after=await page.evaluate(()=>({
+      footerTop:document.querySelector('.site-footer')!.getBoundingClientRect().top,
+      scrollY:window.scrollY
+    }));
+    expect(after.scrollY).toBeGreaterThanOrEqual(trigger);
+    expect(after.footerTop).toBeGreaterThan(850);
+  }
+});
+
 test('desktop dock clears the hero, keeps its position and restores manual preference',async({page})=>{
   await page.setViewportSize({width:1440,height:850});
   await page.emulateMedia({reducedMotion:'reduce'});

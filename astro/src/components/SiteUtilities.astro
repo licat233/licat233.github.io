@@ -190,12 +190,15 @@ const rows=[
       const focusMode=document.documentElement.classList.contains('brt-focus');
       const defaultDockCenter=height*2/3;
       const footerTop=footer?.getBoundingClientRect().top??Number.POSITIVE_INFINITY;
+      const maxScroll=Math.max(0,document.documentElement.scrollHeight-height);
+      const shortPage=maxScroll<=height;
       const introThreshold=root.hidden?-16:0;
       const heroVisible=Array.from(main?.querySelectorAll('.hero-wrap,section.hero,header.hero,.eaf-hero')||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>introThreshold);
       const intro=Array.from(main?.querySelectorAll(introSelector)||[]).some(el=>isVisible(el)&&el.getBoundingClientRect().bottom>introThreshold);
-      // A short page may keep its title in view while the footer is already
-      // visible. Allow the dock beside that content, but never over a hero.
-      const shortPageIntro=footerTop<height&&!heroVisible;
+      // Short pages must not wait for their title/intro to leave the viewport.
+      // Keep the Hero exclusion, but let compact non-Hero pages show after a
+      // small scroll even when the footer has not entered the viewport yet.
+      const shortPageIntro=!heroVisible&&(footerTop<height||shortPage);
       const scene=Array.from(main?.querySelectorAll('[data-dock-exclude]')||[]).some(intersectsViewport);
       // Keep the dock at its approved two-thirds viewport position until the
       // footer enters its 50px clearance zone, then move the trigger upward.
@@ -208,12 +211,12 @@ const rows=[
       root.style.setProperty('--dock-center-y',`${dockCenter}px`);
       root.style.setProperty('--dock-panel-available',`${panelAvailable}px`);
       const dockFits=dockCenter>=dockTriggerHeight/2+12&&panelAvailable>=48;
-      // Scale the existing scroll threshold to the page's available scroll range.
-      // Long pages keep the same threshold; short pages no longer have an
-      // unreachable viewport-height requirement.
-      const maxScroll=Math.max(0,document.documentElement.scrollHeight-height);
-      const scrollRange=Math.min(height,maxScroll);
-      const scrollGate=footerTop<height?0:scrollRange*(root.hidden ? .75 : .70);
+      // A brief 80px scroll keeps the dock out of the initial top view without
+      // tying visibility to viewport height. On short pages, scale that small
+      // threshold to the actual available scroll range; once the footer enters
+      // the viewport, remove the scroll gate so the dock can park above it.
+      const baseScrollGate=Math.min(80,maxScroll*.25);
+      const scrollGate=footerTop<height?0:baseScrollGate*(root.hidden?1:.75);
       const visible=!!main&&!disabled&&!focusMode&&!modal&&!typing&&!document.fullscreenElement&&(!intro||shortPageIntro)&&!scene&&dockFits&&window.scrollY>=scrollGate;
       if(!visible&&root.contains(focused))(focused as HTMLElement).blur();
       if(root.hidden!==!visible)root.hidden=!visible;
