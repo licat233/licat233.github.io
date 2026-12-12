@@ -442,7 +442,7 @@ for(const prefix of ['','en/']){
  for(const item of prompts)assert(html.includes('href="/'+prefix+'prompts/'+item.slug+'/"'),
   'Prompt missing crawlable list link: '+prefix+item.id);
 }
-console.log('ASTRO_PROMPT_DETAIL_ROUTES_PASS: 38 static localized articles with canonical, hreflang and SSR body');
+console.log('ASTRO_PROMPT_DETAIL_ROUTES_PASS: localized articles with canonical, hreflang and SSR body');
 
 for(const [prefix,lead] of [['','以下是强制执行约束'],['en/','The following are mandatory execution constraints']]){
  const text=await read(prefix+'prompts/content/ai-agent-minimal-necessary-execution-v1.md');

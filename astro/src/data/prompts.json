@@ -60,7 +60,7 @@
       "title": "Making AI Sound Natural: Everyday Prompt",
       "label": "Communication & Thinking",
       "type": "Quick copy",
-      "summary": "Start here for everyday work and decisions. Lead with an answer, mention what would change it, and stop when the task is done. Read the full guide for principles and examples.",
+      "summary": "Get direct answers and clear recommendations. Mention only what would change the decision, and stop when the task is done.",
       "tags": [
         "plain language",
         "decisive recommendations",
@@ -97,7 +97,7 @@
     },
     "en": {
       "title": "Making AI Sound Natural — Guide V1.7.0",
-      "summary": "Help AI explain complex topics clearly. Put readers first, prefer natural paragraphs, and use tables only when they improve comparison or lookup. For everyday use, start with the shorter Everyday Prompt.",
+      "summary": "Explain complex topics clearly with natural prose and useful detail. For daily work, start with the shorter Everyday Prompt.",
       "type": "Main guide · V1.7.0",
       "tags": [
         "communication",
@@ -248,7 +248,7 @@
     },
     "en": {
       "title": "Product Detail Designer: Page-First Ecommerce Detail Page Prompt",
-      "summary": "For projects that need a first-two-slice review. Approve the blueprint, then two preview slices, then finish the continuous eight-slice page.",
+      "summary": "Approve the blueprint and the first two previews before finishing the continuous eight-slice page.",
       "seoDescription": "Create an eight-slice ecommerce detail page with Product Detail Designer, using real product photos, sequential image generation and P0 appearance checks.",
       "type": "Continuous slices · Two approvals",
       "tags": [
@@ -284,7 +284,7 @@
       "title": "DetailFlow: Ecommerce Product Detail Prompt V2.0",
       "label": "Development & Design",
       "type": "Full production · One approval by default",
-      "summary": "Recommended for delivery of all eight screens after one design approval. Review the editable page, then produce and review the full set.",
+      "summary": "Approve one editable review page, then produce and check all eight screens as a set.",
       "tags": [
         "DetailFlow",
         "ecommerce",
