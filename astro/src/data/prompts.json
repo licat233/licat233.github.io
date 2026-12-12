@@ -652,16 +652,16 @@
     }
   },
   {
-    "id": "marketing-article-strategy-v1.1.0",
+    "id": "marketing-article-strategy-v1.2.0",
     "slug": "marketing-article-strategy",
     "category": "thinking",
     "companion": "ai-natural-communication-v1.7.0",
     "translatedEnglish": true,
     "zh": {
-      "title": "高转化营销文章策划与创作 V1.1.0",
+      "title": "高转化营销文章策划与创作 V1.2.0",
       "label": "营销与内容创作",
-      "type": "直接回应式营销创作 · V1.1.0",
-      "summary": "帮助 AI 从客户心理出发，运用画面感、夸张修辞、需求放大、故事转折和叙事节奏，写出让目标读者愿意读完并自然采取行动的营销文章。适用于信息流广告、软文及 B2B/B2C 营销。",
+      "type": "直接回应式营销创作 · V1.2.0",
+      "summary": "按读者来路写软文、广告落地页或产品页，用具体场景和可信证据讲清价值，让客户知道下一步能做什么。",
       "tags": [
         "营销文案",
         "软文创作",
@@ -672,13 +672,13 @@
         "转化写作"
       ],
       "seoTitle": "高转化营销文章策划与创作指南 | Licat",
-      "dateModified": "2026-12-11T13:00:00Z"
+      "dateModified": "2026-12-12T02:28:29Z"
     },
     "en": {
-      "title": "High-Converting Marketing Article Strategy V1.1.0",
+      "title": "High-Converting Marketing Article Strategy V1.2.0",
       "label": "Marketing & Content",
-      "type": "Direct-response storytelling · V1.1.0",
-      "summary": "Write marketing articles readers want to finish. Learn emotional hooks, vivid scenes, demand amplification, storytelling and natural calls to action.",
+      "type": "Direct-response storytelling · V1.2.0",
+      "summary": "Write story-led articles, ad landing pages, and product copy. Match the reader’s intent, support your claims, and give them a useful next action.",
       "tags": [
         "direct response",
         "advertorial",
@@ -688,7 +688,7 @@
         "conversion"
       ],
       "seoTitle": "High-Converting Marketing Article Strategy | Licat",
-      "dateModified": "2026-12-11T13:00:00Z"
+      "dateModified": "2026-12-12T02:28:29Z"
     }
   }
 ]
