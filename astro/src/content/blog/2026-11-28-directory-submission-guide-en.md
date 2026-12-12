@@ -203,7 +203,7 @@ If the first three checks clearly fail, there is no need to spend time solely fo
 
 ### Step 1: Prepare website information
 
-Create a reusable information sheet. The following is a fictional industrial lighting business, not a real company or an actual submission result.
+Create a reusable information sheet. Here is one for a fictional industrial lighting company.
 
 | Field | Teaching example |
 |---|---|
@@ -247,7 +247,7 @@ Suppose you run a personal blog called Home Lab Notes, covering Linux, self-host
 
 Directory work does not end at submission. A simple tracker helps website operators avoid duplicate work and manage reviews, renewals, updates and performance in one place.
 
-Copy the following CSV header and fictional sample row into Excel or Google Sheets. No actual submission is represented.
+Copy this CSV header and sample row into Excel or Google Sheets.
 
 ```csv
 Platform,Directory type,Website,Submission URL,Cost,Submission date,Status,Public listing URL,Link attribute,Referral visits,Conversions,Last checked,Notes

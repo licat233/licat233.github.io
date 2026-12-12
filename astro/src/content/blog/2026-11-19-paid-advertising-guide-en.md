@@ -114,7 +114,7 @@ Beginners often mistake these four terms for parallel ad types, when they actual
 Based on user browsing behavior, mainstream paid advertising breaks down into 6 core channels:
 
 ### 1. Search Ads (Common Pricing: CPC, with Conversion-Goal Bidding Support)
-* **How You Pay:** Cost Per Click (CPC). Appearing on the search results page is free; you pay only when a user clicks through to your site. Modern platforms also allow conversion-target bidding (such as tCPA / tROAS / oCPC) where the system adjusts click bids automatically.
+* **How You Pay:** Search ads commonly charge per click, not per impression.
 * **Channel Dynamics:** Active intent ("people looking for solutions"). Users type specific queries into a search box, often revealing a clear need or product interest.
 * **Typical Platforms:** Google Search, Microsoft Ads (Bing), Yahoo Search, Baidu, 360 Search, Sogou.
 * **Operational Playbook:**

@@ -18,7 +18,7 @@ tags: [seo, keyword-research, product-naming, product-marketing, made-in-china]
 
 把它们全部套进同一个公式，容易出现两种情况：平台要求没有执行好，网站标题又被不必要的限制绑住。
 
-这篇指南以中国制造网、Google Search Central 和 Google Merchant Center 的公开资料为依据，把官方规则、编辑建议和实际案例分开说明。文中不会把某个平台的规则说成所有搜索引擎的排名规则，也不会把经验数字包装成 Google 的硬性要求。
+本指南按中国制造网、Google Search Central 和 Merchant Center 的公开资料，分开讲平台要求、编辑建议和案例。
 
 ## 一、先区分产品名称：不同位置，不是同一个字段
 

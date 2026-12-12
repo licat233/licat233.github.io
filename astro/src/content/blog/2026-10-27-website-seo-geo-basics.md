@@ -11,7 +11,7 @@ series: website-seo-geo
 series_order: 1
 ---
 
-SEO 并不是把网站的技术评分刷到满分，GEO 也不是给页面添加几段“专门写给 AI 的话”。两者最终都在解决同一个问题：**让真正需要这些信息的人或系统能够发现、理解并信任你的内容。**
+SEO 和 GEO 的共同目标是让真正需要这些信息的人和系统能够发现、理解并信任你的内容。
 
 这篇指南整理网站 SEO（Search Engine Optimization，搜索引擎优化）与 GEO（Generative Engine Optimization，生成式搜索优化）的基本工作方法，适用于个人博客、知识型网站、企业官网和产品网站。不同网站的商业目标不同，但内容可访问、主题清楚、证据可靠的原则是相通的。
 
@@ -173,9 +173,7 @@ Meta Description 同样需要区分过短、合理和过长：
 
 这里的示例假设标题没有额外站点名称。实际发布时，如果模板自动追加站点名称，应预留其长度。
 
-**这些区间是实用的编辑标准，不是 Google 的排名门槛。** Google 对 Title 和 Meta Description 没有固定字符上限，搜索结果会根据设备宽度等因素截断内容，也可能重新生成标题或摘要。英文区间参考 Semrush 的 50–60 字符标题建议、Yoast 的 120–156 字符元描述检查，以及 Screaming Frog 的过长、过短审计提示；中文区间考虑汉字通常比拉丁字母占用更大显示宽度，是近似的编辑建议，并非这些工具或 Google 发布的统一中文标准。
-
-字符数只是便于自动检查的参考，不能替代实际展示宽度。应预览电脑和手机搜索结果的显示效果，尤其是中英文混排、宽字符和品牌后缀；预览也不能保证 Google 的实际展示完全相同。首页、联系页等确实适合短标题的特殊页面可以例外，但应有明确理由，不能让 AI 默认以例外为标准。不要为了凑够下限添加无关词汇，也不要为了达到上限删除必要信息。
+**字符区间用于编辑初筛。** 把标题和摘要里最重要的信息放前面，检查桌面与手机预览，再按展示宽度调整。Google 可能根据查询重写标题或摘要。
 
 参考：[Google 标题链接](https://developers.google.com/search/docs/appearance/title-link)、[Google 搜索摘要](https://developers.google.com/search/docs/appearance/snippet)、[Semrush SEO 基础教程](https://www.semrush.com/blog/seo-basics/)、[Yoast 元描述指南](https://yoast.com/meta-descriptions/)、[Screaming Frog SEO Spider 审计说明](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/)。
 
@@ -402,11 +400,11 @@ Schema.org 的结构化数据可帮助搜索引擎识别某些内容类型。常
 | `BreadcrumbList` | 描述真实导航层级 |
 | `Article` | 描述文章标题、作者、日期等 |
 | `Product` | 描述真实产品及适用属性 |
-| `FAQPage` | 描述符合要求的问答内容，但不保证获得 FAQ 富结果 |
+| `FAQPage` | 描述符合要求的问答内容 |
 
 结构化数据应与网页上真正可见、能核对的信息一致。没有公开售价、评价或库存依据，就不要为了富结果虚构 `Offer`、`Review` 等字段。
 
-可以使用 [Google Rich Results Test](https://search.google.com/test/rich-results) 或 [Schema Markup Validator](https://validator.schema.org/) 检查，但**通过校验不等于保证富结果或 AI 引用**。
+用 [Google Rich Results Test](https://search.google.com/test/rich-results) 或 [Schema Markup Validator](https://validator.schema.org/) 检查标记。结构化数据帮助搜索引擎理解页面，是否展示富结果或引用由平台决定。
 
 ## 十二、如何判断优化是否真的有效
 

@@ -12,7 +12,7 @@ tags: [social-media, video-marketing, account-management, b2b-marketing, paid-ad
 
 First drafted: July 10, 2026 | Revised: November 19, 2026
 
-This guide is for business owners, sales teams, and marketing staff who are new to managing overseas social media. The methods can be applied whether a company sells lighting, equipment, industrial components, or other B2B products. Retail shelving and lighting systems are used as a recurring example throughout the guide. Scripts, copy, and sample figures are for learning purposes; they do not represent actual company results or commercial commitments.
+This guide is for business owners, sales teams, and marketers starting out on overseas social media. Retail shelving and lighting provide the running example. Scripts, account names, and figures are illustrative.
 
 ## Contents
 
@@ -623,7 +623,7 @@ Examples:
 9. Showroom or application displays
 10. CTA
 
-The most important purpose of a factory video is not simply to prove that the company has a factory. It is to answer the questions customers are likely to have:
+Use factory videos to answer buyers’ questions:
 
 > Are you a real manufacturer? Are you professional? Can you produce consistently? Can you deliver?
 
@@ -1103,7 +1103,7 @@ Focus on:
 * Customization capability
 * Delivery reliability
 
-A factory video should not simply show off machinery. It should build trust.
+Show how the product is made, how it is checked, and what happens when something fails inspection.
 
 ## 7. How short-form video distribution works
 
@@ -2076,7 +2076,7 @@ Audiences can be grouped into cold, warm, and hot stages. Where the account and 
 
 ### 7. How to set a budget and test creative
 
-Here is a hypothetical teaching example. A company has USD 300 for a two-week test in one of its main export markets. Its goal is to find potential customers willing to share project requirements. It prepares three pieces of creative: an installation comparison, an application example, and a factory test. It uses the same main advertising objective and keeps the landing page or form broadly consistent. Part of the budget is used for the initial test, while the rest is reserved for the better-performing creative and follow-up adjustments. USD 300 is an example for calculation, not a universal minimum budget and not a guarantee of inquiries.
+Use USD 300 to illustrate a two-week test in one export market. Compare three ads: an installation comparison, an application example, and a factory test. Keep the goal and landing page the same. Spend part of the budget comparing the ads, then reserve the rest for the better performer.
 
 During testing, distinguish a creative problem from an audience problem. If you change the country, image, copy, budget, and form at the same time, you will not know which change caused the result. At the beginning, keep the market consistent and compare creative. Once you find a promising direction, compare markets or audiences. An advertising platform's automatic budget allocation may not give every creative exactly the same exposure. If you need a fairer comparison, use the platform's supported A/B testing tools.
 
@@ -2455,7 +2455,7 @@ Its ultimate goal is:
 
 ## References and notes
 
-The operating methods, suggested publishing frequencies, content scoring, and budget examples in this guide are practical recommendations and experience-based guidance. They are not platform rules that guarantee reach or conversions. Platform features, available metrics, advertising objectives, and data permissions may change by region, account, and product updates. The following official resources were used to check recommendation systems and advertising features (reviewed on November 19, 2026):
+Platform features and metrics change. Before launching ads, check the official guidance below and the settings available in your account.
 
 - [TikTok: How TikTok recommends content](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content/)
 - [YouTube: Performance FAQ and troubleshooting](https://support.google.com/youtube/answer/141805?hl=en)

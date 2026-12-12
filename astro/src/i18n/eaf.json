@@ -4,11 +4,11 @@
     "description": "EAF 为企业提供独立、可持续演进的 AI 办公基础，连接 AI 应用、企业知识与业务资源。",
     "name": "Enterprise AI Foundation",
     "subtitle": "企业 AI 办公的底座",
-    "lead": "EAF 为企业提供稳定、可持续演进的 AI 工作基础。企业可以按需选择 AI 应用，同时保持对自身知识、业务资料与管理规则的掌控。",
+    "lead": "销售收到产品问题时，可以用选定的 AI 工具查找获准访问的现行规格书，核对出处，准备回复。",
     "architectureLink": "了解 EAF 的设计理念",
     "heroCaption": "AI 应用 · 企业知识 · 业务资源",
     "whyTitle": "AI 应用持续变化，企业基础能力应保持稳定。",
-    "whyIntro": "EAF 不绑定单一模型或 AI Agent。它聚焦企业 AI 工作所需的基础能力，让应用选择与企业资源管理保持相对独立。",
+    "whyIntro": "更换 AI 工具时，企业仍沿用已配置的知识来源和治理规则。",
     "architectureTitle": "EAF 的三个设计重点",
     "architectureIntro": "EAF 连接 AI 应用与企业知识、业务资料和业务流程，并以企业治理为基础，支持更一致的 AI 工作体验。",
     "channels": [
@@ -64,8 +64,8 @@
     "securityIntro": "EAF 以企业治理为前提，帮助组织在引入 AI 的同时，持续管理信息使用、业务协作与内部责任。",
     "security": [
       [
-        "应用独立性",
-        "AI 工具和模型可以按需调整，不必让企业基础能力绑定单一应用。"
+        "访问按授权",
+        "按职能配置可访问的资料和业务资源。"
       ],
       [
         "信息归属清晰",
@@ -84,7 +84,7 @@
       ],
       [
         "EAF 是否绑定某个 AI 产品？",
-        "不绑定。EAF 的定位是独立于单一模型或 AI 应用的企业 AI 基础设施。"
+        "可以按任务更换已接入的工具或模型，企业知识和访问权限继续由企业管理。"
       ],
       [
         "EAF 会取代现有企业系统吗？",
@@ -123,11 +123,11 @@
     "description": "EAF provides an independent, evolving foundation for enterprise AI work, connecting AI applications with organizational knowledge and business resources.",
     "name": "Enterprise AI Foundation",
     "subtitle": "The foundation for enterprise AI-powered work",
-    "lead": "EAF provides a stable, evolving foundation for enterprise AI work. Organizations can choose the AI applications that fit their needs while retaining ownership of their knowledge, business materials and governance principles.",
+    "lead": "When a customer asks about a product, sales can use an approved AI app to find the current spec sheet they are allowed to access, check the source, and draft a reply.",
     "architectureLink": "Explore the EAF design principles",
     "heroCaption": "AI applications · Knowledge · Business resources",
     "whyTitle": "AI applications evolve. Enterprise foundations should remain stable.",
-    "whyIntro": "EAF is not tied to a single model or AI agent. It focuses on the foundational needs of enterprise AI work, keeping application choices independent from the way an organization manages its resources.",
+    "whyIntro": "Change AI tools while keeping the knowledge sources and governance settings your company has already configured.",
     "architectureTitle": "Three design priorities of EAF",
     "architectureIntro": "EAF connects AI applications with organizational knowledge, business materials and workflows, with enterprise governance as a guiding principle.",
     "channels": [
@@ -183,8 +183,8 @@
     "securityIntro": "EAF is grounded in enterprise governance, helping organizations manage information use, business collaboration and internal accountability as they adopt AI.",
     "security": [
       [
-        "Application independence",
-        "AI tools and models can change as needed without binding the enterprise foundation to one application."
+        "Access by role",
+        "Configure which documents and business resources each role can use."
       ],
       [
         "Clear information ownership",
@@ -203,7 +203,7 @@
       ],
       [
         "Is EAF tied to a specific AI product?",
-        "No. EAF is positioned as an enterprise AI foundation independent of any single model or AI application."
+        "Use a different connected app or model for a new task while your company continues to manage knowledge and access."
       ],
       [
         "Does EAF replace existing enterprise systems?",

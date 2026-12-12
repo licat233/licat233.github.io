@@ -207,7 +207,7 @@ For a practical implementation of successful inquiry conversion measurement, see
 
 When translating page ownership into a real procurement journey, inspect three links in sequence: **business entry point → relevant product family/solution → evidence-backed model or technical resource → correct inquiry path**. Check that links work, match the surrounding context, and lead to the right business. Do not add links merely to meet a fixed count.
 
-Page implementation, code merge, production deployment, search-engine crawling, and business outcomes are separate acceptance stages. A passing PR or CI run does not prove that the production page has been checked; a working production page does not prove indexing or qualified inquiries.
+Check the live page and form after release. Use Search Console to track indexing and business records to verify inquiries.
 
 If `robots.txt` still blocks the whole site or GSC is not connected, **you can deliver strategy and page planning, but cannot claim search performance has been validated**. Enabling crawling, changing indexability, or publishing production changes needs separate authorization.
 
@@ -304,7 +304,7 @@ If comparison work shows that an existing page owner, buyer guide, model links, 
 
 ### 13.7 Anonymized B2B Case Study: From Keyword Clusters to the Smallest Justified Page Action
 
-This case omits the company name, exact URLs, country-level search metrics, SKUs, and internal execution status. It preserves only transferable research and decision logic. It is not evidence of universal ranking outcomes and makes no traffic or lead-growth claims.
+This anonymized case shows how evidence helps you decide whether to keep, improve, verify, or hold off on a page.
 
 | Keyword/product theme | Facts to verify | More defensible page decision |
 | --- | --- | --- |

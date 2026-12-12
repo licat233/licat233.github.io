@@ -41,7 +41,7 @@ export const serviceSeries = [
     zhTitle: "企业 AI 解决方案",
     enTitle: "Enterprise AI Solutions",
     zhDescription: "把企业知识、文件、权限和 AI 工作流程连接起来，而不只是增加一个聊天窗口。",
-    enDescription: "Connect business knowledge, files, permissions and AI workflows—not just another chatbot."
+    enDescription: "Connect company knowledge and files to everyday AI workflows with access controls."
   }
 ] as const;
 
@@ -180,7 +180,7 @@ export const services: Service[] = [
       faqs: [
         { question: "是否必须使用某一种技术栈？", answer: "不必。会先评估现有网站和维护条件，优先复用成熟技术与已有系统，不为了技术偏好增加迁移成本。" },
         { question: "可以只开发一个功能，而不改整个网站吗？", answer: "可以。只要现有架构允许，就会把功能限制在必要范围内，尽量不影响其他页面和已有流程。" },
-        { question: "能否连接现有软件或 API？", answer: "可以先检查接口文档、授权方式和数据格式，再判断集成范围。无法验证的能力不会被当作已支持功能承诺。" }
+        { question: "能否连接现有软件或 API？", answer: "先核对接口文档、授权和数据格式，再把可接入的功能写进交付清单。" }
       ]
     },
     en: {
@@ -222,7 +222,7 @@ export const services: Service[] = [
       faqs: [
         { question: "Do we have to use a particular technology stack?", answer: "No. The existing site and maintenance needs are reviewed first. Established tools and current systems are reused where practical." },
         { question: "Can you build one feature without rebuilding the whole site?", answer: "Yes, when the current architecture allows it. The work stays focused on the required feature and avoids disturbing unrelated pages." },
-        { question: "Can you integrate our existing software or API?", answer: "The API documentation, authorization and data formats are reviewed first. Capabilities that cannot be verified are not promised as supported." }
+        { question: "Can you integrate our existing software or API?", answer: "We review the API documentation, permissions, and data formats first, then list the supported integrations in the scope." }
       ]
     }
   },
@@ -269,7 +269,7 @@ export const services: Service[] = [
       faqs: [
         { question: "是否需要每个月发布固定数量的文章？", answer: "不需要为了数量而发布内容。更新节奏应由业务变化、客户问题和可用资料决定。" },
         { question: "可以只维护技术，不负责内容吗？", answer: "可以。技术维护、内容发布和持续优化可以按实际需要组合，不必购买不需要的服务。" },
-        { question: "如果发现需要新增功能怎么办？", answer: "会先说明问题和影响，再作为单独任务评估范围与费用，不会把大型开发悄悄塞进日常维护。" }
+        { question: "如果发现需要新增功能怎么办？", answer: "新增功能单独评估范围、工期和费用，确认后再安排。" }
       ]
     },
     en: {
@@ -311,7 +311,7 @@ export const services: Service[] = [
       faqs: [
         { question: "Do we need to publish a fixed number of articles each month?", answer: "No. Content should follow business changes, customer questions and available evidence—not an arbitrary publishing quota." },
         { question: "Can you handle technical maintenance without content publishing?", answer: "Yes. Technical maintenance, publishing and ongoing optimization can be combined according to what you actually need." },
-        { question: "What if the site needs a new feature?", answer: "The issue and its impact are explained first. Larger development work is scoped separately rather than hidden inside routine maintenance." }
+        { question: "What if the site needs a new feature?", answer: "New features are estimated separately. We agree on scope, timing, and cost before scheduling." }
       ]
     }
   },
@@ -323,7 +323,7 @@ export const services: Service[] = [
       title: "网站 SEO、GEO、性能与转化优化",
       seoTitle: "网站 SEO/GEO 与性能优化服务 | Licat",
       description: "从搜索意图、页面内容、技术 SEO、网站速度和用户体验入手，找出影响网站可见性与咨询转化的实际问题。",
-      lead: "优化不是把关键词塞进页面，也不是只追求一个分数。真正要解决的是：合适的人能否找到页面、理解内容，并顺利采取下一步行动。",
+      lead: "让有采购需求的人搜得到页面、看得懂产品、找得到询价入口。",
       bestFor: "适合有网站基础，希望改善自然搜索表现、AI 搜索可见性、页面速度或访客咨询体验的企业。",
       scenarios: [
         "页面已经发布，但搜索引擎难以理解主题，或不同页面争抢同一搜索意图。",
@@ -359,14 +359,14 @@ export const services: Service[] = [
       faqs: [
         { question: "SEO 和 GEO 有什么区别？", answer: "SEO 关注搜索引擎发现、理解和展示页面；GEO 更关注内容能否被生成式搜索系统理解并作为答案来源。两者都需要清晰、有依据且真正有用的内容。" },
         { question: "优化后多久能看到搜索结果变化？", answer: "取决于网站当前状态、搜索引擎抓取与索引节奏以及竞争环境。可以检查实施情况和后续趋势，但不能承诺固定见效日期。" },
-        { question: "会不会只改标题和关键词？", answer: "不会。会先判断搜索意图和页面是否真正回答了客户问题，再决定需要调整内容、结构、技术还是用户体验。" }
+        { question: "网站优化先检查什么？", answer: "先对照买家的搜索需求和页面内容，再交付优先改进清单，明确该改内容、结构还是询盘路径。" }
       ]
     },
     en: {
       title: "Website SEO, GEO, Performance & Conversion Optimization",
       seoTitle: "Website SEO, GEO & Performance | Licat",
       description: "Improve search intent coverage, technical SEO, page speed and user experience to help the right visitors find and use your website.",
-      lead: "Optimization is not keyword stuffing or chasing a single score. The real questions are whether the right people can find a page, understand it and take the next step.",
+      lead: "Help buyers find your pages, understand your products, and know how to request a quote.",
       bestFor: "For businesses that want to improve organic search, AI search visibility, page performance or the experience that leads to inquiries.",
       scenarios: [
         "Pages are published, but search engines struggle to understand their topics or several pages target the same intent.",
@@ -402,7 +402,7 @@ export const services: Service[] = [
       faqs: [
         { question: "What is the difference between SEO and GEO?", answer: "SEO helps search engines discover, understand and present pages. GEO focuses on making content understandable and useful as a source for generative search systems. Both depend on clear, reliable and genuinely helpful information." },
         { question: "How soon will search results change?", answer: "It depends on the site's current state, crawling and indexing, and the competitive landscape. Implementation and trends can be reviewed, but a fixed result date cannot be promised." },
-        { question: "Will you only change titles and keywords?", answer: "No. Search intent and whether the page actually answers customer questions are reviewed first. Changes may involve content, structure, technical setup or user experience." }
+        { question: "What do you review first?", answer: "We compare what buyers search for with what your pages answer, then prioritize changes to content, structure, or the inquiry path." }
       ]
     }
   },
@@ -414,7 +414,7 @@ export const services: Service[] = [
       title: "Google Ads 广告账户管理与代运营",
       seoTitle: "Google Ads 广告管理与代运营 | Licat",
       description: "围绕业务目标规划 Google Ads 账户、关键词、广告和落地页，持续检查投放数据并改善预算使用效率。",
-      lead: "广告不是把预算交给平台自动消耗。先弄清楚要获得哪类客户、哪些搜索值得参与，以及如何判断一次点击是否有业务价值。",
+      lead: "先确定目标客户、预算和有效询盘标准。投放后按搜索词和线索质量调整预算。",
       bestFor: "适合已经明确产品或服务、希望通过 Google 搜索广告获取潜在客户，并愿意提供必要业务信息与转化数据的企业。",
       scenarios: [
         "刚开始投放 Google Ads，需要建立清晰的账户结构和关键词范围。",
@@ -449,7 +449,7 @@ export const services: Service[] = [
       pricing: "按月收取广告管理服务费；广告预算由客户直接支付给 Google，不计入管理费。",
       faqs: [
         { question: "广告预算需要交给你代付吗？", answer: "不需要。建议客户直接向 Google 支付广告费用，管理服务费单独结算，账户和预算透明可查。" },
-        { question: "可以保证广告带来多少客户吗？", answer: "不能在不了解市场、产品、竞争和落地页的情况下保证线索数量或回报。会先建立可观察的目标，再根据真实数据调整。" },
+        { question: "怎么判断广告有没有带来客户？", answer: "先约定什么算有效询盘，再看搜索词、询盘质量和成本。根据转化数据，把预算留给能带来合适项目的搜索。" },
         { question: "是否必须重新建立广告账户？", answer: "不一定。会先检查现有账户结构、历史数据和权限，能保留的资产会尽量保留。" }
       ]
     },
@@ -457,7 +457,7 @@ export const services: Service[] = [
       title: "Google Ads Management",
       seoTitle: "Google Ads Management | Licat",
       description: "Plan Google Ads campaigns, keywords and landing pages around business goals, then review performance and budget use over time.",
-      lead: "Advertising is not about letting a platform spend a budget automatically. First define the customers you want, the searches worth entering and what makes a click valuable to the business.",
+      lead: "Define the target customers, budget, and what counts as a qualified inquiry. Once ads are live, adjust spending based on search terms and lead quality.",
       bestFor: "For businesses with a defined offer that want qualified leads from Google Search and can provide the business context and conversion data needed to manage campaigns.",
       scenarios: [
         "You are starting Google Ads and need a clear account structure and keyword scope.",
@@ -492,7 +492,7 @@ export const services: Service[] = [
       pricing: "A monthly management fee applies. The client pays Google directly for advertising spend; it is not included in the service fee.",
       faqs: [
         { question: "Do I need to send the ad budget to you?", answer: "No. The client should pay Google directly. The management fee is separate, and account spending remains visible to the account owner." },
-        { question: "Can you guarantee a number of leads or a return?", answer: "Not without understanding the market, offer, competition and landing page. We define measurable goals first, then adjust using actual data." },
+        { question: "How do you measure whether ads bring in customers?", answer: "We agree on what qualifies as an inquiry, then review search terms, lead quality, and cost. That tells us where to shift the budget." },
         { question: "Do we have to create a new ad account?", answer: "Not necessarily. The current structure, history and access are reviewed first, and useful account assets are kept where possible." }
       ]
     }
@@ -505,7 +505,7 @@ export const services: Service[] = [
       title: "企业 AI 办公系统、知识库与 Agent 搭建",
       seoTitle: "企业 AI 系统与知识库搭建 | Licat",
       description: "把企业文件、业务知识、部门权限、RAG 和 AI Agent 连接起来，建立可管理、可持续维护的 AI 工作环境。",
-      lead: "企业真正需要的通常不是另一个聊天机器人，而是让 AI 能在正确权限下找到可靠资料，并协助完成具体工作。",
+      lead: "让 AI 按权限找到现行规格书，帮销售准备能核对出处的客户回复。",
       bestFor: "适合希望让团队更快查找内部知识、减少重复整理资料，并把 AI 接入日常业务流程的企业。",
       scenarios: [
         "企业资料分散在 NAS、云盘、文档和多个业务系统中，员工很难找到最新版本。",
@@ -548,7 +548,7 @@ export const services: Service[] = [
       title: "Enterprise AI Systems, Knowledge Bases & Agents",
       seoTitle: "Enterprise AI Systems & Knowledge Bases | Licat",
       description: "Connect business files, knowledge, department permissions, RAG and AI agents in a manageable environment built for everyday work.",
-      lead: "Most businesses do not need another chatbot. They need AI to find reliable information under the right permissions and help complete specific tasks.",
+      lead: "Give sales teams a way to find current spec sheets within their permissions and draft customer replies that link back to the source.",
       bestFor: "For organizations that want faster access to internal knowledge, less repetitive document work and practical AI support in everyday workflows.",
       scenarios: [
         "Business information is spread across NAS storage, cloud drives, documents and separate systems.",
