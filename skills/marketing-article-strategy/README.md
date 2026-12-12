@@ -30,4 +30,4 @@ Read the language version you prefer and the related case study. The public Lica
 - “分析这篇文章的每个叙事转折，告诉我为什么读者愿意读到最后。”
 - “Write a persuasive advertorial with a strong hook and natural story momentum.”
 
-配套提示词：[高转化营销文章策划与创作 V1.1.0](https://licat.xyz/prompts/marketing-article-strategy/)。
+配套提示词：[高转化营销文章策划与创作](https://licat.xyz/prompts/marketing-article-strategy/)。
