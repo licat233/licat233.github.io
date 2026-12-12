@@ -37,7 +37,6 @@ const labels = en ? {
   work: "Related projects & client case",
   faq: "Frequently asked questions",
   contact: "Discuss this service",
-  noCase: "There is no public client case for this service yet. The scope can be discussed against your actual situation."
 } : {
   back: "全部服务",
   bestFor: "适合哪些团队",
@@ -50,7 +49,6 @@ const labels = en ? {
   work: "相关项目与客户案例",
   faq: "常见问题",
   contact: "咨询这项服务",
-  noCase: "目前没有可公开展示的客户案例。可以根据你的实际情况沟通需求与实施范围。"
 };
 const schema = JSON.stringify({
   "@context": "https://schema.org",
@@ -129,7 +127,7 @@ const schema = JSON.stringify({
       <div class="service-pricing">{copy.pricing}</div>
     </section>
 
-    <section class="service-detail-section">
+    {(showArmorCase || showLicatCase || projects.length > 0) && <section class="service-detail-section">
       <h2>{labels.work}</h2>
       <div class="service-related-grid">
         {showArmorCase && <ArmorCaseStudy lang={lang} compact />}
@@ -140,8 +138,7 @@ const schema = JSON.stringify({
           </Card>
         ))}
       </div>
-      {!showLicatCase && projects.length === 0 && !showArmorCase && <p>{labels.noCase}</p>}
-    </section>
+    </section>}
 
     <section class="service-detail-section">
       <h2>{labels.faq}</h2>

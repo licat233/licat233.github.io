@@ -273,6 +273,13 @@ CSS projects may use names such as `--color-text-primary` or their established n
 
 ## 10. Workflow / 工作流程
 
+- **Local recolor / 局部改色：** Reuse an existing semantic token. Verify the actual changed foreground/background pair in light and dark where applicable. Check only affected states, plus interactions if their colors changed. Report the change and anything that blocks acceptance. / 优先复用已有语义变量，在实际浅深主题背景检查受影响的色彩组合和状态。只汇报改动与会阻断验收的问题。
+- **Shared tokens or page-wide color direction / 共享变量或整页配色：** Inspect affected consumers; use the workflow and applicable checklist below. / 盘点受影响的使用处，再按下方流程验证相关项。
+
+Keep Licat’s approved glass, optical rim, geometry and layout unchanged in both cases. / 两种范围均保留 Licat 已批准的玻璃材质、光学边缘、几何和布局。
+
+### Shared or page-wide workflow / 共享或整页流程
+
 1. **Inspect / 检查：** Review the page, computed styles, existing tokens, component usage, light/dark themes, and actual rendered background. Identify which colors are ambiguous or inconsistent. / 检查页面、计算样式、现有变量、组件使用、浅深主题及实际背景，找出语义模糊或不一致的颜色。
 2. **Inventory / 盘点：** List each current color and where it is used. Separate brand, neutral, status, category, and decorative/material colors. / 列出现有颜色及使用位置，区分品牌、中性、状态、分类和装饰/材质颜色。
 3. **Assign roles and compose / 分配语义与构图：** Identify the page's focal points, choose the carrier for each accent, specify neutral elements and justified exceptions. Review the combined color weight of adjacent cards and sections before mapping tokens. / 明确页面焦点、每种强调色的载体、中性元素与合理例外。在映射变量之前，检查相邻卡片和板块的综合色彩权重。
@@ -283,7 +290,7 @@ CSS projects may use names such as `--color-text-primary` or their established n
 8. **Implement authorized colors only / 仅实施授权颜色：** Change only the allowed color properties. Preserve all protected visual and behavioral properties. / 只修改授权的颜色属性，完整保留受保护的视觉和交互属性。
 9. **Report / 汇报：** Deliver the role map, token changes, contrast results, and any unresolved conflict. Do not include unrelated redesign proposals. / 交付语义映射、变量变更、对比度结果和未解决问题，不夹带无关改版建议。
 
-## 11. Acceptance checklist / 验收清单
+## 11. Shared and page-wide acceptance checklist / 共享与整页验收清单
 
 - [ ] Every recurring color has a defined role; there is no arbitrary fixed maximum palette size. / 每种重复使用的颜色都有明确语义，不设置人为的色彩数量上限。
 - [ ] A neutral foundation organizes the interface without banning expressive colors. / 中性色负责组织界面，但不排斥丰富的色彩表达。

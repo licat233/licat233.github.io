@@ -174,9 +174,7 @@ Meta Descriptions also need to distinguish between too short, appropriate and to
 
 These examples assume that no extra site name is added to the Title. If a template appends a site name, reserve space for it.
 
-**These ranges are practical editorial standards, not Google ranking thresholds.** Google has no fixed character maximum for Titles or Meta Descriptions. Search results may truncate text according to device width and other factors, and may generate different titles or snippets. The English ranges draw on Semrush's 50–60 character title guidance, Yoast's 120–156 character description assessment and Screaming Frog's warnings for overly long and short text. The Chinese ranges are approximate editorial recommendations based on Chinese characters generally taking up more display space than Latin letters; they are not official Chinese-language standards issued by Google or those tools.
-
-Character counts provide a convenient automated check, not a substitute for actual display width. Preview desktop and mobile search results, especially for mixed-language text, wide characters and brand suffixes. Previews cannot guarantee exactly how Google will display a result. Special pages that genuinely benefit from short titles, such as a homepage or contact page, may be exceptions with a clear justification. AI should not treat exceptions as the default. Do not add irrelevant words to reach the minimum or remove essential information to meet the maximum.
+**Use character ranges as an editorial first pass.** Put the most important information first and preview the title and description on desktop and mobile. Google may rewrite either based on the query.
 
 References: [Google title links](https://developers.google.com/search/docs/appearance/title-link), [Google search snippets](https://developers.google.com/search/docs/appearance/snippet), [Semrush SEO basics](https://www.semrush.com/blog/seo-basics/), [Yoast meta description guide](https://yoast.com/meta-descriptions/), [Screaming Frog SEO Spider audit documentation](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/).
 
@@ -403,11 +401,11 @@ Schema.org structured data can help search engines recognize certain types of co
 | `BreadcrumbList` | Describe the actual navigation hierarchy |
 | `Article` | Describe article title, author, date and related information |
 | `Product` | Describe a real product and applicable attributes |
-| `FAQPage` | Describe eligible Q&A content, without guaranteeing FAQ rich results |
+| `FAQPage` | Describes eligible question-and-answer content |
 
 Structured data should match information that is actually visible and verifiable on the page. Do not invent `Offer` or `Review` fields for rich results without evidence of public prices, reviews or inventory.
 
-Use the [Google Rich Results Test](https://search.google.com/test/rich-results) or [Schema Markup Validator](https://validator.schema.org/) to check it, but **passing validation does not guarantee rich results or AI citations**.
+Check markup with the [Google Rich Results Test](https://search.google.com/test/rich-results) or [Schema Markup Validator](https://validator.schema.org/). Structured data helps search engines understand the page; the platform determines which rich results or citations appear.
 
 ## 12. How to tell whether optimization actually works
 

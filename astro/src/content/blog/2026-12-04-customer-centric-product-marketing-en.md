@@ -13,9 +13,9 @@ Why do people buy glass cups, mugs, sports bottles, and insulated bottles when t
 
 Imagine you are preparing for a weekend hike and need to buy a water bottle. Because you will spend a long time outdoors, you might want something lightweight, with a lid that resists leaks, that fits easily into your backpack.
 
-If you only want to drink water at the office, however, you might prefer a mug with a handle that is easy to drink from and clean. It stays on your desk, so there is little need to carry it around or unscrew a lid every time you take a drink.
+At the office, you might prefer a mug with a handle that is easy to hold and wash.
 
-The underlying need has not changed: you want to drink water. But the circumstances of use change what you require from the product, and ultimately which product you choose.
+Both are for drinking water, but a hiking trail and a desk call for different cups.
 
 When you open a search engine, you might search for "water bottle for hiking" in the first situation and "office mug" in the second, rather than simply searching for "water bottle."
 
@@ -216,7 +216,7 @@ These conditions create additional protection requirements.
 
 A marketer can then consider the product's actual protection capabilities, installation conditions, and approved operating environments to identify the needs it can satisfy.
 
-IP67 alone does not mean the light is suitable for every cleaning environment, high-pressure washing, or continuous underwater use. Suitability also depends on the rest of the product's specifications and instructions.
+For frequent high-pressure washing or continuous immersion, check the conditions specified in the product documentation.
 
 This is how a single technical specification can lead to potential customer needs and relevant applications worth explaining.
 

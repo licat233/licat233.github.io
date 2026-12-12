@@ -2,24 +2,16 @@
 
 <!-- prompt:begin -->
 
+**Use this for one design approval and delivery of the full set.** After the review page is approved, produce and review all eight screens. Pause again only if the user asks for a preview, the approved design needs a material change, or the authorized budget would be exceeded. For a required first-two-slice review, use [Product Detail Designer](https://licat.xyz/en/prompts/detailflow-ecommerce/).
+
 Use the DetailFlow Skill strictly to create a professional ecommerce product detail page.
 
 **Official DetailFlow Skill repository (use this current URL):**
 https://github.com/AJbeckliy/detail-flow-V2-Ajie
 
-## 1. Before execution: load the latest Skill
+## 1. Before execution: load the Skill for this job
 
-Before starting, you must:
-
-1. Read the complete SKILL.md of the currently installed DetailFlow Skill.
-2. Confirm that the locally installed version matches the current official version. If it is outdated, update it according to the official installation instructions, then verify the actual installation path and version.
-3. Read the latest reference documents relevant to this task, especially:
-   - references/reviewed-workflow.md
-   - references/visual-planning.md
-   - references/copy-review-editor.md
-   - references/unified-executor.md
-   - references/starcanvas-execution.md
-4. Strictly follow the workflow, data structures, executor, image-generation process, and revision methods currently specified by the Skill.
+Read the installed DetailFlow SKILL.md and open only the references needed for the review page, layout, executor, or image generation. Use the current installation if it supports this job. Check upstream only if a required capability is missing or the user requests an update. Follow the current authorization before installing or updating.
 
 Rule priority:
 

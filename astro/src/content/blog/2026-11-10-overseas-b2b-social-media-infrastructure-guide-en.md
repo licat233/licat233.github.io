@@ -1716,7 +1716,7 @@ Backup
 → United States
 ~~~
 
-The purpose is not to pretend that the company is in two countries. It is to reduce dependence on one operator, one SIM, one number, or one country’s roaming policy.
+A second carrier or number can keep account recovery available if one SIM or roaming arrangement stops working.
 
 **Customer-facing WhatsApp Number**
 

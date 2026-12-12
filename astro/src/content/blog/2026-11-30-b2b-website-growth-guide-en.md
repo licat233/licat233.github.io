@@ -109,7 +109,7 @@ Make confirmed customization options, MOQ (minimum order quantity), sampling tim
 
 A conventional two-column specification table lists parameters and values. For complex industrial products, a third column can explain how each relevant parameter affects purchasing decisions.
 
-The following custom manufacturing example is illustrative, not a claim about any particular supplier:
+Example: a custom manufacturing product page.
 
 | Parameter | Supply capability | Buyer notes |
 | --- | --- | --- |
@@ -219,7 +219,7 @@ Google Search Console (GSC) is Google's tool for monitoring a website's search p
 
 If a machining service page regularly receives impressions for a material plus manufacturer query, open the page and check whether it explains machining that material, available inspection, and how to submit drawings. If there are hardly any relevant impressions, use GSC's URL Inspection tool to confirm indexing before reviewing the reporting period and market demand. Do not immediately rewrite a page just because clicks are low.
 
-Here is an illustrative GSC metric example, not a particular company's performance data:
+Sample Search Console figures:
 
 | Metric | Example | Meaning |
 | --- | --- | --- |

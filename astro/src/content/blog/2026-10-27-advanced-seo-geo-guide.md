@@ -141,7 +141,7 @@ series_order: 2
 
 ### 4. 信息增益：比现有信息多提供了什么价值？
 
-本指南使用 **Information Gain（信息增益）** 指“相对于用户已经容易获得的内容，新页面多帮助完成了什么判断”。它是内部编辑概念，**不是 Google 公布的独立加权分数，也不意味着所有内容必须具有全球唯一数据**。
+这里用**信息增益（Information Gain）**判断：与现有资料相比，这个页面能多帮买家解决哪个实际问题？
 
 重点积累五类信息：
 
@@ -472,15 +472,15 @@ series_order: 2
 1. 使用清楚的型号、品牌、产品家族和技术术语；不混淆相似但不同的技术。
 2. 把核心可公开事实写成可访问的正文 HTML；支持真实的页面索引与抓取授权。
 3. 标明具体产品/测试条件/资料版本，让结论脱离页面上下文时也不至于误读。
-4. 用必要表格比较，用完整文字解释取舍；折叠面板只要内容正常可访问、易发现且不依赖复杂受阻渲染，并非一律禁止。
-5. 结构化数据只表达网页已经可见、已证实的事实；不捏造价格、评级、SKU/MPN 或兼容关系。
+4. 用表格比较，用文字解释关键取舍。
+5. 用结构化数据描述页面上已公开且可核对的事实，例如型号、价格或评价。它帮助搜索引擎理解页面，展示和引用由平台决定。
 6. 通过真正相关的行业合作、引用、专业资料提高发现和可信度；不购买垃圾外链或制造虚假提及。
 
 #### 14.2 BLUF、表格、术语与可提取性的正确用法
 
 - **BLUF（结论先行）是读者体验方法，不是机器权重魔法。** 对明确问答，可以在短段落中给出结论、条件与依据；当技术结果取决于测量和型号时，先指出“无法仅凭当前信息确定”，再列出必需信息，比输出一个虚假数值更有价值。
 - **比较表格用来减少客户思考负担。** 表格中每个参数都须对应真实型号、配置及证据。不能因为 Markdown/HTML 表格便于阅读，就宣称 tokenizer 存在“高注意力权重”。
-- **折叠内容并非一律不利于 SEO。** 关键决定性事实应易看到、易引用、易使用；合适的 Accordion/Tab 可用于较长次级资料，但内容应正确存在于可访问 DOM/HTML 中、移动端易用，不应依赖受阻加载。
+- 直接展开影响选型的规格和适用条件；长表格、次要资料可以折叠，确保读者和搜索引擎都能访问。
 - **SSG/SSR 是一种实现手段，不是 Google 的唯一技术许可。** 保证正文可被正常获取与理解即可；已有静态 HTML 能力的网站无需为迎合 GEO 重建渲染框架。
 - **实体一致性**重在型号、品牌与技术的准确表达：对名字相近但工作原理不同的产品，应解释真实机制，不能仅从市场名称推断能力。
 - **多平台差异**：Google 搜索的官方规则不能直接等同于所有第三方 AI 应用的抓取、索引和引用机制。观察实际入口和引用，不制造跨平台必然有效的格式神话。
@@ -493,7 +493,7 @@ series_order: 2
 | 表格被 AI tokenizer 天然给予更高权重 | 无足够通用证据；表格应服务对比需求 |
 | 每个 H2 第一行必须有数字或直接结论 | 有助于部分问题的清晰表达，但不是 Google 技术规则 |
 | 必须分块、写特定字数或 AI 专属摘要 | Google 说明无需为生成式 AI 人为切块重写 |
-| `llms.txt`、FAQ 或 `additionalProperty` 能保证 AI 引用 | Google 不要求 AI 专属标记；结构化数据不保证排名/引用 |
+| 需要专用文件或标记才能进入 AI 搜索 | Google 不要求 AI 专属标记；先让正文可抓取、可理解 |
 | 站外共同提及越多越权威 | 真实相关引用可能有价值；虚假提及和操纵信号无保障且有风险 |
 | 通过第三方工具可直接读取 Google AI 内部评分 | 无官方依据；第三方估计应标为估计 |
 
@@ -667,7 +667,7 @@ Google 已公开讨论可通过 DOM、截图和无障碍树使用网站的代理
 ### A.1 Google 官方（机制与政策）
 
 - **[G1]** [Google's Guide to Optimizing for Generative AI Features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — 基础 SEO 仍重要；独特、可靠、非同质化内容；无需 `llms.txt`、人为分块或特殊 AI 标记；可关注逐步发展的代理式网站体验，但不强制实施。
-- **[G2]** [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) — AI Overviews/AI Mode 的技术准入与限制，不保证引用或展现。
+- **[G2]** [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) — AI Overviews 与 AI Mode 的技术准入。
 - **[G3]** [Introducing Search Generative AI performance reports in Search Console](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) — 2026 年 6 月 3 日发布，8 月 31 日更新全球推出情况。
 - **[G4]** [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) — 原创信息、独立分析、专业可靠和对用户的实际帮助。
 - **[G5]** [Search Essentials](https://developers.google.com/search/docs/essentials) — 搜索基本政策与技术要求。

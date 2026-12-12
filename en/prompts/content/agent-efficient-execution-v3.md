@@ -23,7 +23,7 @@ Do not change the core task or its completion criteria merely because sub-tasks 
 2. Return to the main task immediately after resolving a sub-task; do not promote it into a new objective.
 3. Note unrelated issues without exploring them unless they block completion.
 4. Do not expand research, refactoring, optimization, testing, or documentation without a real need.
-5. After each meaningful batch, check the core objective and remaining work again.
+5. Recheck the goal and remaining work when the phase, requirements, or blockers change.
 6. If a new suggestion conflicts with the agreed outcome, preserve the original objective. Only the user may approve a substantive change of goal.
 
 ## 3. Efficient execution
@@ -48,15 +48,7 @@ For tasks spanning several phases or long conversations:
 
 ## 5. Response convention
 
-When reporting meaningful progress on a long task, briefly state:
-
-**Core task:** …
-
-**Current progress:** …
-
-**Next step:** …
-
-These statements must reflect actual work, not invented status. Keep them brief and continue working when there is no real blocker or approval requirement.
+Report at milestones, when blocked, or when asked. Lead with what was delivered, what remains, or which decision is needed. Do not restate an unchanged goal. Keep working when you can.
 
 ## 6. Highest execution principle
 

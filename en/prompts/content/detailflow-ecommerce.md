@@ -2,6 +2,8 @@
 
 <!-- prompt:begin -->
 
+**Use this for continuous slices when you want to review the first two before production continues.** Approve the page Blueprint, then the first two slices. For one design approval followed by production of the full set, use [DetailFlow V2.0](https://licat.xyz/en/prompts/detailflow-ecommerce-production/). Each workflow uses its own Skill.
+
 Use the Product Detail Designer Skill to create my product detail page. This prompt is designed for the standard ChatGPT chat window.
 
 **Product Detail Designer Skill v1.0.6 (selected open-source release):**
@@ -569,11 +571,13 @@ Continue following the approved Blueprint, Text Master, Product Identity Lock, V
 
 ## 20. Full-page Audit
 
+Reuse the product-identity results from production. Recheck only slices that changed, used different source assets, or inherited a rejected depiction. Use the assembled preview to evaluate reading flow, seams, and information order.
+
 After completing all eight slices, create a full concatenated preview and inspect the complete reading experience. The preview reviews page flow; it does not mean every boundary must join pixel-perfectly.
 
 ### Product Consistency (P0)
 
-Compare every product-bearing slice with its corresponding original identity anchor. Check model, variant, silhouette, proportions, color, material, component count, construction, logo, and markings. There must be no Critical / Major discrepancy or unverified critical marker, and every product depiction must have P0 PASS. If any depiction is FAIL or has an unverified critical marker, the complete page cannot pass final acceptance.
+Use the recorded checks against the original identity anchors, and compare again only where needed. Check model, variant, silhouette, proportions, color, material, component count, construction, logo, and markings. There must be no Critical / Major discrepancy or unverified critical marker, and every product depiction must have P0 PASS. If any depiction is FAIL or has an unverified critical marker, the complete page cannot pass final acceptance.
 
 ### Text Accuracy
 

@@ -13,7 +13,11 @@ cp -R skills/reversible-scroll-motion ~/.agents/skills/
 
 For Claude Code, use its supported Skill directory (often `~/.claude/skills/`). For other agents, check their skill configuration. Some systems may require refreshing skill discovery / restarting the agent. This Skill does not install itself or modify other applications.
 
-## GSAP official-first and V2 learning (v1.5.0)
+## Maintain the website download
+
+The website ZIP is made from this directory. After changing the Skill or its references, run `python3 astro/scripts/package-motion-skill.py` from the repository root and commit the refreshed ZIP. Use the same command with `--check` to confirm the archive has every current source file.
+
+## GSAP official-first and V2 learning (introduced in v1.5.0)
 
 The V1 → V2 case demonstrates that calling a plugin is not enough.
 The visual actors must change **structural meaning**, not simply reveal

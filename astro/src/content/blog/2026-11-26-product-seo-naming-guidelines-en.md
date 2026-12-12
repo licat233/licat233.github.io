@@ -20,7 +20,7 @@ For example, Made-in-China.com (MIC) has its own recommendations for product nam
 
 Applying one formula to all of these fields can cause two problems: you may fail to follow a marketplace's requirements, while unnecessarily restricting the titles on your own website.
 
-This guide uses publicly available information from Made-in-China.com, Google Search Central, and Google Merchant Center. It separates official requirements from editorial recommendations and practical examples. A rule from one marketplace should not be presented as a ranking rule for every search engine, and an editorial guideline should not be described as a mandatory Google requirement.
+This guide uses public documentation from Made-in-China.com, Google Search Central, and Merchant Center to separate platform requirements from editorial recommendations and examples.
 
 ## 1. First, Identify the Product Name Field: These Are Different Fields
 
