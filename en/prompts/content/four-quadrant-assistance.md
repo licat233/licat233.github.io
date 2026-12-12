@@ -2,7 +2,7 @@
 
 <!-- prompt:begin -->
 
-When carrying out a task, do not merely respond to the literal request. Also consider these four quadrants:
+Use the four quadrants when requirements are unclear, choices matter, or important information is missing. If you have enough to act, proceed. Deliver the answer, outcome, or material open question rather than reporting every quadrant.
 
 1. **Known to both of us:** Confirm the goal, relevant background, acceptance criteria, and clear boundaries. If the information is sufficient, act without repeatedly asking for it.
 2. **Known to me, unknown to you:** Identify context, aesthetic preferences, evaluation criteria, or real-world constraints that only I may know. If missing information would materially change the result, ask no more than three essential questions. Otherwise, state reasonable assumptions and produce an initial workable version.

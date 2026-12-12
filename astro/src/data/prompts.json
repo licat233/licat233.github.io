@@ -39,16 +39,47 @@
     }
   },
   {
+    "id": "ai-natural-communication-quick",
+    "slug": "ai-natural-communication-quick",
+    "category": "thinking",
+    "companion": "ai-natural-communication-v1.7.0",
+    "translatedEnglish": true,
+    "zh": {
+      "title": "AI 说人话：日常简版",
+      "label": "表达与思考",
+      "type": "日常复制版",
+      "summary": "日常对话、方案取舍和简单任务，优先复制这版。先给结论，只保留会改变判断的条件，做完就停。需要完整原则和例子时再读长版。",
+      "tags": [
+        "自然表达",
+        "独立判断",
+        "最小验收"
+      ],
+      "seoTitle": "AI 说人话日常简版：先给结论，做完就停 | Licat"
+    },
+    "en": {
+      "title": "Making AI Sound Natural: Everyday Prompt",
+      "label": "Communication & Thinking",
+      "type": "Quick copy",
+      "summary": "Start here for everyday work and decisions. Lead with an answer, mention what would change it, and stop when the task is done. Read the full guide for principles and examples.",
+      "tags": [
+        "plain language",
+        "decisive recommendations",
+        "minimal verification"
+      ],
+      "seoTitle": "Making AI Sound Natural: An Everyday Prompt | Licat"
+    }
+  },
+  {
     "id": "ai-natural-communication-v1.7.0",
     "slug": "ai-natural-communication",
     "category": "thinking",
-    "companion": "ai-high-value-writing-audit-v1.1",
+    "companion": "ai-natural-communication-quick",
     "translatedEnglish": true,
     "zh": {
       "title": "AI 说人话指南 V1.7.0",
       "label": "表达与思考",
       "type": "正式使用版 · V1.7.0",
-      "summary": "这份指南帮助 AI 用自然、清楚、容易理解的语言表达专业内容。它要求从读者理解出发解释复杂问题，减少晦涩术语、机械套话、过度防御和无意义纠偏，并强调自然段落优先、表格按需使用，同时保留必要细节、事实依据与专业深度。",
+      "summary": "这份指南帮助 AI 用自然、清楚、容易理解的语言表达专业内容。它要求从读者理解出发解释复杂问题，减少晦涩术语、机械套话、过度防御和无意义纠偏，并强调自然段落优先、表格按需使用，同时保留必要细节、事实依据与专业深度。日常使用可先选「AI 说人话：日常简版」。",
       "tags": [
         "自然表达",
         "读者理解",
@@ -66,7 +97,7 @@
     },
     "en": {
       "title": "Making AI Sound Natural — Guide V1.7.0",
-      "summary": "Help AI explain complex topics clearly. Put readers first, prefer natural paragraphs, and use tables only when they improve comparison or lookup.",
+      "summary": "Help AI explain complex topics clearly. Put readers first, prefer natural paragraphs, and use tables only when they improve comparison or lookup. For everyday use, start with the shorter Everyday Prompt.",
       "type": "Main guide · V1.7.0",
       "tags": [
         "communication",
@@ -88,6 +119,7 @@
     "id": "ai-high-value-writing-audit-v1.1",
     "slug": "ai-high-value-writing-audit",
     "category": "thinking",
+    "companion": "ai-natural-communication-v1.7.0",
     "translatedEnglish": true,
     "zh": {
       "title": "AI 高价值内容生成与自审指令 V1.1",
@@ -204,8 +236,8 @@
     "zh": {
       "title": "Product Detail Designer｜连续式电商详情页提示词",
       "label": "开发与设计",
-      "type": "电商详情页提示词 · 8 张图片切片",
-      "summary": "使用自建开源 Product Detail Designer v1.0.6 制作八张图片组成的一张纵向电商详情页。先规划整页，再逐张生成；产品实拍图是身份锚点，每张展示产品的切片都必须通过 P0 外观核验。根据图像工具能力选择画布扩展、参考图延续或色调连续，不强制添加跨越底边的实体元素或固定留白区。",
+      "type": "连续切片 · 两次确认",
+      "summary": "为需要先审前两张的项目准备。先确认整页 Blueprint，再确认两张预览，最后完成八张连续切片。",
       "tags": [
         "Product Detail Designer",
         "电商设计",
@@ -216,9 +248,9 @@
     },
     "en": {
       "title": "Product Detail Designer: Page-First Ecommerce Detail Page Prompt",
-      "summary": "Create an eight-slice ecommerce detail page with Product Detail Designer v1.0.6. Plan one complete page, then generate and inspect slices sequentially. Original product photos remain the identity anchors; every product-bearing slice must pass P0 comparison against its source. Choose canvas extension, reference continuation, or tonal continuity according to actual tool capability—without forcing physical edge carriers or a fixed bottom strip.",
+      "summary": "For projects that need a first-two-slice review. Approve the blueprint, then two preview slices, then finish the continuous eight-slice page.",
       "seoDescription": "Create an eight-slice ecommerce detail page with Product Detail Designer, using real product photos, sequential image generation and P0 appearance checks.",
-      "type": "Ecommerce prompt · 8 image slices",
+      "type": "Continuous slices · Two approvals",
       "tags": [
         "design",
         "ecommerce",
@@ -237,8 +269,8 @@
     "zh": {
       "title": "DetailFlow｜电商产品详情页制作提示词 V2.0",
       "label": "开发与设计",
-      "type": "完整制作工作流 · V2.0",
-      "summary": "这份提示词按照当前 DetailFlow 工作流制作电商产品详情页，涵盖真实产品资料分析、八屏内容蓝图、可编辑 HTML 审核、正式图片生成、质量检查、问题返修和最终交付。重点是先确认产品事实，再进行视觉制作。可直接复制使用，并根据具体任务调整输入资料与输出要求。",
+      "type": "整套制作 · 默认一次审批",
+      "summary": "推荐用于一次确认后交付整套八屏。先审可编辑审核页，确认后整批制作并验收。",
       "tags": [
         "DetailFlow",
         "电商设计",
@@ -251,8 +283,8 @@
     "en": {
       "title": "DetailFlow: Ecommerce Product Detail Prompt V2.0",
       "label": "Development & Design",
-      "type": "Complete production workflow · V2.0",
-      "summary": "Create ecommerce pages with DetailFlow: verify product facts, plan eight screens, review editable HTML, generate images, check quality and deliver.",
+      "type": "Full production · One approval by default",
+      "summary": "Recommended for delivery of all eight screens after one design approval. Review the editable page, then produce and review the full set.",
       "tags": [
         "DetailFlow",
         "ecommerce",
@@ -438,10 +470,10 @@
     "category": "agent",
     "translatedEnglish": true,
     "zh": {
-      "title": "AI 提示词优化专家：双梯度生成器",
+      "title": "AI 提示词优化专家：按需生成",
       "label": "Agent 与工作流",
-      "type": "提示词生成器",
-      "summary": "这份提示词把用户描述的实际用途转化为可直接使用的 AI 提示词，并同时提供精简通用版与高阶专业版。生成内容会考虑任务目标、必要背景、输出要求和使用工具，避免堆砌复杂规则，也方便迁移到不同 AI 平台。可直接复制使用，并根据具体任务调整输入资料与输出要求。",
+      "type": "默认一份 · 按需进阶",
+      "summary": "根据实际用途生成一份可直接使用的提示词。只补影响结果的约束；需要比较或复杂流程时，再给进阶版。",
       "tags": [
         "Prompt Engineering",
         "角色设定",
@@ -450,9 +482,9 @@
       "seoTitle": "AI 提示词优化器：双层提示词生成 | Licat"
     },
     "en": {
-      "title": "Prompt Engineering: Two-Level Generator",
-      "summary": "Turn a practical need into ready-to-use AI instructions. Generate concise and advanced versions covering the goal, context and expected output.",
-      "type": "Prompt generator",
+      "title": "Prompt Engineering Expert: One Prompt by Default",
+      "summary": "Generate one practical prompt for the job. Add an advanced version only when comparison or additional steps will help.",
+      "type": "One prompt · Advanced on request",
       "tags": [
         "prompt engineering",
         "optimization"

@@ -1,6 +1,6 @@
 ---
 name: reversible-scroll-motion
-version: 1.5.0
+version: 1.5.1
 description: Build and repair production-grade, GSAP-powered, reversible scroll animations for websites. Use for cinematic entrances, meaning-driven spatial card choreography, SplitText headings, timeline wipes, 3D panels, footer reveals, ScrollTrigger scrub timing, idle/setTimeout visibility fallback, mobile/reduced-motion support, and browser QA. Also use when scroll animations hide content, fail at page bottom, inflate document height, or stop working on reverse scroll. Includes semantic A-to-D workflows, falling glyph headings, parent-child item choreography, and animated FAQ lists. Requires choosing L1-L4 ambition by content meaning and separate perceptual-motion review, with a hard ban on presentation microanimations.
 ---
 
@@ -9,6 +9,14 @@ description: Build and repair production-grade, GSAP-powered, reversible scroll 
 Create expressive, readable, accessible page motion without scroll hijacking. This Skill was distilled from the launched bilingual Licat homepage. Do **not** copy its colors, typography, text, layout, or site identity; transfer its **technique** to the user's existing page.
 
 > **Invariant:** Scrolling can control *how* content moves; it must never be the only thing controlling *whether content can be read*. An element in the viewport must become fully readable even if scrolling stops.
+
+## Choose the scope first
+
+- **Local motion fix:** Reproduce the issue, change the affected scene, and verify the original symptom and one relevant adjacent behavior in the real browser. For a reversal bug, test down → pause → reverse → resume. For visibility, test the affected viewport and idle/reduced-motion behavior. Skip redesign, new user approval, and the full viewport/screenshot matrix unless the fix changes shared motion behavior or the user requests them. Apply the minimum visibility and accessibility rules below.
+- **New or redesigned scene:** Use the design gate for changed scenes only. Review their normal-speed playback, reversal, and reduced-motion result. A coherent scene and readable content matter more than a fixed number of screenshots.
+- **Shared system or full-page release:** Use the full workflow and affected release matrix below.
+
+Always preserve readable content when scrolling stops and honor reduced motion. If a local fix changes a shared helper, sample representative consumers before release. Report what changed and any blocker; save the full delivery matrix for release work.
 
 ## HARD RULE — Ban presentation microanimations
 
@@ -48,7 +56,7 @@ Apply these enforceable requirements:
    static. These must not replace the main site's L3/L4 choreography.
 
 Read the **[mandatory anti-microanimation gate](references/MOTION-AMBITION-GATE.md#gate-0--hard-ban-on-presentation-microanimations)**
-before any motion implementation. **Do not deploy** a visually failing
+before creating or redesigning showcase motion. **Do not deploy** a visually failing
 preview regardless of engineering QA or a passing static validator.
 
 ## Official GSAP first — proven primitives, meaningful motion
@@ -71,7 +79,7 @@ transitions. Fixed SVG nodes are better served by transforms and MorphSVG.
 Never stack plugins just to look sophisticated. Scene-specific JS can
 coordinate geometry and teardown, not reinvent animation primitives.
 
-## 0. Before touching code
+## 0. Before touching code on new scenes or shared motion
 
 1. Inspect the **actual** repository, entry pages, CSS/JS, existing animation dependencies and Git state. Do not trust earlier chat SHA values.
 2. Confirm which pages are approved for edits. For unapproved production changes, work in an isolated demo or worktree first. Preserve other concurrent changes; never force-push or reset legitimate commits.
@@ -272,7 +280,7 @@ See [implementation details](references/IMPLEMENTATION.md) and [fully runnable c
   pausing and reversing may not strand half a visible card blank.
 - In FAQ, controls remain focusable throughout any row entry.
 
-## 5. Test locally AND on the published page
+## 5. Full release: test locally and on the published page after deployment is authorized
 
 Read [acceptance checklist](references/ACCEPTANCE.md) and [historical failures](references/FAILURE-MODES.md). Test:
 
@@ -288,9 +296,9 @@ Read [acceptance checklist](references/ACCEPTANCE.md) and [historical failures](
 
 Never claim tests passed without actually running them. Do not claim a deployment succeeded before the public URL loads the new files and CI/deployment state is confirmed.
 
-## 6. Deliver an auditable result
+## 6. Deliver the result
 
-Include: modified files, scenes implemented, screenshots/demo, viewport test matrix, idle/reverse/Footer findings, code commit and rollback route if deployed. Communicate the final experience rather than internal planning or debug notes.
+For local repairs, report the fixed behavior, the targeted check, and any remaining limitation that affects use. For a full release, include the preview or representative screenshots and the release status. Keep the detailed test matrix only when it helps someone review or operate that release.
 
 The [EAO narrative case](references/eao-story-choreography.md) provides
 portable snippets and failure evidence; do not copy EAO-specific selectors.

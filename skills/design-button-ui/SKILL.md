@@ -118,7 +118,7 @@ Reflect state directly for favorites or view switches, use local success feedbac
 2. Choose the correct control, role, placement and visible label for each action. Use the existing shared Button/IconButton/Tooltip capabilities, tokens and icons; no new component merely to rename a variant. Page CSS owns content layout, not generic button appearance. / 确定控件类型、层级、位置及文字；复用公共 Button/IconButton/Tooltip、变量和图标，不为命名另造组件。
 3. Implement only the authorized changes; preserve behavior, routes, content, and existing workflows. Update the existing component catalogue when shared controls change. / 仅修改授权范围，保留功能、路径、内容及现有工作流程；公共控件改变时同步组件展示页。
 4. Check relevant actual desktop/mobile layouts, supported languages and themes, long labels, keyboard focus, tooltips, selected/disabled/loading states, feedback, target sizes and overlap. Run the project's necessary build and checks once; do not equate a successful build with visual acceptance. / 检查受影响页面桌面与移动端、多语言、主题、长文字、焦点、提示、状态、反馈、触控尺寸及遮挡；进行必要构建与检查，不将构建成功等同视觉合格。
-5. Report actual outcomes and any unverified items. No additional audit system, redundant UI framework or unnecessary approval gates. / 汇报真实结果及未验证事项，不另建审计系统，不引入多余框架或审批环节。
+5. Report the result and mention an unverified item only if it affects use or release. / 汇报实际结果，只提醒影响使用或上线决定的未验证事项。
 
 ### Licat application / Licat 使用规则
 

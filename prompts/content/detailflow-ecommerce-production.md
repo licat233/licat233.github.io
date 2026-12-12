@@ -2,24 +2,16 @@
 
 <!-- prompt:begin -->
 
+**适合：一次设计审批，随后整套制作。** 确认审核页后，直接完成八屏和整套验收。只有用户要求看预览、需要改动已确认方案，或超出授权预算时再停下来沟通。若必须先审前两张，用 [Product Detail Designer](https://licat.xyz/prompts/detailflow-ecommerce/)。
+
 接下来请严格使用 DetailFlow Skill 帮我制作一套专业的电商产品详情页。
 
 **DetailFlow Skill 官方仓库（使用此最新地址）：**
 https://github.com/AJbeckliy/detail-flow-V2-Ajie
 
-## 一、执行前：加载最新 Skill
+## 一、执行前：加载本次使用的 Skill
 
-开始任务前，必须：
-
-1. 读取当前安装的 DetailFlow Skill 的完整 SKILL.md。
-2. 确认本地安装版本与官方当前版本一致；如果落后，按照官方安装说明更新，并核实实际安装路径与版本。
-3. 阅读本次任务涉及的最新参考文档，尤其是：
-   - references/reviewed-workflow.md
-   - references/visual-planning.md
-   - references/copy-review-editor.md
-   - references/unified-executor.md
-   - references/starcanvas-execution.md
-4. 严格使用 Skill 当前规定的工作流、数据结构、执行器、图片生成和返修方式。
+先读取已安装的 DetailFlow SKILL.md，再按本次任务需要查看审核页、内容布局、执行器或出图的参考文档。已确认能完成本次任务的版本直接用；只有缺少必需功能或用户要求更新时才检查官方版本。安装或升级前先按当前授权处理。
 
 规则优先级：
 

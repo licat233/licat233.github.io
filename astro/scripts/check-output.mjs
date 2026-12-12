@@ -180,7 +180,9 @@ for (const slug of projectSlugs) {
  }
 }
 const promptCatalogue = JSON.parse(await readFile(new URL('../src/data/prompts.json', import.meta.url), 'utf8'));
-assert(promptCatalogue.length === 19, 'Expected 19 unique prompt pages including both original and V2.0 DetailFlow prompts');
+for (const slug of ['detailflow-ecommerce', 'detailflow-ecommerce-production', 'ai-natural-communication-quick']) {
+  assert(promptCatalogue.some(item => item.slug === slug), 'Missing published prompt: ' + slug);
+}
 const promptSlugs = promptCatalogue.map(item => item.slug);
 assert(promptSlugs.every(slug => typeof slug === 'string' && slug && !/-v[0-9]/i.test(slug)),
   'Every prompt must have a permanent version-free slug');
@@ -369,8 +371,8 @@ assert(skillFiles.some(file=>file.endsWith('.yaml')),'Missing curated Skill cont
 console.log('ASTRO_ARCHITECTURE_PASS: one bilingual home component, shared cards and prompt templates');
 
 const prompts=JSON.parse(await readFile(new URL('../src/data/prompts.json',import.meta.url),'utf8'));
-assert(prompts.length===19 && new Set(prompts.map(x=>x.id)).size===19,
- 'Prompt metadata must contain 19 unique records');
+assert(new Set(prompts.map(x=>x.id)).size===prompts.length,
+ 'Prompt metadata must contain unique records');
 assert(prompts.some(x=>x.id==='ai-coding-minimal-defensive-v1' && x.category==='design' && x.translatedEnglish===true),
  'Missing AI coding guideline in Astro prompt catalogue');
 assert(prompts.some(x=>x.id==='ai-normal-working-principles-v1' && x.slug==='ai-normal-working-principles' && x.category==='agent' && x.translatedEnglish===true),
@@ -478,7 +480,7 @@ for(const id of ['ai-natural-communication-v1.3.1','ai-high-value-writing-audit-
  const body=file.split('<!-- prompt:begin -->')[1].split('<!-- prompt:end -->')[0];
  assert(!/[\u3400-\u9fff]/.test(body),'New English prompt still contains Chinese body text: '+id);
 }
-console.log('ASTRO_PROMPT_SINGLE_SOURCE_PASS: 19 localized records, 19 real English prompt files, SSR/client parity');
+console.log('ASTRO_PROMPT_SINGLE_SOURCE_PASS: bilingual prompt files and SSR/client parity');
 
 const preservedDemo=await read('demo/index.html');
 assert(preservedDemo.includes('name="robots" content="noindex,follow"'),

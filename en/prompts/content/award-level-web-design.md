@@ -4,6 +4,6 @@ Append these instructions when asking an AI coding assistant to build or refine 
 
 <!-- prompt:begin -->
 
-Use the quality of award-winning websites featured by Awwwards, the Webby Awards, and FWA as a reference. Once the site is built, review and improve the typography, whitespace, visual hierarchy, color, motion, micro-interactions, responsiveness, and originality until no obvious improvements remain.
+Use excellent websites as references for typography, spacing, hierarchy, and interaction. Complete the design requested. Review the rendered page once and fix issues that materially affect understanding, readability, or use. Deliver when the agreed acceptance criteria are met; leave unrelated improvements for another task.
 
 <!-- prompt:end -->

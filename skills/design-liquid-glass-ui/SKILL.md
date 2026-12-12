@@ -231,7 +231,14 @@ and preserve keyboard/focus/selected/destructive semantics. Do not
 misrepresent the native scrollbar as a true backdrop-filter glass
 surface: use a tested glass-inspired thumb and browser-native fallbacks.
 
-## Workflow — execute in order
+## Choose the scope first / 先确认改动范围
+
+- **Local fix:** Use the approved material and existing tokens. Change the affected component and check the actual result in representative affected contexts. For a single input edge or nested corner, do not create palette variants, an approval round, or a full-site screenshot matrix.
+- **Shared material or new visual direction:** Use the full workflow below. Expand QA to the pages, themes, viewports, or locales affected by the shared change. Pause for visual approval only when requested or required by the project.
+
+局部修复沿用已批准材质，只在有代表性的实际页面检查改动。新视觉方向或共享材质变更才进入下方完整流程；是否暂停审阅按用户和项目的实际要求执行。
+
+## Full workflow — shared material or new design
 
 **A. Audit & reference study (read only)**
 - Inspect live design and markup/CSS/JS, component inventory, colour roles, images,
@@ -328,6 +335,8 @@ surface: use a tested glass-inspired thumb and browser-native fallbacks.
 - Use `references/qa-and-case-study.md` for acceptance evidence and lessons.
 
 ## Output contract
+
+For a local fix, state the change and the affected behavior checked. Mention a limitation only if it affects acceptance or release.
 
 For concept work: swatch *visuals*, design rationale, realistic page preview, variants,
 trade-offs, and an approval question. For implementation: changed components,

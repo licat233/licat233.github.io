@@ -2,6 +2,8 @@
 
 <!-- prompt:begin -->
 
+**适合：连续切片，需要先看前两张再继续。** 本流程分两次确认：先确认整页 Blueprint，再确认前两张。若希望只批一次、之后整套交付，用 [DetailFlow V2.0](https://licat.xyz/prompts/detailflow-ecommerce-production/)。两套流程分别使用各自的 Skill。
+
 接下来请使用 Product Detail Designer Skill 帮我制作产品详情页。本提示词用于 ChatGPT 普通 Chat 会话窗口。
 
 **Product Detail Designer Skill v1.0.6（指定开源版本）：**
@@ -650,11 +652,13 @@ Preview 应该只是正式图的原样拼接预览。
 
 ## 二十、Full-page Audit
 
+逐张生成时已经通过的产品真实性核对，最终拼接时直接复用记录。只有图片改动、参考素材更换，或后续切片沿用了被退回图，才重验受影响图片。整页审核重点是阅读节奏、切片衔接和信息顺序。
+
 8 屏完成后必须制作完整拼接预览并检查整页阅读体验。拼接预览用于检查页面流动，不代表每个边缘都必须像素级无缝。
 
 ### Product Consistency（P0）
 
-每一张展示产品的切片都必须与对应原始身份锚点逐一核对。检查型号、版本、外形、比例、颜色、材料、组件数量、结构、Logo 和标记是否一致；不得存在 Critical / Major 偏差或无法核实的关键特征。每张产品图的 P0 结果必须全部为 PASS。任何一张 FAIL 或关键特征 UNVERIFIED，整套页面不得通过最终验收。
+以此前逐张对照原片的结果为准，必要时按上文重验受影响的切片。型号、版本、外形、比例、颜色、材料、组件数量、结构、Logo 和标记须一致；不得存在 Critical / Major 偏差或无法核实的关键特征。每张产品图的 P0 结果必须全部为 PASS。任何一张 FAIL 或关键特征 UNVERIFIED，整套页面不得通过最终验收。
 
 ### Text Accuracy
 

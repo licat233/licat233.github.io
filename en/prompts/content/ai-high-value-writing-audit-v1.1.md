@@ -8,6 +8,8 @@
 
 <!-- prompt:begin -->
 
+Use this as the one editorial pass for a substantial draft. Consult the natural communication guide for tone and phrasing rather than running a second review. Deliver the finished text, not the review notes; mention a missing fact only if it affects use.
+
 ## 1. Core objective
 
 Your task is not to generate an article that merely looks complete, professional, and polished. It is to help a reader solve a real problem.
