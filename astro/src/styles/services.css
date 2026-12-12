@@ -35,7 +35,16 @@
 .service-process-card span { color:var(--ui-accent); font-size:12px; font-weight:700; letter-spacing:.08em; }
 .service-process-card h3 { margin:0; font-size:16px; }
 .service-process-card p { margin:0; color:var(--ui-body); font-size:13px; line-height:1.65; }
-.services-bottom-cta { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 22px; border:1px solid var(--ui-line); border-radius:18px; background:var(--ui-surface-thin); }
+.services-bottom-cta.licat-card.liquid-demo { padding:20px 22px; }
+.services-bottom-cta-content { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+/* Use the existing raised button stack with a translucent accent, rather than a solid fill. */
+.services-bottom-cta .licat-button--primary {
+  --color-action-fill:color-mix(in srgb,var(--ui-primary-bg) 91%,transparent);
+  --lg-demo-rim:var(--ui-lens-rim);
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  .services-bottom-cta .licat-button--primary { --color-action-fill:var(--ui-primary-bg); }
+}
 .services-bottom-cta h2 { margin:0 0 6px; font-size:20px; }
 .services-bottom-cta p { margin:0; color:var(--ui-muted); font-size:14px; line-height:1.6; }
 .service-detail-main { gap:clamp(34px,5vw,56px); }
@@ -73,6 +82,14 @@
 .service-contact .service-contact-direct a { color:var(--ui-accent); text-decoration:none; }
 .service-contact .service-inquiry-form { display:grid; gap:12px; }
 .service-contact .licat-field { margin:0; }
+/* Recessed controls on the inquiry panel reuse Field geometry, focus and picker.
+   Use the shared optical tokens for a clearer, directional inner reflection. */
+.services-index-page .service-inquiry-form .licat-field {
+  --ui-surface-thin:var(--ui-control-bg);
+  --ui-recessed-shadow:inset 1px 1px 2px var(--ui-lens-shadow),
+    inset -1px -1px 0 var(--ui-lens-rim),
+    inset -2px -3px 6px -4px var(--ui-lens-rim);
+}
 .service-contact .service-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .service-contact .contact-form-bottom { align-items:flex-end; }
 .service-contact .contact-form-privacy { max-width:16rem; }
@@ -86,7 +103,7 @@
   .services-main { width:calc(100% - 32px); margin-top:24px; }
   .services-series-grid,.services-work-grid,.service-content-grid,.service-scenario-grid,.service-related-grid { grid-template-columns:1fr; }
   .service-process-grid,.service-process-list { grid-template-columns:1fr 1fr; }
-  .services-bottom-cta { align-items:flex-start; flex-direction:column; }
+  .services-bottom-cta-content { align-items:flex-start; flex-direction:column; }
   .service-contact .service-form-grid { grid-template-columns:1fr; }
   .service-contact .contact-form-bottom { align-items:stretch; flex-direction:column; }
   .service-contact .contact-form-bottom .licat-button { width:100%; }
@@ -180,7 +197,6 @@
 .services-index-page .service-series-card h2 { color:var(--services-category-color); }
 .services-index-page .service-series-list a { border-top-color: var(--ui-line); }
 .services-index-page .service-process-card span { color: var(--ui-muted); }
-.services-index-page .services-bottom-cta { border-color: var(--ui-line); }
 .services-index-page .armor-case-metric,
 .services-index-page .licat-case-metric { border-color: var(--ui-line); }
 .services-index-page .armor-case-bottom,

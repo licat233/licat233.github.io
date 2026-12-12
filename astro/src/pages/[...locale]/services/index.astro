@@ -145,10 +145,10 @@ const copy = en ? {
       </div>
     </section>
 
-    <div class="services-bottom-cta">
+    <Card as="div" class="services-bottom-cta" contentClass="services-bottom-cta-content" material="regular">
       <div><h2>{copy.cta}</h2><p>{copy.ctaText}</p></div>
       <Button href="#service-contact" variant="primary">{copy.contact}</Button>
-    </div>
+    </Card>
     <ServiceInquiryForm {lang} returnTo={canonical} serviceOptions={services} />
   </main>
 </BaseLayout>
